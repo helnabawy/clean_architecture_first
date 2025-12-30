@@ -1,0 +1,39 @@
+name: clean_architecture_first
+description: "A new Flutter project."
+publish_to: 'none' 
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+  flutter_bloc: ^8.1.3
+  dio: ^5.9.0
+  freezed_annotation: ^2.4.1
+  freezed: ^2.5.2
+  get_it: ^7.7.0
+  equatable: ^2.0.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.4.10
+  mockito: ^5.4.4
+
+
+  flutter_lints: ^5.0.0
+
+
+scripts:
+  run: "rps get && rps gen"
+  get: flutter pub get
+  gen: flutter pub run build_runner build --delete-conflicting-outputs
+
+flutter:
+  uses-material-design: true

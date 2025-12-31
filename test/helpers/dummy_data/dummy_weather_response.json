@@ -1,0 +1,20 @@
+{
+  "weather": [
+    {
+      "main": "Clear",
+      "description": "clear sky",
+      "icon": "01d"
+    }
+  ],
+  "main": {
+    "temp": 10.0,
+    "feels_like": 298.74,
+    "temp_min": 299.82,
+    "temp_max": 300.94,
+    "pressure": 1016,
+    "humidity": 65,
+    "sea_level": 1016,
+    "grnd_level": 1012
+  },
+  "name": "New York"
+}

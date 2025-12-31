@@ -1,5 +1,5 @@
-import 'package:clean_architecture_first/core/interfaces/base_params.dart';
 import 'package:clean_architecture_first/core/interfaces/base_result.dart';
+import 'package:dartz/dartz.dart';
 
 import '../../domain/entities/weather.dart';
 import '../../domain/repositories/weather_repository.dart';
@@ -11,7 +11,17 @@ class WeatherRepositoryImpl implements WeatherRepository {
   WeatherRepositoryImpl(this.remoteDataSource);
 
   @override
-  Future<Result<Weather>> get(BaseParams params) {
-    return remoteDataSource.getWeather(params.data['cityName']);
+  Future<Result<Weather>> get(String cityName) async {
+    final result = await remoteDataSource.getWeather(cityName);
+    return result.fold(
+      (failure) => Left(failure),
+      (weatherModel) => Right(
+        Weather(
+          cityName: weatherModel.cityName,
+          temperature: weatherModel.temperature,
+          description: weatherModel.description,
+        ),
+      ),
+    );
   }
 }

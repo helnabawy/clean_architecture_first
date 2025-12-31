@@ -1,16 +1,4 @@
-class Result<T> {
-  final T? data;
-  final Exception? error;
+import 'package:clean_architecture_first/core/network/failure.dart';
+import 'package:dartz/dartz.dart';
 
-  Result({this.data, this.error});
-
-  factory Result.success(T data) {
-    return Result(data: data);
-  }
-
-  factory Result.failure(Exception error) {
-    return Result(error: error);
-  }
-
-  bool get isSuccess => error == null;
-}
+typedef Result<T> = Either<Failure, T>;

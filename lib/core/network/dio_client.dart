@@ -1,47 +1,75 @@
 import 'package:clean_architecture_first/core/constants/app_constants.dart';
+import 'package:clean_architecture_first/core/network/base_network_client.dart';
 import 'package:clean_architecture_first/core/network/exceptions.dart';
+import 'package:clean_architecture_first/core/network/failure.dart';
+import 'package:clean_architecture_first/core/interfaces/base_result.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:dartz/dartz.dart';
 
-class DioClient {
-  static final DioClient _instance = DioClient._internal();
-  late final Dio dio;
+class DioClient implements BaseNetworkClient {
+  late final Dio _dio;
 
-  final BaseOptions _defaultOptions = BaseOptions(
-    baseUrl: AppConstants.baseUrl,
-    connectTimeout: Duration(milliseconds: 5000),
-    receiveTimeout: Duration(milliseconds: 5000),
-    headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-  );
-
-  factory DioClient() => _instance;
-
-  DioClient._internal() {
-    dio = Dio(_defaultOptions);
+  DioClient() {
+    _dio = Dio(
+      BaseOptions(
+        baseUrl: AppConstants.baseUrl,
+        connectTimeout: const Duration(milliseconds: 5000),
+        receiveTimeout: const Duration(milliseconds: 5000),
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      ),
+    );
 
     // Add interceptors for logging in debug mode
     if (kDebugMode) {
-      dio.interceptors.add(
+      _dio.interceptors.add(
         LogInterceptor(requestBody: true, responseBody: true, requestHeader: true, responseHeader: false, error: true),
       );
     }
   }
 
-  Future<Response> get(String url, {Map<String, dynamic>? queryParameters, Options? options}) async {
+  @override
+  Future<Result<Response>> get(String url, {Map<String, dynamic>? queryParameters, Options? options}) async {
     try {
-      return dio.get(url, queryParameters: queryParameters, options: options);
+      final response = await _dio.get(url, queryParameters: queryParameters, options: options);
+      return Right(response);
     } on DioException catch (e) {
-      throw ServerException.fromDioException(e);
+      final serverException = ServerException.fromDioException(e);
+      return Left(
+        serverException.when(
+          requestCancelled: (message, statusCode) => ServerFailure(message, statusCode),
+          networkError: (message, statusCode) => NetworkFailure(message),
+          timeout: (message, statusCode) => ServerFailure(message, statusCode),
+          badResponse: (statusCode, message) => ServerFailure(message, statusCode),
+        ),
+      );
+    } on Exception catch (e) {
+      return Left(NetworkFailure(e.toString()));
     }
   }
 
-  Future<Response> post(String url, {dynamic data, Map<String, dynamic>? queryParameters, Options? options}) async {
+  @override
+  Future<Result<Response>> post(
+    String url, {
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+  }) async {
     try {
-      return dio.post(url, data: data, queryParameters: queryParameters, options: options);
+      final response = await _dio.post(url, data: data, queryParameters: queryParameters, options: options);
+      return Right(response);
     } on DioException catch (e) {
-      throw ServerException.fromDioException(e);
+      final serverException = ServerException.fromDioException(e);
+      return Left(
+        serverException.when(
+          requestCancelled: (message, statusCode) => ServerFailure(message, statusCode),
+          networkError: (message, statusCode) => NetworkFailure(message),
+          timeout: (message, statusCode) => ServerFailure(message, statusCode),
+          badResponse: (statusCode, message) => ServerFailure(message, statusCode),
+        ),
+      );
+    } on Exception catch (e) {
+      return Left(NetworkFailure(e.toString()));
     }
   }
-
-  // Add other HTTP methods as needed (put, delete, etc.)
 }

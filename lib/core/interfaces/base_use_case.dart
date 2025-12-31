@@ -1,3 +1,5 @@
-abstract class BaseUseCase<T, Params> {
-  Future<T> call(Params params);
+import 'package:clean_architecture_first/core/interfaces/base_result.dart';
+
+abstract class BaseUseCase<Type, Params> {
+  Future<Result<Type>> call(Params params);
 }

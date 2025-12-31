@@ -38,9 +38,9 @@ class WeatherPage extends StatelessWidget {
                 } else if (state is WeatherLoaded) {
                   return Column(
                     children: [
-                      Text('City: ${state.result.data?.cityName}'),
-                      Text('Temp: ${state.result.data?.temperature}°C'),
-                      Text('Desc: ${state.result.data?.description}'),
+                      Text('City: ${state.weather.cityName}'),
+                      Text('Temp: ${state.weather.temperature}°C'),
+                      Text('Desc: ${state.weather.description}'),
                     ],
                   );
                 } else if (state is WeatherError) {

@@ -17,25 +17,27 @@ final _privateConstructorUsedError = UnsupportedError(
 
 /// @nodoc
 mixin _$ServerException {
+  String get message => throw _privateConstructorUsedError;
+  int get statusCode => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() requestCancelled,
-    required TResult Function() networkError,
-    required TResult Function() timeout,
+    required TResult Function(String message, int statusCode) requestCancelled,
+    required TResult Function(String message, int statusCode) networkError,
+    required TResult Function(String message, int statusCode) timeout,
     required TResult Function(int statusCode, String message) badResponse,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? requestCancelled,
-    TResult? Function()? networkError,
-    TResult? Function()? timeout,
+    TResult? Function(String message, int statusCode)? requestCancelled,
+    TResult? Function(String message, int statusCode)? networkError,
+    TResult? Function(String message, int statusCode)? timeout,
     TResult? Function(int statusCode, String message)? badResponse,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? requestCancelled,
-    TResult Function()? networkError,
-    TResult Function()? timeout,
+    TResult Function(String message, int statusCode)? requestCancelled,
+    TResult Function(String message, int statusCode)? networkError,
+    TResult Function(String message, int statusCode)? timeout,
     TResult Function(int statusCode, String message)? badResponse,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
@@ -61,6 +63,12 @@ mixin _$ServerException {
     TResult Function(_BadResponse value)? badResponse,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
+
+  /// Create a copy of ServerException
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ServerExceptionCopyWith<ServerException> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -69,6 +77,8 @@ abstract class $ServerExceptionCopyWith<$Res> {
     ServerException value,
     $Res Function(ServerException) then,
   ) = _$ServerExceptionCopyWithImpl<$Res, ServerException>;
+  @useResult
+  $Res call({String message, int statusCode});
 }
 
 /// @nodoc
@@ -83,14 +93,35 @@ class _$ServerExceptionCopyWithImpl<$Res, $Val extends ServerException>
 
   /// Create a copy of ServerException
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? message = null, Object? statusCode = null}) {
+    return _then(
+      _value.copyWith(
+            message: null == message
+                ? _value.message
+                : message // ignore: cast_nullable_to_non_nullable
+                      as String,
+            statusCode: null == statusCode
+                ? _value.statusCode
+                : statusCode // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
 }
 
 /// @nodoc
-abstract class _$$RequestCancelledImplCopyWith<$Res> {
+abstract class _$$RequestCancelledImplCopyWith<$Res>
+    implements $ServerExceptionCopyWith<$Res> {
   factory _$$RequestCancelledImplCopyWith(
     _$RequestCancelledImpl value,
     $Res Function(_$RequestCancelledImpl) then,
   ) = __$$RequestCancelledImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String message, int statusCode});
 }
 
 /// @nodoc
@@ -104,60 +135,99 @@ class __$$RequestCancelledImplCopyWithImpl<$Res>
 
   /// Create a copy of ServerException
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? message = null, Object? statusCode = null}) {
+    return _then(
+      _$RequestCancelledImpl(
+        message: null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+        statusCode: null == statusCode
+            ? _value.statusCode
+            : statusCode // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
 }
 
 /// @nodoc
 
-class _$RequestCancelledImpl implements _RequestCancelled {
-  const _$RequestCancelledImpl();
+class _$RequestCancelledImpl extends _RequestCancelled {
+  const _$RequestCancelledImpl({
+    required this.message,
+    required this.statusCode,
+  }) : super._();
+
+  @override
+  final String message;
+  @override
+  final int statusCode;
 
   @override
   String toString() {
-    return 'ServerException.requestCancelled()';
+    return 'ServerException.requestCancelled(message: $message, statusCode: $statusCode)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$RequestCancelledImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$RequestCancelledImpl &&
+            (identical(other.message, message) || other.message == message) &&
+            (identical(other.statusCode, statusCode) ||
+                other.statusCode == statusCode));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, message, statusCode);
+
+  /// Create a copy of ServerException
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$RequestCancelledImplCopyWith<_$RequestCancelledImpl> get copyWith =>
+      __$$RequestCancelledImplCopyWithImpl<_$RequestCancelledImpl>(
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() requestCancelled,
-    required TResult Function() networkError,
-    required TResult Function() timeout,
+    required TResult Function(String message, int statusCode) requestCancelled,
+    required TResult Function(String message, int statusCode) networkError,
+    required TResult Function(String message, int statusCode) timeout,
     required TResult Function(int statusCode, String message) badResponse,
   }) {
-    return requestCancelled();
+    return requestCancelled(message, statusCode);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? requestCancelled,
-    TResult? Function()? networkError,
-    TResult? Function()? timeout,
+    TResult? Function(String message, int statusCode)? requestCancelled,
+    TResult? Function(String message, int statusCode)? networkError,
+    TResult? Function(String message, int statusCode)? timeout,
     TResult? Function(int statusCode, String message)? badResponse,
   }) {
-    return requestCancelled?.call();
+    return requestCancelled?.call(message, statusCode);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? requestCancelled,
-    TResult Function()? networkError,
-    TResult Function()? timeout,
+    TResult Function(String message, int statusCode)? requestCancelled,
+    TResult Function(String message, int statusCode)? networkError,
+    TResult Function(String message, int statusCode)? timeout,
     TResult Function(int statusCode, String message)? badResponse,
     required TResult orElse(),
   }) {
     if (requestCancelled != null) {
-      return requestCancelled();
+      return requestCancelled(message, statusCode);
     }
     return orElse();
   }
@@ -200,16 +270,36 @@ class _$RequestCancelledImpl implements _RequestCancelled {
   }
 }
 
-abstract class _RequestCancelled implements ServerException {
-  const factory _RequestCancelled() = _$RequestCancelledImpl;
+abstract class _RequestCancelled extends ServerException {
+  const factory _RequestCancelled({
+    required final String message,
+    required final int statusCode,
+  }) = _$RequestCancelledImpl;
+  const _RequestCancelled._() : super._();
+
+  @override
+  String get message;
+  @override
+  int get statusCode;
+
+  /// Create a copy of ServerException
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$RequestCancelledImplCopyWith<_$RequestCancelledImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$NetworkErrorImplCopyWith<$Res> {
+abstract class _$$NetworkErrorImplCopyWith<$Res>
+    implements $ServerExceptionCopyWith<$Res> {
   factory _$$NetworkErrorImplCopyWith(
     _$NetworkErrorImpl value,
     $Res Function(_$NetworkErrorImpl) then,
   ) = __$$NetworkErrorImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String message, int statusCode});
 }
 
 /// @nodoc
@@ -223,60 +313,94 @@ class __$$NetworkErrorImplCopyWithImpl<$Res>
 
   /// Create a copy of ServerException
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? message = null, Object? statusCode = null}) {
+    return _then(
+      _$NetworkErrorImpl(
+        message: null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+        statusCode: null == statusCode
+            ? _value.statusCode
+            : statusCode // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
 }
 
 /// @nodoc
 
-class _$NetworkErrorImpl implements _NetworkError {
-  const _$NetworkErrorImpl();
+class _$NetworkErrorImpl extends _NetworkError {
+  const _$NetworkErrorImpl({required this.message, required this.statusCode})
+    : super._();
+
+  @override
+  final String message;
+  @override
+  final int statusCode;
 
   @override
   String toString() {
-    return 'ServerException.networkError()';
+    return 'ServerException.networkError(message: $message, statusCode: $statusCode)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$NetworkErrorImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$NetworkErrorImpl &&
+            (identical(other.message, message) || other.message == message) &&
+            (identical(other.statusCode, statusCode) ||
+                other.statusCode == statusCode));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, message, statusCode);
+
+  /// Create a copy of ServerException
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$NetworkErrorImplCopyWith<_$NetworkErrorImpl> get copyWith =>
+      __$$NetworkErrorImplCopyWithImpl<_$NetworkErrorImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() requestCancelled,
-    required TResult Function() networkError,
-    required TResult Function() timeout,
+    required TResult Function(String message, int statusCode) requestCancelled,
+    required TResult Function(String message, int statusCode) networkError,
+    required TResult Function(String message, int statusCode) timeout,
     required TResult Function(int statusCode, String message) badResponse,
   }) {
-    return networkError();
+    return networkError(message, statusCode);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? requestCancelled,
-    TResult? Function()? networkError,
-    TResult? Function()? timeout,
+    TResult? Function(String message, int statusCode)? requestCancelled,
+    TResult? Function(String message, int statusCode)? networkError,
+    TResult? Function(String message, int statusCode)? timeout,
     TResult? Function(int statusCode, String message)? badResponse,
   }) {
-    return networkError?.call();
+    return networkError?.call(message, statusCode);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? requestCancelled,
-    TResult Function()? networkError,
-    TResult Function()? timeout,
+    TResult Function(String message, int statusCode)? requestCancelled,
+    TResult Function(String message, int statusCode)? networkError,
+    TResult Function(String message, int statusCode)? timeout,
     TResult Function(int statusCode, String message)? badResponse,
     required TResult orElse(),
   }) {
     if (networkError != null) {
-      return networkError();
+      return networkError(message, statusCode);
     }
     return orElse();
   }
@@ -319,16 +443,36 @@ class _$NetworkErrorImpl implements _NetworkError {
   }
 }
 
-abstract class _NetworkError implements ServerException {
-  const factory _NetworkError() = _$NetworkErrorImpl;
+abstract class _NetworkError extends ServerException {
+  const factory _NetworkError({
+    required final String message,
+    required final int statusCode,
+  }) = _$NetworkErrorImpl;
+  const _NetworkError._() : super._();
+
+  @override
+  String get message;
+  @override
+  int get statusCode;
+
+  /// Create a copy of ServerException
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$NetworkErrorImplCopyWith<_$NetworkErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$TimeoutImplCopyWith<$Res> {
+abstract class _$$TimeoutImplCopyWith<$Res>
+    implements $ServerExceptionCopyWith<$Res> {
   factory _$$TimeoutImplCopyWith(
     _$TimeoutImpl value,
     $Res Function(_$TimeoutImpl) then,
   ) = __$$TimeoutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String message, int statusCode});
 }
 
 /// @nodoc
@@ -342,60 +486,94 @@ class __$$TimeoutImplCopyWithImpl<$Res>
 
   /// Create a copy of ServerException
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? message = null, Object? statusCode = null}) {
+    return _then(
+      _$TimeoutImpl(
+        message: null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+        statusCode: null == statusCode
+            ? _value.statusCode
+            : statusCode // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
 }
 
 /// @nodoc
 
-class _$TimeoutImpl implements _Timeout {
-  const _$TimeoutImpl();
+class _$TimeoutImpl extends _Timeout {
+  const _$TimeoutImpl({required this.message, required this.statusCode})
+    : super._();
+
+  @override
+  final String message;
+  @override
+  final int statusCode;
 
   @override
   String toString() {
-    return 'ServerException.timeout()';
+    return 'ServerException.timeout(message: $message, statusCode: $statusCode)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$TimeoutImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$TimeoutImpl &&
+            (identical(other.message, message) || other.message == message) &&
+            (identical(other.statusCode, statusCode) ||
+                other.statusCode == statusCode));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, message, statusCode);
+
+  /// Create a copy of ServerException
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TimeoutImplCopyWith<_$TimeoutImpl> get copyWith =>
+      __$$TimeoutImplCopyWithImpl<_$TimeoutImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() requestCancelled,
-    required TResult Function() networkError,
-    required TResult Function() timeout,
+    required TResult Function(String message, int statusCode) requestCancelled,
+    required TResult Function(String message, int statusCode) networkError,
+    required TResult Function(String message, int statusCode) timeout,
     required TResult Function(int statusCode, String message) badResponse,
   }) {
-    return timeout();
+    return timeout(message, statusCode);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? requestCancelled,
-    TResult? Function()? networkError,
-    TResult? Function()? timeout,
+    TResult? Function(String message, int statusCode)? requestCancelled,
+    TResult? Function(String message, int statusCode)? networkError,
+    TResult? Function(String message, int statusCode)? timeout,
     TResult? Function(int statusCode, String message)? badResponse,
   }) {
-    return timeout?.call();
+    return timeout?.call(message, statusCode);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? requestCancelled,
-    TResult Function()? networkError,
-    TResult Function()? timeout,
+    TResult Function(String message, int statusCode)? requestCancelled,
+    TResult Function(String message, int statusCode)? networkError,
+    TResult Function(String message, int statusCode)? timeout,
     TResult Function(int statusCode, String message)? badResponse,
     required TResult orElse(),
   }) {
     if (timeout != null) {
-      return timeout();
+      return timeout(message, statusCode);
     }
     return orElse();
   }
@@ -438,16 +616,34 @@ class _$TimeoutImpl implements _Timeout {
   }
 }
 
-abstract class _Timeout implements ServerException {
-  const factory _Timeout() = _$TimeoutImpl;
+abstract class _Timeout extends ServerException {
+  const factory _Timeout({
+    required final String message,
+    required final int statusCode,
+  }) = _$TimeoutImpl;
+  const _Timeout._() : super._();
+
+  @override
+  String get message;
+  @override
+  int get statusCode;
+
+  /// Create a copy of ServerException
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TimeoutImplCopyWith<_$TimeoutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$BadResponseImplCopyWith<$Res> {
+abstract class _$$BadResponseImplCopyWith<$Res>
+    implements $ServerExceptionCopyWith<$Res> {
   factory _$$BadResponseImplCopyWith(
     _$BadResponseImpl value,
     $Res Function(_$BadResponseImpl) then,
   ) = __$$BadResponseImplCopyWithImpl<$Res>;
+  @override
   @useResult
   $Res call({int statusCode, String message});
 }
@@ -483,8 +679,9 @@ class __$$BadResponseImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$BadResponseImpl implements _BadResponse {
-  const _$BadResponseImpl({required this.statusCode, required this.message});
+class _$BadResponseImpl extends _BadResponse {
+  const _$BadResponseImpl({required this.statusCode, required this.message})
+    : super._();
 
   @override
   final int statusCode;
@@ -520,9 +717,9 @@ class _$BadResponseImpl implements _BadResponse {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() requestCancelled,
-    required TResult Function() networkError,
-    required TResult Function() timeout,
+    required TResult Function(String message, int statusCode) requestCancelled,
+    required TResult Function(String message, int statusCode) networkError,
+    required TResult Function(String message, int statusCode) timeout,
     required TResult Function(int statusCode, String message) badResponse,
   }) {
     return badResponse(statusCode, message);
@@ -531,9 +728,9 @@ class _$BadResponseImpl implements _BadResponse {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? requestCancelled,
-    TResult? Function()? networkError,
-    TResult? Function()? timeout,
+    TResult? Function(String message, int statusCode)? requestCancelled,
+    TResult? Function(String message, int statusCode)? networkError,
+    TResult? Function(String message, int statusCode)? timeout,
     TResult? Function(int statusCode, String message)? badResponse,
   }) {
     return badResponse?.call(statusCode, message);
@@ -542,9 +739,9 @@ class _$BadResponseImpl implements _BadResponse {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? requestCancelled,
-    TResult Function()? networkError,
-    TResult Function()? timeout,
+    TResult Function(String message, int statusCode)? requestCancelled,
+    TResult Function(String message, int statusCode)? networkError,
+    TResult Function(String message, int statusCode)? timeout,
     TResult Function(int statusCode, String message)? badResponse,
     required TResult orElse(),
   }) {
@@ -592,17 +789,21 @@ class _$BadResponseImpl implements _BadResponse {
   }
 }
 
-abstract class _BadResponse implements ServerException {
+abstract class _BadResponse extends ServerException {
   const factory _BadResponse({
     required final int statusCode,
     required final String message,
   }) = _$BadResponseImpl;
+  const _BadResponse._() : super._();
 
+  @override
   int get statusCode;
+  @override
   String get message;
 
   /// Create a copy of ServerException
   /// with the given fields replaced by the non-null parameter values.
+  @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$BadResponseImplCopyWith<_$BadResponseImpl> get copyWith =>
       throw _privateConstructorUsedError;

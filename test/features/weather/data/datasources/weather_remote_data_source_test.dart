@@ -16,11 +16,7 @@ void main() {
 
   setUp(() {
     // Initialize dotenv for tests
-    dotenv.testLoad(
-      fileInput: '''
-WEATHER_API_KEY=test_api_key
-''',
-    );
+    dotenv.loadFromString(envString: 'WEATHER_API_KEY=test_api_key');
     mockDioClient = MockDioClient();
     dataSource = WeatherRemoteDataSourceImpl(mockDioClient);
   });

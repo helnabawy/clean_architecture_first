@@ -3,13 +3,31 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../bloc/weather_bloc.dart';
 
-class WeatherPage extends StatelessWidget {
+class WeatherPage extends StatefulWidget {
   final WeatherBloc bloc;
   const WeatherPage({super.key, required this.bloc});
 
   @override
+  State<WeatherPage> createState() => _WeatherPageState();
+}
+
+class _WeatherPageState extends State<WeatherPage> {
+  late final TextEditingController _cityController;
+
+  @override
+  void initState() {
+    super.initState();
+    _cityController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _cityController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final cityController = TextEditingController();
     return Scaffold(
       appBar: AppBar(title: const Text('Weather App')),
       body: Padding(
@@ -17,19 +35,19 @@ class WeatherPage extends StatelessWidget {
         child: Column(
           children: [
             TextField(
-              controller: cityController,
+              controller: _cityController,
               decoration: const InputDecoration(labelText: 'City Name'),
             ),
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: () {
-                bloc.add(FetchWeather(cityController.text));
+                widget.bloc.add(FetchWeather(_cityController.text));
               },
               child: const Text('Get Weather'),
             ),
             const SizedBox(height: 16),
             BlocBuilder<WeatherBloc, WeatherState>(
-              bloc: bloc,
+              bloc: widget.bloc,
               builder: (context, state) {
                 if (state is WeatherInitial) {
                   return const Text('Enter a city to get weather');

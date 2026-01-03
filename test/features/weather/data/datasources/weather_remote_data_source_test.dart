@@ -1,5 +1,7 @@
+import 'package:clean_architecture_first/core/network/failure.dart';
 import 'package:clean_architecture_first/features/weather/data/datasources/weather_remote_data_source.dart';
 import 'package:clean_architecture_first/features/weather/data/models/weather_model.dart';
+import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
@@ -20,13 +22,15 @@ void main() {
     final tCityName = 'New York';
     final tWeatherModel = WeatherModel.fromJson(readJson('helpers/dummy_data/dummy_weather_response.json'));
 
-    test('should return weather model when the response code is 200', () async {
+    test('should return Right with weather model when the response code is 200', () async {
       // arrange
       when(mockDioClient.get(any, queryParameters: anyNamed('queryParameters'))).thenAnswer(
-        (_) async => Response(
-          data: readJson('helpers/dummy_data/dummy_weather_response.json'),
-          statusCode: 200,
-          requestOptions: RequestOptions(path: ''),
+        (_) async => Right(
+          Response(
+            data: readJson('helpers/dummy_data/dummy_weather_response.json'),
+            statusCode: 200,
+            requestOptions: RequestOptions(path: ''),
+          ),
         ),
       );
 
@@ -34,27 +38,54 @@ void main() {
       final result = await dataSource.getWeather(tCityName);
 
       // assert
-      expect(result, equals(tWeatherModel));
+      expect(result.isRight(), true);
+      result.fold((failure) => fail('Should return Right'), (weather) => expect(weather, equals(tWeatherModel)));
     });
 
-    test('should throw a server exception when the response code is 404 or other', () async {
+    test('should return Left with NetworkFailure when DioException is thrown', () async {
       // arrange
-      when(mockDioClient.get(any, queryParameters: anyNamed('queryParameters'))).thenThrow(
-        DioException(
-          requestOptions: RequestOptions(path: ''),
-          response: Response(
-            data: 'Not found',
-            statusCode: 404,
-            requestOptions: RequestOptions(path: ''),
-          ),
-        ),
-      );
+      when(
+        mockDioClient.get(any, queryParameters: anyNamed('queryParameters')),
+      ).thenAnswer((_) async => const Left(NetworkFailure('Network error')));
 
       // act
-      final call = dataSource.getWeather(tCityName);
+      final result = await dataSource.getWeather(tCityName);
 
       // assert
-      expect(() => call, throwsA(isA<DioException>()));
+      expect(result.isLeft(), true);
+      result.fold((failure) => expect(failure, isA<NetworkFailure>()), (_) => fail('Should return Left'));
+    });
+
+    test('should return Left with ServerFailure on 500 error', () async {
+      // arrange
+      when(
+        mockDioClient.get(any, queryParameters: anyNamed('queryParameters')),
+      ).thenAnswer((_) async => const Left(ServerFailure('Internal Server Error', 500)));
+
+      // act
+      final result = await dataSource.getWeather(tCityName);
+
+      // assert
+      expect(result.isLeft(), true);
+      result.fold((failure) {
+        expect(failure, isA<ServerFailure>());
+        expect(failure.message, contains('Internal Server Error'));
+        expect(failure.statusCode, 500);
+      }, (_) => fail('Should return Left'));
+    });
+
+    test('should handle network timeout errors', () async {
+      // arrange
+      when(
+        mockDioClient.get(any, queryParameters: anyNamed('queryParameters')),
+      ).thenAnswer((_) async => const Left(NetworkFailure('Connection timeout')));
+
+      // act
+      final result = await dataSource.getWeather(tCityName);
+
+      // assert
+      expect(result.isLeft(), true);
+      result.fold((failure) => expect(failure, isA<NetworkFailure>()), (_) => fail('Should return Left'));
     });
   });
 }

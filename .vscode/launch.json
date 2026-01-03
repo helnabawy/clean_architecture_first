@@ -9,7 +9,6 @@
             "name": "clean_architecture_first",
             "request": "launch",
             "type": "dart",
-            "deviceId": "89A2268B-6577-461D-A49B-9BCA70A76D88"
         },
         {
             "name": "clean_architecture_first (profile mode)",

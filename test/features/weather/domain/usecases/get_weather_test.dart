@@ -16,10 +16,16 @@ void main() {
     usecase = GetWeatherUseCase(mockWeatherRepository);
   });
 
-  final tWeather = Weather(cityName: 'New York', temperature: 10.0, description: 'clear sky');
+  final tWeather = Weather(
+    cityName: 'New York',
+    temperature: 10.0,
+    description: 'clear sky',
+    humidity: 65,
+    windSpeed: 5.5,
+  );
   final tCityName = 'New York';
 
-  test('should get weather for the city from the repository', () async {
+  test('should get weather for city from repository', () async {
     // arrange
     when(mockWeatherRepository.get(tCityName)).thenAnswer((_) async => Right(tWeather));
     // act
@@ -30,7 +36,7 @@ void main() {
     verifyNoMoreInteractions(mockWeatherRepository);
   });
 
-  test('should return a failure when the repository fails', () async {
+  test('should return a failure when repository fails', () async {
     // arrange
     when(mockWeatherRepository.get(tCityName)).thenAnswer((_) async => const Left(ServerFailure('error', 0)));
     // act

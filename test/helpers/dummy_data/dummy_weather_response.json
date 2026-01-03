@@ -16,5 +16,9 @@
     "sea_level": 1016,
     "grnd_level": 1012
   },
+  "wind": {
+    "speed": 5.5,
+    "deg": 180
+  },
   "name": "New York"
 }

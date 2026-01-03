@@ -20,6 +20,8 @@ class WeatherRepositoryImpl implements WeatherRepository {
           cityName: weatherModel.cityName,
           temperature: weatherModel.temperature,
           description: weatherModel.description,
+          humidity: weatherModel.humidity,
+          windSpeed: weatherModel.windSpeed,
         ),
       ),
     );

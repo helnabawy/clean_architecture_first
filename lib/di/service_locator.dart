@@ -1,3 +1,4 @@
+import 'package:clean_architecture_first/core/auth/auth_service.dart';
 import 'package:clean_architecture_first/core/network/base_network_client.dart';
 import 'package:clean_architecture_first/core/network/dio_client.dart';
 import 'package:clean_architecture_first/features/weather/data/datasources/weather_remote_data_source.dart';
@@ -24,4 +25,7 @@ void setupServiceLocator() {
 
   // Core
   sl.registerLazySingleton<BaseNetworkClient>(() => DioClient());
+
+  // Auth
+  sl.registerLazySingleton<AuthService>(() => AuthService());
 }

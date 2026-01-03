@@ -17,7 +17,13 @@ void main() {
     weatherBloc = WeatherBloc(mockGetWeatherUseCase);
   });
 
-  final tWeather = Weather(cityName: 'New York', temperature: 10.0, description: 'clear sky');
+  final tWeather = Weather(
+    cityName: 'New York',
+    temperature: 10.0,
+    description: 'clear sky',
+    humidity: 65,
+    windSpeed: 5.5,
+  );
   final tCityName = 'New York';
 
   test('initial state should be WeatherInitial', () {

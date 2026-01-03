@@ -3,6 +3,7 @@ import 'package:clean_architecture_first/features/weather/data/datasources/weath
 import 'package:clean_architecture_first/features/weather/data/models/weather_model.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 
@@ -14,6 +15,12 @@ void main() {
   late WeatherRemoteDataSourceImpl dataSource;
 
   setUp(() {
+    // Initialize dotenv for tests
+    dotenv.testLoad(
+      fileInput: '''
+WEATHER_API_KEY=test_api_key
+''',
+    );
     mockDioClient = MockDioClient();
     dataSource = WeatherRemoteDataSourceImpl(mockDioClient);
   });
@@ -22,7 +29,7 @@ void main() {
     final tCityName = 'New York';
     final tWeatherModel = WeatherModel.fromJson(readJson('helpers/dummy_data/dummy_weather_response.json'));
 
-    test('should return Right with weather model when the response code is 200', () async {
+    test('should return Right with weather model when response code is 200', () async {
       // arrange
       when(mockDioClient.get(any, queryParameters: anyNamed('queryParameters'))).thenAnswer(
         (_) async => Right(

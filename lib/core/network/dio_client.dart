@@ -1,11 +1,11 @@
-import 'package:clean_architecture_first/core/constants/app_constants.dart';
-import 'package:clean_architecture_first/core/network/base_network_client.dart';
-import 'package:clean_architecture_first/core/network/exceptions.dart';
-import 'package:clean_architecture_first/core/network/failure.dart';
-import 'package:clean_architecture_first/core/interfaces/base_result.dart';
+import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:dartz/dartz.dart';
+import 'package:wt_mobile/core/constants/app_constants.dart';
+import 'package:wt_mobile/core/interfaces/base_result.dart';
+import 'package:wt_mobile/core/network/base_network_client.dart';
+import 'package:wt_mobile/core/network/exceptions.dart';
+import 'package:wt_mobile/core/network/failure.dart';
 
 class DioClient implements BaseNetworkClient {
   late final Dio _dio;

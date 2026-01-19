@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
-import 'package:clean_architecture_first/core/router/route_names.dart';
-import 'package:clean_architecture_first/core/auth/auth_service.dart';
+import 'package:wt_mobile/core/auth/auth_service.dart';
+import 'package:wt_mobile/core/router/route_names.dart';
 
 /// Route guard that checks authentication before allowing access
 ///

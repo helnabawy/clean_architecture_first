@@ -1,6 +1,6 @@
-import 'package:clean_architecture_first/core/network/failure.dart';
-import 'package:clean_architecture_first/features/weather/domain/entities/weather.dart';
-import 'package:clean_architecture_first/features/weather/domain/usecases/get_weather.dart';
+import 'package:wt_mobile/core/network/failure.dart';
+import 'package:wt_mobile/features/weather/domain/entities/weather.dart';
+import 'package:wt_mobile/features/weather/domain/usecases/get_weather.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';

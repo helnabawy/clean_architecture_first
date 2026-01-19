@@ -1,5 +1,5 @@
-import 'package:clean_architecture_first/core/interfaces/base_result.dart';
 import 'package:dartz/dartz.dart';
+import 'package:wt_mobile/core/interfaces/base_result.dart';
 
 import '../../domain/entities/weather.dart';
 import '../../domain/repositories/weather_repository.dart';

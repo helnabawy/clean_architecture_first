@@ -1,4 +1,4 @@
-import 'package:clean_architecture_first/core/interfaces/base_repository.dart';
+import 'package:wt_mobile/core/interfaces/base_repository.dart';
 
 import '../entities/weather.dart';
 

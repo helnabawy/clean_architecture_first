@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:clean_architecture_first/core/router/route_names.dart';
-import 'package:clean_architecture_first/core/router/route_guards.dart';
-import 'package:clean_architecture_first/core/auth/auth_service.dart';
-import 'package:clean_architecture_first/features/weather/presentation/pages/weather_page.dart';
-import 'package:clean_architecture_first/features/weather/presentation/bloc/weather_bloc.dart';
-import 'package:clean_architecture_first/features/auth/presentation/pages/login_page.dart';
-import 'package:clean_architecture_first/di/service_locator.dart';
+import 'package:wt_mobile/core/auth/auth_service.dart';
+import 'package:wt_mobile/core/router/route_guards.dart';
+import 'package:wt_mobile/core/router/route_names.dart';
+import 'package:wt_mobile/di/service_locator.dart';
+import 'package:wt_mobile/features/auth/presentation/pages/login_page.dart';
+import 'package:wt_mobile/features/weather/presentation/bloc/weather_bloc.dart';
+import 'package:wt_mobile/features/weather/presentation/pages/weather_page.dart';
 
 /// Application router configuration using go_router
 ///

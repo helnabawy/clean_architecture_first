@@ -1,6 +1,6 @@
-import 'package:clean_architecture_first/core/auth/auth_service.dart';
-import 'package:clean_architecture_first/core/router/route_names.dart';
-import 'package:clean_architecture_first/di/service_locator.dart';
+import 'package:wt_mobile/core/auth/auth_service.dart';
+import 'package:wt_mobile/core/router/route_names.dart';
+import 'package:wt_mobile/di/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 

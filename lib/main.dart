@@ -1,7 +1,7 @@
-import 'package:clean_architecture_first/core/router/app_router.dart';
-import 'package:clean_architecture_first/di/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:wt_mobile/core/router/app_router.dart';
+import 'package:wt_mobile/di/service_locator.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,7 +27,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Clean Architecture Weather',
+      title: 'WT Mobile',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple), useMaterial3: true),
       routerConfig: appRouter,

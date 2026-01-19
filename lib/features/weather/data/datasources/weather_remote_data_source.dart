@@ -1,8 +1,8 @@
-import 'package:clean_architecture_first/core/constants/app_constants.dart';
-import 'package:clean_architecture_first/core/interfaces/base_result.dart';
-import 'package:clean_architecture_first/core/network/base_network_client.dart';
-import 'package:clean_architecture_first/features/weather/data/models/weather_model.dart';
 import 'package:dartz/dartz.dart';
+import 'package:wt_mobile/core/constants/app_constants.dart';
+import 'package:wt_mobile/core/interfaces/base_result.dart';
+import 'package:wt_mobile/core/network/base_network_client.dart';
+import 'package:wt_mobile/features/weather/data/models/weather_model.dart';
 
 abstract class IWeatherRemoteDataSource {
   Future<Result<WeatherModel>> getWeather(String cityName);

@@ -1,6 +1,6 @@
-import 'package:clean_architecture_first/core/network/failure.dart';
-import 'package:clean_architecture_first/features/weather/data/datasources/weather_remote_data_source.dart';
-import 'package:clean_architecture_first/features/weather/data/models/weather_model.dart';
+import 'package:wt_mobile/core/network/failure.dart';
+import 'package:wt_mobile/features/weather/data/datasources/weather_remote_data_source.dart';
+import 'package:wt_mobile/features/weather/data/models/weather_model.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';

@@ -34,3 +34,4 @@ graph TD
     style Domain Layer fill:#d5e8d4,stroke:#82b366,stroke-width:2px
     style Data Layer fill:#f8cecc,stroke:#b85450,stroke-width:2px
     style Core fill:#e6e6e6,stroke:#969696,stroke-width:2px
+```

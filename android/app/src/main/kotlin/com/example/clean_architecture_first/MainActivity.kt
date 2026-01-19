@@ -1,4 +1,4 @@
-package com.example.clean_architecture_first
+package com.example.wt_mobile
 
 import io.flutter.embedding.android.FlutterActivity
 

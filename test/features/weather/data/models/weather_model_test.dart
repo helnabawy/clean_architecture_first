@@ -1,5 +1,5 @@
-import 'package:clean_architecture_first/features/weather/data/models/weather_model.dart';
-import 'package:clean_architecture_first/features/weather/domain/entities/weather.dart';
+import 'package:wt_mobile/features/weather/data/models/weather_model.dart';
+import 'package:wt_mobile/features/weather/domain/entities/weather.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

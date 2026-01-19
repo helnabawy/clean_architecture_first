@@ -1,5 +1,5 @@
-import 'package:clean_architecture_first/core/interfaces/base_result.dart';
 import 'package:dio/dio.dart';
+import 'package:wt_mobile/core/interfaces/base_result.dart';
 
 abstract class BaseNetworkClient {
   Future<Result<Response>> get(String url, {Map<String, dynamic>? queryParameters, Options? options});

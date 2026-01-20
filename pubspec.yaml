@@ -22,6 +22,9 @@ dependencies:
   equatable: ^2.0.7
   dartz: ^0.10.1
   flutter_dotenv: ^6.0.0
+  flutter_localizations:
+    sdk: flutter
+  shared_preferences: ^2.2.2
 
 dev_dependencies:
   flutter_test:
@@ -41,6 +44,7 @@ scripts:
 
 flutter:
   uses-material-design: true
+  generate: true
   
   assets:
     - .env

@@ -1,6 +1,8 @@
-import 'package:wt_mobile/features/weather/presentation/bloc/weather_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wt_mobile/core/i18n/language_switcher.dart';
+import 'package:wt_mobile/features/weather/presentation/bloc/weather_bloc.dart';
+import 'package:wt_mobile/l10n/app_localizations.dart';
 
 /// Weather page that displays weather information for a given city
 ///
@@ -32,7 +34,9 @@ class _WeatherPageState extends State<WeatherPage> {
   void _handleFetchWeather() {
     final cityName = _cityController.text.trim();
     if (cityName.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please enter a city name')));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.pleaseEnterCity)));
       return;
     }
     widget.bloc.add(FetchWeather(cityName));
@@ -41,20 +45,24 @@ class _WeatherPageState extends State<WeatherPage> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Weather App'),
+        title: Text(localizations.weatherAppBarTitle),
         elevation: 2,
         actions: [
+          const LanguageSwitcher(),
           IconButton(
             icon: const Icon(Icons.info_outline),
             onPressed: () {
               showDialog(
                 context: context,
                 builder: (context) => AlertDialog(
-                  title: const Text('About'),
-                  content: const Text('Clean Architecture Weather App\n\nBuilt with Flutter, BLoC, and go_router'),
-                  actions: [TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close'))],
+                  title: Text(localizations.aboutDialogTitle),
+                  content: Text(localizations.aboutDialogContent),
+                  actions: [
+                    TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(localizations.closeButton)),
+                  ],
                 ),
               );
             },
@@ -75,13 +83,16 @@ class _WeatherPageState extends State<WeatherPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text('Search Weather', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                      Text(
+                        localizations.searchWeather,
+                        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      ),
                       const SizedBox(height: 16),
                       TextField(
                         controller: _cityController,
                         decoration: InputDecoration(
-                          labelText: 'City Name',
-                          hintText: 'e.g., Cairo, London, New York',
+                          labelText: localizations.cityNameLabel,
+                          hintText: localizations.cityNameHint,
                           border: const OutlineInputBorder(),
                           prefixIcon: const Icon(Icons.location_city),
                           suffixIcon: IconButton(
@@ -96,7 +107,7 @@ class _WeatherPageState extends State<WeatherPage> {
                       ElevatedButton.icon(
                         onPressed: _handleFetchWeather,
                         icon: const Icon(Icons.search),
-                        label: const Text('Get Weather'),
+                        label: Text(localizations.getWeatherButton),
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           textStyle: const TextStyle(fontSize: 16),
@@ -132,6 +143,7 @@ class _WeatherPageState extends State<WeatherPage> {
   }
 
   Widget _buildInitialWidget() {
+    final localizations = AppLocalizations.of(context)!;
     return Card(
       elevation: 2,
       child: Padding(
@@ -141,7 +153,7 @@ class _WeatherPageState extends State<WeatherPage> {
             Icon(Icons.cloud_outlined, size: 80, color: Colors.grey[400]),
             const SizedBox(height: 16),
             Text(
-              'Enter a city name to get weather information',
+              localizations.enterCityMessage,
               style: TextStyle(fontSize: 16, color: Colors.grey[600]),
               textAlign: TextAlign.center,
             ),
@@ -152,6 +164,7 @@ class _WeatherPageState extends State<WeatherPage> {
   }
 
   Widget _buildLoadingWidget() {
+    final localizations = AppLocalizations.of(context)!;
     return Card(
       elevation: 2,
       child: Padding(
@@ -160,14 +173,15 @@ class _WeatherPageState extends State<WeatherPage> {
           children: [
             const SizedBox(width: 60, height: 60, child: CircularProgressIndicator()),
             const SizedBox(height: 16),
-            Text('Fetching weather data...', style: TextStyle(fontSize: 16, color: Colors.grey[600])),
+            Text(localizations.fetchingWeather, style: TextStyle(fontSize: 16, color: Colors.grey[600])),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildWeatherLoadedWidget(weather) {
+  Widget _buildWeatherLoadedWidget(dynamic weather) {
+    final localizations = AppLocalizations.of(context)!;
     return Card(
       elevation: 4,
       color: Colors.blue[50],
@@ -210,9 +224,9 @@ class _WeatherPageState extends State<WeatherPage> {
             const SizedBox(height: 24),
             const Divider(),
             const SizedBox(height: 16),
-            _buildWeatherDetailRow(Icons.water_drop, 'Humidity', '${weather.humidity}%'),
+            _buildWeatherDetailRow(Icons.water_drop, localizations.humidityLabel, '${weather.humidity}%'),
             const SizedBox(height: 12),
-            _buildWeatherDetailRow(Icons.air, 'Wind Speed', '${weather.windSpeed} km/h'),
+            _buildWeatherDetailRow(Icons.air, localizations.windSpeedLabel, '${weather.windSpeed} km/h'),
           ],
         ),
       ),
@@ -238,6 +252,7 @@ class _WeatherPageState extends State<WeatherPage> {
   }
 
   Widget _buildErrorWidget(String message) {
+    final localizations = AppLocalizations.of(context)!;
     return Card(
       elevation: 2,
       color: Colors.red[50],
@@ -248,7 +263,7 @@ class _WeatherPageState extends State<WeatherPage> {
             Icon(Icons.error_outline, size: 60, color: Colors.red[700]),
             const SizedBox(height: 16),
             Text(
-              'Error',
+              localizations.errorTitle,
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.red[900]),
             ),
             const SizedBox(height: 8),
@@ -263,7 +278,7 @@ class _WeatherPageState extends State<WeatherPage> {
                 widget.bloc.add(FetchWeather(_cityController.text.trim()));
               },
               icon: const Icon(Icons.refresh),
-              label: const Text('Retry'),
+              label: Text(localizations.retryButton),
               style: OutlinedButton.styleFrom(foregroundColor: Colors.red[700]),
             ),
           ],

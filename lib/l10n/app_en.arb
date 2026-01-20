@@ -1,0 +1,109 @@
+{
+  "@@locale": "en",
+  "weatherAppBarTitle": "Weather App",
+  "@weatherAppBarTitle": {
+    "description": "Title of the weather app bar"
+  },
+  "aboutDialogTitle": "About",
+  "@aboutDialogTitle": {
+    "description": "Title of the about dialog"
+  },
+  "aboutDialogContent": "Clean Architecture Weather App\n\nBuilt with Flutter, BLoC, and go_router",
+  "@aboutDialogContent": {
+    "description": "Content of the about dialog"
+  },
+  "closeButton": "Close",
+  "@closeButton": {
+    "description": "Text for close button"
+  },
+  "searchWeather": "Search Weather",
+  "@searchWeather": {
+    "description": "Title for weather search section"
+  },
+  "cityNameLabel": "City Name",
+  "@cityNameLabel": {
+    "description": "Label for city name input field"
+  },
+  "cityNameHint": "e.g., Cairo, London, New York",
+  "@cityNameHint": {
+    "description": "Hint text for city name input field"
+  },
+  "getWeatherButton": "Get Weather",
+  "@getWeatherButton": {
+    "description": "Text for get weather button"
+  },
+  "enterCityMessage": "Enter a city name to get weather information",
+  "@enterCityMessage": {
+    "description": "Message displayed when no city is entered"
+  },
+  "fetchingWeather": "Fetching weather data...",
+  "@fetchingWeather": {
+    "description": "Message displayed while fetching weather"
+  },
+  "errorTitle": "Error",
+  "@errorTitle": {
+    "description": "Title for error display"
+  },
+  "retryButton": "Retry",
+  "@retryButton": {
+    "description": "Text for retry button"
+  },
+  "humidityLabel": "Humidity",
+  "@humidityLabel": {
+    "description": "Label for humidity value"
+  },
+  "windSpeedLabel": "Wind Speed",
+  "@windSpeedLabel": {
+    "description": "Label for wind speed value"
+  },
+  "pleaseEnterCity": "Please enter a city name",
+  "@pleaseEnterCity": {
+    "description": "Validation message when city name is empty"
+  },
+  "loginAppBarTitle": "Login",
+  "@loginAppBarTitle": {
+    "description": "Title of the login page"
+  },
+  "usernameLabel": "Username",
+  "@usernameLabel": {
+    "description": "Label for username input field"
+  },
+  "passwordLabel": "Password",
+  "@passwordLabel": {
+    "description": "Label for password input field"
+  },
+  "pleaseEnterUsername": "Please enter a username",
+  "@pleaseEnterUsername": {
+    "description": "Validation message when username is empty"
+  },
+  "pleaseEnterPassword": "Please enter a password",
+  "@pleaseEnterPassword": {
+    "description": "Validation message when password is empty"
+  },
+  "loginButton": "Login",
+  "@loginButton": {
+    "description": "Text for login button"
+  },
+  "loginFailed": "Login failed: {error}",
+  "@loginFailed": {
+    "description": "Error message when login fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Invalid credentials"
+      }
+    }
+  },
+  "languageTitle": "Language",
+  "@languageTitle": {
+    "description": "Title for language selection"
+  },
+  "englishLanguage": "English",
+  "@englishLanguage": {
+    "description": "English language option"
+  },
+  "arabicLanguage": "Arabic",
+  "@arabicLanguage": {
+    "description": "Arabic language option"
+  }
+}

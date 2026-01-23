@@ -25,11 +25,6 @@ class OnboardingStepWidget extends StatelessWidget {
     final theme = Theme.of(context);
     final size = MediaQuery.of(context).size;
 
-    // DEBUG: Log animation values
-    debugPrint(
-      'DEBUG: OnboardingStepWidget.build - fadeAnimation.value: ${fadeAnimation.value}, slideAnimation.value: ${slideAnimation.value}, scaleAnimation.value: ${scaleAnimation.value}',
-    );
-
     return Stack(
       children: [
         // Background image with parallax effect
@@ -50,11 +45,24 @@ class OnboardingStepWidget extends StatelessWidget {
     debugPrint('DEBUG: OnboardingStepWidget - Loading image from path: ${step.imagePath}');
 
     return AnimatedBuilder(
-      animation: fadeAnimation,
+      animation: Listenable.merge([fadeAnimation, scaleAnimation]),
       builder: (context, child) {
+        // Professional parallax effect with ease
+        final parallaxScale = 1.0 + (0.15 * (1 - _easeOutQuart(fadeAnimation.value)));
+        final parallaxOffset = size.height * 0.05 * (1 - _easeInOutCubic(fadeAnimation.value));
+        final opacity = _easeInOutCubic(fadeAnimation.value);
+
+        // DEBUG: Log opacity calculation
+        debugPrint(
+          'DEBUG: OnboardingStepWidget AnimatedBuilder REBUILD - fadeAnimation.value: ${fadeAnimation.value}, opacity: $opacity (IMAGE VISIBILITY: ${opacity > 0.1 ? "VISIBLE" : "INVISIBLE"})',
+        );
+
         return Opacity(
-          opacity: fadeAnimation.value,
-          child: Transform.scale(scale: 1.0 + (0.1 * (1 - fadeAnimation.value)), child: child),
+          opacity: opacity,
+          child: Transform.translate(
+            offset: Offset(0, -parallaxOffset),
+            child: Transform.scale(scale: parallaxScale, child: child),
+          ),
         );
       },
       child: SizedBox(
@@ -98,6 +106,21 @@ class OnboardingStepWidget extends StatelessWidget {
     );
   }
 
+  /// Ease-in-out cubic function for smooth transitions
+  double _easeInOutCubic(double x) {
+    final p = x.clamp(0.0, 1.0);
+    if (p < 0.5) {
+      return 4 * p * p * p;
+    }
+    return (1 - math.pow(-2 * p + 2, 3) / 2).toDouble();
+  }
+
+  /// Ease-out quart function for smooth deceleration
+  double _easeOutQuart(double x) {
+    final p = x.clamp(0.0, 1.0);
+    return (1 - math.pow(1 - p, 4)).toDouble();
+  }
+
   /// Builds the bottom gradient overlay to ensure white text readability
   Widget _buildBottomGradient(Size size) {
     return Positioned(
@@ -126,7 +149,7 @@ class OnboardingStepWidget extends StatelessWidget {
   /// Builds the content overlay with staggered animations
   Widget _buildAnimatedContent(ThemeData theme, Size size) {
     return Positioned(
-      bottom: 0,
+      bottom: 150,
       left: 0,
       right: 0,
       child: Container(
@@ -139,10 +162,7 @@ class OnboardingStepWidget extends StatelessWidget {
             const Spacer(),
             // Title with staggered animation
             _StaggeredAnimatedWidget(animation: slideAnimation, delay: 0.0, child: _buildTitle(theme)),
-            const SizedBox(height: 16),
-            // Subtitle with staggered animation
-            if (step.subtitle != null)
-              _StaggeredAnimatedWidget(animation: slideAnimation, delay: 0.1, child: _buildSubtitle(theme)),
+
             const SizedBox(height: 24),
             // Description with staggered animation
             _StaggeredAnimatedWidget(animation: slideAnimation, delay: 0.2, child: _buildDescription(theme)),
@@ -158,10 +178,12 @@ class OnboardingStepWidget extends StatelessWidget {
     return AnimatedBuilder(
       animation: scaleAnimation,
       builder: (context, child) {
+        final easedScale = _easeOutBack(scaleAnimation.value);
+        final easedOpacity = _easeInOutCubic(scaleAnimation.value);
         return Transform.scale(
-          scale: scaleAnimation.value,
+          scale: easedScale,
           child: Opacity(
-            opacity: scaleAnimation.value.clamp(0.0, 1.0),
+            opacity: easedOpacity.clamp(0.0, 1.0),
             child: Text(
               step.title,
               style: theme.textTheme.headlineMedium?.copyWith(
@@ -178,31 +200,24 @@ class OnboardingStepWidget extends StatelessWidget {
     );
   }
 
-  /// Builds the subtitle with accent color and scale animation
-  Widget _buildSubtitle(ThemeData theme) {
+  /// Builds the description with white color and fade animation
+  Widget _buildDescription(ThemeData theme) {
     return AnimatedBuilder(
-      animation: scaleAnimation,
+      animation: fadeAnimation,
       builder: (context, child) {
-        return Transform.scale(
-          scale: scaleAnimation.value,
-          child: Opacity(
-            opacity: scaleAnimation.value.clamp(0.0, 1.0),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.primary.withOpacity(0.2),
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: theme.colorScheme.primary.withOpacity(0.4), width: 1.5),
+        final easedOpacity = _easeInOutCubic(fadeAnimation.value);
+        return Opacity(
+          opacity: easedOpacity,
+          child: Transform.translate(
+            offset: Offset(0, 20 * (1 - easedOpacity)),
+            child: Text(
+              step.description,
+              style: theme.textTheme.bodyLarge?.copyWith(
+                color: Colors.white.withOpacity(0.9),
+                height: 1.6,
+                letterSpacing: 0.2,
               ),
-              child: Text(
-                step.subtitle!,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: theme.colorScheme.primary,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.5,
-                ),
-                textAlign: TextAlign.center,
-              ),
+              textAlign: TextAlign.center,
             ),
           ),
         );
@@ -210,25 +225,12 @@ class OnboardingStepWidget extends StatelessWidget {
     );
   }
 
-  /// Builds the description with white color and fade animation
-  Widget _buildDescription(ThemeData theme) {
-    return AnimatedBuilder(
-      animation: fadeAnimation,
-      builder: (context, child) {
-        return Opacity(
-          opacity: fadeAnimation.value,
-          child: Text(
-            step.description,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: Colors.white.withOpacity(0.9),
-              height: 1.6,
-              letterSpacing: 0.2,
-            ),
-            textAlign: TextAlign.center,
-          ),
-        );
-      },
-    );
+  /// Ease-out back function for subtle bounce effect
+  double _easeOutBack(double x) {
+    final p = x.clamp(0.0, 1.0);
+    final c1 = 1.70158;
+    final c3 = c1 + 1;
+    return (1 + c3 * math.pow(p - 1, 3) + c1 * math.pow(p - 1, 2)).toDouble();
   }
 }
 
@@ -243,27 +245,23 @@ class _StaggeredAnimatedWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Calculate delayed progress from the y component of the offset
-    final rawProgress = 1.0 - (animation.value.dy / 0.3);
+    final rawProgress = 1.0 - (animation.value.dy / 0.4);
     final delayedProgress = (rawProgress - delay).clamp(0.0, 1.0);
-    final easedProgress = _easeOutCubic(delayedProgress);
+    final easedProgress = _easeOutQuart(delayedProgress);
 
-    // Clamp opacity to valid range [0.0, 1.0] to prevent assertion error
-    final clampedOpacity = easedProgress.clamp(0.0, 1.0);
-
-    // DEBUG: Log opacity calculation
-    debugPrint(
-      'DEBUG: _StaggeredAnimatedWidget - animation.value.dy: ${animation.value.dy}, rawProgress: $rawProgress, delayedProgress: $delayedProgress, easedProgress: $easedProgress, clampedOpacity: $clampedOpacity, delay: $delay',
-    );
+    // FIX: Ensure minimum opacity of 0.3 for text visibility on initial load
+    // This prevents text from being completely invisible when animations start at 0
+    final clampedOpacity = (easedProgress * 0.7 + 0.3).clamp(0.0, 1.0);
 
     return Transform.translate(
-      offset: Offset(0, 30 * (1 - easedProgress)),
+      offset: Offset(0, 40 * (1 - easedProgress)),
       child: Opacity(opacity: clampedOpacity, child: child),
     );
   }
 
-  /// Cubic easing function for smooth animation
-  double _easeOutCubic(double x) {
+  /// Ease-out quart function for smooth professional animation
+  double _easeOutQuart(double x) {
     final p = x.clamp(0.0, 1.0);
-    return (1 - math.pow(1 - p, 3)).toDouble();
+    return (1 - math.pow(1 - p, 4)).toDouble();
   }
 }

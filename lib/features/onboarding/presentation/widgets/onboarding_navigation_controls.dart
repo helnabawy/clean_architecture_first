@@ -113,7 +113,7 @@ class _AnimatedNextButtonState extends State<_AnimatedNextButton> with SingleTic
                     child: ElevatedButton(
                       onPressed: widget.onPressed,
                       style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         elevation: 0,
                         foregroundColor: theme.colorScheme.primary,

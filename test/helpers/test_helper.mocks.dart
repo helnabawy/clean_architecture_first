@@ -7,7 +7,7 @@ import 'dart:async' as _i7;
 
 import 'package:dartz/dartz.dart' as _i2;
 import 'package:dio/dio.dart' as _i9;
-import 'package:flutter_bloc/flutter_bloc.dart' as _i11;
+import 'package:flutter_bloc/flutter_bloc.dart' as _i13;
 import 'package:mockito/mockito.dart' as _i1;
 import 'package:wt_mobile/core/network/dio_client.dart' as _i6;
 import 'package:wt_mobile/core/network/failure.dart' as _i8;
@@ -18,6 +18,10 @@ import 'package:wt_mobile/features/weather/domain/repositories/weather_repositor
 import 'package:wt_mobile/features/weather/domain/usecases/get_weather.dart'
     as _i4;
 import 'package:wt_mobile/features/weather/presentation/bloc/weather_bloc.dart'
+    as _i11;
+import 'package:wt_mobile/features/weather/presentation/bloc/weather_event.dart'
+    as _i12;
+import 'package:wt_mobile/features/weather/presentation/bloc/weather_state.dart'
     as _i5;
 
 // ignore_for_file: type=lint
@@ -191,7 +195,7 @@ class MockGetWeatherUseCase extends _i1.Mock implements _i4.GetWeatherUseCase {
 /// A class which mocks [WeatherBloc].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockWeatherBloc extends _i1.Mock implements _i5.WeatherBloc {
+class MockWeatherBloc extends _i1.Mock implements _i11.WeatherBloc {
   MockWeatherBloc() {
     _i1.throwOnMissingStub(this);
   }
@@ -229,13 +233,13 @@ class MockWeatherBloc extends _i1.Mock implements _i5.WeatherBloc {
           as bool);
 
   @override
-  void add(_i5.WeatherEvent? event) => super.noSuchMethod(
+  void add(_i12.WeatherEvent? event) => super.noSuchMethod(
     Invocation.method(#add, [event]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void onEvent(_i5.WeatherEvent? event) => super.noSuchMethod(
+  void onEvent(_i12.WeatherEvent? event) => super.noSuchMethod(
     Invocation.method(#onEvent, [event]),
     returnValueForMissingStub: null,
   );
@@ -247,9 +251,9 @@ class MockWeatherBloc extends _i1.Mock implements _i5.WeatherBloc {
   );
 
   @override
-  void on<E extends _i5.WeatherEvent>(
-    _i11.EventHandler<E, _i5.WeatherState>? handler, {
-    _i11.EventTransformer<E>? transformer,
+  void on<E extends _i12.WeatherEvent>(
+    _i13.EventHandler<E, _i5.WeatherState>? handler, {
+    _i13.EventTransformer<E>? transformer,
   }) => super.noSuchMethod(
     Invocation.method(#on, [handler], {#transformer: transformer}),
     returnValueForMissingStub: null,
@@ -257,7 +261,7 @@ class MockWeatherBloc extends _i1.Mock implements _i5.WeatherBloc {
 
   @override
   void onTransition(
-    _i11.Transition<_i5.WeatherEvent, _i5.WeatherState>? transition,
+    _i13.Transition<_i12.WeatherEvent, _i5.WeatherState>? transition,
   ) => super.noSuchMethod(
     Invocation.method(#onTransition, [transition]),
     returnValueForMissingStub: null,
@@ -265,7 +269,7 @@ class MockWeatherBloc extends _i1.Mock implements _i5.WeatherBloc {
 
   @override
   void onDone(
-    _i5.WeatherEvent? event, [
+    _i12.WeatherEvent? event, [
     Object? error,
     StackTrace? stackTrace,
   ]) => super.noSuchMethod(
@@ -283,7 +287,7 @@ class MockWeatherBloc extends _i1.Mock implements _i5.WeatherBloc {
           as _i7.Future<void>);
 
   @override
-  void onChange(_i11.Change<_i5.WeatherState>? change) => super.noSuchMethod(
+  void onChange(_i13.Change<_i5.WeatherState>? change) => super.noSuchMethod(
     Invocation.method(#onChange, [change]),
     returnValueForMissingStub: null,
   );

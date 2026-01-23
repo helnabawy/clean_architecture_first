@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wt_mobile/core/i18n/language_switcher.dart';
 import 'package:wt_mobile/features/weather/presentation/bloc/weather_bloc.dart';
+import 'package:wt_mobile/features/weather/presentation/bloc/weather_event.dart';
+import 'package:wt_mobile/features/weather/presentation/bloc/weather_state.dart';
 import 'package:wt_mobile/l10n/app_localizations.dart';
 
 /// Weather page that displays weather information for a given city

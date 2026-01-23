@@ -4,6 +4,7 @@
 /// and avoid typos throughout the application.
 class AppRoutes {
   // Public routes (no authentication required)
+  static const String onboarding = '/onboarding';
   static const String home = '/';
   static const String login = '/login';
   static const String weather = '/weather';

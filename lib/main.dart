@@ -9,7 +9,7 @@ void main() async {
 
   setupTools();
 
-  setupServiceLocator();
+  await setupServiceLocator();
 
   await LanguageService().getInitialLocale();
 

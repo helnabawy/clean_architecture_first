@@ -3,16 +3,22 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:async' as _i5;
+import 'dart:async' as _i7;
 
 import 'package:dartz/dartz.dart' as _i2;
-import 'package:dio/dio.dart' as _i7;
+import 'package:dio/dio.dart' as _i9;
+import 'package:flutter_bloc/flutter_bloc.dart' as _i11;
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:wt_mobile/core/network/dio_client.dart' as _i4;
-import 'package:wt_mobile/core/network/failure.dart' as _i6;
-import 'package:wt_mobile/features/weather/domain/entities/weather.dart' as _i8;
-import 'package:wt_mobile/features/weather/domain/repositories/weather_repository.dart' as _i3;
-import 'package:wt_mobile/features/weather/domain/usecases/get_weather.dart' as _i9;
+import 'package:wt_mobile/core/network/dio_client.dart' as _i6;
+import 'package:wt_mobile/core/network/failure.dart' as _i8;
+import 'package:wt_mobile/features/weather/domain/entities/weather.dart'
+    as _i10;
+import 'package:wt_mobile/features/weather/domain/repositories/weather_repository.dart'
+    as _i3;
+import 'package:wt_mobile/features/weather/domain/usecases/get_weather.dart'
+    as _i4;
+import 'package:wt_mobile/features/weather/presentation/bloc/weather_bloc.dart'
+    as _i5;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -27,57 +33,102 @@ import 'package:wt_mobile/features/weather/domain/usecases/get_weather.dart' as 
 // ignore_for_file: unnecessary_parenthesis
 // ignore_for_file: camel_case_types
 // ignore_for_file: subtype_of_sealed_class
+// ignore_for_file: invalid_use_of_internal_member
 
 class _FakeEither_0<L, R> extends _i1.SmartFake implements _i2.Either<L, R> {
-  _FakeEither_0(Object parent, Invocation parentInvocation) : super(parent, parentInvocation);
+  _FakeEither_0(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
-class _FakeWeatherRepository_1 extends _i1.SmartFake implements _i3.WeatherRepository {
-  _FakeWeatherRepository_1(Object parent, Invocation parentInvocation) : super(parent, parentInvocation);
+class _FakeWeatherRepository_1 extends _i1.SmartFake
+    implements _i3.WeatherRepository {
+  _FakeWeatherRepository_1(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
+}
+
+class _FakeGetWeatherUseCase_2 extends _i1.SmartFake
+    implements _i4.GetWeatherUseCase {
+  _FakeGetWeatherUseCase_2(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
+}
+
+class _FakeWeatherState_3 extends _i1.SmartFake implements _i5.WeatherState {
+  _FakeWeatherState_3(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 /// A class which mocks [DioClient].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockDioClient extends _i1.Mock implements _i4.DioClient {
+class MockDioClient extends _i1.Mock implements _i6.DioClient {
   MockDioClient() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i5.Future<_i2.Either<_i6.Failure, _i7.Response<dynamic>>> get(
+  _i7.Future<_i2.Either<_i8.Failure, _i9.Response<dynamic>>> get(
     String? url, {
     Map<String, dynamic>? queryParameters,
-    _i7.Options? options,
+    _i9.Options? options,
   }) =>
       (super.noSuchMethod(
-            Invocation.method(#get, [url], {#queryParameters: queryParameters, #options: options}),
-            returnValue: _i5.Future<_i2.Either<_i6.Failure, _i7.Response<dynamic>>>.value(
-              _FakeEither_0<_i6.Failure, _i7.Response<dynamic>>(
-                this,
-                Invocation.method(#get, [url], {#queryParameters: queryParameters, #options: options}),
-              ),
+            Invocation.method(
+              #get,
+              [url],
+              {#queryParameters: queryParameters, #options: options},
             ),
+            returnValue:
+                _i7.Future<
+                  _i2.Either<_i8.Failure, _i9.Response<dynamic>>
+                >.value(
+                  _FakeEither_0<_i8.Failure, _i9.Response<dynamic>>(
+                    this,
+                    Invocation.method(
+                      #get,
+                      [url],
+                      {#queryParameters: queryParameters, #options: options},
+                    ),
+                  ),
+                ),
           )
-          as _i5.Future<_i2.Either<_i6.Failure, _i7.Response<dynamic>>>);
+          as _i7.Future<_i2.Either<_i8.Failure, _i9.Response<dynamic>>>);
 
   @override
-  _i5.Future<_i2.Either<_i6.Failure, _i7.Response<dynamic>>> post(
+  _i7.Future<_i2.Either<_i8.Failure, _i9.Response<dynamic>>> post(
     String? url, {
     dynamic data,
     Map<String, dynamic>? queryParameters,
-    _i7.Options? options,
+    _i9.Options? options,
   }) =>
       (super.noSuchMethod(
-            Invocation.method(#post, [url], {#data: data, #queryParameters: queryParameters, #options: options}),
-            returnValue: _i5.Future<_i2.Either<_i6.Failure, _i7.Response<dynamic>>>.value(
-              _FakeEither_0<_i6.Failure, _i7.Response<dynamic>>(
-                this,
-                Invocation.method(#post, [url], {#data: data, #queryParameters: queryParameters, #options: options}),
-              ),
+            Invocation.method(
+              #post,
+              [url],
+              {
+                #data: data,
+                #queryParameters: queryParameters,
+                #options: options,
+              },
             ),
+            returnValue:
+                _i7.Future<
+                  _i2.Either<_i8.Failure, _i9.Response<dynamic>>
+                >.value(
+                  _FakeEither_0<_i8.Failure, _i9.Response<dynamic>>(
+                    this,
+                    Invocation.method(
+                      #post,
+                      [url],
+                      {
+                        #data: data,
+                        #queryParameters: queryParameters,
+                        #options: options,
+                      },
+                    ),
+                  ),
+                ),
           )
-          as _i5.Future<_i2.Either<_i6.Failure, _i7.Response<dynamic>>>);
+          as _i7.Future<_i2.Either<_i8.Failure, _i9.Response<dynamic>>>);
 }
 
 /// A class which mocks [WeatherRepository].
@@ -89,20 +140,24 @@ class MockWeatherRepository extends _i1.Mock implements _i3.WeatherRepository {
   }
 
   @override
-  _i5.Future<_i2.Either<_i6.Failure, _i8.Weather>> get(String? cityName) =>
+  _i7.Future<_i2.Either<_i8.Failure, _i10.Weather>> get(String? cityName) =>
       (super.noSuchMethod(
             Invocation.method(#get, [cityName]),
-            returnValue: _i5.Future<_i2.Either<_i6.Failure, _i8.Weather>>.value(
-              _FakeEither_0<_i6.Failure, _i8.Weather>(this, Invocation.method(#get, [cityName])),
-            ),
+            returnValue:
+                _i7.Future<_i2.Either<_i8.Failure, _i10.Weather>>.value(
+                  _FakeEither_0<_i8.Failure, _i10.Weather>(
+                    this,
+                    Invocation.method(#get, [cityName]),
+                  ),
+                ),
           )
-          as _i5.Future<_i2.Either<_i6.Failure, _i8.Weather>>);
+          as _i7.Future<_i2.Either<_i8.Failure, _i10.Weather>>);
 }
 
 /// A class which mocks [GetWeatherUseCase].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockGetWeatherUseCase extends _i1.Mock implements _i9.GetWeatherUseCase {
+class MockGetWeatherUseCase extends _i1.Mock implements _i4.GetWeatherUseCase {
   MockGetWeatherUseCase() {
     _i1.throwOnMissingStub(this);
   }
@@ -111,17 +166,137 @@ class MockGetWeatherUseCase extends _i1.Mock implements _i9.GetWeatherUseCase {
   _i3.WeatherRepository get repository =>
       (super.noSuchMethod(
             Invocation.getter(#repository),
-            returnValue: _FakeWeatherRepository_1(this, Invocation.getter(#repository)),
+            returnValue: _FakeWeatherRepository_1(
+              this,
+              Invocation.getter(#repository),
+            ),
           )
           as _i3.WeatherRepository);
 
   @override
-  _i5.Future<_i2.Either<_i6.Failure, _i8.Weather>> call(String? cityName) =>
+  _i7.Future<_i2.Either<_i8.Failure, _i10.Weather>> call(String? cityName) =>
       (super.noSuchMethod(
             Invocation.method(#call, [cityName]),
-            returnValue: _i5.Future<_i2.Either<_i6.Failure, _i8.Weather>>.value(
-              _FakeEither_0<_i6.Failure, _i8.Weather>(this, Invocation.method(#call, [cityName])),
+            returnValue:
+                _i7.Future<_i2.Either<_i8.Failure, _i10.Weather>>.value(
+                  _FakeEither_0<_i8.Failure, _i10.Weather>(
+                    this,
+                    Invocation.method(#call, [cityName]),
+                  ),
+                ),
+          )
+          as _i7.Future<_i2.Either<_i8.Failure, _i10.Weather>>);
+}
+
+/// A class which mocks [WeatherBloc].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockWeatherBloc extends _i1.Mock implements _i5.WeatherBloc {
+  MockWeatherBloc() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  _i4.GetWeatherUseCase get getWeatherUseCase =>
+      (super.noSuchMethod(
+            Invocation.getter(#getWeatherUseCase),
+            returnValue: _FakeGetWeatherUseCase_2(
+              this,
+              Invocation.getter(#getWeatherUseCase),
             ),
           )
-          as _i5.Future<_i2.Either<_i6.Failure, _i8.Weather>>);
+          as _i4.GetWeatherUseCase);
+
+  @override
+  _i5.WeatherState get state =>
+      (super.noSuchMethod(
+            Invocation.getter(#state),
+            returnValue: _FakeWeatherState_3(this, Invocation.getter(#state)),
+          )
+          as _i5.WeatherState);
+
+  @override
+  _i7.Stream<_i5.WeatherState> get stream =>
+      (super.noSuchMethod(
+            Invocation.getter(#stream),
+            returnValue: _i7.Stream<_i5.WeatherState>.empty(),
+          )
+          as _i7.Stream<_i5.WeatherState>);
+
+  @override
+  bool get isClosed =>
+      (super.noSuchMethod(Invocation.getter(#isClosed), returnValue: false)
+          as bool);
+
+  @override
+  void add(_i5.WeatherEvent? event) => super.noSuchMethod(
+    Invocation.method(#add, [event]),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  void onEvent(_i5.WeatherEvent? event) => super.noSuchMethod(
+    Invocation.method(#onEvent, [event]),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  void emit(_i5.WeatherState? state) => super.noSuchMethod(
+    Invocation.method(#emit, [state]),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  void on<E extends _i5.WeatherEvent>(
+    _i11.EventHandler<E, _i5.WeatherState>? handler, {
+    _i11.EventTransformer<E>? transformer,
+  }) => super.noSuchMethod(
+    Invocation.method(#on, [handler], {#transformer: transformer}),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  void onTransition(
+    _i11.Transition<_i5.WeatherEvent, _i5.WeatherState>? transition,
+  ) => super.noSuchMethod(
+    Invocation.method(#onTransition, [transition]),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  void onDone(
+    _i5.WeatherEvent? event, [
+    Object? error,
+    StackTrace? stackTrace,
+  ]) => super.noSuchMethod(
+    Invocation.method(#onDone, [event, error, stackTrace]),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  _i7.Future<void> close() =>
+      (super.noSuchMethod(
+            Invocation.method(#close, []),
+            returnValue: _i7.Future<void>.value(),
+            returnValueForMissingStub: _i7.Future<void>.value(),
+          )
+          as _i7.Future<void>);
+
+  @override
+  void onChange(_i11.Change<_i5.WeatherState>? change) => super.noSuchMethod(
+    Invocation.method(#onChange, [change]),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  void addError(Object? error, [StackTrace? stackTrace]) => super.noSuchMethod(
+    Invocation.method(#addError, [error, stackTrace]),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  void onError(Object? error, StackTrace? stackTrace) => super.noSuchMethod(
+    Invocation.method(#onError, [error, stackTrace]),
+    returnValueForMissingStub: null,
+  );
 }

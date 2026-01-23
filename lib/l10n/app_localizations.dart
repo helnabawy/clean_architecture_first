@@ -95,158 +95,156 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
-    Locale('ar', 'EG'),
     Locale('en'),
-    Locale('en', 'US'),
   ];
 
   /// Title of the weather app bar
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Weather App'**
   String get weatherAppBarTitle;
 
   /// Title of the about dialog
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'About'**
   String get aboutDialogTitle;
 
   /// Content of the about dialog
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Clean Architecture Weather App\n\nBuilt with Flutter, BLoC, and go_router'**
   String get aboutDialogContent;
 
   /// Text for close button
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Close'**
   String get closeButton;
 
   /// Title for weather search section
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Search Weather'**
   String get searchWeather;
 
   /// Label for city name input field
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'City Name'**
   String get cityNameLabel;
 
   /// Hint text for city name input field
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'e.g., Cairo, London, New York'**
   String get cityNameHint;
 
   /// Text for get weather button
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Get Weather'**
   String get getWeatherButton;
 
   /// Message displayed when no city is entered
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Enter a city name to get weather information'**
   String get enterCityMessage;
 
   /// Message displayed while fetching weather
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Fetching weather data...'**
   String get fetchingWeather;
 
   /// Title for error display
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Error'**
   String get errorTitle;
 
   /// Text for retry button
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Retry'**
   String get retryButton;
 
   /// Label for humidity value
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Humidity'**
   String get humidityLabel;
 
   /// Label for wind speed value
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Wind Speed'**
   String get windSpeedLabel;
 
   /// Validation message when city name is empty
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Please enter a city name'**
   String get pleaseEnterCity;
 
   /// Title of the login page
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Login'**
   String get loginAppBarTitle;
 
   /// Label for username input field
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Username'**
   String get usernameLabel;
 
   /// Label for password input field
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Password'**
   String get passwordLabel;
 
   /// Validation message when username is empty
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Please enter a username'**
   String get pleaseEnterUsername;
 
   /// Validation message when password is empty
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Please enter a password'**
   String get pleaseEnterPassword;
 
   /// Text for login button
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Login'**
   String get loginButton;
 
   /// Error message when login fails
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Login failed: {error}'**
   String loginFailed(String error);
 
   /// Title for language selection
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Language'**
   String get languageTitle;
 
   /// English language option
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'English'**
   String get englishLanguage;
 
   /// Arabic language option
   ///
-  /// In en_US, this message translates to:
+  /// In en, this message translates to:
   /// **'Arabic'**
   String get arabicLanguage;
 }
@@ -269,26 +267,6 @@ class _AppLocalizationsDelegate
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-  // Lookup logic when language+country codes are specified.
-  switch (locale.languageCode) {
-    case 'ar':
-      {
-        switch (locale.countryCode) {
-          case 'EG':
-            return AppLocalizationsArEg();
-        }
-        break;
-      }
-    case 'en':
-      {
-        switch (locale.countryCode) {
-          case 'US':
-            return AppLocalizationsEnUs();
-        }
-        break;
-      }
-  }
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
     case 'ar':

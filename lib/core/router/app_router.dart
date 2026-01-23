@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wt_mobile/core/auth/auth_service.dart';
 import 'package:wt_mobile/core/router/route_guards.dart';
 import 'package:wt_mobile/core/router/route_names.dart';
 import 'package:wt_mobile/di/service_locator.dart';
 import 'package:wt_mobile/features/auth/presentation/pages/login_page.dart';
+import 'package:wt_mobile/features/onboarding/presentation/bloc/onboarding_bloc.dart';
+import 'package:wt_mobile/features/onboarding/presentation/bloc/onboarding_event.dart';
+import 'package:wt_mobile/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:wt_mobile/features/weather/presentation/bloc/weather_bloc.dart';
 import 'package:wt_mobile/features/weather/presentation/pages/weather_page.dart';
 
@@ -16,7 +20,7 @@ import 'package:wt_mobile/features/weather/presentation/pages/weather_page.dart'
 /// - Deep linking support
 /// - Error handling
 final appRouter = GoRouter(
-  initialLocation: AppRoutes.home,
+  initialLocation: AppRoutes.onboarding,
   debugLogDiagnostics: true,
 
   // Global redirect for authentication
@@ -26,6 +30,18 @@ final appRouter = GoRouter(
 
   routes: [
     // Public routes
+
+    // Onboarding route
+    GoRoute(
+      path: AppRoutes.onboarding,
+      name: AppRoutes.onboarding,
+      builder: (context, state) {
+        return BlocProvider(
+          create: (context) => sl<OnboardingBloc>()..add(const LoadOnboardingSteps()),
+          child: const OnboardingPage(),
+        );
+      },
+    ),
 
     // Home route - WeatherPage (public for demo)
     GoRoute(

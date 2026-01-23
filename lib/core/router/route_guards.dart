@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wt_mobile/core/auth/auth_service.dart';
 import 'package:wt_mobile/core/router/route_names.dart';
@@ -21,16 +22,23 @@ String? authGuard(GoRouterState state, AuthService authService) {
   final isLoggedIn = authService.isAuthenticated;
   final isLoginRoute = state.matchedLocation == AppRoutes.login;
 
+  debugPrint(
+    'DEBUG: authGuard - matchedLocation: ${state.matchedLocation}, isLoggedIn: $isLoggedIn, isLoginRoute: $isLoginRoute',
+  );
+
   // If not logged in and trying to access protected route, redirect to login
   if (!isLoggedIn && !isLoginRoute && _isProtectedRoute(state.matchedLocation)) {
+    debugPrint('DEBUG: authGuard - Redirecting to login (not authenticated, protected route)');
     return AppRoutes.login;
   }
 
   // If already logged in and trying to access login, redirect to home
   if (isLoggedIn && isLoginRoute) {
+    debugPrint('DEBUG: authGuard - Redirecting to home (already authenticated)');
     return AppRoutes.home;
   }
 
+  debugPrint('DEBUG: authGuard - Allowing access');
   // Allow access
   return null;
 }

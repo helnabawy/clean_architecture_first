@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/usecases/complete_onboarding.dart';
@@ -25,10 +26,15 @@ class OnboardingBloc extends Bloc<OnboardingEvent, OnboardingState> {
   /// Handles loading onboarding steps
   Future<void> _onLoadOnboardingSteps(LoadOnboardingSteps event, Emitter<OnboardingState> emit) async {
     try {
+      debugPrint('DEBUG: OnboardingBloc - Loading onboarding steps');
       emit(const OnboardingLoading());
+      debugPrint('DEBUG: OnboardingBloc - Emitted OnboardingLoading');
       final steps = await getOnboardingSteps();
+      debugPrint('DEBUG: OnboardingBloc - Loaded ${steps.length} steps');
       emit(OnboardingLoaded(steps: steps));
+      debugPrint('DEBUG: OnboardingBloc - Emitted OnboardingLoaded');
     } catch (e) {
+      debugPrint('DEBUG: OnboardingBloc - Error loading steps: $e');
       emit(OnboardingError('Failed to load onboarding steps: $e'));
     }
   }

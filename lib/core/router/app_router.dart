@@ -25,7 +25,11 @@ final appRouter = GoRouter(
 
   // Global redirect for authentication
   redirect: (context, state) {
-    return authGuard(state, sl<AuthService>());
+    final redirect = authGuard(state, sl<AuthService>());
+    if (redirect != null) {
+      debugPrint('DEBUG: Router redirect - from: ${state.matchedLocation}, to: $redirect');
+    }
+    return redirect;
   },
 
   routes: [
@@ -36,8 +40,15 @@ final appRouter = GoRouter(
       path: AppRoutes.onboarding,
       name: AppRoutes.onboarding,
       builder: (context, state) {
+        debugPrint('DEBUG: Onboarding route builder called');
         return BlocProvider(
-          create: (context) => sl<OnboardingBloc>()..add(const LoadOnboardingSteps()),
+          create: (context) {
+            debugPrint('DEBUG: Creating OnboardingBloc');
+            final bloc = sl<OnboardingBloc>();
+            debugPrint('DEBUG: Adding LoadOnboardingSteps event');
+            bloc.add(const LoadOnboardingSteps());
+            return bloc;
+          },
           child: const OnboardingPage(),
         );
       },

@@ -6,11 +6,12 @@ import 'package:wt_mobile/core/router/route_guards.dart';
 import 'package:wt_mobile/core/router/route_names.dart';
 import 'package:wt_mobile/di/service_locator.dart';
 import 'package:wt_mobile/features/auth/presentation/pages/login_page.dart';
+import 'package:wt_mobile/features/booking_history/presentation/bloc/booking_history_bloc.dart';
+import 'package:wt_mobile/features/flight_search/presentation/bloc/flight_search_bloc.dart';
+import 'package:wt_mobile/features/main_navigation/pages/main_navigation_page.dart';
 import 'package:wt_mobile/features/onboarding/presentation/bloc/onboarding_bloc.dart';
 import 'package:wt_mobile/features/onboarding/presentation/bloc/onboarding_event.dart';
 import 'package:wt_mobile/features/onboarding/presentation/pages/onboarding_page.dart';
-import 'package:wt_mobile/features/weather/presentation/bloc/weather_bloc.dart';
-import 'package:wt_mobile/features/weather/presentation/pages/weather_page.dart';
 
 /// Application router configuration using go_router
 ///
@@ -59,16 +60,13 @@ final appRouter = GoRouter(
       path: AppRoutes.home,
       name: AppRoutes.home,
       builder: (context, state) {
-        return WeatherPage(bloc: sl<WeatherBloc>());
-      },
-    ),
-
-    // Weather route (public for demo)
-    GoRoute(
-      path: AppRoutes.weather,
-      name: AppRoutes.weather,
-      builder: (context, state) {
-        return WeatherPage(bloc: sl<WeatherBloc>());
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (context) => sl<FlightSearchBloc>()),
+            BlocProvider(create: (context) => sl<BookingHistoryBloc>()),
+          ],
+          child: const MainNavigationPage(),
+        );
       },
     ),
 
@@ -78,6 +76,21 @@ final appRouter = GoRouter(
       name: AppRoutes.login,
       builder: (context, state) {
         return const LoginPage();
+      },
+    ),
+
+    // Main Navigation route
+    GoRoute(
+      path: AppRoutes.mainNavigation,
+      name: AppRoutes.mainNavigation,
+      builder: (context, state) {
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (context) => sl<FlightSearchBloc>()),
+            BlocProvider(create: (context) => sl<BookingHistoryBloc>()),
+          ],
+          child: const MainNavigationPage(),
+        );
       },
     ),
 

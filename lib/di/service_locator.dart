@@ -3,6 +3,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wt_mobile/core/auth/auth_service.dart';
 import 'package:wt_mobile/core/network/base_network_client.dart';
 import 'package:wt_mobile/core/network/dio_client.dart';
+import 'package:wt_mobile/features/booking_history/data/datasources/booking_remote_data_source.dart';
+import 'package:wt_mobile/features/booking_history/data/repositories/booking_repository_impl.dart';
+import 'package:wt_mobile/features/booking_history/domain/repositories/booking_repository.dart';
+import 'package:wt_mobile/features/booking_history/domain/usecases/get_booking_history_usecase.dart';
+import 'package:wt_mobile/features/booking_history/presentation/bloc/booking_history_bloc.dart';
+import 'package:wt_mobile/features/flight_search/data/datasources/flight_search_remote_data_source.dart';
+import 'package:wt_mobile/features/flight_search/data/repositories/flight_search_repository_impl.dart';
+import 'package:wt_mobile/features/flight_search/domain/repositories/flight_search_repository.dart';
+import 'package:wt_mobile/features/flight_search/domain/usecases/search_flights_usecase.dart';
+import 'package:wt_mobile/features/flight_search/presentation/bloc/flight_search_bloc.dart';
 import 'package:wt_mobile/features/onboarding/data/datasources/onboarding_local_data_source.dart';
 import 'package:wt_mobile/features/onboarding/data/repositories/onboarding_repository_impl.dart';
 import 'package:wt_mobile/features/onboarding/domain/repositories/onboarding_repository.dart';
@@ -10,11 +20,6 @@ import 'package:wt_mobile/features/onboarding/domain/usecases/complete_onboardin
 import 'package:wt_mobile/features/onboarding/domain/usecases/get_onboarding_steps.dart';
 import 'package:wt_mobile/features/onboarding/domain/usecases/skip_onboarding.dart';
 import 'package:wt_mobile/features/onboarding/presentation/bloc/onboarding_bloc.dart';
-import 'package:wt_mobile/features/weather/data/datasources/weather_remote_data_source.dart';
-import 'package:wt_mobile/features/weather/data/repositories/weather_repository_impl.dart';
-import 'package:wt_mobile/features/weather/domain/repositories/weather_repository.dart';
-import 'package:wt_mobile/features/weather/domain/usecases/get_weather.dart';
-import 'package:wt_mobile/features/weather/presentation/bloc/weather_bloc.dart';
 
 final GetIt sl = GetIt.instance;
 
@@ -43,15 +48,27 @@ Future<void> setupServiceLocator() async {
   // Onboarding - BLoC
   sl.registerFactory(() => OnboardingBloc(getOnboardingSteps: sl(), completeOnboarding: sl(), skipOnboarding: sl()));
 
-  // Weather - Data sources
-  sl.registerLazySingleton<IWeatherRemoteDataSource>(() => WeatherRemoteDataSourceImpl(sl()));
+  // Flight Search - Data sources
+  sl.registerLazySingleton<FlightSearchRemoteDataSource>(() => FlightSearchRemoteDataSourceImpl(sl()));
 
-  // Weather - Repositories
-  sl.registerLazySingleton<WeatherRepository>(() => WeatherRepositoryImpl(sl()));
+  // Flight Search - Repositories
+  sl.registerLazySingleton<FlightSearchRepository>(() => FlightSearchRepositoryImpl(sl()));
 
-  // Weather - Use cases
-  sl.registerLazySingleton(() => GetWeatherUseCase(sl()));
+  // Flight Search - Use cases
+  sl.registerLazySingleton(() => SearchFlightsUseCase(sl()));
 
-  // Weather - BLoC
-  sl.registerFactory(() => WeatherBloc(sl()));
+  // Flight Search - BLoC
+  sl.registerFactory(() => FlightSearchBloc(sl()));
+
+  // Booking History - Data sources
+  sl.registerLazySingleton<BookingRemoteDataSource>(() => BookingRemoteDataSourceImpl(sl()));
+
+  // Booking History - Repositories
+  sl.registerLazySingleton<BookingRepository>(() => BookingRepositoryImpl(sl()));
+
+  // Booking History - Use cases
+  sl.registerLazySingleton(() => GetBookingHistoryUseCase(sl()));
+
+  // Booking History - BLoC
+  sl.registerFactory(() => BookingHistoryBloc(sl()));
 }

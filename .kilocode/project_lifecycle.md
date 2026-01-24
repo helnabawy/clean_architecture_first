@@ -1,10 +1,10 @@
 # PROJECT STATUS MONITOR
 **Current Phase**: 2 - DEVELOPMENT
-**Tech Stack**: 
+**Tech Stack**:
   - Framework: Flutter
   - Language: Dart
   - State Management: BLoC (flutter_bloc)
   - Navigation: go_router
-**Active Todo**: Navigation setup with authentication guards completed. Next: Complete WeatherPage UI implementation.
+**Active Todo**: Flight search and booking history features implementation in progress. Next: Complete UI implementation and testing.
 **Known Bugs**: None
-**Next Milestone**: Complete Weather Feature UI
+**Next Milestone**: Complete Flight Search & Booking History Features

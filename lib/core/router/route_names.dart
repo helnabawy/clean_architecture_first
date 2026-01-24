@@ -8,6 +8,9 @@ class AppRoutes {
   static const String home = '/';
   static const String login = '/login';
   static const String weather = '/weather';
+  static const String mainNavigation = '/main';
+  static const String flightSearch = '/flight-search';
+  static const String bookingHistory = '/booking-history';
 
   // Protected routes (authentication required)
   static const String profile = '/profile';

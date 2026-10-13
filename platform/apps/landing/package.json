@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start -p 3001",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "assets:limewash": "node scripts/limewash.mjs"
   },
   "dependencies": {
     "@payloadcms/live-preview-react": "3.90.2",
@@ -23,6 +24,7 @@
     "@types/react-dom": "19.2.3",
     "typescript": "5.9.3",
     "vitest": "4.0.18",
-    "payload": "3.90.2"
+    "payload": "3.90.2",
+    "sharp": "0.35.4"
   }
 }

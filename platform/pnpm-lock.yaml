@@ -145,6 +145,9 @@ importers:
       payload:
         specifier: 3.90.2
         version: 3.90.2(graphql@16.14.2)(typescript@5.9.3)
+      sharp:
+        specifier: 0.35.4
+        version: 0.35.4(@types/node@22.19.9)
       typescript:
         specifier: 5.9.3
         version: 5.9.3

@@ -38,6 +38,7 @@ function tokensFrom(theme: Theme | null): Partial<ThemeTokens> | null {
       ? { action: { hue: theme.actionHue, chroma: theme.actionChroma } }
       : {}),
     neutralTint: theme.neutralTint ?? undefined,
+    ...(theme.neutralHue != null ? { neutralHue: theme.neutralHue } : {}),
     mode: (theme.mode ?? undefined) as ThemeTokens['mode'],
     radius: (theme.radius ?? undefined) as ThemeTokens['radius'],
     density: (theme.density ?? undefined) as ThemeTokens['density'],

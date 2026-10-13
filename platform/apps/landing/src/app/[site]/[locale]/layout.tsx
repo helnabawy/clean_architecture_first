@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { themeToCss } from '@platform/theme'
 
-import '../../catalogue.css'
+import '../../site.css'
 import { JsonLd } from '@/components/JsonLd'
 import { CMS_URL } from '@/lib/cms'
 import { t } from '@/lib/i18n'

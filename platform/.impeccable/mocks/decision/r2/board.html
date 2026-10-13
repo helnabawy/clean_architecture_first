@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Handover Board sketch</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#f5f5f2;--ink:#161616;--muted:#5b5b57;--rule:#cfcfc9;--lamp:#c98a1a;--steel:#2d3a3f}
+  *{box-sizing:border-box;margin:0}
+  body{width:1440px;height:900px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:Barlow,sans-serif}
+  header{height:76px;display:flex;align-items:center;padding:0 48px;gap:32px;border-bottom:3px solid var(--ink)}
+  .mark{font-family:"Barlow Condensed";font-weight:700;font-size:26px;letter-spacing:.14em}
+  nav{display:flex;gap:28px;margin-inline-start:auto;font-size:15px}
+  .lang{font-family:"Noto Kufi Arabic";font-size:14px}
+  .wa{background:var(--steel);color:#fff;padding:10px 18px;font-size:14px;font-weight:600}
+  .top{display:grid;grid-template-columns:1fr 520px;gap:48px;padding:30px 48px 22px;align-items:end}
+  .top h1{font-family:"Barlow Condensed";font-weight:600;font-size:76px;line-height:.95;text-transform:uppercase}
+  .top p{font-size:17px;color:var(--muted);line-height:1.5}
+  .board{margin:0 48px;border-top:3px solid var(--ink)}
+  .head,.row{display:grid;grid-template-columns:170px 1fr 200px 220px 190px 190px;align-items:center;gap:18px}
+  .head{padding:10px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--ink)}
+  .row{padding:13px 0;border-bottom:1px solid var(--rule)}
+  .row .t{font-family:"Barlow Condensed";font-size:30px;font-weight:600;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+  .lamp{width:11px;height:11px;border-radius:50%;background:var(--lamp)}
+  .lamp.off{background:transparent;border:2px solid var(--rule)}
+  .row .n{font-family:"Barlow Condensed";font-size:30px;font-weight:600;text-transform:uppercase}
+  .row .n small{display:block;font-family:Noto Kufi Arabic;font-size:12px;color:var(--muted);text-transform:none;margin-top:2px}
+  .row span{font-size:16px}
+  .row.sel{background:#fff;outline:1px solid var(--ink);outline-offset:-1px}
+  .thumb{height:64px;object-fit:cover;width:100%}
+  .foot{position:absolute;left:48px;right:48px;bottom:32px;display:flex;gap:12px;align-items:center}
+  .foot .btn{padding:15px 22px;font-weight:600;font-size:15px}
+  .foot .p{background:var(--steel);color:#fff}
+  .foot .l{border:1px solid var(--ink)}
+  .foot small{margin-inline-start:auto;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="mark">LA MAISON</div><nav><span>Exclusives</span><span>Projects</span><span>Islands</span><span>Advisors</span></nav><span class="lang">العربية</span><span class="wa">WhatsApp an advisor</span></header>
+<section class="top"><h1>What completes,<br>and when</h1><p>Every project we advise on, ordered by handover. Ready homes first, then the launches an investor can still buy into.</p></section>
+<section class="board">
+  <div class="head"><span>Handover</span><span>Project</span><span>Island</span><span>Status</span><span>Bedrooms</span><span>Payment plan</span></div>
+  <div class="row sel"><span class="t"><i class="lamp"></i>Ready</span><span class="n">Mayan<small>مايان</small></span><span>Yas Island</span><span>Completed</span><span>Studio–4</span><span>10 / 90</span></div>
+  <div class="row"><span class="t"><i class="lamp off"></i>Q4 2029</span><span class="n">Yas Riva Residences<small>مساكن ياس ريفا</small></span><span>Yas Island</span><span>Off-plan</span><span>Studio–3</span><span>5 / 60 / 35</span></div>
+  <div class="row"><span class="t"><i class="lamp off"></i>Q1 2030</span><span class="n">The Row Saadiyat<small>ذا رو السعديات</small></span><span>Saadiyat Island</span><span>Off-plan</span><span>1–3</span><span>5 / 60 / 35</span></div>
+  <div class="row"><span class="t"><i class="lamp off"></i>In progress</span><span class="n">Jubail Villas<small>فلل الجبيل</small></span><span>Jubail Island</span><span>Under construction</span><span>7–8</span><span>30 / 70</span></div>
+</section>
+<div class="foot"><span class="btn p">Arrange a private viewing</span><span class="btn l">WhatsApp</span><small>Handover dates are the developer's current estimates.</small></div>
+</body>
+</html>

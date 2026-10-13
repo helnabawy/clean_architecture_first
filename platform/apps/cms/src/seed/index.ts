@@ -123,7 +123,7 @@ async function seed() {
 
   // ── Site identity ───────────────────────────────────────────────────────
   for (const [tenant, name, tokens] of [
-    [lamaison.id, 'La Maison', PRESETS.privateCollection!.tokens],
+    [lamaison.id, 'La Maison', PRESETS.filteredLight!.tokens],
     [demo.id, 'Demo Agency', PRESETS.marinaNight!.tokens],
   ] as const) {
     await payload.create({ collection: 'themes', data: { tenant, name: `${name} theme`, ...toFields(tokens), _status: 'published' }, context: ctx })
@@ -263,6 +263,7 @@ async function seed() {
         status: p.status,
         exclusive: p.exclusive ?? false,
         summary: p.summary.en,
+        meta: { description: p.metaDescription },
         priceFrom: p.priceFrom,
         priceOnRequest: !p.priceFrom,
         sizeFrom: p.sizeFrom,

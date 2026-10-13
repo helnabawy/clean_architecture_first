@@ -42,13 +42,16 @@ export function swatch(color: Oklch): Swatch {
   return { oklch: mapped, css: formatOklch(mapped), hex: rgbToHex(oklchToRgb(mapped)) }
 }
 
-export function buildRamp(seed: ColorSeed): Ramp {
+export function buildRamp(seed: ColorSeed, scale: Record<Step, number> = CHROMA_SCALE): Ramp {
   const ramp = {} as Ramp
   for (const step of STEPS) {
-    ramp[step] = swatch({ l: LIGHTNESS[step], c: seed.chroma * CHROMA_SCALE[step], h: seed.hue })
+    ramp[step] = swatch({ l: LIGHTNESS[step], c: seed.chroma * scale[step], h: seed.hue })
   }
   return ramp
 }
+
+// Neutrals keep their tint at the light end, so a warm ground stays warm.
+const NEUTRAL_SCALE = Object.fromEntries(STEPS.map((s) => [s, s <= 100 ? 0.8 : 1])) as Record<Step, number>
 
 export type Palettes = { brand: Ramp; accent: Ramp; action: Ramp; neutral: Ramp }
 
@@ -57,8 +60,8 @@ export function buildPalettes(tokens: ThemeTokens): Palettes {
     brand: buildRamp(tokens.brand),
     accent: buildRamp(tokens.accent),
     action: buildRamp(tokens.action),
-    // Neutrals borrow the brand hue at a low chroma so greys feel related.
-    neutral: buildRamp({ hue: tokens.brand.hue, chroma: 0.004 + tokens.neutralTint * 0.03 }),
+    // Neutrals borrow the neutral hue (default: the brand hue) at a low chroma so greys feel related.
+    neutral: buildRamp({ hue: tokens.neutralHue ?? tokens.brand.hue, chroma: 0.004 + tokens.neutralTint * 0.03 }, NEUTRAL_SCALE),
   }
 }
 

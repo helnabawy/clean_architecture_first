@@ -8,6 +8,7 @@ import type { Area, Developer, Page, Project } from '@/lib/types'
 import { Advisor } from './Advisor'
 import { Catalogue } from './Catalogue'
 import { ExclusivesFeature } from './ExclusivesFeature'
+import { FactValue } from './FactValue'
 import { hrefFor, localePath } from './links'
 import { RichText } from './RichText'
 import { picture, projectView } from './view'
@@ -101,12 +102,13 @@ async function AreaTilesBlock({ block, site, index }: { block: Of<'areaTiles'>; 
             const altName = alt.get(a.id)
             const plate = picture(a.cover, 'card')
             return (
-              <li key={a.id} className="island">
+              <li key={a.id} className={plate ? 'island' : 'island island--bare'}>
                 {plate && (
-                  <figure className="island__plate">
-                    <Image src={plate.src} width={plate.width} height={plate.height} alt={plate.alt} sizes="200px" />
+                  <figure className="island__plate dapple">
+                    <Image src={plate.src} width={plate.width} height={plate.height} alt={plate.alt} sizes="(max-width: 900px) 100vw, 40vw" />
                   </figure>
                 )}
+                <div className="island__text">
                 <div className="island__head">
                   <h3 className="island__name display">{a.name}</h3>
                   {altName && altName !== a.name && (
@@ -128,6 +130,7 @@ async function AreaTilesBlock({ block, site, index }: { block: Of<'areaTiles'>; 
                     <span>{d.noProjectsYet}</span>
                   )}
                 </div>
+                </div>
               </li>
             )
           })}
@@ -145,7 +148,9 @@ export function FactsLine({ facts }: { facts: { id?: string | null; label: strin
       {facts.map((f) => (
         <div key={f.id ?? f.label}>
           <dt>{f.label}</dt>
-          <dd>{f.value}</dd>
+          <dd>
+            <FactValue value={f.value} />
+          </dd>
         </div>
       ))}
     </dl>

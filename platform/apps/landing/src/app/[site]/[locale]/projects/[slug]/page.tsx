@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       <Masthead site={site} altPath={`/projects/${p.slug}`} />
       <main id="main">
         <section className="feature feature--project" aria-labelledby="project-title">
-          <figure className="feature__plate">
+          <figure className="feature__plate dapple">
             {view.image && (
               <Image src={view.image.src} width={view.image.width} height={view.image.height} alt={view.image.alt} sizes="(max-width: 900px) 100vw, 58vw" priority />
             )}
@@ -81,6 +81,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </figure>
 
           <div className="feature__entry">
+            <span className="perf" aria-hidden />
             <div className="feature__body">
               <nav className="crumbs" aria-label="Breadcrumb">
                 <ol>
@@ -91,7 +92,6 @@ export default async function ProjectPage({ params }: { params: Params }) {
                   ))}
                 </ol>
               </nav>
-              <span className="rule" aria-hidden />
               <h1 id="project-title" className="feature__name display">
                 {p.title}
               </h1>
@@ -162,10 +162,12 @@ export default async function ProjectPage({ params }: { params: Params }) {
               )}
 
               {gallery.length > 0 && (
-                <section aria-labelledby="gallery-title">
-                  <h2 id="gallery-title" className="deck__title display">
-                    {d.gallery}
-                  </h2>
+                <section aria-labelledby={gallery.length > 1 ? 'gallery-title' : undefined} aria-label={gallery.length > 1 ? undefined : d.gallery}>
+                  {gallery.length > 1 && (
+                    <h2 id="gallery-title" className="deck__title display">
+                      {d.gallery}
+                    </h2>
+                  )}
                   <div className="gallery">
                     {gallery.map((g) => (
                       <figure key={g!.src}>

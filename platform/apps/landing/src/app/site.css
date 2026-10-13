@@ -1,8 +1,10 @@
 /*
- * Private Collection: the public-site world.
- * Every colour and face comes from the tenant theme (packages/theme), so another
- * agency restyles the same catalogue. Photography carries the colour; the page
- * itself is porcelain paper, ink type, hairline rules and one calm action colour.
+ * Filtered Light: the public-site world.
+ * A sunlit interior behind a perforated screen. Every colour and face comes from
+ * the tenant theme (packages/theme), so another agency restyles the same room.
+ * Photography carries the colour; the page itself is warm limewash, ink type,
+ * hairline rules and one calm action colour. The perforated band is used once
+ * per page, at the head of the entry.
  */
 
 *,
@@ -21,7 +23,13 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  /* One lattice for the whole room: the screen's pitch and hole size. */
+  --pitch: 26px;
+  --hole: 5px;
+  background-color: var(--color-bg);
+  /* Limewash: a baked, seamless, low-contrast mottle over the token ground colour. */
+  background-image: url('/limewash.png');
+  background-size: 256px 256px;
   color: var(--color-fg);
   font-family: var(--font-body);
   font-size: 1.0625rem;
@@ -238,19 +246,23 @@ select {
 .masthead__mark {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: clamp(1.5rem, 2.1vw, 1.875rem);
+  letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
-}
-:lang(ar) .masthead__mark {
-  letter-spacing: 0;
-  text-transform: none;
 }
 .masthead__mark img {
   height: 32px;
   width: auto;
+}
+:lang(ar) .masthead__mark {
+  font-family: var(--font-display-arabic-only);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  line-height: 1;
+}
+:lang(ar) .entry-facts dd {
+  font-family: var(--font-display-arabic-only);
 }
 .masthead__nav {
   display: flex;
@@ -333,11 +345,15 @@ select {
 /* ── Feature: a numbered plate and its catalogue entry ───── */
 
 .feature {
+  position: relative;
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   min-height: clamp(580px, calc(100svh - 85px), 840px);
 }
 .feature__plate {
+  grid-column: 2;
+  grid-row: 1;
   position: relative;
   overflow: hidden;
   background: var(--neutral-200);
@@ -348,7 +364,46 @@ select {
   height: 100%;
   object-fit: cover;
 }
+/*
+ * The screen's light falling on the photograph: the band's own lattice (same pitch,
+ * same holes, phase-aligned across the seam), softened to a penumbra, fading away
+ * from the entry. Two masks intersect so staggered holes stay clear.
+ */
+.dapple {
+  --dx: 0px;
+}
+.dapple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: color-mix(in oklab, var(--neutral-950) 10%, transparent);
+  --hole-mask: radial-gradient(circle at 50% 50%, transparent 0 calc(var(--hole) - 1px), #000 calc(var(--hole) + 3px));
+  -webkit-mask-image: var(--hole-mask), var(--hole-mask), linear-gradient(to right, #000, transparent 22%);
+  mask-image: var(--hole-mask), var(--hole-mask), linear-gradient(to right, #000, transparent 22%);
+  -webkit-mask-size: var(--pitch) var(--pitch), var(--pitch) var(--pitch), 100% 100%;
+  mask-size: var(--pitch) var(--pitch), var(--pitch) var(--pitch), 100% 100%;
+  -webkit-mask-position: var(--dx) 0, calc(var(--dx) + var(--pitch) / 2) calc(var(--pitch) / 2), 0 0;
+  mask-position: var(--dx) 0, calc(var(--dx) + var(--pitch) / 2) calc(var(--pitch) / 2), 0 0;
+  -webkit-mask-repeat: repeat, repeat, no-repeat;
+  mask-repeat: repeat, repeat, no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+:dir(rtl) .dapple::after {
+  -webkit-mask-image: var(--hole-mask), var(--hole-mask), linear-gradient(to left, #000, transparent 22%);
+  mask-image: var(--hole-mask), var(--hole-mask), linear-gradient(to left, #000, transparent 22%);
+}
+/* The hero photograph sits beside the entry (5/12 of the width): continue the band's lattice across the seam. */
+.feature__plate.dapple {
+  --dx: mod(-41.6667cqw, var(--pitch));
+}
+:dir(rtl) .feature__plate.dapple {
+  --dx: mod(58.3333cqw, var(--pitch));
+}
 .feature__plate figcaption {
+  z-index: 2;
   position: absolute;
   inset-inline-start: 20px;
   bottom: 20px;
@@ -358,18 +413,40 @@ select {
   font-size: 0.8125rem;
 }
 .feature__entry {
+  --pad: clamp(24px, 4vw, 56px);
+  grid-column: 1;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
-  padding: clamp(24px, 5vh, 64px) clamp(24px, 4vw, 56px) clamp(20px, 3.5vh, 40px);
-  border-inline-start: 1px solid var(--color-border-strong);
+  padding: 0 var(--pad) clamp(20px, 3.5vh, 40px);
+}
+/* The perforated screen: staggered round holes that fade into the page. */
+.perf {
+  display: block;
+  flex: none;
+  height: clamp(64px, 13vh, 116px);
+  margin-inline: calc(-1 * var(--pad));
+  background:
+    radial-gradient(circle at 50% 50%, var(--color-bg) 0 var(--hole), transparent calc(var(--hole) + 0.5px)) 0 0 / var(--pitch) var(--pitch),
+    radial-gradient(circle at 50% 50%, var(--color-bg) 0 var(--hole), transparent calc(var(--hole) + 0.5px)) calc(var(--pitch) / 2) calc(var(--pitch) / 2) / var(--pitch) var(--pitch),
+    var(--accent-300);
+  -webkit-mask-image: linear-gradient(#000 0, #000 35%, transparent);
+  mask-image: linear-gradient(#000 0, #000 35%, transparent);
+}
+.turn-perf {
+  animation: perf-shift 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes perf-shift {
+  from {
+    background-position: calc(var(--pitch) / 2) 0, var(--pitch) calc(var(--pitch) / 2), 0 0;
+  }
+  to {
+    background-position: 0 0, calc(var(--pitch) / 2) calc(var(--pitch) / 2), 0 0;
+  }
 }
 .feature__body {
   display: grid;
   align-content: start;
-}
-.rule {
-  display: block;
-  border-block-start: 1px solid var(--color-mark-ink);
 }
 .feature__meta {
   margin-block-start: 14px;
@@ -378,8 +455,8 @@ select {
   color: var(--color-mark-ink);
 }
 .feature__name {
-  margin-block-start: clamp(18px, 3.6vh, 36px);
-  font-size: clamp(2.25rem, min(4.6vw, 7.5vh), 5.5rem);
+  margin-block-start: clamp(10px, 2.4vh, 24px);
+  font-size: clamp(2.25rem, min(5.2vw, 8.4vh), 5.5rem);
 }
 .feature__alt {
   margin-block-start: 12px;
@@ -396,22 +473,22 @@ select {
 /* The entry: four facts, ruled in hairlines. */
 .entry-facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 32px;
-  margin-block-start: clamp(24px, 4vh, 36px);
+  margin-block-start: clamp(20px, 3.4vh, 32px);
   border-block-start: 1px solid var(--color-border-strong);
 }
 .entry-facts > div {
-  display: grid;
-  gap: 6px;
-  align-content: start;
-  padding-block: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 12px;
   border-block-end: 1px solid var(--color-border);
 }
 .entry-facts dd {
   font-family: var(--font-display);
   font-size: clamp(1.125rem, 1.5vw, 1.5rem);
   line-height: 1.15;
+  text-align: end;
   font-variant-numeric: tabular-nums lining-nums;
 }
 
@@ -478,8 +555,7 @@ select {
     margin-block-start: 16px;
   }
   .entry-facts > div {
-    padding-block: 9px;
-    gap: 4px;
+    padding-block: 8px;
   }
   .btn {
     min-height: 48px;
@@ -544,7 +620,9 @@ select {
   padding-block: clamp(36px, 6vh, 64px);
 }
 .section--stone {
-  background: var(--neutral-100);
+  background-color: var(--neutral-100);
+  background-image: url('/limewash.png');
+  background-size: 256px 256px;
 }
 .deep {
   background: var(--color-deep);
@@ -646,31 +724,42 @@ select {
 }
 .island {
   display: grid;
-  grid-template-columns: 200px minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 20px clamp(24px, 4vw, 64px);
-  padding-block: clamp(24px, 4vh, 36px);
+  align-items: start;
+  padding-block: clamp(24px, 4vh, 40px);
   border-block-end: 1px solid var(--color-border-strong);
+}
+.island--bare {
+  grid-template-columns: minmax(0, 1fr);
+}
+.island--bare .island__text {
+  grid-column: 1;
 }
 .island__plate {
   grid-column: 1;
-  aspect-ratio: 4 / 3;
+  position: relative;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   background: var(--neutral-200);
-  align-self: start;
 }
 .island__plate img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.island__head {
+.island__text {
   grid-column: 2;
   display: grid;
-  gap: 6px;
+  gap: 20px;
   align-content: start;
 }
+.island__head {
+  display: grid;
+  gap: 6px;
+}
 .island__name {
-  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
 }
 .island__alt {
   font-family: var(--font-display);
@@ -708,6 +797,12 @@ select {
   gap: 16px;
   padding-block: 8px;
   border-block-end: 1px solid color-mix(in oklab, currentColor 20%, transparent);
+}
+.plus {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.8em;
+  margin-inline-start: 1px;
 }
 .factsline dd {
   font-family: var(--font-display);
@@ -1065,18 +1160,10 @@ select {
   font-size: 1.75rem;
 }
 .sheet .entry-facts {
-  grid-template-columns: minmax(0, 1fr);
   margin-block-start: 0;
-}
-.sheet .entry-facts > div {
-  grid-template-columns: auto 1fr;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
 }
 .sheet .entry-facts dd {
   font-size: 1.125rem;
-  text-align: end;
 }
 .sheet__actions {
   display: grid;
@@ -1200,14 +1287,14 @@ select {
     position: static;
   }
   .island {
-    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
-  .island__head {
-    grid-column: 2;
+  .island__plate,
+  .island__text {
+    grid-column: 1;
   }
-  .island__summary,
-  .island__projects {
-    grid-column: 1 / -1;
+  .island__plate {
+    aspect-ratio: 16 / 9;
   }
 }
 
@@ -1216,12 +1303,61 @@ select {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
+  .feature__plate,
+  .feature__entry {
+    grid-column: 1;
+    grid-row: auto;
+  }
   .feature__plate {
-    aspect-ratio: 2 / 1;
+    aspect-ratio: auto;
+    height: clamp(230px, 34svh, 340px);
+    order: -1;
+  }
+  .dapple::after {
+    display: none;
+  }
+  .cap-extra {
+    display: none;
+  }
+  /* The plate switcher rides on the photograph, so the facts and the action stay above the fold. */
+  .feature__foot {
+    display: contents;
+  }
+  .plates {
+    position: absolute;
+    top: 12px;
+    inset-inline-end: 12px;
+    z-index: 3;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+  }
+  .plates button {
+    min-width: 40px;
+    min-height: 36px;
+    justify-content: center;
+    padding: 0 8px;
+    background: var(--neutral-950);
+    color: var(--neutral-50);
+    border: 0;
+  }
+  /* Selected reads as the action colour; the others stay quiet ink. */
+  .plates button[aria-pressed='true'] {
+    background: var(--color-action);
+    color: var(--color-on-action);
+  }
+  .plates__name {
+    display: none;
+  }
+  .feature__actions {
+    margin-block-start: 20px;
   }
   .feature__entry {
-    border-inline-start: 0;
-    padding-block: 20px 32px;
+    padding-block-end: 32px;
+  }
+  .perf {
+    height: 40px;
   }
   .feature__name {
     font-size: clamp(2.5rem, 12vw, 4rem);
@@ -1229,17 +1365,15 @@ select {
   }
   .feature__summary {
     margin-block-start: 10px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }
   .entry-facts {
-    margin-block-start: 18px;
-    column-gap: 20px;
+    margin-block-start: 16px;
+  }
+  .entry-facts > div {
+    padding-block: 8px;
   }
   .entry-facts dd {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
   }
   .feature__foot {
     margin-block-start: 28px;
@@ -1250,16 +1384,6 @@ select {
   .section__head,
   .advisor__grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .island {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .island__plate,
-  .island__head {
-    grid-column: 1;
-  }
-  .island__plate {
-    aspect-ratio: 16 / 9;
   }
   .footer__grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

@@ -45,18 +45,19 @@ export function ExclusivesFeature({ items, labels }: { items: ProjectView[]; lab
         {labels.title}
       </h1>
 
-      <figure key={`p${index}`} className="feature__plate turn">
+      <figure key={`p${index}`} className="feature__plate dapple turn">
         {p.image && (
           <Image src={p.image.src} width={p.image.width} height={p.image.height} alt={p.image.alt} sizes="(max-width: 900px) 100vw, 58vw" priority={index === 0} />
         )}
         <figcaption>
-          {labels.plateNo[index]} {labels.ofCollection} · {labels.photo}
+          {labels.plateNo[index]} {labels.ofCollection}
+          <span className="cap-extra"> · {labels.photo}</span>
         </figcaption>
       </figure>
 
       <div className="feature__entry">
+        <span key={`s${index}`} className="perf turn-perf" aria-hidden />
         <div key={`e${index}`} className="feature__body settle">
-          <span className="rule" aria-hidden />
           <h2 className="feature__name display">{p.name}</h2>
           {p.alt && (
             <p className="feature__alt" lang={scriptOf(p.alt)}>

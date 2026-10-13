@@ -76,6 +76,17 @@ describe('contrast guard', () => {
   })
 })
 
+describe('filtered light preset', () => {
+  it('compiles a warm limewash ground with deep teal actions and no contrast issues', () => {
+    const theme = compileTheme(PRESETS.filteredLight!.tokens)
+    expect(theme.issues).toEqual([])
+    const { r, b } = hexToRgb(theme.semantic.bg.hex)
+    expect(r).toBeGreaterThan(b) // warm, not grey
+    expect(theme.fontHref).toContain('family=Gloock:wght@400')
+    expect(theme.declarations).toContain('--font-body-arabic: "Hanken Grotesk", "Noto Sans Arabic"')
+  })
+})
+
 describe('private collection preset', () => {
   it('pairs the catalogue serif with a quiet sans in both scripts', () => {
     const theme = compileTheme(PRESETS.privateCollection!.tokens)

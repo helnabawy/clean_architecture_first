@@ -1423,7 +1423,7 @@ export interface Theme {
   /**
    * Start from a preset, then fine-tune below
    */
-  preset?: ('privateCollection' | 'paintedHull' | 'coastal' | 'desertStone' | 'marinaNight') | null;
+  preset?: ('filteredLight' | 'privateCollection' | 'paintedHull' | 'coastal' | 'desertStone' | 'marinaNight') | null;
   brandHue: number;
   brandChroma: number;
   accentHue: number;
@@ -1431,11 +1431,15 @@ export interface Theme {
   actionHue: number;
   actionChroma: number;
   neutralTint?: number | null;
+  /**
+   * Hue of the page ground and greys. Leave empty to follow the brand hue; ~80 gives warm limewash.
+   */
+  neutralHue?: number | null;
   mode?: ('light' | 'dark') | null;
   radius?: ('sharp' | 'soft' | 'round') | null;
   density?: ('compact' | 'comfortable' | 'airy') | null;
   buttonStyle?: ('solid' | 'outline' | 'underline') | null;
-  fontPairing?: ('collection' | 'hull' | 'plex' | 'readex' | 'classic' | 'alexandria') | null;
+  fontPairing?: ('filtered' | 'collection' | 'hull' | 'plex' | 'readex' | 'classic' | 'alexandria') | null;
   portal?: {
     applyToPortal?: boolean | null;
     portalMode?: ('auto' | 'light' | 'dark') | null;
@@ -2690,6 +2694,7 @@ export interface ThemesSelect<T extends boolean = true> {
   actionHue?: T;
   actionChroma?: T;
   neutralTint?: T;
+  neutralHue?: T;
   mode?: T;
   radius?: T;
   density?: T;

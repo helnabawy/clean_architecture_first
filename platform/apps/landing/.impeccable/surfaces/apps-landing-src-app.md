@@ -5,28 +5,42 @@ primary_target: "apps/landing/src/app"
 related_targets: []
 ---
 
+---
+version: 1
+slug: "apps-landing-src-app"
+primary_target: "apps/landing/src/app"
+related_targets: []
+---
+
 # Public agency site (landing)
 
 Scope: tenant public website, starting with Home and Project detail; later routes (areas, listings, developers, blog, about, contact, legal) inherit this world.
 Mode: Persuade.
 
-Audience and job: investors first (often overseas, arriving on a phone from a WhatsApp link), residents second. They need a project's real facts fast, then a named advisor. Action: arrange a private viewing / WhatsApp an advisor, in working form on every page. Proof: curated Exclusives with real facts. Must not feel like: a generic luxury template, cold corporate SaaS, pushy sales tactics. Replaced world: Painted Hull, rejected by the client as not premium enough, not reading as real estate, and too heavy.
+Audience and job: investors first (often overseas, arriving on a phone from a WhatsApp link), residents second. They need a project's real facts fast, then a named advisor. Action: arrange a private viewing / WhatsApp an advisor, in working form on every page. Proof: curated Exclusives with real facts. Must not feel like: a generic luxury template, cold corporate SaaS, pushy sales tactics, or loud and heavy. Replaced worlds: Painted Hull (too loud) and Private Collection (calm but plain, generic, template-like, with too little sense of place).
 
-Constraints: every visual value comes from tenant theme tokens so other agencies restyle the same catalogue; EN and RTL Arabic mirror exactly; no invented facts; developer imagery is labelled.
+Constraints: every visual value comes from tenant theme tokens so other agencies restyle the same world; EN and RTL Arabic mirror exactly; no invented facts; developer imagery is labelled; the perforation motif appears once per page.
 
 ## Direction contract
 
-THESIS: Each Exclusive is a numbered plate in the agency's private collection: one decisive photograph and, beside it, a measured catalogue entry. It refuses the drone-skyline hero with a centred promise, a search bar and a row of listing cards.
+THESIS: The page is a sunlit interior behind a perforated screen: each Exclusive's entry sits under a band of filtered light, beside one large photograph. It refuses the centred hero over a search bar, and the catalogue-plate arrangement the client found generic.
 
-OWN-WORLD: Private-sale catalogue on porcelain paper: cool off-white ground, ink type, hairline bronze rules, deep navy reserved for actions and the advisor spread. Display set in a high-contrast modern serif (Bodoni Moda) with Noto Naskh Arabic as its Arabic voice; reading text and data in Figtree, tabular figures. Photography carries every colour; no gradients, no cast shadows; corners square; generous margins.
+OWN-WORLD: Warm limewash ground (sand) with ink type; a perforated-screen band in the accent (staggered round holes that fade into the page), used once per page; a faint dappled shadow on the photograph's leading edge; one deep teal for actions and the advisor spread. Display set in a fine single-weight serif (Gloock) with Noto Naskh Arabic as its Arabic voice; reading text in Hanken Grotesk. Square corners, hairline rules, no shadows, no gradients except the screen's fade and the dappled edge.
 
-STORY: The visitor meets one Exclusive as Plate No. 01, reads its entry (status, price, bedrooms, payment plan) at a glance, turns through Nos. 02 and 03, scans the collection index of latest projects, reads the islands as catalogue sections, and arranges a private viewing or opens WhatsApp with an advisor.
+STORY: The visitor meets one Exclusive as an interior opening onto a view, reads its entry (status, handover or price, bedrooms, payment plan) as ruled lines, turns through Nos. 01 to 03, scans the index of latest projects, reads the islands, and arranges a private viewing or opens WhatsApp.
 
-FIRST VIEWPORT: Masthead 84px on paper with a hairline rule: tracked serif mark, nav, Arabic switch, outlined WhatsApp. Below, the full remaining height splits seven to five: left, the plate photograph edge to edge with a small white caption naming it as a developer photograph; right, the entry: a bronze-ruled line "No. 01 of the Collection" with island and developer at its end, the project name at ~86px serif, the Arabic name in Naskh below, one summary line, a two-by-two facts entry ruled in hairlines, then at the foot the navy "Arrange a private viewing", an outlined WhatsApp, and the plate sequence 01 / 02 name / 03 name as working controls.
+FIRST VIEWPORT: Masthead 80px on sand: serif mark, nav, Arabic switch, teal WhatsApp. Below, five columns of entry and seven of photograph, the entry on the reading-start side. The entry opens with the perforated band (about 110px, holes fading downward), then the project name in the fine serif at ~78px, the Arabic name in Naskh, one summary line, four ruled fact lines (label left, serif value right), then at the foot a teal "Arrange a private viewing", an outlined WhatsApp, and the plate sequence 01 / 02 / 03. The photograph fills the other seven columns edge to edge with the dappled shadow fading in from its leading edge.
 
-FORM: Private Collection (Christie's and Sotheby's private-sale catalogues), position 1 of the safer re-roll, seed key e4b829dd (re-roll 1, safer register). Signature interaction: choosing a plate turns the page: the photograph wipes in from the reading edge with a slight settle while the entry text fades up; reduced motion swaps instantly.
+FORM: Filtered Light (perforated screens and domes that filter Gulf sunlight), IMPECCABLE'S PICK card of re-roll 2, seed key e4b829dd. Signature interaction: choosing a plate turns the page: the photograph wipes in from the reading edge while the screen's holes shift by half a pitch; reduced motion swaps instantly.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-Memorable moment: the plate turning from Yas Lea to Saadiyat Reserve, photograph wiping across while the entry re-sets.
+Memorable moment: the screen band and the photograph turning together from Yas Lea Villas to Saadiyat Reserve.
 Unresolved: named advisors; Arabic project names need confirmation; real legal pages.
+
+## Reviewed deviations (recorded at finish)
+- The masthead WhatsApp is an outlined ink button, not teal: teal is reserved for the single primary action in each view ("Arrange a private viewing"), so the masthead never competes with it.
+- The perforated band and the dappled photograph edge share one lattice (same pitch and hole size, phase-aligned across the seam); the dapple is the band's light, softened to a penumbra. It is hidden on phones.
+- On phones the photograph leads, the plate switcher rides on it, and the perforated band is a 40px strip below it, so the facts and the primary action stay above the fold.
+- "Limewash" is rendered as a baked, seamless, 1-6% alpha tile (public/limewash.png, generated by apps/landing/scripts/limewash.mjs) over the token ground colour.
+- Arabic fact values and the wordmark use the Arabic display face alone, so a line never changes face mid-phrase.

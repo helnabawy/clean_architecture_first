@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Panorama Series sketch</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--wall:#e9e7e2;--ink:#1a1a19;--muted:#5f5e5a;--rule:#c9c6bf;--dot:#c0392b}
+  *{box-sizing:border-box;margin:0}
+  body{width:1440px;height:900px;overflow:hidden;background:var(--wall);color:var(--ink);font-family:"Schibsted Grotesk",sans-serif}
+  header{height:72px;display:flex;align-items:center;padding:0 48px;gap:32px}
+  .mark{font-weight:700;font-size:18px;letter-spacing:.2em}
+  nav{display:flex;gap:28px;margin-inline-start:auto;font-size:14px}
+  .lang{font-family:"Noto Kufi Arabic";font-size:14px}
+  .wa{border:1px solid var(--ink);padding:9px 16px;font-size:14px;font-weight:500}
+  .band{height:520px;overflow:hidden}
+  .band img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+  .label{display:grid;grid-template-columns:420px 1fr 300px;gap:56px;padding:34px 48px 0;align-items:start}
+  .card{background:#fff;padding:22px 24px;position:relative;box-shadow:none;border:1px solid var(--rule)}
+  .card .dot{position:absolute;right:18px;top:18px;width:11px;height:11px;border-radius:50%;background:var(--dot)}
+  .card h1{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+  .card .ar{font-family:"Noto Kufi Arabic";font-size:17px;color:var(--muted);margin-top:4px;direction:rtl;text-align:left}
+  .card .meta{font-size:13px;color:var(--muted);margin-top:10px}
+  .card dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+  .card dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .card dd{font-size:15px;font-weight:500}
+  .sum{font-size:18px;line-height:1.55;color:#2b2b29;max-width:46ch}
+  .acts{display:grid;gap:10px}
+  .btn{padding:15px 18px;text-align:center;font-weight:500;font-size:15px}
+  .btn.p{background:var(--ink);color:#fff}
+  .btn.l{border:1px solid var(--ink)}
+  .hang{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-top:6px}
+  .hang b{color:var(--ink);border-bottom:2px solid var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="mark">LA MAISON</div><nav><span>Exclusives</span><span>Projects</span><span>Islands</span><span>Advisors</span></nav><span class="lang">العربية</span><span class="wa">WhatsApp</span></header>
+<section class="band"><img src="img/jubail.jpg" alt=""></section>
+<section class="label">
+  <div class="card">
+    <i class="dot" title="La Maison Exclusive"></i>
+    <h1>Jubail Villas</h1>
+    <p class="ar">فلل الجبيل</p>
+    <p class="meta">Jubail Island, 2025. La Maison Engineering. Developer render.</p>
+    <dl><div><dt>Status</dt><dd>Under construction</dd></div><div><dt>From</dt><dd>AED 15.5M</dd></div><div><dt>Bedrooms</dt><dd>7–8</dd></div><div><dt>Payment plan</dt><dd>30 / 70</dd></div></dl>
+  </div>
+  <p class="sum">Seven and eight-bedroom villas on Jubail Island, where mangroves meet a private shoreline between Saadiyat and Yas.</p>
+  <div class="acts"><span class="btn p">Arrange a private viewing</span><span class="btn l">WhatsApp an advisor</span><div class="hang"><span>1 Yas Lea</span><span>2 Saadiyat</span><b>3 Jubail</b></div></div>
+</section>
+</body>
+</html>

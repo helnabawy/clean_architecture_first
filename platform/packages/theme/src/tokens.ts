@@ -21,8 +21,10 @@ export type ThemeTokens = {
   accent: ColorSeed
   /** Reserved for primary actions (advisor, WhatsApp, submit) and nothing else */
   action: ColorSeed
-  /** How much of the brand hue tints the neutrals: 0 = pure grey, 1 = strongly tinted */
+  /** How much colour tints the neutrals: 0 = pure grey, 1 = strongly tinted */
   neutralTint: number
+  /** Hue of the neutrals and the page ground; defaults to the brand hue. A warm hue gives limewash and sand. */
+  neutralHue?: number
   mode: SurfaceMode
   radius: Radius
   density: Density
@@ -46,6 +48,18 @@ export type FontPairing = {
  * the same voice instead of falling back to a system font.
  */
 export const FONT_PAIRINGS = [
+  {
+    id: 'filtered',
+    label: 'Filtered: fine display serif with a clear grotesk',
+    display: {
+      latin: { family: 'Gloock', weights: [400] },
+      arabic: { family: 'Noto Naskh Arabic', weights: [500, 600] },
+    },
+    body: {
+      latin: { family: 'Hanken Grotesk', weights: [400, 500, 600] },
+      arabic: { family: 'Noto Sans Arabic', weights: [400, 500, 600] },
+    },
+  },
   {
     id: 'collection',
     label: 'Collection: catalogue serif with a quiet sans',
@@ -140,6 +154,22 @@ export const DEFAULT_TOKENS: ThemeTokens = {
 }
 
 export const PRESETS: Record<string, { label: string; tokens: ThemeTokens }> = {
+  filteredLight: {
+    label: 'Filtered Light',
+    tokens: {
+      brand: { hue: 190, chroma: 0.055 },
+      accent: { hue: 78, chroma: 0.05 },
+      // Actions share the teal of the brand: one calm colour for every next step.
+      action: { hue: 190, chroma: 0.06 },
+      neutralTint: 0.55,
+      neutralHue: 80,
+      mode: 'light',
+      radius: 'sharp',
+      density: 'airy',
+      buttonStyle: 'solid',
+      fontPairing: 'filtered',
+    },
+  },
   privateCollection: {
     label: 'Private Collection',
     tokens: {
@@ -208,6 +238,7 @@ export function normalizeTokens(input: Partial<ThemeTokens> | null | undefined):
     accent: seed(t.accent, DEFAULT_TOKENS.accent),
     action: seed(t.action, DEFAULT_TOKENS.action),
     neutralTint: Math.min(1, Math.max(0, Number(t.neutralTint))),
+    ...(t.neutralHue == null ? {} : { neutralHue: ((Number(t.neutralHue) % 360) + 360) % 360 }),
     mode: t.mode === 'dark' ? 'dark' : 'light',
     radius: (['sharp', 'soft', 'round'] as const).includes(t.radius) ? t.radius : 'soft',
     density: (['compact', 'comfortable', 'airy'] as const).includes(t.density) ? t.density : 'comfortable',

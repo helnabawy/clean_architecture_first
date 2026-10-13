@@ -2,6 +2,7 @@ import { whatsappHref } from '@/lib/format'
 import { t } from '@/lib/i18n'
 import type { Site } from '@/lib/site'
 import { PhoneIcon, WhatsAppIcon } from './icons'
+import { FactValue } from './FactValue'
 import { LeadForm } from './LeadForm'
 
 /** The close of every page: a painted band with the form and a direct line. */
@@ -42,7 +43,9 @@ export function Advisor({
               {facts.map((f) => (
                 <div key={f.id ?? f.label}>
                   <dt>{f.label}</dt>
-                  <dd>{f.value}</dd>
+                  <dd>
+                    <FactValue value={f.value} />
+                  </dd>
                 </div>
               ))}
             </dl>

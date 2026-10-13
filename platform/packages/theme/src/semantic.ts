@@ -97,7 +97,8 @@ export function buildSemantic(tokens: ThemeTokens, palettes: Palettes = buildPal
   const { brand, accent, action, neutral } = palettes
   const dark = tokens.mode === 'dark'
 
-  const bg = dark ? neutral[950] : swatch({ ...neutral[50].oklch, l: 0.99 })
+  // The page ground: near-white, warming toward limewash as the neutral tint grows.
+  const bg = dark ? neutral[950] : swatch({ ...neutral[50].oklch, l: 0.99 - 0.05 * tokens.neutralTint })
   const surface = dark ? neutral[900] : WHITE
   const lightText = swatch({ ...neutral[50].oklch, l: 0.985 })
   const darkText = neutral[950]
@@ -115,7 +116,8 @@ export function buildSemantic(tokens: ThemeTokens, palettes: Palettes = buildPal
     surface,
     'surface-raised': dark ? neutral[800] : neutral[50],
     fg: dark ? lightText : darkText,
-    'fg-muted': nearestPassing(neutral, dark ? 300 : 600, surface, 4.5),
+    // Checked against the harder of page and card: the page is the darker ground in light mode.
+    'fg-muted': nearestPassing(neutral, dark ? 300 : 600, dark ? surface : bg, 4.5),
     border: dark ? neutral[800] : neutral[200],
     'border-strong': dark ? neutral[600] : neutral[400],
     primary,

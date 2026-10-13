@@ -1,6 +1,7 @@
 import * as migration_20261013_211021_initial from './20261013_211021_initial';
 import * as migration_20261013_215737_painted_hull from './20261013_215737_painted_hull';
 import * as migration_20261013_223601_private_collection from './20261013_223601_private_collection';
+import * as migration_20261013_230233_filtered_light from './20261013_230233_filtered_light';
 
 export const migrations = [
   {
@@ -16,6 +17,11 @@ export const migrations = [
   {
     up: migration_20261013_223601_private_collection.up,
     down: migration_20261013_223601_private_collection.down,
-    name: '20261013_223601_private_collection'
+    name: '20261013_223601_private_collection',
+  },
+  {
+    up: migration_20261013_230233_filtered_light.up,
+    down: migration_20261013_230233_filtered_light.down,
+    name: '20261013_230233_filtered_light'
   },
 ];

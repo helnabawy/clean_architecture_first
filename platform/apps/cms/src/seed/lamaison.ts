@@ -81,6 +81,8 @@ export type ProjectSeed = {
   slug: string
   title: { en: string; ar: string }
   summary: { en: string; ar: string }
+  /** Longer, informative text for search snippets and social cards */
+  metaDescription: string
   area: string
   developer: string
   status: 'off-plan' | 'under-construction' | 'ready'
@@ -104,9 +106,10 @@ export const PROJECTS: ProjectSeed[] = [
     slug: 'yas-lea-villas',
     title: { en: 'Yas Lea Villas', ar: 'فلل ياس ليا' },
     summary: {
-      en: 'Corner, single-row villas on Yas Island built by La Maison Engineering, from AED 6.5M, held as a La Maison exclusive.',
-      ar: 'فلل زاوية بصف واحد في جزيرة ياس من تطوير لا ميزون للهندسة، تبدأ من 6.5 مليون درهم، حصرياً لدى لا ميزون.',
+      en: 'Corner, single-row villas on Yas Island.',
+      ar: 'فلل زاوية بصف واحد في جزيرة ياس.',
     },
+    metaDescription: 'Corner, single-row villas on Yas Island built by La Maison Engineering, from AED 6.5M, held as a La Maison exclusive.',
     area: 'yas-island',
     developer: 'la-maison-engineering',
     status: 'under-construction',
@@ -123,9 +126,10 @@ export const PROJECTS: ProjectSeed[] = [
     slug: 'saadiyat-reserve',
     title: { en: 'Saadiyat Reserve', ar: 'سعديات ريزيرف' },
     summary: {
-      en: 'Four and five-bedroom villas by Aldar on Saadiyat Island, from 5,059 sq ft, with a construction-linked 50/50 plan.',
-      ar: 'فلل من أربع وخمس غرف نوم من الدار في جزيرة السعديات، تبدأ من 5,059 قدم مربع، بخطة سداد 50/50 مرتبطة بالإنشاء.',
+      en: 'Villas by Aldar on Saadiyat Island.',
+      ar: 'فلل من الدار في جزيرة السعديات.',
     },
+    metaDescription: 'Four and five-bedroom villas by Aldar on Saadiyat Island, from 5,059 sq ft, with a construction-linked 50/50 payment plan.',
     area: 'saadiyat-island',
     developer: 'aldar',
     status: 'under-construction',
@@ -143,9 +147,10 @@ export const PROJECTS: ProjectSeed[] = [
     slug: 'jubail-villas',
     title: { en: 'Jubail Villas', ar: 'فلل الجبيل' },
     summary: {
-      en: 'Seven and eight-bedroom villas on Jubail Island by La Maison Engineering, from AED 15.5M, a La Maison exclusive.',
-      ar: 'فلل من سبع وثماني غرف نوم في جزيرة الجبيل من تطوير لا ميزون للهندسة، تبدأ من 15.5 مليون درهم، حصرياً لدى لا ميزون.',
+      en: 'Villas by La Maison Engineering on Jubail Island.',
+      ar: 'فلل من لا ميزون للهندسة في جزيرة الجبيل.',
     },
+    metaDescription: 'Seven and eight-bedroom villas on Jubail Island by La Maison Engineering, from AED 15.5M, a La Maison exclusive.',
     area: 'jubail-island',
     developer: 'la-maison-engineering',
     status: 'under-construction',
@@ -162,9 +167,10 @@ export const PROJECTS: ProjectSeed[] = [
     slug: 'novayas',
     title: { en: 'NOVAYAS', ar: 'نوفاياس' },
     summary: {
-      en: 'Freehold off-plan apartments and penthouses on Yas Island by Nord Development, one to four bedrooms from 441 sq ft.',
-      ar: 'شقق وبنتهاوس على الخارطة بتملك حر في جزيرة ياس من نورد للتطوير، من غرفة إلى أربع غرف تبدأ من 441 قدم مربع.',
+      en: 'Freehold apartments and penthouses on Yas Island.',
+      ar: 'شقق وبنتهاوس بتملك حر في جزيرة ياس.',
     },
+    metaDescription: 'Freehold off-plan apartments and penthouses on Yas Island by Nord Development, one to four bedrooms from 441 sq ft.',
     area: 'yas-island',
     developer: 'nord-development',
     status: 'off-plan',
@@ -180,9 +186,10 @@ export const PROJECTS: ProjectSeed[] = [
     slug: 'yas-riva-residences',
     title: { en: 'Yas Riva Residences', ar: 'مساكن ياس ريفا' },
     summary: {
-      en: 'Waterfront off-plan apartments by Aldar on Yas Island, studio to three bedrooms from 500 sq ft, handover Q4 2029.',
-      ar: 'شقق على الخارطة على الواجهة المائية من الدار في جزيرة ياس، من استوديو إلى ثلاث غرف تبدأ من 500 قدم مربع، التسليم في الربع الرابع 2029.',
+      en: 'Waterfront apartments by Aldar on Yas Island.',
+      ar: 'شقق على الواجهة المائية من الدار في جزيرة ياس.',
     },
+    metaDescription: 'Off-plan apartments by Aldar on Yas Island, studio to three bedrooms from 500 sq ft, handover Q4 2029.',
     area: 'yas-island',
     developer: 'aldar',
     status: 'off-plan',
@@ -203,9 +210,10 @@ export const PROJECTS: ProjectSeed[] = [
     slug: 'the-row-saadiyat',
     title: { en: 'The Row Saadiyat', ar: 'ذا رو السعديات' },
     summary: {
-      en: 'Seven mid-rise buildings of 717 apartments by Aldar in the Saadiyat Cultural District, one to three bedrooms, handover Q1 2030.',
-      ar: 'سبعة مبانٍ متوسطة الارتفاع تضم 717 شقة من الدار في المنطقة الثقافية بالسعديات، من غرفة إلى ثلاث غرف، التسليم في الربع الأول 2030.',
+      en: 'Seven mid-rise buildings and 717 apartments in the Saadiyat Cultural District.',
+      ar: 'سبعة مبانٍ متوسطة الارتفاع و717 شقة في المنطقة الثقافية بالسعديات.',
     },
+    metaDescription: 'Seven mid-rise buildings of 717 apartments by Aldar in the Saadiyat Cultural District, one to three bedrooms, handover Q1 2030.',
     area: 'saadiyat-island',
     developer: 'aldar',
     status: 'off-plan',
@@ -240,9 +248,10 @@ export const PROJECTS: ProjectSeed[] = [
     slug: 'mayan',
     title: { en: 'Mayan', ar: 'مايان' },
     summary: {
-      en: 'Ready waterfront residences by Aldar on Yas Island, studios to four bedrooms from 452 to 9,073 sq ft.',
-      ar: 'مساكن جاهزة على الواجهة المائية من الدار في جزيرة ياس، من استوديو إلى أربع غرف من 452 إلى 9,073 قدم مربع.',
+      en: 'Ready-to-move residences by Aldar on Yas Island.',
+      ar: 'مساكن جاهزة للسكن من الدار في جزيرة ياس.',
     },
+    metaDescription: 'Ready residences by Aldar on Yas Island, studios to four bedrooms from 452 to 9,073 sq ft.',
     area: 'yas-island',
     developer: 'aldar',
     status: 'ready',

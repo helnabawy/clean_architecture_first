@@ -174,6 +174,13 @@ export const Themes = tenantGlobal({
       type: 'row',
       fields: [
         { name: 'neutralTint', type: 'number', min: 0, max: 1, defaultValue: 0.25, admin: { step: 0.05 } },
+        {
+          name: 'neutralHue',
+          type: 'number',
+          min: 0,
+          max: 360,
+          admin: { step: 1, description: 'Hue of the page ground and greys. Leave empty to follow the brand hue; ~80 gives warm limewash.' },
+        },
         { name: 'mode', type: 'select', defaultValue: 'light', options: ['light', 'dark'] },
         { name: 'radius', type: 'select', defaultValue: 'soft', options: ['sharp', 'soft', 'round'] },
       ],
@@ -237,6 +244,7 @@ export function toTokens(d: Record<string, unknown>): Partial<ThemeTokens> {
       ? { action: { hue: Number(d.actionHue), chroma: Number(d.actionChroma) } }
       : {}),
     neutralTint: d.neutralTint as number,
+    ...(d.neutralHue != null ? { neutralHue: Number(d.neutralHue) } : {}),
     mode: d.mode as ThemeTokens['mode'],
     radius: d.radius as ThemeTokens['radius'],
     density: d.density as ThemeTokens['density'],
@@ -254,6 +262,7 @@ export function toFields(t: ThemeTokens) {
     actionHue: t.action.hue,
     actionChroma: t.action.chroma,
     neutralTint: t.neutralTint,
+    neutralHue: t.neutralHue ?? null,
     mode: t.mode,
     radius: t.radius,
     density: t.density,

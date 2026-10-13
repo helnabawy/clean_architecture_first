@@ -61,6 +61,7 @@ export function compileTheme(input: Partial<ThemeTokens> | null | undefined): Co
     // Arabic glyphs fall through to the paired Arabic face.
     `--font-display-arabic: ${quote(fonts.display.latin.family)}, ${quote(fonts.display.arabic.family)}, ${quote(fonts.body.arabic.family)}, serif;`,
     `--font-body-latin: ${quote(fonts.body.latin.family)}, ui-sans-serif, system-ui, sans-serif;`,
+    `--font-display-arabic-only: ${quote(fonts.display.arabic.family)}, ${quote(fonts.body.arabic.family)}, serif;`,
     `--font-body-arabic: ${quote(fonts.body.latin.family)}, ${quote(fonts.body.arabic.family)}, ui-sans-serif, system-ui, sans-serif;`,
     `--font-numerals: ${fonts.numerals ? `${quote(fonts.numerals.family)}, ` : ''}${quote(fonts.body.latin.family)}, ui-sans-serif, sans-serif;`,
   )

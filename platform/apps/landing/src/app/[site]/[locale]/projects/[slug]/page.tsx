@@ -2,19 +2,18 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import type { CSSProperties } from 'react'
 
 import { Advisor } from '@/components/Advisor'
+import { Catalogue } from '@/components/Catalogue'
+import { Entry } from '@/components/Entry'
 import { Footer } from '@/components/Footer'
-import { Gunwale } from '@/components/Gunwale'
 import { DownloadIcon, PhoneIcon, WhatsAppIcon } from '@/components/icons'
 import { JsonLd } from '@/components/JsonLd'
 import { localePath } from '@/components/links'
-import { Mooring } from '@/components/Mooring'
+import { Masthead } from '@/components/Masthead'
 import { RichText } from '@/components/RichText'
 import { picture, projectView } from '@/components/view'
-import { Waterline } from '@/components/Waterline'
-import { bedrooms, planShorthand, priceLabel, quarter, rel, size, whatsappHref } from '@/lib/format'
+import { planShorthand, quarter, rel, size, whatsappHref } from '@/lib/format'
 import { t } from '@/lib/i18n'
 import { breadcrumbs, faqSchema, metadata as buildMetadata, projectSchema } from '@/lib/seo'
 import { getAltTitles, getProject, getProjects, getSite } from '@/lib/site'
@@ -44,20 +43,15 @@ export default async function ProjectPage({ params }: { params: Params }) {
     area ? getProjects(site, { and: [{ area: { equals: area.id } }, { id: { not_equals: p.id } }] }, 4) : Promise.resolve([]),
   ])
   const view = projectView(p, site, { altTitle: alt.get(p.id) })
-  const paint = { '--paint': area?.paint ?? undefined } as CSSProperties
   const wa = whatsappHref(site.brand?.whatsapp, `${d.whatsapp}: ${p.title}`)
   const brochure = rel<Media>(p.brochure)
 
-  const facts = [
-    { label: d.status, value: d.statuses[p.status] ?? p.status },
-    { label: d.price, value: priceLabel(p, locale) },
-    ...(bedrooms(p, locale) ? [{ label: d.bedrooms, value: bedrooms(p, locale)! }] : []),
+  // The full entry: everything the hero's four facts leave out.
+  const more = [
     ...(size(p, locale) ? [{ label: d.size, value: size(p, locale)! }] : []),
-    ...(quarter(p.handover, locale)
-      ? [{ label: d.handover, value: quarter(p.handover, locale)! }]
-      : developer
-        ? [{ label: d.developer, value: developer.name }]
-        : []),
+    ...(quarter(p.handover, locale) ? [{ label: d.handover, value: quarter(p.handover, locale)! }] : []),
+    ...(developer ? [{ label: d.developer, value: developer.name }] : []),
+    ...(p.permitNumber ? [{ label: d.permit, value: p.permitNumber }] : []),
   ]
 
   const plan = p.paymentPlan ?? []
@@ -74,84 +68,76 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
   return (
     <>
-      <Gunwale site={site} altPath={`/projects/${p.slug}`} />
+      <Masthead site={site} altPath={`/projects/${p.slug}`} />
       <main id="main">
-        <section className="hull painted" style={paint} aria-labelledby="project-title">
-          <div className="wrap hull__grid">
-            <nav className="hull__crumbs" aria-label="Breadcrumb">
-              <ol>
-                {trail.map((c, i) => (
-                  <li key={c.path}>
-                    {i < trail.length - 1 ? <Link href={localePath(c.path, locale)}>{c.name}</Link> : <span aria-current="page">{c.name}</span>}
-                  </li>
-                ))}
-              </ol>
-            </nav>
-            <div className="hull__namebox">
-              <h1 id="project-title" className="hull__name sign">
+        <section className="feature feature--project" aria-labelledby="project-title">
+          <figure className="feature__plate">
+            {view.image && (
+              <Image src={view.image.src} width={view.image.width} height={view.image.height} alt={view.image.alt} sizes="(max-width: 900px) 100vw, 58vw" priority />
+            )}
+            <figcaption>
+              {p.title} · {d.photo}
+            </figcaption>
+          </figure>
+
+          <div className="feature__entry">
+            <div className="feature__body">
+              <nav className="crumbs" aria-label="Breadcrumb">
+                <ol>
+                  {trail.map((c, i) => (
+                    <li key={c.path}>
+                      {i < trail.length - 1 ? <Link href={localePath(c.path, locale)}>{c.name}</Link> : <span aria-current="page">{c.name}</span>}
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+              <span className="rule" aria-hidden />
+              <h1 id="project-title" className="feature__name display">
                 {p.title}
               </h1>
-            </div>
-            <div className="hull__side">
               {view.alt && (
-                <p className="hull__alt sign" lang={locale === 'en' ? 'ar' : 'en'}>
+                <p className="feature__alt" lang={locale === 'en' ? 'ar' : 'en'}>
                   {view.alt}
                 </p>
               )}
-              {view.image && (
-                <figure className="hatch--wide">
-                  <div className="hatch">
-                    <Image src={view.image.src} width={view.image.width} height={view.image.height} alt={view.image.alt} sizes="(max-width: 860px) 92vw, 40vw" priority />
-                  </div>
-                  <figcaption className="hatch-caption">{locale === 'ar' ? 'صورة توضيحية من المطوّر' : 'Developer render'}</figcaption>
-                </figure>
-              )}
+              <p className="feature__meta">{[view.island, view.developer].filter(Boolean).join(' · ')}</p>
+              <p className="feature__summary">{p.summary}</p>
+              <Entry facts={view.entry} />
             </div>
-            <div className="hull__copy">
-              <p className="hull__summary">{p.summary}</p>
-              <div className="hull__actions">
+            <div className="feature__foot">
+              <div className="feature__actions">
+                <a className="btn btn--action" href="#advisor">
+                  {brochure?.url ? (
+                    <>
+                      <DownloadIcon />
+                      {locale === 'ar' ? 'احصل على الكتيّب' : 'Get the brochure'}
+                    </>
+                  ) : (
+                    d.viewing
+                  )}
+                </a>
                 {wa && (
-                  <a className="btn btn--action" href={wa} target="_blank" rel="noopener">
+                  <a className="btn btn--line" href={wa} target="_blank" rel="noopener">
                     <WhatsAppIcon />
-                    {d.whatsapp}
-                  </a>
-                )}
-                {brochure?.url ? (
-                  <a className="btn btn--line" href="#advisor">
-                    <DownloadIcon />
-                    {locale === 'ar' ? 'احصل على الكتيّب' : 'Get the brochure'}
-                  </a>
-                ) : (
-                  <a className="btn btn--line" href="#advisor">
-                    {d.form.submit}
+                    {d.whatsappShort}
                   </a>
                 )}
               </div>
             </div>
           </div>
-          <Waterline facts={facts} />
-          {view.image && (
-            <div className="wrap hatch--narrow-wrap">
-              <figure className="hatch--narrow">
-                <div className="hatch">
-                  <Image src={view.image.src} width={view.image.width} height={view.image.height} alt={view.image.alt} sizes="92vw" />
-                </div>
-              </figure>
-            </div>
-          )}
         </section>
 
         <div className="section">
           <div className="wrap deck">
             <div className="deck__main">
               {plan.length > 0 && (
-                <section aria-labelledby="plan-title" style={paint}>
-                  <h2 id="plan-title" className="deck__title sign">
-                    {d.plan} <span className="figures">{planShorthand(plan)}</span>
+                <section aria-labelledby="plan-title">
+                  <h2 id="plan-title" className="deck__title display">
+                    {d.plan} <span className="deck__figure">{planShorthand(plan)}</span>
                   </h2>
                   <div className="ruler" role="img" aria-label={plan.map((m) => `${m.percent}% ${m.label}`).join(', ')}>
                     {plan.map((m) => (
-                      <div key={m.id ?? m.label} className="ruler__seg figures" style={{ flex: `${m.percent} 1 0` }}>
+                      <div key={m.id ?? m.label} className="ruler__seg" style={{ flex: `${m.percent} 1 0` }}>
                         {m.percent}%
                       </div>
                     ))}
@@ -159,22 +145,16 @@ export default async function ProjectPage({ params }: { params: Params }) {
                   <ol className="ruler__legend">
                     {plan.map((m) => (
                       <li key={m.id ?? m.label} style={{ flex: `${m.percent} 1 0` }}>
-                        <span className="figures">{m.percent}%</span>
                         {m.label}
                       </li>
                     ))}
                   </ol>
-                  <div className="ruler__scale figures" aria-hidden>
-                    <span>0%</span>
-                    <span>50%</span>
-                    <span>100%</span>
-                  </div>
                 </section>
               )}
 
               {p.description && (
                 <section aria-labelledby="about-title">
-                  <h2 id="about-title" className="deck__title sign">
+                  <h2 id="about-title" className="deck__title display">
                     {d.about}
                   </h2>
                   <RichText value={p.description} />
@@ -183,14 +163,14 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
               {gallery.length > 0 && (
                 <section aria-labelledby="gallery-title">
-                  <h2 id="gallery-title" className="deck__title sign">
+                  <h2 id="gallery-title" className="deck__title display">
                     {d.gallery}
                   </h2>
                   <div className="gallery">
                     {gallery.map((g) => (
-                      <div className="hatch" key={g!.src}>
-                        <Image src={g!.src} width={g!.width} height={g!.height} alt={g!.alt} sizes="(max-width: 860px) 92vw, 30vw" />
-                      </div>
+                      <figure key={g!.src}>
+                        <Image src={g!.src} width={g!.width} height={g!.height} alt={g!.alt} sizes="(max-width: 900px) 100vw, 40vw" />
+                      </figure>
                     ))}
                   </div>
                 </section>
@@ -198,7 +178,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
               {(p.amenities?.length ?? 0) > 0 && (
                 <section aria-labelledby="amenities-title">
-                  <h2 id="amenities-title" className="deck__title sign">
+                  <h2 id="amenities-title" className="deck__title display">
                     {d.amenities}
                   </h2>
                   <ul className="amenities">
@@ -210,8 +190,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
               )}
 
               {nearby.length > 0 && (
-                <section aria-labelledby="location-title" style={paint}>
-                  <h2 id="location-title" className="deck__title sign">
+                <section aria-labelledby="location-title">
+                  <h2 id="location-title" className="deck__title display">
                     {d.location}
                   </h2>
                   <ul className="distances">
@@ -221,7 +201,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                         <span className="distance__bar" aria-hidden>
                           <span style={{ width: `${(n.minutes / longest) * 100}%` }} />
                         </span>
-                        <span className="figures">{d.minutes(n.minutes, n.mode ?? 'drive')}</span>
+                        <span className="distance__min">{d.minutes(n.minutes, n.mode ?? 'drive')}</span>
                       </li>
                     ))}
                   </ul>
@@ -230,7 +210,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
               {(p.faqs?.length ?? 0) > 0 && (
                 <section aria-labelledby="faq-title">
-                  <h2 id="faq-title" className="deck__title sign">
+                  <h2 id="faq-title" className="deck__title display">
                     {d.faq}
                   </h2>
                   <div className="faq">
@@ -245,57 +225,36 @@ export default async function ProjectPage({ params }: { params: Params }) {
               )}
             </div>
 
-            <aside className="plate-card painted" style={paint} aria-label={d.whatsapp}>
-              <p className="plate-card__title sign">{p.title}</p>
-              {wa && (
-                <a className="btn btn--action" href={wa} target="_blank" rel="noopener">
-                  <WhatsAppIcon />
-                  {d.whatsapp}
-                </a>
-              )}
-              {site.brand?.phone && (
-                <a className="btn btn--line" href={`tel:${site.brand.phone}`}>
-                  <PhoneIcon />
-                  <span dir="ltr" className="figures">
-                    {site.brand.phone}
-                  </span>
-                </a>
-              )}
-              <dl>
-                {developer && (
-                  <div>
-                    <dt>{d.developer}</dt>
-                    <dd>{developer.name}</dd>
-                  </div>
+            <aside className="sheet" aria-label={p.title}>
+              <p className="sheet__title display">{p.title}</p>
+              <Entry facts={more} />
+              <div className="sheet__actions">
+                {wa && (
+                  <a className="btn btn--action" href={wa} target="_blank" rel="noopener">
+                    <WhatsAppIcon />
+                    {d.whatsapp}
+                  </a>
                 )}
-                {area && (
-                  <div>
-                    <dt>{d.island}</dt>
-                    <dd>{area.name}</dd>
-                  </div>
+                {site.brand?.phone && (
+                  <a className="btn btn--line" href={`tel:${site.brand.phone}`}>
+                    <PhoneIcon />
+                    <span dir="ltr">{site.brand.phone}</span>
+                  </a>
                 )}
-                {p.permitNumber && (
-                  <div>
-                    <dt>{d.permit}</dt>
-                    <dd className="figures" dir="ltr">
-                      {p.permitNumber}
-                    </dd>
-                  </div>
-                )}
-              </dl>
+              </div>
             </aside>
           </div>
         </div>
 
         {related.length > 0 && (
-          <section className="section water" aria-labelledby="related-title">
+          <section className="section section--stone" aria-labelledby="related-title">
             <div className="wrap">
               <div className="section__head">
-                <h2 id="related-title" className="section__title sign">
+                <h2 id="related-title" className="section__title display">
                   {d.related}
                 </h2>
               </div>
-              <Mooring items={related} labels={{ plan: t(site.locale).plan, size: t(site.locale).size }} />
+              <Catalogue items={related} />
             </div>
           </section>
         )}
@@ -306,13 +265,10 @@ export default async function ProjectPage({ params }: { params: Params }) {
           intro={d.advisorIntro}
           intent={brochure?.url ? 'brochure' : 'viewing'}
           project={{ slug: p.slug!, name: p.title }}
-          paint={area?.paint}
         />
       </main>
       <Footer site={site} />
-      <JsonLd
-        data={[projectSchema(site, p), breadcrumbs(site, trail), ...(faqSchema(p.faqs) ? [faqSchema(p.faqs)!] : [])]}
-      />
+      <JsonLd data={[projectSchema(site, p), breadcrumbs(site, trail), ...(faqSchema(p.faqs) ? [faqSchema(p.faqs)!] : [])]} />
     </>
   )
 }

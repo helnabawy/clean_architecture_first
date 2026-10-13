@@ -1423,7 +1423,7 @@ export interface Theme {
   /**
    * Start from a preset, then fine-tune below
    */
-  preset?: ('paintedHull' | 'coastal' | 'desertStone' | 'marinaNight') | null;
+  preset?: ('privateCollection' | 'paintedHull' | 'coastal' | 'desertStone' | 'marinaNight') | null;
   brandHue: number;
   brandChroma: number;
   accentHue: number;
@@ -1435,7 +1435,7 @@ export interface Theme {
   radius?: ('sharp' | 'soft' | 'round') | null;
   density?: ('compact' | 'comfortable' | 'airy') | null;
   buttonStyle?: ('solid' | 'outline' | 'underline') | null;
-  fontPairing?: ('hull' | 'plex' | 'readex' | 'classic' | 'alexandria') | null;
+  fontPairing?: ('collection' | 'hull' | 'plex' | 'readex' | 'classic' | 'alexandria') | null;
   portal?: {
     applyToPortal?: boolean | null;
     portalMode?: ('auto' | 'light' | 'dark') | null;

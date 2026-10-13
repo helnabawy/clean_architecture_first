@@ -23,6 +23,10 @@ describe('investor-facing formats', () => {
 
   it('states handover as a quarter and plans as shorthand', () => {
     expect(quarter('2029-10-01', 'en')).toBe('Q4 2029')
-    expect(planShorthand([{ label: 'a', percent: 5 }, { label: 'b', percent: 60 }, { label: 'c', percent: 35 }])).toBe('5/60/35')
+    const plan = [{ label: 'a', percent: 5 }, { label: 'b', percent: 60 }, { label: 'c', percent: 35 }]
+    expect(strip(planShorthand(plan))).toBe('5/60/35')
+    expect(strip(planShorthand(plan, ' / '))).toBe('5 / 60 / 35')
+    // Isolated, so Arabic text cannot reorder the milestones.
+    expect(planShorthand(plan)!.startsWith('\u2066')).toBe(true)
   })
 })

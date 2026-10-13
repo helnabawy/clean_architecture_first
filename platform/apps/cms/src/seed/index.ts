@@ -123,7 +123,7 @@ async function seed() {
 
   // ── Site identity ───────────────────────────────────────────────────────
   for (const [tenant, name, tokens] of [
-    [lamaison.id, 'La Maison', PRESETS.paintedHull!.tokens],
+    [lamaison.id, 'La Maison', PRESETS.privateCollection!.tokens],
     [demo.id, 'Demo Agency', PRESETS.marinaNight!.tokens],
   ] as const) {
     await payload.create({ collection: 'themes', data: { tenant, name: `${name} theme`, ...toFields(tokens), _status: 'published' }, context: ctx })
@@ -263,7 +263,6 @@ async function seed() {
         status: p.status,
         exclusive: p.exclusive ?? false,
         summary: p.summary.en,
-        description: rich(p.summary.en),
         priceFrom: p.priceFrom,
         priceOnRequest: !p.priceFrom,
         sizeFrom: p.sizeFrom,
@@ -290,7 +289,6 @@ async function seed() {
         _status: 'published',
         title: p.title.ar,
         summary: p.summary.ar,
-        description: rich(p.summary.ar),
         paymentPlan: doc.paymentPlan?.map((row, i) => ({ id: row.id, percent: row.percent, label: p.paymentPlan[i]!.label.ar })),
         faqs: doc.faqs?.map((row, i) => ({ id: row.id, question: p.faqs![i]!.q.ar, answer: p.faqs![i]!.a.ar })),
       },
@@ -334,7 +332,7 @@ async function seed() {
           blockType: 'leadForm',
           variant: 'band',
           heading: 'Speak to an advisor',
-          intro: 'Tell us what you are looking for. An advisor replies the same day, on WhatsApp if you prefer.',
+          intro: 'Tell us what you are looking for and an advisor will be in touch, on WhatsApp if you prefer.',
           intent: 'consultation',
           submitLabel: 'Request a consultation',
           successMessage: 'Thank you. An advisor will contact you shortly.',
@@ -356,7 +354,7 @@ async function seed() {
     logos: { heading: 'مطورون نعمل معهم' },
     leadForm: {
       heading: 'تحدث مع مستشار',
-      intro: 'أخبرنا بما تبحث عنه. يرد عليك مستشار في اليوم نفسه، وعبر واتساب إن كنت تفضل.',
+      intro: 'أخبرنا بما تبحث عنه وسيتواصل معك أحد المستشارين، عبر واتساب إن كنت تفضل.',
       submitLabel: 'اطلب استشارة',
       successMessage: 'شكراً لك. سيتواصل معك أحد المستشارين قريباً.',
     },

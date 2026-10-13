@@ -51,9 +51,9 @@ export function quarter(date: string | null | undefined, locale: Locale): string
   return locale === 'ar' ? `الربع ${q} ${d.getUTCFullYear()}` : `Q${q} ${d.getUTCFullYear()}`
 }
 
-/** 5/60/35 */
-export const planShorthand = (plan: Project['paymentPlan']) =>
-  plan?.length ? plan.map((m) => m.percent).join('/') : null
+/** 5/60/35, isolated so Arabic text cannot reorder the milestones. */
+export const planShorthand = (plan: Project['paymentPlan'], sep = '/') =>
+  plan?.length ? `\u2066${plan.map((m) => m.percent).join(sep)}\u2069` : null
 
 export function whatsappHref(number: string | null | undefined, message: string) {
   if (!number) return null

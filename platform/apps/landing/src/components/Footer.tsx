@@ -28,11 +28,11 @@ export function Footer({ site }: { site: Site }) {
 
   return (
     <>
-      <footer className="footer tar">
+      <footer className="footer">
         <div className="wrap">
           <div className="footer__grid">
             <div>
-              <p className="footer__mark sign">{name}</p>
+              <p className="footer__mark">{name}</p>
               {b?.description && <p>{b.description}</p>}
             </div>
             {b?.address && (
@@ -46,7 +46,7 @@ export function Footer({ site }: { site: Site }) {
               <ul>
                 {b?.phone && (
                   <li>
-                    <a href={`tel:${b.phone}`} dir="ltr" className="figures">
+                    <a href={`tel:${b.phone}`} dir="ltr">
                       {b.phone}
                     </a>
                   </li>
@@ -86,7 +86,7 @@ export function Footer({ site }: { site: Site }) {
               {(b?.licenses ?? []).map((l) => (
                 <span key={l.number}>
                   {' '}
-                  · {l.authority} <span className="figures">{l.number}</span>
+                  · {l.authority} <span>{l.number}</span>
                 </span>
               ))}
             </span>

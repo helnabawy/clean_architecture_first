@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drawing Set sketch</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400&family=Noto+Kufi+Arabic:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--white:#ffffff;--ink:#14213d;--survey:#3a6ea5;--wash:#e8eef4;--rule:#c9d3dd}
+  *{box-sizing:border-box;margin:0}
+  body{width:1440px;height:900px;overflow:hidden;background:var(--white);color:var(--ink);font-family:"Schibsted Grotesk",sans-serif}
+  header{height:80px;display:flex;align-items:center;padding:0 56px;gap:34px;border-bottom:1px solid var(--ink)}
+  .mark{font-weight:700;font-size:22px;letter-spacing:.16em}
+  nav{display:flex;gap:28px;margin-inline-start:auto;font-size:15px}
+  .lang{font-family:"Noto Kufi Arabic";font-size:15px}
+  .wa{background:var(--ink);color:#fff;padding:11px 18px;font-size:14px;font-weight:500}
+  .sheet{position:relative;padding:40px 56px}
+  .title{display:flex;align-items:baseline;gap:24px}
+  .title h1{font-size:76px;font-weight:700;letter-spacing:-.02em;line-height:1}
+  .title span{font-family:"JetBrains Mono";font-size:14px;color:var(--survey)}
+  .frame{position:relative;margin-top:44px;margin-left:28px;width:960px;height:560px}
+  .frame img{width:100%;height:100%;object-fit:cover}
+  .dim{position:absolute;font-family:"JetBrains Mono";font-size:12px;color:var(--survey)}
+  .dim.h{left:0;right:0;top:-22px;border-top:1px solid var(--survey);text-align:center;padding-top:2px}
+  .dim.h::before,.dim.h::after{content:"";position:absolute;top:-6px;width:1px;height:11px;background:var(--survey)}
+  .dim.h::before{left:0}.dim.h::after{right:0}
+  .dim.v{top:0;bottom:0;left:-24px;border-left:1px solid var(--survey);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+  .block{position:absolute;right:56px;top:212px;width:340px;border:1px solid var(--ink);background:#fff}
+  .block div{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--rule)}
+  .block div:last-child{border-bottom:0}
+  .block small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:12px;border-right:1px solid var(--rule);color:#4a5873}
+  .block b{font-size:17px;font-weight:500;padding:10px 12px}
+  .block .hd{background:var(--ink);color:#fff;display:block;padding:14px 12px;font-weight:700;font-size:18px}
+  .cta{position:absolute;right:56px;top:660px;width:340px;display:grid;gap:10px}
+  .cta span{padding:16px;text-align:center;font-weight:500}
+  .cta .p{background:var(--survey);color:#fff}
+  .cta .l{border:1px solid var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="mark">LA MAISON</div><nav><span>Exclusives</span><span>Projects</span><span>Islands</span><span>Advisors</span></nav><span class="lang">العربية</span><span class="wa">WhatsApp an advisor</span></header>
+<section class="sheet">
+  <div class="title"><h1>The Row Saadiyat</h1><span>SHEET 01 / 07 · SAADIYAT CULTURAL DISTRICT</span></div>
+  <div class="frame">
+    <span class="dim h">958 – 4,800 ft² · 1–3 bedrooms</span>
+    <span class="dim v">717 apartments · 7 buildings</span>
+    <img src="img/row.jpg" alt="">
+  </div>
+  <div class="block">
+    <span class="hd">The Row Saadiyat · ذا رو السعديات</span>
+    <div><small>Developer</small><b>Aldar</b></div>
+    <div><small>Status</small><b>Off-plan</b></div>
+    <div><small>Price</small><b>On request</b></div>
+    <div><small>Handover</small><b>Q1 2030</b></div>
+    <div><small>Plan</small><b>5 / 60 / 35</b></div>
+    <div><small>Permit</small><b>20250000646205</b></div>
+  </div>
+  <div class="cta"><span class="p">Request plans and prices</span><span class="l">WhatsApp an advisor</span></div>
+</section>
+</body>
+</html>

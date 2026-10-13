@@ -1,0 +1,52 @@
+{
+  "title": "A calmer, more premium La Maison",
+  "question": "Safer re-roll: three familiar directions plus the category standard. Pick one to build, or steer.",
+  "options": [
+    {
+      "id": "collection",
+      "label": "Private Collection",
+      "lineage": "Christie's and Sotheby's private-sale catalogues",
+      "thesis": "Each Exclusive is a numbered plate in La Maison's private collection: one decisive photograph, a measured catalogue entry beside it.",
+      "palette": ["#f3f3f0", "#16191c", "#1f3a5f", "#8a6a3f", "#d9d6cf"],
+      "materials": ["full-bleed plate photography", "catalogue entry type", "hairline bronze rules"],
+      "viewport": "Seven columns of photograph and five of catalogue entry: 'No. 01', the name in a high-contrast display serif, island and developer, then status, price, bedrooms and payment plan as a set entry; a navy 'Arrange a private viewing' and a WhatsApp line.",
+      "risk": "Catalogue language can tip into auction cues ('lot', 'estimate'), so it is called a collection; it relies on strong photography.",
+      "html": ".impeccable/mocks/decision/r1/collection.html"
+    },
+    {
+      "id": "gallery",
+      "label": "Daylight Sales Gallery",
+      "lineage": "Developer sales galleries in Abu Dhabi: the scale model under daylight, travertine floor, bronze plaques",
+      "thesis": "The site is a sales gallery at noon: the project fills the room and a bronze plaque carries its facts.",
+      "palette": ["#f6f5f2", "#e6e1d6", "#2a2a28", "#7a5c3a", "#9cc3c1"],
+      "materials": ["daylight photography", "travertine and plaster grounds", "bronze plaques"],
+      "viewport": "A full-bleed render with a bronze plaque at bottom-left holding the name and four facts. A reception-desk strip below searches by island, type and budget; Exclusives 01–03 sit at the plaque's edge.",
+      "risk": "Closest to the category standard, and bronze on stone can slide toward the luxury template unless it stays daylight-bright.",
+      "html": ".impeccable/mocks/decision/r1/gallery.html"
+    },
+    {
+      "id": "drawings",
+      "label": "Drawing Set",
+      "lineage": "Architects' investor brochures and drawing sets: title blocks, dimension lines, site plans",
+      "thesis": "Every project is presented like an architect's sheet: the render framed by dimension lines, its facts in a title block.",
+      "palette": ["#ffffff", "#14213d", "#3a6ea5", "#e8eef4", "#c9d3dd"],
+      "materials": ["drafting white", "survey-blue hairlines", "title-block cells"],
+      "viewport": "A wide render framed by dimension lines; a title block at bottom-right with project, island, developer, status, price, handover and permit in ruled cells; the headline sits at the sheet's top-left like a drawing title.",
+      "risk": "Can read technical or cold if line work dominates, and needs real floor plans and site plans to feel complete.",
+      "html": ".impeccable/mocks/decision/r1/drawings.html"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": false },
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "Executed against Knight Frank, Sotheby's International Realty and Aldar: full-bleed photography, a quiet sans, and a working search.",
+    "palette": ["#ffffff", "#111418", "#0f3b4f", "#eef1f3"],
+    "materials": ["full-bleed photography", "white space", "listing cards"],
+    "viewport": "Photograph edge to edge, a short promise at bottom-left, a search bar for island, type and budget, then the Exclusives as a row of three listing cards.",
+    "risk": "Sits alongside every competitor by design; nothing a visitor would remember as La Maison's.",
+    "html": ".impeccable/mocks/decision/r1/canon.html"
+  },
+  "steer": true
+}

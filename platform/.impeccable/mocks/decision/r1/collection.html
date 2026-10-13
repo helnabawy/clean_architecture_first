@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Private Collection sketch</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Figtree:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#f3f3f0;--ink:#16191c;--navy:#1f3a5f;--bronze:#8a6a3f;--rule:#d9d6cf;--muted:#5d6166}
+  *{box-sizing:border-box;margin:0}
+  body{width:1440px;height:900px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:Figtree,sans-serif}
+  header{height:84px;display:flex;align-items:center;padding:0 56px;gap:36px;border-bottom:1px solid var(--rule)}
+  .mark{font-family:"Bodoni Moda";font-size:28px;letter-spacing:.18em;font-weight:500}
+  nav{display:flex;gap:30px;margin-inline-start:auto;font-size:15px}
+  .lang{font-family:"Noto Naskh Arabic";font-size:16px}
+  .wa{border:1px solid var(--ink);padding:10px 16px;font-size:14px;font-weight:600}
+  main{display:grid;grid-template-columns:7fr 5fr;height:816px}
+  .plate{position:relative;overflow:hidden}
+  .plate img{width:100%;height:100%;object-fit:cover}
+  .plate .cap{position:absolute;left:24px;bottom:20px;color:#fff;font-size:13px;letter-spacing:.04em}
+  .entry{padding:64px 56px 48px;display:flex;flex-direction:column;border-left:1px solid var(--rule)}
+  .no{font-family:"Bodoni Moda";font-size:22px;color:var(--bronze);border-bottom:1px solid var(--bronze);padding-bottom:14px;display:flex;justify-content:space-between}
+  .no span:last-child{font-family:Figtree;font-size:14px;color:var(--muted);letter-spacing:.04em}
+  h1{font-family:"Bodoni Moda";font-weight:500;font-size:86px;line-height:.98;letter-spacing:-.01em;margin-top:36px}
+  .ar{font-family:"Noto Naskh Arabic";font-size:30px;color:var(--muted);margin-top:14px;direction:rtl;text-align:left}
+  .sub{font-size:17px;line-height:1.55;color:var(--muted);margin-top:22px;max-width:44ch}
+  dl{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;border-top:1px solid var(--rule)}
+  dl div{padding:14px 0;border-bottom:1px solid var(--rule)}
+  dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  dd{font-family:"Bodoni Moda";font-size:26px;margin-top:4px}
+  .actions{display:flex;gap:14px;margin-top:auto}
+  .btn{padding:17px 24px;font-size:16px;font-weight:600}
+  .btn.p{background:var(--navy);color:#fff}
+  .btn.l{border:1px solid var(--ink)}
+  .dots{display:flex;gap:10px;margin-top:22px;font-size:14px;color:var(--muted)}
+  .dots b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">LA MAISON</div>
+  <nav><span>Collection</span><span>Projects</span><span>Islands</span><span>Advisors</span></nav>
+  <span class="lang">العربية</span>
+  <span class="wa">WhatsApp an advisor</span>
+</header>
+<main>
+  <div class="plate"><img src="img/yas-lea.jpg" alt=""><span class="cap">Yas Lea Villas · developer photograph</span></div>
+  <section class="entry">
+    <div class="no"><span>No. 01 of the Collection</span><span>Yas Island · La Maison Engineering</span></div>
+    <h1>Yas Lea Villas</h1>
+    <p class="ar">فلل ياس ليا</p>
+    <p class="sub">Corner, single-row villas on Yas Island, held exclusively by La Maison.</p>
+    <dl>
+      <div><dt>Status</dt><dd>Under construction</dd></div>
+      <div><dt>Price</dt><dd>From AED 6.5M</dd></div>
+      <div><dt>Bedrooms</dt><dd>4–6</dd></div>
+      <div><dt>Payment plan</dt><dd>30 / 70</dd></div>
+    </dl>
+    <div class="actions"><span class="btn p">Arrange a private viewing</span><span class="btn l">WhatsApp</span></div>
+    <div class="dots"><b>01</b><span>02 Saadiyat Reserve</span><span>03 Jubail Villas</span></div>
+  </section>
+</main>
+</body>
+</html>

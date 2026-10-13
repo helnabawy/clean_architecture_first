@@ -1,6 +1,6 @@
 /**
- * Flattens CMS projects into what the hull and the mooring list draw, so client
- * components receive plain serialisable props and every fact is formatted once.
+ * Flattens CMS projects into what the catalogue draws, so client components
+ * receive plain serialisable props and every fact is formatted once.
  */
 import { mediaURL } from '@/lib/cms'
 import { bedrooms, planShorthand, priceLabel, quarter, rel, size, whatsappHref } from '@/lib/format'
@@ -19,17 +19,14 @@ export type ProjectView = {
   name: string
   alt: string | null
   summary: string
-  paint: string | null
   island: string | null
-  islandAlt: string | null
   developer: string | null
   image: Picture | null
   waHref: string | null
-  heroFacts: Fact[]
-  rowFacts: Fact[]
-  plan: { label: string; percent: number }[]
-  sizeRange: [number, number] | null
-  sizeLabel: string | null
+  /** The four facts of a catalogue entry */
+  entry: Fact[]
+  /** The facts of an index row */
+  row: Fact[]
 }
 
 export function picture(media: number | Media | null | undefined, size: 'card' | 'wide' | 'thumb' = 'wide'): Picture | null {
@@ -40,11 +37,7 @@ export function picture(media: number | Media | null | undefined, size: 'card' |
   return { src, width: s?.width ?? m.width ?? 1600, height: s?.height ?? m.height ?? 1000, alt: m.alt ?? '' }
 }
 
-export function projectView(
-  p: Project,
-  site: Site,
-  { altTitle, altArea }: { altTitle?: string | null; altArea?: string | null } = {},
-): ProjectView {
+export function projectView(p: Project, site: Site, { altTitle }: { altTitle?: string | null } = {}): ProjectView {
   const d = t(site.locale)
   const area = rel<Area>(p.area)
   const developer = rel<Developer>(p.developer)
@@ -52,22 +45,21 @@ export function projectView(
   const beds = bedrooms(p, site.locale)
   const sz = size(p, site.locale)
   const plan = planShorthand(p.paymentPlan)
+  const planSpaced = planShorthand(p.paymentPlan, ' / ')
   const handover = quarter(p.handover, site.locale)
 
-  const heroFacts: Fact[] = [
+  const entry: Fact[] = [
     { label: d.status, value: status },
     { label: d.price, value: priceLabel(p, site.locale) },
     ...(beds ? [{ label: d.bedrooms, value: beds }] : []),
-    ...(area ? [{ label: d.island, value: area.name }] : []),
-    ...(p.exclusive ? [{ label: d.mandate, value: d.exclusive }] : sz ? [{ label: d.size, value: sz }] : []),
+    ...(plan ? [{ label: d.plan, value: planSpaced! }] : handover ? [{ label: d.handover, value: handover }] : []),
   ]
 
-  // Size and payment plan are drawn on shared rulers, so they are not repeated as text here.
-  const rowFacts: Fact[] = [
-    ...(area ? [{ label: d.island, value: area.name }] : []),
+  const row: Fact[] = [
     { label: d.status, value: status },
     ...(beds ? [{ label: d.bedrooms, value: beds }] : []),
-    { label: handover ? d.handover : d.price, value: handover ?? priceLabel(p, site.locale) },
+    { label: sz ? d.size : d.price, value: sz ?? priceLabel(p, site.locale) },
+    ...(plan ? [{ label: d.plan, value: plan }] : handover ? [{ label: d.handover, value: handover }] : []),
   ]
 
   return {
@@ -77,16 +69,11 @@ export function projectView(
     name: p.title,
     alt: altTitle && altTitle !== p.title ? altTitle : null,
     summary: p.summary,
-    paint: area?.paint ?? null,
     island: area?.name ?? null,
-    islandAlt: altArea ?? null,
     developer: developer?.name ?? null,
     image: picture(p.cover),
     waHref: whatsappHref(site.brand?.whatsapp, `${d.whatsapp}: ${p.title}`),
-    heroFacts,
-    rowFacts,
-    plan: (p.paymentPlan ?? []).map((m) => ({ label: m.label, percent: m.percent })),
-    sizeRange: p.sizeFrom ? [p.sizeFrom, p.sizeTo ?? p.sizeFrom] : null,
-    sizeLabel: sz,
+    entry,
+    row,
   }
 }

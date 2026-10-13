@@ -1,15 +1,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import type { CSSProperties } from 'react'
 
 import { getAltAreaNames, getAltTitles, getAreas, getProjects, type Site } from '@/lib/site'
 import { t } from '@/lib/i18n'
 import { rel } from '@/lib/format'
 import type { Area, Developer, Page, Project } from '@/lib/types'
 import { Advisor } from './Advisor'
-import { ExclusivesHull } from './ExclusivesHull'
+import { Catalogue } from './Catalogue'
+import { ExclusivesFeature } from './ExclusivesFeature'
 import { hrefFor, localePath } from './links'
-import { Mooring } from './Mooring'
 import { RichText } from './RichText'
 import { picture, projectView } from './view'
 
@@ -21,7 +20,7 @@ function SectionHead({ id, heading, intro }: { id: string; heading?: string | nu
   return (
     <div className="section__head">
       {heading && (
-        <h2 id={id} className="section__title sign">
+        <h2 id={id} className="section__title display">
           {heading}
         </h2>
       )}
@@ -38,14 +37,16 @@ async function HeroBlock({ block, site }: { block: Of<'hero'>; site: Site }) {
   const alt = await getAltTitles(site, projects.map((p) => p.id))
   const items = projects.map((p) => projectView(p, site, { altTitle: alt.get(p.id) }))
   return (
-    <ExclusivesHull
+    <ExclusivesFeature
       items={items}
       labels={{
         title: `${site.brand?.legalName ?? site.brand?.siteName ?? site.tenant.name}: ${block.heading || d.exclusives}`,
         exclusives: d.exclusives,
-        openProject: d.openProject,
-        whatsapp: d.whatsapp,
-        render: site.locale === 'ar' ? 'صورة توضيحية من المطوّر' : 'Developer render',
+        viewing: d.viewing,
+        whatsapp: d.whatsappShort,
+        photo: d.photo,
+        plateNo: items.map((_, i) => d.plateNo(String(i + 1).padStart(2, '0'))),
+        ofCollection: d.ofCollection,
         show: items.map((i) => d.showExclusive(i.name)),
       }}
     />
@@ -69,11 +70,11 @@ async function ProjectGridBlock({ block, site, index }: { block: Of<'projectGrid
   if (!projects.length) return null
   const id = `projects-${index}`
   return (
-    <section className="section water" aria-labelledby={block.heading ? id : undefined}>
+    <section className="section" aria-labelledby={block.heading ? id : undefined}>
       <div className="wrap">
         <SectionHead id={id} heading={block.heading} intro={block.intro} />
-        <Mooring items={projects.map((p) => projectView(p, site))} labels={{ plan: t(site.locale).plan, size: t(site.locale).size }} />
-        <p style={{ marginBlockStart: 32 }}>
+        <Catalogue items={projects.map((p) => projectView(p, site))} />
+        <p className="section__more">
           <Link className="btn btn--line" href={localePath('/projects', site.locale)}>
             {d.viewAllProjects}
           </Link>
@@ -91,26 +92,29 @@ async function AreaTilesBlock({ block, site, index }: { block: Of<'areaTiles'>; 
   if (!areas.length) return null
   const id = `islands-${index}`
   return (
-    <section id="islands" className="section" aria-labelledby={block.heading ? id : undefined}>
+    <section id="islands" className="section section--stone" aria-labelledby={block.heading ? id : undefined}>
       <div className="wrap">
         <SectionHead id={id} heading={block.heading} intro={block.intro} />
         <ul className="islands">
           {areas.map((a) => {
             const here = projects.filter((p) => (typeof p.area === 'object' ? p.area?.id : p.area) === a.id)
             const altName = alt.get(a.id)
+            const plate = picture(a.cover, 'card')
             return (
-              <li key={a.id} className="island painted" style={{ '--paint': a.paint ?? undefined } as CSSProperties}>
-                <div className="island__names">
-                  <h3 className="island__name sign">{a.name}</h3>
+              <li key={a.id} className="island">
+                {plate && (
+                  <figure className="island__plate">
+                    <Image src={plate.src} width={plate.width} height={plate.height} alt={plate.alt} sizes="200px" />
+                  </figure>
+                )}
+                <div className="island__head">
+                  <h3 className="island__name display">{a.name}</h3>
                   {altName && altName !== a.name && (
                     <p className="island__alt" lang={site.locale === 'en' ? 'ar' : 'en'}>
                       {altName}
                     </p>
                   )}
-                </div>
-                <div className="island__count">
-                  <span className="figures">{String(here.length).padStart(2, '0')}</span>
-                  <span className="label">{d.projects}</span>
+                  <p className="island__count label">{d.projectsCount(here.length)}</p>
                 </div>
                 <p className="island__summary">{a.summary}</p>
                 <div className="island__projects">
@@ -141,7 +145,7 @@ export function FactsLine({ facts }: { facts: { id?: string | null; label: strin
       {facts.map((f) => (
         <div key={f.id ?? f.label}>
           <dt>{f.label}</dt>
-          <dd className="figures">{f.value}</dd>
+          <dd>{f.value}</dd>
         </div>
       ))}
     </dl>
@@ -154,7 +158,7 @@ function StatsBlock({ block, site }: { block: Of<'stats'>; site: Site }) {
   return (
     <section className="section section--tight">
       <div className="wrap">
-        {block.heading && <h2 className="section__title sign">{block.heading}</h2>}
+        {block.heading && <h2 className="section__title display">{block.heading}</h2>}
         <FactsLine facts={facts} />
       </div>
     </section>
@@ -174,7 +178,7 @@ function LogosBlock({ block, index }: { block: Of<'logos'>; index: number }) {
             const logo = picture(d.logo, 'thumb')
             return (
               <li key={d.id}>
-                {logo ? <Image src={logo.src} width={logo.width} height={logo.height} alt={d.name} style={{ height: 40, width: 'auto' }} /> : d.name}
+                {logo ? <Image src={logo.src} width={logo.width} height={logo.height} alt={d.name} style={{ height: 36, width: 'auto' }} /> : d.name}
               </li>
             )
           })}
@@ -219,12 +223,12 @@ function CTABlock({ block, site }: { block: Of<'cta'>; site: Site }) {
     .map((a) => ({ label: a.link?.label, href: hrefFor(a.link, site.locale, site.brand?.whatsapp) }))
     .filter((a): a is { label: string; href: string } => Boolean(a.label && a.href))
   return (
-    <section className="section painted">
+    <section className="section deep">
       <div className="wrap section__head">
-        {block.heading && <h2 className="section__title sign">{block.heading}</h2>}
-        <div style={{ display: 'grid', gap: 20 }}>
+        {block.heading && <h2 className="section__title display">{block.heading}</h2>}
+        <div className="cta-stack">
           {block.intro && <p className="section__intro">{block.intro}</p>}
-          <div className="hull__actions">
+          <div className="feature__actions">
             {actions.map((a, i) => (
               <Link key={a.href} className={`btn ${i === 0 ? 'btn--action' : 'btn--line'}`} href={a.href}>
                 {a.label}
@@ -248,14 +252,10 @@ export async function Blocks({ blocks, site }: { blocks: Page['layout']; site: S
             return block.variant === 'exclusives' || !block.heading ? (
               <HeroBlock key={i} block={block} site={site} />
             ) : (
-              <section key={i} className="hull painted">
-                <div className="wrap hull__grid">
-                  <h1 className="hull__name sign">{block.heading}</h1>
-                  {block.subheading && (
-                    <div className="hull__copy">
-                      <p className="hull__summary">{block.subheading}</p>
-                    </div>
-                  )}
+              <section key={i} className="section section--stone">
+                <div className="wrap">
+                  <h1 className="section__title display">{block.heading}</h1>
+                  {block.subheading && <p className="section__intro">{block.subheading}</p>}
                 </div>
               </section>
             )

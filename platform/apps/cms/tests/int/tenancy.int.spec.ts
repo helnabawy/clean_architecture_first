@@ -129,7 +129,7 @@ describe('content rules', () => {
 
     // The draft must not leak into the published theme.
     const published = await payload.findByID({ collection: 'themes', id: theme.id, draft: false, depth: 0 })
-    expect(published.fontPairing).toBe('hull')
+    expect(published.fontPairing).toBe('collection')
   })
 
   it('publishes a scheduled draft when the jobs queue runs', async () => {

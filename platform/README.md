@@ -37,7 +37,7 @@ Seed users (password `change-me-locally`, or `SEED_PASSWORD`):
 - **Publishing:** published content is cached under tenant tags, and the CMS calls `/api/revalidate` on publish.
 - **Preview:** the admin's live preview enters through `/api/preview` (draft mode) and refreshes on every autosave.
 - **Leads:** forms post to `/api/leads`, which validates the input and writes to the CMS with the service key.
-- **Design system:** `apps/landing/src/app/hull.css` plus the theme tokens. Visual decisions are recorded in `DESIGN.md`; product truth is in `PRODUCT.md`.
+- **Design system:** `apps/landing/src/app/catalogue.css` plus the theme tokens (La Maison uses the `privateCollection` preset). Visual decisions are recorded in `DESIGN.md`; product truth is in `PRODUCT.md`.
 
 ## Tests
 

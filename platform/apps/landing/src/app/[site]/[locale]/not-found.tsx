@@ -4,7 +4,7 @@ import Link from 'next/link'
 export default function NotFound() {
   return (
     <main id="main" className="wrap lost">
-      <h1 className="sign">This page is not on the chart.</h1>
+      <h1 className="display">This page is not on the chart.</h1>
       <p lang="ar" dir="rtl">
         هذه الصفحة غير موجودة.
       </p>

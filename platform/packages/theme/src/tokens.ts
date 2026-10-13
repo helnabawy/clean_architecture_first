@@ -47,6 +47,18 @@ export type FontPairing = {
  */
 export const FONT_PAIRINGS = [
   {
+    id: 'collection',
+    label: 'Collection: catalogue serif with a quiet sans',
+    display: {
+      latin: { family: 'Bodoni Moda', weights: [500, 600] },
+      arabic: { family: 'Noto Naskh Arabic', weights: [500, 600] },
+    },
+    body: {
+      latin: { family: 'Figtree', weights: [400, 500, 600] },
+      arabic: { family: 'Noto Sans Arabic', weights: [400, 500, 600] },
+    },
+  },
+  {
     id: 'hull',
     label: 'Hull: signwritten Kufi with stencil figures',
     display: {
@@ -112,7 +124,7 @@ export const FONT_PAIRINGS = [
 export type FontPairingId = (typeof FONT_PAIRINGS)[number]['id']
 
 export const getFontPairing = (id: string): FontPairing =>
-  FONT_PAIRINGS.find((p) => p.id === id) ?? FONT_PAIRINGS[1]
+  FONT_PAIRINGS.find((p) => p.id === id) ?? FONT_PAIRINGS.find((p) => p.id === 'plex')!
 
 /** Neutral starting point. Each tenant's real identity is set in Theme Studio. */
 export const DEFAULT_TOKENS: ThemeTokens = {
@@ -128,6 +140,21 @@ export const DEFAULT_TOKENS: ThemeTokens = {
 }
 
 export const PRESETS: Record<string, { label: string; tokens: ThemeTokens }> = {
+  privateCollection: {
+    label: 'Private Collection',
+    tokens: {
+      brand: { hue: 255, chroma: 0.07 },
+      accent: { hue: 70, chroma: 0.075 },
+      // Actions share the navy of the brand: one calm colour for every next step.
+      action: { hue: 255, chroma: 0.085 },
+      neutralTint: 0.08,
+      mode: 'light',
+      radius: 'sharp',
+      density: 'airy',
+      buttonStyle: 'solid',
+      fontPairing: 'collection',
+    },
+  },
   paintedHull: {
     label: 'Painted Hull',
     tokens: {

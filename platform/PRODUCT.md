@@ -76,6 +76,7 @@ The platform replaces La Maison's WordPress site (wpestate theme with Elementor,
 - The **La Maison** name and logo are kept.
 - Everything else is open to redesign: colours, typography, imagery treatment and layout. The old site's look counts as evidence, not as a constraint.
 - Voice: a premium, trusted advisor. The tone is confident and specific, never "best deals" discount language.
+- **Calm over loud (client decision, 2026-10).** The first public-site world (a painted dhow hull: saturated island colours, huge stencil type) was rejected as not premium, not clearly real estate, and too heavy. Future surfaces stay calm, photograph-led and clearly a property business: quiet grounds, hairline structure, one restrained action colour, generous space.
 
 ## Evidence on Hand
 

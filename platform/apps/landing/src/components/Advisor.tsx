@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react'
-
 import { whatsappHref } from '@/lib/format'
 import { t } from '@/lib/i18n'
 import type { Site } from '@/lib/site'
@@ -15,7 +13,6 @@ export function Advisor({
   submitLabel,
   successMessage,
   project,
-  paint,
   facts,
 }: {
   site: Site
@@ -25,7 +22,6 @@ export function Advisor({
   submitLabel?: string | null
   successMessage?: string | null
   project?: { slug: string; name: string }
-  paint?: string | null
   facts?: { id?: string | null; label: string; value: string }[] | null
 }) {
   const d = t(site.locale)
@@ -34,19 +30,19 @@ export function Advisor({
   const phone = site.brand?.phone
 
   return (
-    <section id="advisor" className="section painted" style={{ '--paint': paint ?? undefined } as CSSProperties} aria-labelledby="advisor-title">
+    <section id="advisor" className="section deep" aria-labelledby="advisor-title">
       <div className="wrap advisor__grid">
         <div>
-          <h2 id="advisor-title" className="advisor__title sign">
+          <h2 id="advisor-title" className="advisor__title display">
             {heading}
           </h2>
           {intro && <p className="advisor__intro">{intro}</p>}
           {facts?.length ? (
-            <dl className="factsline factsline--hull">
+            <dl className="factsline factsline--deep">
               {facts.map((f) => (
                 <div key={f.id ?? f.label}>
                   <dt>{f.label}</dt>
-                  <dd className="figures">{f.value}</dd>
+                  <dd>{f.value}</dd>
                 </div>
               ))}
             </dl>
@@ -64,7 +60,7 @@ export function Advisor({
                 {phone && (
                   <a className="btn btn--line" href={`tel:${phone}`}>
                     <PhoneIcon />
-                    <span dir="ltr" className="figures">
+                    <span dir="ltr">
                       {phone}
                     </span>
                   </a>

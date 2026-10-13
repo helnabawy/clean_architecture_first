@@ -32,6 +32,7 @@ export const AREAS: AreaSeed[] = [
       ar: 'المنطقة الثقافية التي تحتضن متحف اللوفر أبوظبي، مع فلل على الشاطئ ومجمعات سكنية منخفضة الكثافة.',
     },
     paint: '#1d3a6e',
+    cover: 'saadiyat-reserve-3.webp',
   },
   {
     slug: 'al-reem-island',
@@ -50,6 +51,7 @@ export const AREAS: AreaSeed[] = [
       ar: 'مجتمع فلل تحيط به أشجار القرم بين السعديات وياس، بقطع أراضٍ واسعة وواجهة بحرية خاصة.',
     },
     paint: '#2c4f30',
+    cover: 'jubail-villas-1.jpg',
   },
 ]
 

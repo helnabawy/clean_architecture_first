@@ -57,9 +57,11 @@ export function compileTheme(input: Partial<ThemeTokens> | null | undefined): Co
     `--density: ${DENSITY[tokens.density]};`,
     `--button-style: ${tokens.buttonStyle};`,
     `--font-display-latin: ${quote(fonts.display.latin.family)}, ui-serif, Georgia, serif;`,
-    `--font-display-arabic: ${quote(fonts.display.arabic.family)}, ${quote(fonts.body.arabic.family)}, serif;`,
+    // Latin faces first so Latin runs inside Arabic pages (names, figures) keep the catalogue voice;
+    // Arabic glyphs fall through to the paired Arabic face.
+    `--font-display-arabic: ${quote(fonts.display.latin.family)}, ${quote(fonts.display.arabic.family)}, ${quote(fonts.body.arabic.family)}, serif;`,
     `--font-body-latin: ${quote(fonts.body.latin.family)}, ui-sans-serif, system-ui, sans-serif;`,
-    `--font-body-arabic: ${quote(fonts.body.arabic.family)}, ui-sans-serif, system-ui, sans-serif;`,
+    `--font-body-arabic: ${quote(fonts.body.latin.family)}, ${quote(fonts.body.arabic.family)}, ui-sans-serif, system-ui, sans-serif;`,
     `--font-numerals: ${fonts.numerals ? `${quote(fonts.numerals.family)}, ` : ''}${quote(fonts.body.latin.family)}, ui-sans-serif, sans-serif;`,
   )
 

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { themeToCss } from '@platform/theme'
 
-import '../../hull.css'
+import '../../catalogue.css'
 import { JsonLd } from '@/components/JsonLd'
 import { CMS_URL } from '@/lib/cms'
 import { t } from '@/lib/i18n'
@@ -24,7 +24,7 @@ export default async function SiteLayout({ children, params }: { children: React
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href={site.theme.fontHref} />
         <style dangerouslySetInnerHTML={{ __html: themeToCss(site.theme) }} />
-        <meta name="theme-color" content={site.theme.semantic.hull.hex} />
+        <meta name="theme-color" content={site.theme.semantic.bg.hex} />
       </head>
       <body>
         <a className="skip" href="#main">

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 
 import { Footer } from '@/components/Footer'
-import { Gunwale } from '@/components/Gunwale'
+import { Masthead } from '@/components/Masthead'
 import { JsonLd } from '@/components/JsonLd'
-import { Mooring } from '@/components/Mooring'
+import { Catalogue } from '@/components/Catalogue'
 import { projectView } from '@/components/view'
 import { t } from '@/lib/i18n'
 import { breadcrumbs, metadata as buildMetadata } from '@/lib/seo'
@@ -27,17 +27,17 @@ export default async function Projects({ params }: { params: Params }) {
 
   return (
     <>
-      <Gunwale site={site} altPath="/projects" />
+      <Masthead site={site} altPath="/projects" />
       <main id="main">
-        <section className="section water" aria-labelledby="projects-title">
+        <section className="section section--stone" aria-labelledby="projects-title">
           <div className="wrap">
             <div className="section__head">
-              <h1 id="projects-title" className="section__title sign">
+              <h1 id="projects-title" className="section__title display">
                 {d.allProjects}
               </h1>
               <p className="section__intro">{d.allProjectsIntro}</p>
             </div>
-            <Mooring items={projects.map((p) => projectView(p, site))} labels={{ plan: d.plan, size: d.size }} />
+            <Catalogue items={projects.map((p) => projectView(p, site))} />
           </div>
         </section>
       </main>

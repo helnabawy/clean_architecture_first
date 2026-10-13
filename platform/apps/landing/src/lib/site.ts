@@ -25,7 +25,7 @@ export type Site = {
 export const resolveTenant = cache(async (site: string): Promise<Tenant | null> => {
   const key = decodeURIComponent(site)
   const where = key.startsWith('id-') ? { id: { equals: key.slice(3) } } : { 'domains.domain': { equals: key } }
-  const tenant = await findOne<Tenant>('tenants', { where, depth: 0 }, { locale: 'en', tags: ['tenants'] })
+  const tenant = await findOne<Tenant>('tenants', { where, depth: 0 }, { locale: 'en', tags: ['tenants'], revalidate: 60 })
   return tenant?.status === 'suspended' ? null : tenant
 })
 

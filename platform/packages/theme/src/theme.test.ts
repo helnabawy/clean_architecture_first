@@ -76,6 +76,17 @@ describe('contrast guard', () => {
   })
 })
 
+describe('private collection preset', () => {
+  it('pairs the catalogue serif with a quiet sans in both scripts', () => {
+    const theme = compileTheme(PRESETS.privateCollection!.tokens)
+    expect(theme.issues).toEqual([])
+    expect(theme.fontHref).toContain('Bodoni+Moda')
+    expect(theme.fontHref).toContain('Noto+Naskh+Arabic')
+    expect(theme.declarations).toContain('--color-mark-ink:')
+    expect(theme.declarations).toContain('--color-deep:')
+  })
+})
+
 describe('painted hull preset', () => {
   it('loads Kufi, Readex and stencil figures together', () => {
     const theme = compileTheme(PRESETS.paintedHull!.tokens)
@@ -92,6 +103,8 @@ describe('css output', () => {
     expect(theme.declarations).toContain('--brand-500: oklch(')
     expect(theme.declarations).toContain('--color-on-primary:')
     expect(theme.declarations).toContain('"IBM Plex Sans Arabic"')
+    // Latin faces lead the Arabic stacks so names and figures keep their voice.
+    expect(theme.declarations).toMatch(/--font-display-arabic: "IBM Plex Serif", "Noto Naskh Arabic"/)
     expect(theme.fontHref).toContain('family=IBM+Plex+Sans+Arabic:wght@400;500;600')
   })
 })

@@ -19,10 +19,11 @@ export const SEMANTIC_KEYS = [
   'action',
   'action-hover',
   'on-action',
-  'hull',
-  'on-hull',
-  'on-hull-muted',
+  'deep',
+  'on-deep',
+  'on-deep-muted',
   'mark',
+  'mark-ink',
   'ring',
   'danger',
   'success',
@@ -41,9 +42,10 @@ export const CONTRAST_RULES: Pair[] = [
   { fg: 'on-primary-soft', bg: 'primary-soft', min: 4.5, label: 'Text on tinted panels' },
   { fg: 'on-accent', bg: 'accent', min: 4.5, label: 'Label on accent' },
   { fg: 'on-action', bg: 'action', min: 4.5, label: 'Label on action buttons' },
-  { fg: 'on-hull', bg: 'hull', min: 7, label: 'Text on painted sections' },
-  { fg: 'on-hull-muted', bg: 'hull', min: 4.5, label: 'Secondary text on painted sections' },
-  { fg: 'mark', bg: 'hull', min: 3, label: 'Marks on painted sections' },
+  { fg: 'on-deep', bg: 'deep', min: 7, label: 'Text on deep sections' },
+  { fg: 'on-deep-muted', bg: 'deep', min: 4.5, label: 'Secondary text on deep sections' },
+  { fg: 'mark', bg: 'deep', min: 3, label: 'Marks on deep sections' },
+  { fg: 'mark-ink', bg: 'bg', min: 4.5, label: 'Accent text on page' },
   { fg: 'primary', bg: 'bg', min: 3, label: 'Primary as link/icon on page' },
   { fg: 'ring', bg: 'bg', min: 3, label: 'Focus ring visibility' },
 ]
@@ -103,9 +105,10 @@ export function buildSemantic(tokens: ThemeTokens, palettes: Palettes = buildPal
   const primary = nearestFill(brand, dark ? 400 : 600, bg, 3, lightText, darkText)
   const accentColor = nearestFill(accent, dark ? 400 : 500, bg, 1, lightText, darkText)
   const primarySoft = dark ? brand[900] : brand[100]
-  const actionColor = nearestFill(action, 600, bg, 3, lightText, darkText)
-  // The painted ground of drenched sections: a deep brand shade in both modes.
-  const hull = brand[800]
+  // Actions sit deep in the ramp: a confident colour, not a pastel, in either mode.
+  const actionColor = nearestFill(action, dark ? 400 : 800, bg, 3, lightText, darkText)
+  // The ground of deep sections (advisor spread, painted bands): a dark brand shade in both modes.
+  const deep = brand[800]
 
   return {
     bg,
@@ -124,12 +127,14 @@ export function buildSemantic(tokens: ThemeTokens, palettes: Palettes = buildPal
     'on-accent': onColor(accentColor, lightText, darkText),
     ring: nearestPassing(brand, dark ? 300 : 500, bg, 3),
     action: actionColor,
-    'action-hover': action[700],
+    'action-hover': action[dark ? 300 : 900],
     'on-action': onColor(actionColor, lightText, darkText),
-    hull,
-    'on-hull': lightText,
-    'on-hull-muted': nearestPassing(brand, 200, hull, 4.5),
-    mark: nearestPassing(accent, 400, hull, 3),
+    deep,
+    'on-deep': lightText,
+    'on-deep-muted': nearestPassing(brand, 200, deep, 4.5),
+    mark: nearestPassing(accent, 400, deep, 3),
+    // The accent as readable text on the page (catalogue numbers, rule labels).
+    'mark-ink': nearestPassing(accent, dark ? 300 : 700, bg, 4.5),
     danger: swatch({ l: dark ? 0.7 : 0.55, c: 0.18, h: 27 }),
     success: swatch({ l: dark ? 0.72 : 0.52, c: 0.13, h: 150 }),
   }

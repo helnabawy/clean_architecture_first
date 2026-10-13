@@ -32,16 +32,18 @@ export type ReadOptions = {
   locale: Locale
   draft?: boolean
   tags: string[]
+  /** Seconds before a cached read is refreshed regardless of tags (for data the CMS cannot tag). */
+  revalidate?: number
 }
 
 export class CMSError extends Error {}
 
-async function get<T>(path: string, params: Query, { locale, draft, tags: cacheTags }: ReadOptions): Promise<T> {
+async function get<T>(path: string, params: Query, { locale, draft, tags: cacheTags, revalidate }: ReadOptions): Promise<T> {
   const query = encode({ ...params, locale, 'fallback-locale': 'en', draft: draft ? 'true' : undefined }).join('&')
   const url = `${CMS_URL}/api/${path}?${query}`
   const res = await fetch(url, {
     headers: draft && process.env.CMS_API_KEY ? { Authorization: `users API-Key ${process.env.CMS_API_KEY}` } : undefined,
-    ...(draft ? { cache: 'no-store' } : { cache: 'force-cache', next: { tags: cacheTags } }),
+    ...(draft ? { cache: 'no-store' } : { cache: 'force-cache', next: { tags: cacheTags, ...(revalidate ? { revalidate } : {}) } }),
   })
   if (!res.ok) throw new CMSError(`CMS ${res.status} for ${path}`)
   return res.json() as Promise<T>

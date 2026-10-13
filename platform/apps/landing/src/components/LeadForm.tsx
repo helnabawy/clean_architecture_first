@@ -87,7 +87,7 @@ export function LeadForm({
   if (state.kind === 'done') {
     return (
       <div className="form form__done" role="status">
-        <p className="sign">{labels.success}</p>
+        <p className="display">{labels.success}</p>
       </div>
     )
   }

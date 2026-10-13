@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { Blocks } from '@/components/Blocks'
 import { Footer } from '@/components/Footer'
-import { Gunwale } from '@/components/Gunwale'
+import { Masthead } from '@/components/Masthead'
 import { findOne, tags } from '@/lib/cms'
 import { metadata as buildMetadata } from '@/lib/seo'
 import { getSite, pageOpts, type Site } from '@/lib/site'
@@ -38,7 +38,7 @@ export default async function Home({ params }: { params: Params }) {
 
   return (
     <>
-      <Gunwale site={site} altPath="/" />
+      <Masthead site={site} altPath="/" />
       <main id="main">
         <Blocks blocks={page.layout} site={site} />
       </main>

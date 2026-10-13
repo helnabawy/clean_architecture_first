@@ -1,0 +1,22 @@
+import type { NextConfig } from 'next'
+import path from 'path'
+import { fileURLToPath } from 'url'
+
+const dirname = path.dirname(fileURLToPath(import.meta.url))
+const cms = new URL(process.env.CMS_URL ?? 'http://localhost:3000')
+
+const nextConfig: NextConfig = {
+  // pnpm hoists `next` to the workspace root.
+  turbopack: { root: path.resolve(dirname, '../..') },
+  transpilePackages: ['@platform/theme'],
+  images: {
+    remotePatterns: [{ protocol: cms.protocol.replace(':', '') as 'http' | 'https', hostname: cms.hostname, port: cms.port, pathname: '/api/media/file/**' }],
+    formats: ['image/avif', 'image/webp'],
+    // A local CMS resolves to a private IP; allow that only when the CMS really is local.
+    dangerouslyAllowLocalIP: ['localhost', '127.0.0.1'].includes(cms.hostname),
+  },
+  devIndicators: false,
+  poweredByHeader: false,
+}
+
+export default nextConfig

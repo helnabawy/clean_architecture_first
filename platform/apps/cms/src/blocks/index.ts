@@ -1,0 +1,281 @@
+import type { Block } from 'payload'
+
+import { facts, faqs, link, sectionHeading, variant } from '@/fields'
+
+const visibility = {
+  name: 'hidden',
+  type: 'checkbox',
+  defaultValue: false,
+  admin: { position: 'sidebar', description: 'Hide this section without deleting it' },
+} as const
+
+const block = (b: Block): Block => ({ ...b, fields: [...b.fields, visibility] })
+
+export const Hero = block({
+  slug: 'hero',
+  interfaceName: 'HeroBlock',
+  labels: { singular: 'Hero', plural: 'Heroes' },
+  fields: [
+    variant([
+      { label: 'Exclusives (one project at a time)', value: 'exclusives' },
+      { label: 'Full-bleed image', value: 'image' },
+      { label: 'Video loop', value: 'video' },
+      { label: 'Split: text and image', value: 'split' },
+      { label: 'Search first', value: 'search' },
+    ], 'image'),
+    { name: 'heading', type: 'text', localized: true, required: true },
+    { name: 'subheading', type: 'textarea', localized: true },
+    { name: 'media', type: 'upload', relationTo: 'media', admin: { description: 'Loads first, so keep it under ~250 KB' } },
+    { name: 'video', type: 'upload', relationTo: 'media', admin: { condition: (_, s) => s?.variant === 'video' } },
+    { name: 'actions', type: 'array', maxRows: 2, fields: [link] },
+    { name: 'showSearch', type: 'checkbox', defaultValue: false },
+    {
+      name: 'exclusives',
+      type: 'relationship',
+      relationTo: 'projects',
+      hasMany: true,
+      maxRows: 5,
+      admin: {
+        condition: (_, s) => s?.variant === 'exclusives',
+        description: 'Leave empty to show every project marked Exclusive',
+      },
+    },
+  ],
+})
+
+export const ProjectGrid = block({
+  slug: 'projectGrid',
+  interfaceName: 'ProjectGridBlock',
+  fields: [
+    variant([
+      { label: 'Grid', value: 'grid' },
+      { label: 'Spotlight (one large + list)', value: 'spotlight' },
+      { label: 'Horizontal rail', value: 'rail' },
+    ]),
+    ...sectionHeading,
+    {
+      name: 'source',
+      type: 'radio',
+      defaultValue: 'query',
+      options: [
+        { label: 'Filter automatically', value: 'query' },
+        { label: 'Pick projects', value: 'manual' },
+      ],
+    },
+    {
+      name: 'filter',
+      type: 'group',
+      admin: { condition: (_, s) => s?.source === 'query' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'exclusiveOnly', type: 'checkbox' },
+            {
+              name: 'status',
+              type: 'select',
+              hasMany: true,
+              options: ['off-plan', 'under-construction', 'ready'].map((v) => ({ label: v, value: v })),
+            },
+          ],
+        },
+        { name: 'areas', type: 'relationship', relationTo: 'areas', hasMany: true },
+        { name: 'developers', type: 'relationship', relationTo: 'developers', hasMany: true },
+        { name: 'limit', type: 'number', defaultValue: 6, min: 1, max: 24 },
+      ],
+    },
+    {
+      name: 'projects',
+      type: 'relationship',
+      relationTo: 'projects',
+      hasMany: true,
+      admin: { condition: (_, s) => s?.source === 'manual' },
+    },
+    { name: 'cta', type: 'group', fields: [link] },
+  ],
+})
+
+export const AreaTiles = block({
+  slug: 'areaTiles',
+  interfaceName: 'AreaTilesBlock',
+  fields: [
+    variant([
+      { label: 'Mosaic', value: 'mosaic' },
+      { label: 'Even grid', value: 'grid' },
+      { label: 'Map with list', value: 'map' },
+    ]),
+    ...sectionHeading,
+    { name: 'areas', type: 'relationship', relationTo: 'areas', hasMany: true, required: true },
+  ],
+})
+
+export const Stats = block({
+  slug: 'stats',
+  interfaceName: 'StatsBlock',
+  fields: [
+    variant([
+      { label: 'Inline row', value: 'row' },
+      { label: 'Large numerals', value: 'large' },
+    ]),
+    ...sectionHeading,
+    {
+      name: 'useBrandFacts',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: { description: 'Use the dated facts from Brand settings, so numbers stay consistent everywhere' },
+    },
+    { ...facts('items'), admin: { condition: (_, s) => !s?.useBrandFacts } },
+  ],
+})
+
+export const Reviews = block({
+  slug: 'reviews',
+  interfaceName: 'ReviewsBlock',
+  fields: [
+    variant([
+      { label: 'Carousel', value: 'carousel' },
+      { label: 'Wall', value: 'wall' },
+      { label: 'Single quote', value: 'quote' },
+    ]),
+    ...sectionHeading,
+    { name: 'showRating', type: 'checkbox', defaultValue: true },
+    { name: 'minRating', type: 'number', min: 1, max: 5, defaultValue: 4 },
+    { name: 'limit', type: 'number', defaultValue: 6 },
+  ],
+})
+
+export const Logos = block({
+  slug: 'logos',
+  interfaceName: 'LogosBlock',
+  labels: { singular: 'Partner logos', plural: 'Partner logos' },
+  fields: [
+    variant([
+      { label: 'Static grid', value: 'grid' },
+      { label: 'Slow marquee', value: 'marquee' },
+    ]),
+    ...sectionHeading,
+    { name: 'developers', type: 'relationship', relationTo: 'developers', hasMany: true },
+  ],
+})
+
+export const RichText = block({
+  slug: 'richText',
+  interfaceName: 'RichTextBlock',
+  fields: [
+    variant([
+      { label: 'Reading column', value: 'prose' },
+      { label: 'Two columns: heading and text', value: 'split' },
+    ]),
+    ...sectionHeading,
+    { name: 'content', type: 'richText', localized: true },
+    { name: 'media', type: 'upload', relationTo: 'media' },
+  ],
+})
+
+export const LeadForm = block({
+  slug: 'leadForm',
+  interfaceName: 'LeadFormBlock',
+  fields: [
+    variant([
+      { label: 'Inline band', value: 'band' },
+      { label: 'Card with agent', value: 'agent' },
+      { label: 'Split with image', value: 'split' },
+    ]),
+    ...sectionHeading,
+    {
+      name: 'intent',
+      type: 'select',
+      defaultValue: 'consultation',
+      options: [
+        { label: 'Free consultation', value: 'consultation' },
+        { label: 'Request a call', value: 'callback' },
+        { label: 'Book a viewing', value: 'viewing' },
+        { label: 'Download brochure', value: 'brochure' },
+      ],
+    },
+    { name: 'agent', type: 'relationship', relationTo: 'agents' },
+    { name: 'submitLabel', type: 'text', localized: true },
+    { name: 'successMessage', type: 'text', localized: true },
+    { name: 'showWhatsApp', type: 'checkbox', defaultValue: true },
+  ],
+})
+
+export const FAQ = block({
+  slug: 'faq',
+  interfaceName: 'FAQBlock',
+  fields: [variant([{ label: 'Accordion', value: 'accordion' }, { label: 'Two columns', value: 'columns' }]), ...sectionHeading, faqs('items')],
+})
+
+export const KeyFacts = block({
+  slug: 'keyFacts',
+  interfaceName: 'KeyFactsBlock',
+  labels: { singular: 'Key facts', plural: 'Key facts' },
+  fields: [
+    variant([{ label: 'Table', value: 'table' }, { label: 'Tiles', value: 'tiles' }]),
+    ...sectionHeading,
+    {
+      name: 'summary',
+      type: 'textarea',
+      localized: true,
+      admin: { description: 'One or two sentences that answer "what is this?" directly. AI search engines quote this.' },
+    },
+    facts('items'),
+  ],
+})
+
+export const CTA = block({
+  slug: 'cta',
+  interfaceName: 'CTABlock',
+  fields: [
+    variant([{ label: 'Band', value: 'band' }, { label: 'Image background', value: 'image' }]),
+    ...sectionHeading,
+    { name: 'media', type: 'upload', relationTo: 'media' },
+    { name: 'actions', type: 'array', maxRows: 2, fields: [link] },
+  ],
+})
+
+export const Gallery = block({
+  slug: 'gallery',
+  interfaceName: 'GalleryBlock',
+  fields: [
+    variant([{ label: 'Masonry', value: 'masonry' }, { label: 'Filmstrip', value: 'strip' }]),
+    ...sectionHeading,
+    { name: 'images', type: 'upload', relationTo: 'media', hasMany: true, required: true },
+  ],
+})
+
+export const Team = block({
+  slug: 'team',
+  interfaceName: 'TeamBlock',
+  fields: [
+    variant([{ label: 'Portrait grid', value: 'grid' }, { label: 'Compact list', value: 'list' }]),
+    ...sectionHeading,
+    { name: 'agents', type: 'relationship', relationTo: 'agents', hasMany: true },
+  ],
+})
+
+export const ContactDetails = block({
+  slug: 'contactDetails',
+  interfaceName: 'ContactDetailsBlock',
+  fields: [
+    variant([{ label: 'With map', value: 'map' }, { label: 'Cards', value: 'cards' }]),
+    ...sectionHeading,
+  ],
+})
+
+export const PAGE_BLOCKS: Block[] = [
+  Hero,
+  ProjectGrid,
+  AreaTiles,
+  Stats,
+  Reviews,
+  Logos,
+  RichText,
+  KeyFacts,
+  FAQ,
+  LeadForm,
+  CTA,
+  Gallery,
+  Team,
+  ContactDetails,
+]

@@ -1,0 +1,65 @@
+/**
+ * Read-only client for the CMS REST API.
+ *
+ * Published reads are cached in the Next data cache under tenant-scoped tags
+ * (`t:<tenant>:<collection>[:<slug>]`, `t:<tenant>`); the CMS calls
+ * /api/revalidate with the same tags on publish. Draft reads (live preview)
+ * bypass the cache and authenticate as the CMS service user.
+ */
+import type { Locale } from './types'
+
+const CMS_URL = process.env.CMS_URL ?? 'http://localhost:3000'
+
+export const tags = {
+  doc: (tenant: number, collection: string, slug: string) => `t:${tenant}:${collection}:${slug}`,
+  collection: (tenant: number, collection: string) => `t:${tenant}:${collection}`,
+  tenant: (tenant: number) => `t:${tenant}`,
+}
+
+type Query = Record<string, unknown>
+
+/** Payload's REST API reads nested `where` objects as bracketed query keys. */
+function encode(params: Query, prefix = ''): string[] {
+  return Object.entries(params).flatMap(([key, value]) => {
+    if (value === undefined || value === null) return []
+    const name = prefix ? `${prefix}[${key}]` : key
+    if (typeof value === 'object') return encode(value as Query, name)
+    return [`${encodeURIComponent(name)}=${encodeURIComponent(String(value))}`]
+  })
+}
+
+export type ReadOptions = {
+  locale: Locale
+  draft?: boolean
+  tags: string[]
+}
+
+export class CMSError extends Error {}
+
+async function get<T>(path: string, params: Query, { locale, draft, tags: cacheTags }: ReadOptions): Promise<T> {
+  const query = encode({ ...params, locale, 'fallback-locale': 'en', draft: draft ? 'true' : undefined }).join('&')
+  const url = `${CMS_URL}/api/${path}?${query}`
+  const res = await fetch(url, {
+    headers: draft && process.env.CMS_API_KEY ? { Authorization: `users API-Key ${process.env.CMS_API_KEY}` } : undefined,
+    ...(draft ? { cache: 'no-store' } : { cache: 'force-cache', next: { tags: cacheTags } }),
+  })
+  if (!res.ok) throw new CMSError(`CMS ${res.status} for ${path}`)
+  return res.json() as Promise<T>
+}
+
+type List<T> = { docs: T[]; totalDocs: number }
+
+export async function find<T>(collection: string, params: Query, opts: ReadOptions): Promise<T[]> {
+  const data = await get<List<T>>(collection, { depth: 1, limit: 100, ...params }, opts)
+  return data.docs
+}
+
+export async function findOne<T>(collection: string, params: Query, opts: ReadOptions): Promise<T | null> {
+  const docs = await find<T>(collection, { ...params, limit: 1 }, opts)
+  return docs[0] ?? null
+}
+
+/** Absolute URL for a CMS media path. */
+export const mediaURL = (path?: string | null) => (path ? (path.startsWith('http') ? path : `${CMS_URL}${path}`) : null)
+
+export { CMS_URL }

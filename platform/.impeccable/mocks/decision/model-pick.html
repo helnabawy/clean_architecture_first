@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Archipelago Chart sketch</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Kufi+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{--land:#e9e1c8;--shoal:#d3e9ec;--mid:#a8d1dc;--deep:#78b1c4;--ink:#1d2a38;--magenta:#b8136a}
+  *{box-sizing:border-box;margin:0}
+  body{width:1440px;height:900px;overflow:hidden;font-family:"Libre Franklin",sans-serif;color:var(--ink);background:var(--deep)}
+  svg{position:absolute;inset:0}
+  .title{position:absolute;right:48px;bottom:48px;width:470px;background:#f6f3ea;border:2px solid var(--ink);padding:26px 28px}
+  .title h1{font-weight:800;font-size:46px;line-height:1;letter-spacing:-.01em}
+  .title p{font-size:17px;margin-top:12px;line-height:1.4}
+  .title .cta{margin-top:20px;display:inline-block;background:var(--magenta);color:#fff;padding:14px 20px;font-weight:600}
+  header{position:absolute;top:0;left:0;right:0;height:64px;border-bottom:2px solid var(--ink);background:#f6f3ea;display:flex;align-items:center;padding:0 48px;gap:32px;font-weight:600}
+  header .mark{font-weight:800;letter-spacing:.12em}
+  .callout{position:absolute;background:#fff;border:2px solid var(--magenta);padding:12px 14px;width:250px;font-size:14px}
+  .callout b{display:block;font-size:22px;color:var(--magenta)}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1440 900">
+  <rect width="1440" height="900" fill="#78b1c4"/>
+  <path d="M0 520 C200 470 380 560 560 500 S900 420 1440 470 L1440 900 L0 900Z" fill="#a8d1dc"/>
+  <path d="M0 600 C260 560 420 640 640 590 S1000 520 1440 560 L1440 900 L0 900Z" fill="#d3e9ec"/>
+  <path d="M0 700 C300 660 600 740 900 690 S1300 660 1440 680 L1440 900 L0 900Z" fill="#e9e1c8" stroke="#1d2a38" stroke-width="2"/>
+  <path d="M180 300 C260 250 420 260 470 320 C500 370 400 410 300 400 C220 390 150 350 180 300Z" fill="#e9e1c8" stroke="#1d2a38" stroke-width="2"/>
+  <path d="M640 230 C720 200 830 240 820 300 C810 360 700 370 650 330 C610 300 600 250 640 230Z" fill="#e9e1c8" stroke="#1d2a38" stroke-width="2"/>
+  <path d="M940 330 C1010 300 1090 330 1080 390 C1070 440 990 450 950 410 C920 380 910 345 940 330Z" fill="#e9e1c8" stroke="#1d2a38" stroke-width="2"/>
+  <g stroke="#1d2a38" stroke-width="1" fill="none" stroke-dasharray="4 6" opacity=".5">
+    <path d="M150 300 C240 220 450 230 500 320 C540 400 410 440 290 430 C190 420 120 360 150 300Z"/>
+    <path d="M610 220 C700 170 860 220 850 300 C840 390 690 400 630 350 C580 310 570 245 610 220Z"/>
+  </g>
+  <circle cx="330" cy="330" r="10" fill="#b8136a"/><circle cx="730" cy="280" r="10" fill="#b8136a"/><circle cx="1010" cy="380" r="10" fill="#b8136a"/>
+  <text x="250" y="380" font-size="20" font-weight="800" fill="#1d2a38" font-family="Libre Franklin">SAADIYAT</text>
+  <text x="690" y="330" font-size="20" font-weight="800" fill="#1d2a38" font-family="Libre Franklin">YAS</text>
+  <text x="960" y="425" font-size="20" font-weight="800" fill="#1d2a38" font-family="Libre Franklin">JUBAIL</text>
+</svg>
+<header><span class="mark">LA MAISON</span><span>Exclusives</span><span>Projects</span><span>Areas</span><span>Developers</span></header>
+<div class="callout" style="left:360px;top:160px"><b>Saadiyat Reserve</b>5–7 bed villas · from 8,611 ft²</div>
+<div class="callout" style="left:860px;top:150px"><b>Yas Lea Villas</b>Ready · 4–6 bed · Price on request</div>
+<div class="title"><h1>The Abu Dhabi islands, charted by an advisor</h1><p>Three exclusive mandates on Saadiyat, Yas and Jubail, with the facts an investor asks first.</p><span class="cta">Talk to an advisor</span></div>
+</body>
+</html>

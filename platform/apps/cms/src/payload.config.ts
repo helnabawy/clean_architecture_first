@@ -1,0 +1,135 @@
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { multiTenantPlugin } from '@payloadcms/plugin-multi-tenant'
+import { nestedDocsPlugin } from '@payloadcms/plugin-nested-docs'
+import { redirectsPlugin } from '@payloadcms/plugin-redirects'
+import { seoPlugin } from '@payloadcms/plugin-seo'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { ar } from '@payloadcms/translations/languages/ar'
+import { en } from '@payloadcms/translations/languages/en'
+import path from 'path'
+import { buildConfig } from 'payload'
+import sharp from 'sharp'
+import { fileURLToPath } from 'url'
+
+import { canEditContent, isService, isSuperAdmin, TENANT_ROLES } from './access/roles'
+import { Agents, Areas, Developers, Listings, Pages, Posts } from './collections/catalog'
+import { Media, Tenants, Users } from './collections/core'
+import { Projects } from './collections/Projects'
+import { Categories, Leads, Testimonials } from './collections/support'
+import { Brand, Navigation, Themes } from './collections/tenant-globals'
+import { pathFor } from './lib/paths'
+import type { Config } from './payload-types'
+
+const filename = fileURLToPath(import.meta.url)
+const dirname = path.dirname(filename)
+
+const SEO_COLLECTIONS = ['pages', 'projects', 'areas', 'developers', 'listings', 'posts', 'agents'] as const
+
+export default buildConfig({
+  admin: {
+    user: Users.slug,
+    importMap: { baseDir: path.resolve(dirname) },
+    meta: { titleSuffix: ' · Studio' },
+  },
+  i18n: { supportedLanguages: { en, ar }, fallbackLanguage: 'en' },
+  localization: {
+    locales: [
+      { code: 'en', label: 'English' },
+      { code: 'ar', label: 'العربية', rtl: true },
+    ],
+    defaultLocale: 'en',
+    fallback: true,
+  },
+  collections: [
+    Pages,
+    Projects,
+    Listings,
+    Areas,
+    Developers,
+    Posts,
+    Categories,
+    Agents,
+    Testimonials,
+    Leads,
+    Media,
+    Brand,
+    Themes,
+    Navigation,
+    Tenants,
+    Users,
+  ],
+  editor: lexicalEditor(),
+  secret: process.env.PAYLOAD_SECRET || '',
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
+  db: postgresAdapter({
+    pool: { connectionString: process.env.DATABASE_URL || '' },
+    // Dev pushes schema automatically; production applies committed migrations (`pnpm migrate`).
+    migrationDir: path.resolve(dirname, 'migrations'),
+  }),
+  jobs: {
+    // Scheduled publishing and future tasks (IndexNow pings, lead webhooks) run here.
+    // Long-running servers poll every minute; serverless hosts call /api/payload-jobs/run from a cron instead.
+    autoRun: [{ cron: '* * * * *', allQueues: true }],
+    shouldAutoRun: () => process.env.JOBS_AUTORUN !== 'false',
+    access: {
+      run: ({ req }) =>
+        isSuperAdmin(req.user as never) ||
+        (Boolean(process.env.CRON_SECRET) && req.headers.get('authorization') === `Bearer ${process.env.CRON_SECRET}`),
+    },
+  },
+  sharp,
+  plugins: [
+    nestedDocsPlugin({
+      collections: ['areas'],
+      generateLabel: (_, doc) => String(doc.name ?? ''),
+      generateURL: (docs) => docs.reduce((url, doc) => `${url}/${doc.slug}`, ''),
+    }),
+    redirectsPlugin({
+      collections: ['pages', 'projects', 'areas', 'developers', 'listings', 'posts'],
+      overrides: { admin: { group: 'SEO' }, access: { read: () => true, create: canEditContent, update: canEditContent, delete: canEditContent } },
+    }),
+    seoPlugin({
+      collections: [...SEO_COLLECTIONS],
+      uploadsCollection: 'media',
+      tabbedUI: true,
+      generateTitle: ({ doc }) => String(doc?.title ?? doc?.name ?? ''),
+      generateDescription: ({ doc }) => String(doc?.summary ?? doc?.excerpt ?? ''),
+      generateURL: ({ doc, collectionSlug, locale }) =>
+        pathFor(collectionSlug ?? '', doc ?? {}, (locale as 'en' | 'ar') ?? 'en') ?? '',
+    }),
+    multiTenantPlugin<Config>({
+      tenantsSlug: 'tenants',
+      userHasAccessToAllTenants: (user) => isSuperAdmin(user) || isService(user),
+      tenantsArrayField: {
+        includeDefaultField: true,
+        rowFields: [
+          {
+            name: 'roles',
+            type: 'select',
+            hasMany: true,
+            required: true,
+            defaultValue: ['editor'],
+            options: [...TENANT_ROLES],
+          },
+        ],
+      },
+      collections: {
+        pages: {},
+        projects: {},
+        listings: {},
+        areas: {},
+        developers: {},
+        posts: {},
+        categories: {},
+        agents: {},
+        testimonials: {},
+        leads: {},
+        media: {},
+        redirects: {},
+        brand: { isGlobal: true },
+        themes: { isGlobal: true },
+        navigation: { isGlobal: true },
+      },
+    }),
+  ],
+})

@@ -1,0 +1,122 @@
+/**
+ * Everything a page needs about the tenant it is rendering for. The proxy
+ * rewrites every request to /<site>/<locale>/…, where <site> is the request
+ * host, or `id-<tenant>` while an editor previews a draft.
+ */
+import { cache } from 'react'
+import { draftMode } from 'next/headers'
+import { notFound } from 'next/navigation'
+import { compileTheme, type CompiledTheme, type ThemeTokens } from '@platform/theme'
+
+import { find, findOne, tags } from './cms'
+import type { Area, Brand, Locale, Navigation, Project, Tenant, Theme } from './types'
+
+export type Site = {
+  tenant: Tenant
+  locale: Locale
+  draft: boolean
+  brand: Brand | null
+  navigation: Navigation | null
+  theme: CompiledTheme
+  /** Public origin of this site, for canonical URLs and structured data */
+  origin: string
+}
+
+export const resolveTenant = cache(async (site: string): Promise<Tenant | null> => {
+  const key = decodeURIComponent(site)
+  const where = key.startsWith('id-') ? { id: { equals: key.slice(3) } } : { 'domains.domain': { equals: key } }
+  const tenant = await findOne<Tenant>('tenants', { where, depth: 0 }, { locale: 'en', tags: ['tenants'] })
+  return tenant?.status === 'suspended' ? null : tenant
+})
+
+function tokensFrom(theme: Theme | null): Partial<ThemeTokens> | null {
+  if (!theme) return null
+  return {
+    brand: { hue: theme.brandHue, chroma: theme.brandChroma },
+    accent: { hue: theme.accentHue, chroma: theme.accentChroma },
+    ...(theme.actionHue != null && theme.actionChroma != null
+      ? { action: { hue: theme.actionHue, chroma: theme.actionChroma } }
+      : {}),
+    neutralTint: theme.neutralTint ?? undefined,
+    mode: (theme.mode ?? undefined) as ThemeTokens['mode'],
+    radius: (theme.radius ?? undefined) as ThemeTokens['radius'],
+    density: (theme.density ?? undefined) as ThemeTokens['density'],
+    buttonStyle: (theme.buttonStyle ?? undefined) as ThemeTokens['buttonStyle'],
+    fontPairing: (theme.fontPairing ?? undefined) as ThemeTokens['fontPairing'],
+  }
+}
+
+export const getSite = cache(async (siteParam: string, locale: Locale): Promise<Site> => {
+  const tenant = await resolveTenant(siteParam)
+  if (!tenant) notFound()
+  const { isEnabled: draft } = await draftMode()
+  const t = tenant.id
+  const opts = (collection: string) => ({ locale, draft, tags: [tags.collection(t, collection), tags.tenant(t)] })
+  const where = { tenant: { equals: t } }
+
+  const [brand, navigation, theme] = await Promise.all([
+    findOne<Brand>('brand', { where, depth: 1 }, opts('brand')),
+    findOne<Navigation>('navigation', { where, depth: 1 }, opts('navigation')),
+    findOne<Theme>('themes', { where, depth: 0 }, opts('themes')),
+  ])
+
+  const domain = tenant.domains?.[0]?.domain ?? 'localhost'
+  const origin =
+    domain === 'localhost' || domain.endsWith('.localhost') ? `http://${domain}:3001` : `https://${domain}`
+
+  return { tenant, locale, draft, brand, navigation, theme: compileTheme(tokensFrom(theme)), origin }
+})
+
+const listOpts = (site: Site, collection: string) => ({
+  locale: site.locale,
+  draft: site.draft,
+  tags: [tags.collection(site.tenant.id, collection), tags.tenant(site.tenant.id)],
+})
+
+export async function getProjects(site: Site, where: Record<string, unknown> = {}, limit = 100, sort = '-updatedAt') {
+  return find<Project>(
+    'projects',
+    { where: { and: [{ tenant: { equals: site.tenant.id } }, where] }, depth: 1, limit, sort },
+    listOpts(site, 'projects'),
+  )
+}
+
+export async function getProject(site: Site, slug: string) {
+  return findOne<Project>(
+    'projects',
+    { where: { and: [{ tenant: { equals: site.tenant.id } }, { slug: { equals: slug } }] }, depth: 2 },
+    { ...listOpts(site, 'projects'), tags: [tags.doc(site.tenant.id, 'projects', slug), ...listOpts(site, 'projects').tags] },
+  )
+}
+
+/** The same project's title in the other script, painted on the opposite bow. */
+export async function getAltTitles(site: Site, ids: number[]): Promise<Map<number, string>> {
+  if (!ids.length) return new Map()
+  const other: Locale = site.locale === 'en' ? 'ar' : 'en'
+  const docs = await find<Pick<Project, 'id' | 'title'>>(
+    'projects',
+    { where: { id: { in: ids.join(',') } }, depth: 0, select: { title: true } },
+    { ...listOpts(site, 'projects'), locale: other },
+  )
+  return new Map(docs.map((d) => [d.id, d.title]))
+}
+
+export async function getAreas(site: Site) {
+  return find<Area>(
+    'areas',
+    { where: { tenant: { equals: site.tenant.id } }, depth: 1, sort: 'name' },
+    listOpts(site, 'areas'),
+  )
+}
+
+export async function getAltAreaNames(site: Site): Promise<Map<number, string>> {
+  const other: Locale = site.locale === 'en' ? 'ar' : 'en'
+  const docs = await find<Pick<Area, 'id' | 'name'>>(
+    'areas',
+    { where: { tenant: { equals: site.tenant.id } }, depth: 0, select: { name: true } },
+    { ...listOpts(site, 'areas'), locale: other },
+  )
+  return new Map(docs.map((d) => [d.id, d.name]))
+}
+
+export const pageOpts = listOpts

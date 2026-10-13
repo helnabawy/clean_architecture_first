@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Painted Hull sketch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@400;500;600&family=Big+Shoulders+Stencil+Text:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --hull:#0d4f57; --hull-deep:#093a40; --turq:#27a9a6; --chalk:#eef2ef;
+    --ochre:#e2a52a; --red:#c8372d; --tar:#121819;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{width:1440px;height:900px;overflow:hidden;font-family:"Readex Pro",sans-serif;color:var(--chalk);background:var(--hull)}
+  .hull{position:absolute;inset:0;background:
+      repeating-linear-gradient(180deg, transparent 0 63px, rgba(0,0,0,.22) 63px 64px, rgba(255,255,255,.05) 64px 65px),
+      linear-gradient(180deg,var(--hull) 0%, var(--hull-deep) 100%);}
+  .gunwale{position:absolute;left:0;right:0;top:0;height:92px;background:var(--tar);display:flex;align-items:center;padding:0 56px;gap:40px}
+  .gunwale::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:
+      linear-gradient(180deg,var(--ochre) 0 8px,var(--red) 8px 14px)}
+  .mark{font-family:"Reem Kufi";font-weight:700;font-size:30px;letter-spacing:.06em}
+  nav{display:flex;gap:30px;font-size:16px;margin-inline-start:auto;opacity:.9}
+  .lang{font-family:"Reem Kufi";font-size:18px;border:1px solid rgba(238,242,239,.4);padding:6px 12px}
+  .hullno{position:absolute;top:150px;left:56px;font-family:"Big Shoulders Stencil Text";font-weight:800;font-size:26px;letter-spacing:.12em;color:var(--ochre)}
+  .name{position:absolute;top:186px;left:48px;font-family:"Reem Kufi";font-weight:700;font-size:168px;line-height:.9;letter-spacing:-.01em;text-transform:uppercase}
+  .ar{position:absolute;top:196px;right:56px;font-family:"Reem Kufi";font-weight:700;font-size:96px;direction:rtl;color:var(--turq)}
+  .meta{position:absolute;top:372px;left:56px;font-size:22px;max-width:640px;line-height:1.45;color:rgba(238,242,239,.85)}
+  .hatch{position:absolute;right:56px;top:330px;width:520px;height:300px;border:6px solid var(--tar);
+      background:linear-gradient(160deg,#87b9b8,#2d6e74 60%,#1b4a50);box-shadow:inset 0 0 0 2px var(--ochre)}
+  .hatch span{position:absolute;bottom:10px;left:12px;font-size:13px;opacity:.8}
+  .actions{position:absolute;left:56px;top:520px;display:flex;gap:16px}
+  .btn{padding:18px 26px;font-size:18px;font-weight:600}
+  .btn.red{background:var(--red);color:#fff}
+  .btn.line{border:2px solid var(--chalk)}
+  .waterline{position:absolute;left:0;right:0;top:690px;height:112px;background:var(--chalk);color:var(--tar);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:0 56px}
+  .waterline::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;background:var(--red)}
+  .fact b{display:block;font-family:"Big Shoulders Stencil Text";font-weight:800;font-size:40px;letter-spacing:.04em}
+  .fact small{font-size:14px;text-transform:uppercase;letter-spacing:.12em;opacity:.7}
+  .plan{position:absolute;left:56px;right:56px;top:828px;height:30px;display:flex}
+  .plan i{display:block;height:100%}
+  .below{position:absolute;left:0;right:0;top:802px;bottom:0;background:var(--turq)}
+  .lots{position:absolute;right:56px;top:150px;display:flex;gap:10px;font-family:"Big Shoulders Stencil Text";font-weight:800;font-size:22px}
+  .lots span{padding:4px 10px;border:2px solid rgba(238,242,239,.35)}
+  .lots .on{background:var(--ochre);color:var(--tar);border-color:var(--ochre)}
+</style>
+</head>
+<body>
+  <div class="hull"></div>
+  <header class="gunwale">
+    <div class="mark">LA MAISON</div>
+    <nav><span>Exclusives</span><span>Projects</span><span>Areas</span><span>Developers</span><span>Insights</span></nav>
+    <span class="lang">ع</span>
+  </header>
+  <div class="hullno">EXCLUSIVE 01 / 03 · YAS ISLAND</div>
+  <div class="lots"><span class="on">01</span><span>02</span><span>03</span></div>
+  <h1 class="name">Yas Lea<br>Villas</h1>
+  <div class="ar">فلل ياس ليا</div>
+  <div class="hatch"><span>Developer render · Yas Lea Villas</span></div>
+  <p class="meta">Ready four to six-bedroom villas on Yas Island, held as a La Maison exclusive mandate.</p>
+  <div class="actions"><span class="btn red">Talk to an advisor on WhatsApp</span><span class="btn line">Open the project</span></div>
+  <div class="below"></div>
+  <div class="waterline">
+    <div class="fact"><small>Status</small><b>READY</b></div>
+    <div class="fact"><small>Bedrooms</small><b>4 – 6</b></div>
+    <div class="fact"><small>Price</small><b>ON REQUEST</b></div>
+    <div class="fact"><small>Island</small><b>YAS</b></div>
+    <div class="fact"><small>Mandate</small><b>EXCLUSIVE</b></div>
+  </div>
+</body>
+</html>

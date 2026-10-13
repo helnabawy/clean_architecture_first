@@ -1,0 +1,124 @@
+import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
+
+export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
+  await db.execute(sql`
+   ALTER TYPE "public"."enum_pages_blocks_hero_variant" ADD VALUE 'exclusives' BEFORE 'image';
+  ALTER TYPE "public"."enum__pages_v_blocks_hero_variant" ADD VALUE 'exclusives' BEFORE 'image';
+  ALTER TYPE "public"."enum_themes_preset" ADD VALUE 'paintedHull' BEFORE 'coastal';
+  ALTER TYPE "public"."enum_themes_font_pairing" ADD VALUE 'hull' BEFORE 'plex';
+  ALTER TYPE "public"."enum__themes_v_version_preset" ADD VALUE 'paintedHull' BEFORE 'coastal';
+  ALTER TYPE "public"."enum__themes_v_version_font_pairing" ADD VALUE 'hull' BEFORE 'plex';
+  ALTER TYPE "public"."enum_users_roles" ADD VALUE 'service' BEFORE 'user';
+  ALTER TABLE "navigation" ALTER COLUMN "floating_whats_app" SET DEFAULT false;
+  ALTER TABLE "_navigation_v" ALTER COLUMN "version_floating_whats_app" SET DEFAULT false;
+  ALTER TABLE "areas" ADD COLUMN "paint" varchar;
+  ALTER TABLE "_areas_v" ADD COLUMN "version_paint" varchar;
+  ALTER TABLE "themes" ADD COLUMN "action_hue" numeric;
+  ALTER TABLE "themes" ADD COLUMN "action_chroma" numeric;
+  ALTER TABLE "_themes_v" ADD COLUMN "version_action_hue" numeric;
+  ALTER TABLE "_themes_v" ADD COLUMN "version_action_chroma" numeric;
+  ALTER TABLE "pages_blocks_hero_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "pages_blocks_project_grid_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "pages_blocks_area_tiles_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "pages_blocks_stats_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "pages_blocks_reviews_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "pages_blocks_logos_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "pages_blocks_rich_text_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "pages_blocks_key_facts_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "pages_blocks_faq_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "pages_blocks_lead_form_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "pages_blocks_cta_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "pages_blocks_gallery_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "pages_blocks_team_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "pages_blocks_contact_details_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "_pages_v_blocks_hero_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "_pages_v_blocks_project_grid_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "_pages_v_blocks_area_tiles_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "_pages_v_blocks_stats_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "_pages_v_blocks_reviews_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "_pages_v_blocks_logos_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "_pages_v_blocks_rich_text_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "_pages_v_blocks_key_facts_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "_pages_v_blocks_faq_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "_pages_v_blocks_lead_form_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "_pages_v_blocks_cta_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "_pages_v_blocks_gallery_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "_pages_v_blocks_team_locales" DROP COLUMN "eyebrow";
+  ALTER TABLE "_pages_v_blocks_contact_details_locales" DROP COLUMN "eyebrow";`)
+}
+
+export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
+  await db.execute(sql`
+   ALTER TABLE "pages_blocks_hero" ALTER COLUMN "variant" SET DATA TYPE text;
+  ALTER TABLE "pages_blocks_hero" ALTER COLUMN "variant" SET DEFAULT 'image'::text;
+  DROP TYPE "public"."enum_pages_blocks_hero_variant";
+  CREATE TYPE "public"."enum_pages_blocks_hero_variant" AS ENUM('image', 'video', 'split', 'search');
+  ALTER TABLE "pages_blocks_hero" ALTER COLUMN "variant" SET DEFAULT 'image'::"public"."enum_pages_blocks_hero_variant";
+  ALTER TABLE "pages_blocks_hero" ALTER COLUMN "variant" SET DATA TYPE "public"."enum_pages_blocks_hero_variant" USING "variant"::"public"."enum_pages_blocks_hero_variant";
+  ALTER TABLE "_pages_v_blocks_hero" ALTER COLUMN "variant" SET DATA TYPE text;
+  ALTER TABLE "_pages_v_blocks_hero" ALTER COLUMN "variant" SET DEFAULT 'image'::text;
+  DROP TYPE "public"."enum__pages_v_blocks_hero_variant";
+  CREATE TYPE "public"."enum__pages_v_blocks_hero_variant" AS ENUM('image', 'video', 'split', 'search');
+  ALTER TABLE "_pages_v_blocks_hero" ALTER COLUMN "variant" SET DEFAULT 'image'::"public"."enum__pages_v_blocks_hero_variant";
+  ALTER TABLE "_pages_v_blocks_hero" ALTER COLUMN "variant" SET DATA TYPE "public"."enum__pages_v_blocks_hero_variant" USING "variant"::"public"."enum__pages_v_blocks_hero_variant";
+  ALTER TABLE "themes" ALTER COLUMN "preset" SET DATA TYPE text;
+  DROP TYPE "public"."enum_themes_preset";
+  CREATE TYPE "public"."enum_themes_preset" AS ENUM('coastal', 'desertStone', 'marinaNight');
+  ALTER TABLE "themes" ALTER COLUMN "preset" SET DATA TYPE "public"."enum_themes_preset" USING "preset"::"public"."enum_themes_preset";
+  ALTER TABLE "themes" ALTER COLUMN "font_pairing" SET DATA TYPE text;
+  ALTER TABLE "themes" ALTER COLUMN "font_pairing" SET DEFAULT 'plex'::text;
+  DROP TYPE "public"."enum_themes_font_pairing";
+  CREATE TYPE "public"."enum_themes_font_pairing" AS ENUM('plex', 'readex', 'classic', 'alexandria');
+  ALTER TABLE "themes" ALTER COLUMN "font_pairing" SET DEFAULT 'plex'::"public"."enum_themes_font_pairing";
+  ALTER TABLE "themes" ALTER COLUMN "font_pairing" SET DATA TYPE "public"."enum_themes_font_pairing" USING "font_pairing"::"public"."enum_themes_font_pairing";
+  ALTER TABLE "_themes_v" ALTER COLUMN "version_preset" SET DATA TYPE text;
+  DROP TYPE "public"."enum__themes_v_version_preset";
+  CREATE TYPE "public"."enum__themes_v_version_preset" AS ENUM('coastal', 'desertStone', 'marinaNight');
+  ALTER TABLE "_themes_v" ALTER COLUMN "version_preset" SET DATA TYPE "public"."enum__themes_v_version_preset" USING "version_preset"::"public"."enum__themes_v_version_preset";
+  ALTER TABLE "_themes_v" ALTER COLUMN "version_font_pairing" SET DATA TYPE text;
+  ALTER TABLE "_themes_v" ALTER COLUMN "version_font_pairing" SET DEFAULT 'plex'::text;
+  DROP TYPE "public"."enum__themes_v_version_font_pairing";
+  CREATE TYPE "public"."enum__themes_v_version_font_pairing" AS ENUM('plex', 'readex', 'classic', 'alexandria');
+  ALTER TABLE "_themes_v" ALTER COLUMN "version_font_pairing" SET DEFAULT 'plex'::"public"."enum__themes_v_version_font_pairing";
+  ALTER TABLE "_themes_v" ALTER COLUMN "version_font_pairing" SET DATA TYPE "public"."enum__themes_v_version_font_pairing" USING "version_font_pairing"::"public"."enum__themes_v_version_font_pairing";
+  ALTER TABLE "users_roles" ALTER COLUMN "value" SET DATA TYPE text;
+  DROP TYPE "public"."enum_users_roles";
+  CREATE TYPE "public"."enum_users_roles" AS ENUM('super-admin', 'user');
+  ALTER TABLE "users_roles" ALTER COLUMN "value" SET DATA TYPE "public"."enum_users_roles" USING "value"::"public"."enum_users_roles";
+  ALTER TABLE "navigation" ALTER COLUMN "floating_whats_app" SET DEFAULT true;
+  ALTER TABLE "_navigation_v" ALTER COLUMN "version_floating_whats_app" SET DEFAULT true;
+  ALTER TABLE "pages_blocks_hero_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "pages_blocks_project_grid_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "pages_blocks_area_tiles_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "pages_blocks_stats_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "pages_blocks_reviews_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "pages_blocks_logos_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "pages_blocks_rich_text_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "pages_blocks_key_facts_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "pages_blocks_faq_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "pages_blocks_lead_form_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "pages_blocks_cta_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "pages_blocks_gallery_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "pages_blocks_team_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "pages_blocks_contact_details_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "_pages_v_blocks_hero_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "_pages_v_blocks_project_grid_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "_pages_v_blocks_area_tiles_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "_pages_v_blocks_stats_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "_pages_v_blocks_reviews_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "_pages_v_blocks_logos_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "_pages_v_blocks_rich_text_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "_pages_v_blocks_key_facts_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "_pages_v_blocks_faq_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "_pages_v_blocks_lead_form_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "_pages_v_blocks_cta_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "_pages_v_blocks_gallery_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "_pages_v_blocks_team_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "_pages_v_blocks_contact_details_locales" ADD COLUMN "eyebrow" varchar;
+  ALTER TABLE "areas" DROP COLUMN "paint";
+  ALTER TABLE "_areas_v" DROP COLUMN "version_paint";
+  ALTER TABLE "themes" DROP COLUMN "action_hue";
+  ALTER TABLE "themes" DROP COLUMN "action_chroma";
+  ALTER TABLE "_themes_v" DROP COLUMN "version_action_hue";
+  ALTER TABLE "_themes_v" DROP COLUMN "version_action_chroma";`)
+}

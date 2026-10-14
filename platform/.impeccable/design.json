@@ -1,554 +1,590 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-13T22:45:27.419288Z",
-  "title": "Design System: Private Collection",
+  "generatedAt": "2026-10-14T00:00:00Z",
+  "title": "Design System: Filtered Light",
   "extensions": {
     "colorMeta": {
-      "porcelain": {
+      "limewash-ground": {
         "role": "neutral",
-        "displayName": "Porcelain",
-        "canonical": "#fbfcfc",
-        "semantic": "--color-bg",
+        "displayName": "Limewash Ground",
+        "canonical": "oklch(96.25% 0.0165 80)",
+        "token": "--color-bg",
         "tonalRamp": [
-          "#1b1c1d",
-          "#2e2f31",
-          "#424446",
-          "#575a5d",
-          "#87898d",
-          "#a2a5a8",
-          "#d9dbdc",
-          "#f6f7f7"
+          "#211b11",
+          "#352e23",
+          "#4a4338",
+          "#60584d",
+          "#766f63",
+          "#aba397",
+          "#e2dacc",
+          "#f3ece1"
         ]
       },
       "sheet-white": {
         "role": "neutral",
         "displayName": "Sheet White",
-        "canonical": "#ffffff",
-        "semantic": "--color-surface",
+        "canonical": "oklch(100% 0 0)",
+        "token": "--color-surface",
         "tonalRamp": [
-          "#1b1c1d",
-          "#2e2f31",
-          "#424446",
-          "#575a5d",
-          "#87898d",
-          "#a2a5a8",
-          "#d9dbdc",
-          "#f6f7f7"
+          "#211b11",
+          "#352e23",
+          "#4a4338",
+          "#60584d",
+          "#766f63",
+          "#aba397",
+          "#e2dacc",
+          "#f3ece1"
         ]
       },
-      "stone": {
+      "plaster-100": {
         "role": "neutral",
-        "displayName": "Stone",
-        "canonical": "#ecedee",
-        "semantic": "--neutral-100",
+        "displayName": "Plaster 100",
+        "canonical": "#f3ece1",
+        "token": "--neutral-100",
         "tonalRamp": [
-          "#1b1c1d",
-          "#2e2f31",
-          "#424446",
-          "#575a5d",
-          "#87898d",
-          "#a2a5a8",
-          "#d9dbdc",
-          "#f6f7f7"
+          "#211b11",
+          "#352e23",
+          "#4a4338",
+          "#60584d",
+          "#766f63",
+          "#aba397",
+          "#e2dacc",
+          "#f3ece1"
         ]
       },
-      "plate-grey": {
+      "plaster-200": {
         "role": "neutral",
-        "displayName": "Plate Grey",
-        "canonical": "#d9dbdc",
-        "semantic": "--neutral-200",
+        "displayName": "Plaster 200",
+        "canonical": "#e2dacc",
+        "token": "--neutral-200",
         "tonalRamp": [
-          "#1b1c1d",
-          "#2e2f31",
-          "#424446",
-          "#575a5d",
-          "#87898d",
-          "#a2a5a8",
-          "#d9dbdc",
-          "#f6f7f7"
+          "#211b11",
+          "#352e23",
+          "#4a4338",
+          "#60584d",
+          "#766f63",
+          "#aba397",
+          "#e2dacc",
+          "#f3ece1"
+        ]
+      },
+      "plaster-500": {
+        "role": "neutral",
+        "displayName": "Plaster 500",
+        "canonical": "#90887c",
+        "token": "--neutral-500",
+        "tonalRamp": [
+          "#211b11",
+          "#352e23",
+          "#4a4338",
+          "#60584d",
+          "#766f63",
+          "#aba397",
+          "#e2dacc",
+          "#f3ece1"
+        ]
+      },
+      "plaster-600": {
+        "role": "neutral",
+        "displayName": "Plaster 600",
+        "canonical": "#766f63",
+        "token": "--neutral-600",
+        "tonalRamp": [
+          "#211b11",
+          "#352e23",
+          "#4a4338",
+          "#60584d",
+          "#766f63",
+          "#aba397",
+          "#e2dacc",
+          "#f3ece1"
         ]
       },
       "hairline": {
         "role": "neutral",
         "displayName": "Hairline",
-        "canonical": "#d9dbdc",
-        "semantic": "--color-border",
+        "canonical": "oklch(89% 0.0206 80)",
+        "token": "--color-border",
         "tonalRamp": [
-          "#1b1c1d",
-          "#2e2f31",
-          "#424446",
-          "#575a5d",
-          "#87898d",
-          "#a2a5a8",
-          "#d9dbdc",
-          "#f6f7f7"
+          "#211b11",
+          "#352e23",
+          "#4a4338",
+          "#60584d",
+          "#766f63",
+          "#aba397",
+          "#e2dacc",
+          "#f3ece1"
         ]
       },
       "hairline-strong": {
         "role": "neutral",
         "displayName": "Hairline Strong",
-        "canonical": "#a2a5a8",
-        "semantic": "--color-border-strong",
+        "canonical": "oklch(72% 0.0206 80)",
+        "token": "--color-border-strong",
         "tonalRamp": [
-          "#1b1c1d",
-          "#2e2f31",
-          "#424446",
-          "#575a5d",
-          "#87898d",
-          "#a2a5a8",
-          "#d9dbdc",
-          "#f6f7f7"
+          "#211b11",
+          "#352e23",
+          "#4a4338",
+          "#60584d",
+          "#766f63",
+          "#aba397",
+          "#e2dacc",
+          "#f3ece1"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#1b1c1d",
-        "semantic": "--color-fg",
+        "canonical": "oklch(22.5% 0.0206 80)",
+        "token": "--color-fg",
         "tonalRamp": [
-          "#1b1c1d",
-          "#2e2f31",
-          "#424446",
-          "#575a5d",
-          "#87898d",
-          "#a2a5a8",
-          "#d9dbdc",
-          "#f6f7f7"
+          "#211b11",
+          "#352e23",
+          "#4a4338",
+          "#60584d",
+          "#766f63",
+          "#aba397",
+          "#e2dacc",
+          "#f3ece1"
         ]
       },
       "ink-muted": {
         "role": "neutral",
         "displayName": "Ink Muted",
-        "canonical": "#6e7074",
-        "semantic": "--color-fg-muted",
+        "canonical": "oklch(46.5% 0.0206 80)",
+        "token": "--color-fg-muted",
         "tonalRamp": [
-          "#1b1c1d",
-          "#2e2f31",
-          "#424446",
-          "#575a5d",
-          "#87898d",
-          "#a2a5a8",
-          "#d9dbdc",
-          "#f6f7f7"
+          "#211b11",
+          "#352e23",
+          "#4a4338",
+          "#60584d",
+          "#766f63",
+          "#aba397",
+          "#e2dacc",
+          "#f3ece1"
         ]
       },
-      "ruler-slate": {
-        "role": "neutral",
-        "displayName": "Ruler Slate",
-        "canonical": "#6e7074",
-        "semantic": "--neutral-600",
-        "tonalRamp": [
-          "#1b1c1d",
-          "#2e2f31",
-          "#424446",
-          "#575a5d",
-          "#87898d",
-          "#a2a5a8",
-          "#d9dbdc",
-          "#f6f7f7"
-        ]
-      },
-      "navy-action": {
-        "role": "primary",
-        "displayName": "Navy Action",
-        "canonical": "#2a4567",
-        "semantic": "--color-action",
-        "tonalRamp": [
-          "#0d1c30",
-          "#1b304b",
-          "#2a4567",
-          "#3a5b85",
-          "#668cbc",
-          "#86a7d2",
-          "#ccdcf2",
-          "#f2f7fe"
-        ]
-      },
-      "navy-action-hover": {
-        "role": "primary",
-        "displayName": "Navy Action Hover",
-        "canonical": "#1b304b",
-        "semantic": "--color-action-hover",
-        "tonalRamp": [
-          "#0d1c30",
-          "#1b304b",
-          "#2a4567",
-          "#3a5b85",
-          "#668cbc",
-          "#86a7d2",
-          "#ccdcf2",
-          "#f2f7fe"
-        ]
-      },
-      "on-navy": {
-        "role": "primary",
-        "displayName": "On Navy",
-        "canonical": "#fafafb",
-        "semantic": "--color-on-action / --color-on-deep",
-        "tonalRamp": [
-          "#1b1c1d",
-          "#2e2f31",
-          "#424446",
-          "#575a5d",
-          "#87898d",
-          "#a2a5a8",
-          "#d9dbdc",
-          "#f6f7f7"
-        ]
-      },
-      "deep-navy": {
+      "screen-sand": {
         "role": "secondary",
-        "displayName": "Deep Navy",
-        "canonical": "#2f4561",
-        "semantic": "--color-deep",
+        "displayName": "Screen Sand",
+        "canonical": "oklch(81.5% 0.031 78)",
+        "token": "--accent-300",
         "tonalRamp": [
-          "#101c2c",
-          "#1f3046",
-          "#2f4561",
-          "#405b7d",
-          "#6c8bb3",
-          "#8ca7ca",
-          "#cfdcee",
-          "#f3f7fd"
+          "#221a0d",
+          "#382d1c",
+          "#50412b",
+          "#68563c",
+          "#806d4f",
+          "#b4a287",
+          "#e2d9cc",
+          "#f1ece5"
+        ]
+      },
+      "brass-mark": {
+        "role": "secondary",
+        "displayName": "Brass Mark",
+        "canonical": "oklch(72% 0.0425 78)",
+        "token": "--color-mark",
+        "tonalRamp": [
+          "#221a0d",
+          "#382d1c",
+          "#50412b",
+          "#68563c",
+          "#806d4f",
+          "#b4a287",
+          "#e2d9cc",
+          "#f1ece5"
+        ]
+      },
+      "brass-ink": {
+        "role": "secondary",
+        "displayName": "Brass Ink",
+        "canonical": "oklch(46.5% 0.046 78)",
+        "token": "--color-mark-ink",
+        "tonalRamp": [
+          "#221a0d",
+          "#382d1c",
+          "#50412b",
+          "#68563c",
+          "#806d4f",
+          "#b4a287",
+          "#e2d9cc",
+          "#f1ece5"
+        ]
+      },
+      "teal-action": {
+        "role": "primary",
+        "displayName": "Teal Action",
+        "canonical": "oklch(38.5% 0.048 190)",
+        "token": "--color-action",
+        "tonalRamp": [
+          "#07201f",
+          "#133533",
+          "#214c49",
+          "#306360",
+          "#437c78",
+          "#80afac",
+          "#cae0de",
+          "#e3f0ef"
+        ]
+      },
+      "teal-action-hover": {
+        "role": "primary",
+        "displayName": "Teal Action Hover",
+        "canonical": "oklch(30.5% 0.0396 190)",
+        "token": "--color-action-hover",
+        "tonalRamp": [
+          "#07201f",
+          "#133533",
+          "#214c49",
+          "#306360",
+          "#437c78",
+          "#80afac",
+          "#cae0de",
+          "#e3f0ef"
+        ]
+      },
+      "on-teal": {
+        "role": "neutral",
+        "displayName": "On Teal",
+        "canonical": "oklch(98.5% 0.0135 80)",
+        "token": "--color-on-action",
+        "tonalRamp": [
+          "#211b11",
+          "#352e23",
+          "#4a4338",
+          "#60584d",
+          "#766f63",
+          "#aba397",
+          "#e2dacc",
+          "#f3ece1"
+        ]
+      },
+      "deep-teal": {
+        "role": "primary",
+        "displayName": "Deep Teal",
+        "canonical": "oklch(38.5% 0.044 190)",
+        "token": "--color-deep",
+        "tonalRamp": [
+          "#09201f",
+          "#173533",
+          "#254b49",
+          "#356360",
+          "#487b77",
+          "#83aeab",
+          "#cbe0de",
+          "#e4f0ee"
+        ]
+      },
+      "on-deep": {
+        "role": "neutral",
+        "displayName": "On Deep",
+        "canonical": "oklch(98.5% 0.0135 80)",
+        "token": "--color-on-deep",
+        "tonalRamp": [
+          "#211b11",
+          "#352e23",
+          "#4a4338",
+          "#60584d",
+          "#766f63",
+          "#aba397",
+          "#e2dacc",
+          "#f3ece1"
         ]
       },
       "on-deep-muted": {
-        "role": "secondary",
-        "displayName": "Mist Blue",
-        "canonical": "#cfdcee",
-        "semantic": "--color-on-deep-muted",
-        "tonalRamp": [
-          "#101c2c",
-          "#1f3046",
-          "#2f4561",
-          "#405b7d",
-          "#6c8bb3",
-          "#8ca7ca",
-          "#cfdcee",
-          "#f3f7fd"
-        ]
-      },
-      "bronze-mark": {
-        "role": "tertiary",
-        "displayName": "Bronze Mark",
-        "canonical": "#bf9e79",
-        "semantic": "--color-mark",
-        "tonalRamp": [
-          "#271806",
-          "#3f2a11",
-          "#583e1d",
-          "#72522c",
-          "#a78156",
-          "#bf9e79",
-          "#e8d8c6",
-          "#fbf6f0"
-        ]
-      },
-      "bronze-ink": {
-        "role": "tertiary",
-        "displayName": "Bronze Ink",
-        "canonical": "#72522c",
-        "semantic": "--color-mark-ink",
-        "tonalRamp": [
-          "#271806",
-          "#3f2a11",
-          "#583e1d",
-          "#72522c",
-          "#a78156",
-          "#bf9e79",
-          "#e8d8c6",
-          "#fbf6f0"
-        ]
-      },
-      "danger-red": {
         "role": "neutral",
-        "displayName": "Danger Red",
-        "canonical": "#c53732",
-        "semantic": "--color-danger",
+        "displayName": "On Deep Muted",
+        "canonical": "oklch(89% 0.022 190)",
+        "token": "--color-on-deep-muted",
         "tonalRamp": [
-          "#4a0f0d",
-          "#771a17",
-          "#9e2721",
+          "#09201f",
+          "#173533",
+          "#254b49",
+          "#356360",
+          "#487b77",
+          "#83aeab",
+          "#cbe0de",
+          "#e4f0ee"
+        ]
+      },
+      "danger": {
+        "role": "semantic",
+        "displayName": "Danger",
+        "canonical": "oklch(55% 0.18 27)",
+        "token": "--color-danger",
+        "tonalRamp": [
+          "#3d0d0b",
+          "#5e1411",
+          "#7f1b17",
+          "#a22924",
           "#c53732",
-          "#d8645f",
-          "#e69390",
-          "#f2c3c1",
-          "#fbe9e8"
+          "#e0716c",
+          "#f2b3b0",
+          "#fbe3e2"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Project name in the feature entry."
+        "purpose": "Featured project name in Gloock; Arabic fact values and wordmark use Noto Naskh Arabic alone."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section and advisor titles."
+        "purpose": "Section titles."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Register and island names."
+        "purpose": "Catalogue rows, islands, deck sections."
       },
       "figure": {
         "displayName": "Figure",
-        "purpose": "Prices, dates, shares, counts in tabular lining serif numerals."
+        "purpose": "Fact values with tabular lining numerals; a + is set in the body face."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Reading text."
-      },
-      "body-small": {
-        "displayName": "Body Small",
-        "purpose": "Nav, register facts, form labels."
+        "purpose": "Hanken Grotesk reading text, prose at most 68ch."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Fact captions only; not a kicker over headings."
+        "purpose": "Fact names; uppercase +0.12em in Latin, plain in Arabic."
       }
     },
     "shadows": [],
+    "elevation": "Flat: no box-shadow anywhere. Depth is tonal (limewash, plaster, deep teal, ink) plus the dapple mask.",
     "motion": [
       {
-        "name": "ease-catalogue",
+        "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Page turn (0.9s clip-path wipe, 1.1s image settle), entry settle (0.7s, 0.15s delay), arrow nudge (0.35s), FAQ icon (0.3s)."
+        "purpose": "Page turn, settle, arrow nudge, band shift, FAQ marker."
       },
       {
-        "name": "ease-state",
-        "value": "ease-out 0.2s",
-        "purpose": "Button and plate colour changes; row hover is 0.25s."
+        "name": "turn-in",
+        "value": "0.9s ease-out-expo, clip-path inset wipe from the reading edge",
+        "purpose": "Photograph wipes in on plate change; mirrored in RTL."
+      },
+      {
+        "name": "settle-img",
+        "value": "1.1s ease-out-expo, scale 1.04 to 1",
+        "purpose": "Photograph settles after the wipe."
+      },
+      {
+        "name": "settle-in",
+        "value": "0.7s 0.15s ease-out-expo, opacity 0 to 1 and translateY 10px to 0",
+        "purpose": "Entry text re-sets after a turn."
+      },
+      {
+        "name": "perf-shift",
+        "value": "0.9s ease-out-expo, hole layers shift by half a pitch",
+        "purpose": "The band's holes move with the page turn."
+      },
+      {
+        "name": "state-ease",
+        "value": "0.2s ease-out",
+        "purpose": "Button, plate and link colour transitions."
       },
       {
         "name": "reduced-motion",
-        "value": "0.01ms",
-        "purpose": "All animation and transition durations collapse."
+        "value": "all animation and transition durations 0.01ms",
+        "purpose": "prefers-reduced-motion: reduce."
       }
     ],
     "breakpoints": [
       {
-        "name": "desktop-short",
-        "value": "min-width 901px and max-height 860px"
-      },
-      {
-        "name": "stack",
-        "value": "900px"
-      },
-      {
-        "name": "nav-drawer",
+        "name": "masthead-collapse",
         "value": "960px"
       },
       {
-        "name": "register-collapse",
+        "name": "phone-first",
+        "value": "900px"
+      },
+      {
+        "name": "registers-reflow",
         "value": "1100px"
       },
       {
-        "name": "container",
-        "value": "1440px"
+        "name": "short-desktop",
+        "value": "min-width 901px and max-height 860px"
+      },
+      {
+        "name": "wrap",
+        "value": "1440px max, gutter clamp(20px, 4vw, 56px)"
       }
     ],
+    "lattice": {
+      "pitch": "26px",
+      "hole": "5px",
+      "dapple": "10% ink shadow, two staggered hole masks intersected, fading over the first 22% of the photograph, hidden at 900px and below",
+      "limewash": "public/limewash.png, 256px seamless tile, 0.5-3% alpha over --color-bg"
+    },
     "tenantLayer": {
-      "preset": "privateCollection",
-      "brand": {
-        "hue": 255,
-        "chroma": 0.07
-      },
-      "accent": {
-        "hue": 70,
-        "chroma": 0.075
-      },
-      "action": {
-        "hue": 255,
-        "chroma": 0.085
-      },
-      "neutralTint": 0.08,
-      "mode": "light",
-      "radius": "sharp (sm 2px, md 3px, lg 4px)",
-      "density": "airy (1.2)",
-      "fontPairing": "collection",
-      "ramps": {
-        "neutral": [
-          "#f6f7f7",
-          "#ecedee",
-          "#d9dbdc",
-          "#c1c3c5",
-          "#a2a5a8",
-          "#87898d",
-          "#6e7074",
-          "#575a5d",
-          "#424446",
-          "#2e2f31",
-          "#1b1c1d"
-        ],
-        "brand": [
-          "#f3f7fd",
-          "#e6eef7",
-          "#cfdcee",
-          "#b0c4df",
-          "#8ca7ca",
-          "#6c8bb3",
-          "#547299",
-          "#405b7d",
-          "#2f4561",
-          "#1f3046",
-          "#101c2c"
-        ],
-        "accent": [
-          "#fbf6f0",
-          "#f4ebe1",
-          "#e8d8c6",
-          "#d7bea3",
-          "#bf9e79",
-          "#a78156",
-          "#8c683d",
-          "#72522c",
-          "#583e1d",
-          "#3f2a11",
-          "#271806"
-        ],
-        "action": [
-          "#f2f7fe",
-          "#e5eefa",
-          "#ccdcf2",
-          "#acc5e5",
-          "#86a7d2",
-          "#668cbc",
-          "#4d72a1",
-          "#3a5b85",
-          "#2a4567",
-          "#1b304b",
-          "#0d1c30"
-        ]
-      }
+      "preset": "filteredLight",
+      "brand": "hue 190 chroma 0.055",
+      "accent": "hue 78 chroma 0.05",
+      "action": "hue 190 chroma 0.06",
+      "neutral": "hue 80, tint 0.55",
+      "radius": "sharp (sm 2px)",
+      "density": "airy",
+      "fontPairing": "filtered"
     }
   },
   "components": [
     {
-      "name": "Action Button",
-      "kind": "custom",
+      "name": "Primary Action",
+      "kind": "button",
       "refersTo": "button-action",
-      "description": "The one filled navy next step.",
-      "html": "<a class=\"ds-btn ds-btn-action\" href=\"#\">Arrange a private viewing</a>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 24px;border:1px solid transparent;border-radius:2px;font:600 1rem/1.15 Figtree,ui-sans-serif,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s ease-out,color .2s ease-out}.ds-btn:focus-visible{outline:3px solid var(--color-action,#2a4567);outline-offset:3px}.ds-btn-action{background:var(--color-action,#2a4567);color:var(--color-on-action,#fafafb)}.ds-btn-action:hover{background:var(--color-action-hover,#1b304b)}"
+      "description": "The single teal action per view.",
+      "html": "<button class=\"ds-btn-action\">Arrange a private viewing</button>",
+      "css": ".ds-btn-action{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 24px;border:1px solid transparent;border-radius:var(--radius-sm,2px);background:var(--color-action,#214c49);color:var(--color-on-action,#fff9f0);font:600 1rem/1.15 var(--font-body,'Hanken Grotesk',sans-serif);cursor:pointer;transition:background-color .2s ease-out}.ds-btn-action:hover{background:var(--color-action-hover,#133533)}.ds-btn-action:focus-visible{outline:3px solid var(--color-action,#214c49);outline-offset:3px}"
     },
     {
-      "name": "Line Button",
-      "kind": "custom",
+      "name": "Outlined Button",
+      "kind": "button",
       "refersTo": "button-line",
-      "description": "Outlined secondary (WhatsApp); takes current colour.",
-      "html": "<a class=\"ds-btn ds-btn-line\" href=\"#\">WhatsApp</a>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 24px;border:1px solid transparent;border-radius:2px;font:600 1rem/1.15 Figtree,ui-sans-serif,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s ease-out,color .2s ease-out}.ds-btn:focus-visible{outline:3px solid var(--color-action,#2a4567);outline-offset:3px}.ds-btn-line{border-color:currentColor;color:var(--color-fg,#1b1c1d);background:transparent}.ds-btn-line:hover{background:color-mix(in oklab,currentColor 8%,transparent)}"
+      "description": "Every non-primary button: outlined in current ink (masthead WhatsApp, advisor phone).",
+      "html": "<button class=\"ds-btn-line\">WhatsApp</button>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid currentColor;border-radius:var(--radius-sm,2px);background:transparent;color:var(--color-fg,#211b11);font:600 .9375rem/1.15 var(--font-body,'Hanken Grotesk',sans-serif);cursor:pointer;transition:background-color .2s ease-out}.ds-btn-line:hover{background:color-mix(in oklab,currentColor 8%,transparent)}.ds-btn-line:focus-visible{outline:3px solid var(--color-action,#214c49);outline-offset:3px}"
     },
     {
       "name": "Masthead",
       "kind": "nav",
-      "refersTo": "masthead",
-      "description": "Sticky 84px paper bar, tracked serif mark, nav, outlined WhatsApp.",
-      "html": "<header class=\"ds-masthead\"><a class=\"ds-mark\" href=\"#\">LA MAISON</a><nav><a href=\"#\">Projects</a><a href=\"#\">Developers</a><a href=\"#\">Contact</a></nav><a class=\"ds-wa\" href=\"#\">WhatsApp</a></header>",
-      "css": ".ds-masthead{display:flex;align-items:center;gap:32px;min-height:84px;padding:0 40px;background:var(--color-bg,#fbfcfc);color:var(--color-fg,#1b1c1d);border-bottom:1px solid var(--color-border-strong,#a2a5a8);font-family:Figtree,sans-serif}.ds-mark{font:500 1.5rem 'Bodoni Moda',Georgia,serif;letter-spacing:.18em;text-decoration:none;color:inherit}.ds-masthead nav{display:flex;gap:28px;margin-inline-start:auto}.ds-masthead nav a{font-size:.9375rem;text-decoration:none;color:inherit;padding-block:6px;border-bottom:1px solid transparent}.ds-masthead nav a:hover{border-color:var(--color-mark-ink,#72522c)}.ds-wa{padding:10px 16px;border:1px solid currentColor;border-radius:2px;color:inherit;text-decoration:none;font-weight:600}"
+      "refersTo": "button-line",
+      "description": "Sticky limewash bar: serif mark, grotesk nav, language switch, outlined WhatsApp.",
+      "html": "<header class=\"ds-mast\"><a class=\"ds-mast-mark\" href=\"#\">La Maison</a><nav class=\"ds-mast-nav\"><a href=\"#\">Exclusives</a><a href=\"#\">Projects</a><a href=\"#\">Areas</a></nav><a class=\"ds-mast-lang\" href=\"#\">العربية</a><button class=\"ds-mast-wa\">WhatsApp</button></header>",
+      "css": ".ds-mast{display:flex;align-items:center;gap:28px;min-height:84px;padding:0 32px;background:var(--color-bg,#f9f2e7);border-bottom:1px solid var(--color-border-strong,#aba397);color:var(--color-fg,#211b11)}.ds-mast-mark{font:500 1.875rem var(--font-display,Gloock,serif);letter-spacing:.01em;text-decoration:none;color:inherit}.ds-mast-nav{display:flex;gap:28px;margin-inline-start:auto}.ds-mast-nav a{font:.9375rem var(--font-body,sans-serif);color:inherit;text-decoration:none;padding-block:6px;border-bottom:1px solid transparent}.ds-mast-nav a:hover{border-color:var(--color-mark-ink,#68563c)}.ds-mast-lang{font:1rem var(--font-body,sans-serif);color:inherit;text-decoration:none}.ds-mast-wa{min-height:44px;padding:10px 16px;border:1px solid currentColor;border-radius:var(--radius-sm,2px);background:transparent;color:inherit;font:600 .9375rem var(--font-body,sans-serif);cursor:pointer}.ds-mast-wa:focus-visible{outline:3px solid var(--color-action,#214c49);outline-offset:3px}"
     },
     {
-      "name": "Catalogue Entry",
-      "kind": "card",
-      "refersTo": "caption-chip",
-      "description": "The signature: bronze rule, serif name, meta line, ruled facts.",
-      "html": "<div class=\"ds-entry\"><span class=\"ds-rule\"></span><h2 class=\"ds-name\">Saadiyat Reserve</h2><p class=\"ds-meta\">Saadiyat Island · Aldar</p><dl class=\"ds-facts\"><div><dt>Status</dt><dd>Off-plan</dd></div><div><dt>From</dt><dd>AED 2.9M</dd></div><div><dt>Bedrooms</dt><dd>2 to 4</dd></div><div><dt>Plan</dt><dd>60/40</dd></div></dl></div>",
-      "css": ".ds-entry{max-width:480px;padding:32px;background:var(--color-bg,#fbfcfc);color:var(--color-fg,#1b1c1d);font-family:Figtree,sans-serif}.ds-rule{display:block;border-top:1px solid var(--color-mark-ink,#72522c)}.ds-name{margin:24px 0 0;font:500 3rem/1.02 'Bodoni Moda',Georgia,serif;letter-spacing:-.012em}.ds-meta{margin:14px 0 0;font-size:.875rem;color:var(--color-mark-ink,#72522c)}.ds-facts{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin:28px 0 0;border-top:1px solid var(--color-border-strong,#a2a5a8)}.ds-facts div{display:grid;gap:6px;padding:14px 0;border-bottom:1px solid var(--color-border,#d9dbdc)}.ds-facts dt{font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted,#6e7074)}.ds-facts dd{margin:0;font:500 1.25rem/1.15 'Bodoni Moda',Georgia,serif;font-variant-numeric:tabular-nums lining-nums}"
+      "name": "Perforated Band",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "The screen: two staggered hole layers (pitch 26px, hole 5px) over screen sand, fading downward. Once per page.",
+      "html": "<div class=\"ds-perf\"></div>",
+      "css": ".ds-perf{--pitch:26px;--hole:5px;height:116px;background:radial-gradient(circle at 50% 50%,var(--color-bg,#f9f2e7) 0 var(--hole),transparent calc(var(--hole) + .5px)) 0 0/var(--pitch) var(--pitch),radial-gradient(circle at 50% 50%,var(--color-bg,#f9f2e7) 0 var(--hole),transparent calc(var(--hole) + .5px)) calc(var(--pitch)/2) calc(var(--pitch)/2)/var(--pitch) var(--pitch),var(--accent-300,#cec1ad);-webkit-mask-image:linear-gradient(#000 0,#000 35%,transparent);mask-image:linear-gradient(#000 0,#000 35%,transparent)}"
     },
     {
-      "name": "Caption Chip",
+      "name": "Entry Facts",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Four ruled fact lines: grotesk label left, serif tabular figure right.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Status</dt><dd>Off-plan</dd></div><div><dt>Handover</dt><dd>Q4 2027</dd></div><div><dt>Bedrooms</dt><dd>4 to 6</dd></div><div><dt>Payment plan</dt><dd>60 / 40</dd></div></dl>",
+      "css": ".ds-facts{display:grid;margin:0;border-top:1px solid var(--color-border-strong,#aba397);color:var(--color-fg,#211b11)}.ds-facts>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:12px;border-bottom:1px solid var(--color-border,#e2dacc)}.ds-facts dt{margin:0;font:500 .75rem/1.3 var(--font-body,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted,#60584d)}.ds-facts dd{margin:0;font:500 1.5rem/1.15 var(--font-display,Gloock,serif);text-align:end;font-variant-numeric:tabular-nums lining-nums}"
+    },
+    {
+      "name": "Plate Switcher",
       "kind": "chip",
-      "refersTo": "caption-chip",
-      "description": "Solid ink chip on a photograph; carries plate number and provenance.",
-      "html": "<span class=\"ds-chip\">No. 01 of the Collection · Developer photograph</span>",
-      "css": ".ds-chip{display:inline-block;padding:6px 12px;background:var(--color-fg,#1b1c1d);color:#fafafb;font:400 .8125rem Figtree,sans-serif}"
+      "refersTo": "plate-chip-phone",
+      "description": "Numbered plates; selected carries a brass-ink underline on desktop and the action colour on phones.",
+      "html": "<div class=\"ds-plates\"><button aria-pressed=\"true\"><span>01</span> Yas Lea Villas</button><button aria-pressed=\"false\"><span>02</span> Saadiyat Reserve</button><button aria-pressed=\"false\"><span>03</span> Jubail Row</button></div>",
+      "css": ".ds-plates{display:flex;flex-wrap:wrap;gap:4px 24px;padding-top:16px;border-top:1px solid var(--color-border,#e2dacc)}.ds-plates button{display:inline-flex;align-items:baseline;gap:8px;min-height:44px;padding:0;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--color-fg-muted,#60584d);font:.9375rem var(--font-body,sans-serif);cursor:pointer;transition:color .2s ease-out}.ds-plates span{font:1.125rem var(--font-display,Gloock,serif)}.ds-plates button:hover{color:var(--color-fg,#211b11)}.ds-plates button[aria-pressed=true]{color:var(--color-fg,#211b11);border-color:var(--color-mark-ink,#68563c)}.ds-plates button:focus-visible{outline:3px solid var(--color-action,#214c49);outline-offset:3px}"
     },
     {
-      "name": "Plate Sequence",
-      "kind": "nav",
-      "refersTo": "",
-      "description": "Working controls to turn between exclusives; pressed one carries a bronze underline.",
-      "html": "<div class=\"ds-plates\"><button aria-pressed=\"true\"><span>01</span> Yas Lea</button><button aria-pressed=\"false\"><span>02</span> Saadiyat Reserve</button></div>",
-      "css": ".ds-plates{display:flex;gap:24px;padding-top:16px;border-top:1px solid var(--color-border,#d9dbdc)}.ds-plates button{display:inline-flex;gap:8px;align-items:baseline;min-height:44px;padding:0;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--color-fg-muted,#6e7074);font:.9375rem Figtree,sans-serif;cursor:pointer}.ds-plates button:hover{color:var(--color-fg,#1b1c1d)}.ds-plates button[aria-pressed=true]{color:var(--color-fg,#1b1c1d);border-color:var(--color-mark-ink,#72522c)}.ds-plates span{font:500 1.125rem 'Bodoni Moda',Georgia,serif}.ds-plates button:focus-visible{outline:3px solid var(--color-action,#2a4567);outline-offset:3px}"
-    },
-    {
-      "name": "Register Row",
+      "name": "Catalogue Row",
       "kind": "card",
       "refersTo": "",
-      "description": "Catalogue index row: thumb, serif name, tabular facts, arrow. No row numbers.",
-      "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-thumb\"></span><span><b class=\"ds-rname\">Yas Lea</b><br><small>Yas Island</small></span><span class=\"ds-rfacts\">Off-plan · AED 1.8M · 1 to 3 BR · 2027</span></a>",
-      "css": ".ds-row{display:grid;grid-template-columns:176px 1fr 1.35fr;gap:24px;align-items:center;padding:20px 0;border-top:1px solid var(--color-fg,#1b1c1d);border-bottom:1px solid var(--color-border-strong,#a2a5a8);color:var(--color-fg,#1b1c1d);text-decoration:none;font-family:Figtree,sans-serif;transition:background-color .25s ease-out}.ds-row:hover{background:var(--neutral-100,#ecedee)}.ds-thumb{aspect-ratio:3/2;background:var(--neutral-200,#d9dbdc)}.ds-rname{font:500 1.75rem/1.02 'Bodoni Moda',Georgia,serif}.ds-rfacts{font-weight:500;font-size:.9375rem;font-variant-numeric:tabular-nums lining-nums}"
+      "description": "A ruled register row: thumbnail, serif name, four facts, arrow. Hover is a plaster wash.",
+      "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-row-thumb\"></span><span><span class=\"ds-row-name\">Saadiyat Reserve</span><br><span class=\"ds-row-place\">Saadiyat Island</span></span><span class=\"ds-row-fact\">From AED 4.2M</span></a>",
+      "css": ".ds-row{display:grid;grid-template-columns:120px 1fr auto;align-items:center;gap:24px;padding-block:20px;border-top:1px solid var(--color-fg,#211b11);border-bottom:1px solid var(--color-border-strong,#aba397);color:var(--color-fg,#211b11);text-decoration:none;transition:background-color .25s ease-out}.ds-row:hover{background:var(--neutral-100,#f3ece1)}.ds-row-thumb{display:block;aspect-ratio:3/2;background:var(--neutral-200,#e2dacc)}.ds-row-name{font:500 1.75rem/1.02 var(--font-display,Gloock,serif)}.ds-row-place{font:.875rem var(--font-body,sans-serif);color:var(--color-fg-muted,#60584d)}.ds-row-fact{font:500 .9375rem var(--font-body,sans-serif);font-variant-numeric:tabular-nums lining-nums}.ds-row:focus-visible{outline:3px solid var(--color-action,#214c49);outline-offset:3px}"
     },
     {
-      "name": "Text Field",
+      "name": "Lead Form Field",
       "kind": "input",
-      "refersTo": "field-input",
-      "description": "52px white field on the porcelain form panel.",
-      "html": "<label class=\"ds-field\">Full name<input placeholder=\"Your name\"></label>",
-      "css": ".ds-field{display:grid;gap:6px;font:500 .9375rem Figtree,sans-serif;color:var(--color-fg,#1b1c1d)}.ds-field input{min-height:52px;padding:12px 14px;border:1px solid var(--color-border-strong,#a2a5a8);border-radius:2px;background:var(--color-surface,#fff);font:inherit;font-weight:400}.ds-field input::placeholder{color:var(--color-fg-muted,#6e7074)}.ds-field input:focus-visible{outline:3px solid var(--color-action,#2a4567);outline-offset:0;border-color:var(--color-action,#2a4567)}"
+      "refersTo": "field",
+      "description": "52px field on sheet white with a strong hairline; teal on focus, danger when invalid.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-n\">Full name</label><input id=\"ds-n\" placeholder=\"Your name\"></div>",
+      "css": ".ds-field{display:grid;gap:6px;max-width:360px}.ds-field label{font:500 .9375rem var(--font-body,sans-serif);color:var(--color-fg,#211b11)}.ds-field input{min-height:52px;padding:12px 14px;border:1px solid var(--color-border-strong,#aba397);border-radius:var(--radius-sm,2px);background:var(--color-surface,#fff);color:var(--color-fg,#211b11);font:inherit}.ds-field input::placeholder{color:var(--color-fg-muted,#60584d)}.ds-field input:focus-visible{outline:3px solid var(--color-action,#214c49);outline-offset:0;border-color:var(--color-action,#214c49)}.ds-field input[aria-invalid=true]{border-color:var(--color-danger,#c53732)}"
     },
     {
-      "name": "Company Facts",
+      "name": "Advisor Spread",
       "kind": "custom",
       "refersTo": "advisor-spread",
-      "description": "Ruled list inside the deep advisor spread; never big-number tiles.",
-      "html": "<dl class=\"ds-facts2\"><div><dt>Founded</dt><dd>2012</dd></div><div><dt>Projects</dt><dd>40</dd></div></dl>",
-      "css": ".ds-facts2{margin:0;padding:24px;max-width:34ch;background:var(--color-deep,#2f4561);color:var(--color-on-deep,#fafafb);font-family:Figtree,sans-serif}.ds-facts2 div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0;border-bottom:1px solid color-mix(in oklab,currentColor 20%,transparent)}.ds-facts2 dt{color:var(--color-on-deep-muted,#cfdcee)}.ds-facts2 dd{margin:0;font:500 1.375rem 'Bodoni Moda',Georgia,serif;font-variant-numeric:tabular-nums lining-nums;color:var(--color-mark,#bf9e79)}"
+      "description": "Deep teal ground, serif title, ruled company factsline in brass; primary button inverts to limewash here.",
+      "html": "<section class=\"ds-adv\"><h2>Speak to an advisor</h2><dl><div><dt>Founded</dt><dd>2014</dd></div><div><dt>Exclusives</dt><dd>12<span class=\"ds-plus\">+</span></dd></div></dl><button>WhatsApp an advisor</button></section>",
+      "css": ".ds-adv{padding:48px;background:var(--color-deep,#254b49);color:var(--color-on-deep,#fff9f0);max-width:480px}.ds-adv h2{margin:0 0 24px;font:500 2.5rem/1.02 var(--font-display,Gloock,serif)}.ds-adv dl{margin:0 0 28px;display:grid;gap:4px}.ds-adv dl>div{display:flex;justify-content:space-between;align-items:baseline;padding-block:8px;border-bottom:1px solid color-mix(in oklab,currentColor 20%,transparent)}.ds-adv dt{color:var(--color-on-deep-muted,#cbe0de)}.ds-adv dd{margin:0;font:1.375rem var(--font-display,Gloock,serif);color:var(--color-mark,#b4a287);font-variant-numeric:tabular-nums lining-nums}.ds-plus{font:500 .8em var(--font-body,sans-serif);margin-inline-start:1px}.ds-adv button{min-height:52px;padding:14px 24px;border:1px solid transparent;border-radius:var(--radius-sm,2px);background:var(--color-bg,#f9f2e7);color:var(--color-fg,#211b11);font:600 1rem var(--font-body,sans-serif);cursor:pointer}.ds-adv button:hover{background:var(--neutral-200,#e2dacc)}.ds-adv button:focus-visible{outline:3px solid var(--color-mark,#b4a287);outline-offset:3px}"
+    },
+    {
+      "name": "Payment Ruler",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "A payment plan drawn to scale: every share its true width, three-colour cycle.",
+      "html": "<div class=\"ds-ruler\"><span style=\"flex:10\">10%</span><span style=\"flex:50\">50%</span><span style=\"flex:40\">40%</span></div>",
+      "css": ".ds-ruler{display:flex;gap:2px;height:56px}.ds-ruler span{display:flex;align-items:center;padding-inline:12px;min-width:0;overflow:hidden;font:1.5rem var(--font-display,Gloock,serif);font-variant-numeric:tabular-nums lining-nums}.ds-ruler span:nth-child(3n+1){background:var(--color-deep,#254b49);color:var(--color-on-deep,#fff9f0)}.ds-ruler span:nth-child(3n+2){background:var(--color-mark-ink,#68563c);color:var(--color-bg,#f9f2e7)}.ds-ruler span:nth-child(3n+3){background:var(--neutral-600,#766f63);color:var(--neutral-50,#fdf6eb)}"
     }
   ],
   "narrative": {
-    "northStar": "The Private-Sale Catalogue",
-    "overview": "Each Exclusive is a numbered plate: one decisive photograph, and beside it a measured catalogue entry. The page is porcelain paper, the type is ink, the structure is drawn in hairline rules, and the only colour that is not photography is a calm navy for next steps and a bronze for marks. Corners are square (2px), nothing is lifted, nothing is gradient. Margins are generous; entries read like a register, not a card grid.\n\nThe system has two layers. The invariant layer (composition, colour roles, type voices, rules, motion) is what every tenant inherits. The tenant layer (hues, chroma, font pairing, radius, density) is the theme: La Maison's `privateCollection` preset sets brand hue 255 / chroma 0.07 (navy), accent hue 70 / chroma 0.075 (bronze), action sharing the brand hue at chroma 0.085, neutral tint 0.08, light mode, sharp radius, airy density, and the `collection` font pairing.",
+    "northStar": "The Screened Room",
+    "overview": "The public site is a sunlit interior behind a perforated screen. Each Exclusive is a catalogue entry that sits under a band of filtered light, beside one large photograph. The page itself is quiet: warm limewash, ink type, hairline rules and a single calm teal for the next step. Photography carries the colour; nothing on the page competes with it.\n\nDensity is airy and the corners are square. Depth comes from a ground-colour shift (limewash to plaster to deep teal to ink) and from rules, never from shadows. The only gradients are the screen's fade and the dappled edge of the photograph. English and Arabic mirror exactly; the layout is written in logical properties and `:dir(rtl)` flips only what must flip (arrow, wipe direction, dapple gradient and phase).\n\nThe first La Maison setting is: brand hue 190 (teal), accent hue 78 (brass), action = brand hue, neutral hue 80 at tint 0.55 (the limewash), radius sharp, density airy, font pairing `filtered`.",
     "keyCharacteristics": [
-      "Photography carries the colour; the interface is paper, ink, hairline and one navy.",
-      "Structure comes from rules (1px hairlines, a 1px fg rule heading each register), not boxes or shadows.",
-      "A high-contrast didone serif for names, titles and every figure; a quiet sans for reading and data.",
-      "Seven-to-five split: plate left, entry right, the entry set as a ruled list of facts.",
-      "English and right-to-left Arabic mirror exactly through logical properties; Arabic drops tracking and uppercase."
+      "Ground is a token colour under a baked, seamless limewash tile (0.5 to 3% alpha, 256px).",
+      "One lattice for the room: `--pitch` 26px and `--hole` 5px, shared by the perforated band and the dappled photograph edge.",
+      "A serif voice for names, titles and figures; a grotesk voice for everything read.",
+      "Hairline rules do the work of cards, tiles and shadows.",
+      "One teal action per view; every other button is outlined ink.",
+      "Photography carries colour; labelled developer imagery stays labelled."
     ],
     "rules": [
       {
-        "name": "The One Navy Rule",
-        "body": "Navy is the only action colour. Bronze marks and rules but never fills a button; photography is the only other colour on the page.",
+        "name": "The One Action Rule",
+        "body": "Teal is reserved for the single primary action in each view. The masthead WhatsApp is an outlined ink button for exactly this reason. On the deep advisor spread the primary button inverts to limewash with ink text, and only the form submit (inside the sand panel) is teal.",
         "section": "colors"
       },
       {
-        "name": "The Bronze Reading Rule",
-        "body": "Bronze on paper is always the dark Bronze Ink; the light Bronze Mark appears only on Deep Navy or Ink grounds.",
+        "name": "The Photograph Carries Colour Rule",
+        "body": "The page palette stays sand, ink and teal; brass appears only as the band, small marks and figures. New surfaces do not add hues.",
         "section": "colors"
       },
       {
-        "name": "The Serif Figures Rule",
-        "body": "Every number a buyer weighs (price, handover, share, count) is set in the display serif with tabular lining numerals; in the register index they use Figtree 500 tabular.",
+        "name": "The Compiled Colour Rule",
+        "body": "No colour or font literal in the stylesheet. A new surface reads the semantic roles (`--color-*`) or the neutral and accent ramps; if a role is missing, it is added to `packages/theme`, not to the CSS.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Serif for names, titles and figures; grotesk for everything a visitor reads or presses. Buttons, nav and form text are always grotesk (nav drawer links are the one serif exception, at 1.5rem).",
         "section": "typography"
       },
       {
-        "name": "The Arabic Reset Rule",
-        "body": "Under `:lang(ar)` display line-height becomes 1.25 and tracking and uppercase are removed everywhere (masthead mark, footer mark, labels, developer roll).",
+        "name": "The Arabic Display Alone Rule",
+        "body": "Arabic fact values and the wordmark use `--font-display-arabic-only` so a line never changes face mid-phrase; every other Arabic stack puts the Latin faces first.",
         "section": "typography"
       },
       {
-        "name": "The No Cast Shadow Rule",
-        "body": "Separation is a hairline or a tonal band. Hover is a tint (row hover is Stone; outlined buttons take an 8% current-colour wash).",
+        "name": "The Body-Face Plus Rule",
+        "body": "A \"+\" on a figure is set in the body face at 0.8em (the display serif draws it as a hairline).",
+        "section": "typography"
+      },
+      {
+        "name": "The One Lattice Rule",
+        "body": "The band and the dapple share `--pitch` and `--hole`. Never give a new perforation its own pitch.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Once Per Page Rule",
+        "body": "The perforated band appears once per page. The dapple is its light, not a second band.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Flat Room Rule",
+        "body": "No box-shadow, no card lift, no blur. Separation is a rule, a ground shift, or whitespace.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** take every colour from a `--color-*` or `--neutral-*` variable; never write a hex into a stylesheet or component.",
-      "**Do** build structure with 1px hairlines (fg for register heads, strong border for rows, soft border inside lists).",
-      "**Do** set prices, dates, shares and counts in the display serif with tabular lining numerals.",
-      "**Do** keep one navy filled action per view region; secondary actions are outlined.",
-      "**Do** put photograph provenance in the solid Ink caption chip, since white text directly on a bright photograph fails contrast.",
-      "**Do** use logical properties and mirror directional motion in RTL (arrow scaleX(-1), reversed wipe).",
-      "**Do** keep minimum touch height at 44px and focus at a 3px outline."
+      "**Do** read every colour and face from the `--color-*`, `--neutral-*`, `--accent-*`, `--font-*` variables; add missing roles to `packages/theme`.",
+      "**Do** spend teal on one primary action per view and render every other button as `btn--line`.",
+      "**Do** build any new perforation from `--pitch` 26px and `--hole` 5px, once per page.",
+      "**Do** separate content with 1px hairlines and open each register with a full-ink hairline.",
+      "**Do** write logical properties (`inline-start`, `padding-inline`) and mirror dapple, arrows and wipes under `:dir(rtl)`.",
+      "**Do** set figures in tabular lining numerals, and set a \"+\" on a figure in the body face.",
+      "**Do** give any new image-led block a collapse path when the image is missing (as `island--bare`).",
+      "**Do** collapse animation under `prefers-reduced-motion`."
     ],
     "donts": [
-      "**Don't** add cast shadows or gradients; the world has none.",
-      "**Don't** round corners beyond the theme radius (2px at La Maison).",
-      "**Don't** use bronze as a fill or navy as a decorative accent.",
-      "**Don't** replace the fact lists with big-number tiles or a card grid.",
-      "**Don't** put row numbers in the register index.",
-      "**Don't** return to the Painted Hull devices (teal hull ground, signal red actions, stencil display type, plank bands)."
+      "**Don't** use shadows, rounded photographs, gradient fills or tiles of big numbers; company facts stay a ruled list.",
+      "**Don't** put teal on the masthead, on a secondary button, or on decoration.",
+      "**Don't** switch face mid-phrase in Arabic: fact values and wordmark take the Arabic display face alone.",
+      "**Don't** lay a second perforated band on a page or give the dapple its own pitch.",
+      "**Don't** hard-code hex, oklch or font names in the stylesheet or components."
     ]
   }
 }

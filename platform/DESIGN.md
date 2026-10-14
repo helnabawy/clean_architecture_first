@@ -1,61 +1,59 @@
 ---
-name: Private Collection
-description: The public agency site as a private-sale catalogue on porcelain paper. Every tenant re-sets the same catalogue; La Maison is the default setting.
+name: Filtered Light
+description: The public agency site as a sunlit interior behind a perforated screen. Warm limewash ground, ink type, hairline rules, one calm teal action. Every tenant re-sets the same room; La Maison is the default setting.
 colors:
-  porcelain: "#fbfcfc"
+  limewash-ground: "#f9f2e7"
   sheet-white: "#ffffff"
-  stone: "#ecedee"
-  plate-grey: "#d9dbdc"
-  hairline: "#d9dbdc"
-  hairline-strong: "#a2a5a8"
-  ink: "#1b1c1d"
-  ink-muted: "#6e7074"
-  ruler-slate: "#6e7074"
-  navy-action: "#2a4567"
-  navy-action-hover: "#1b304b"
-  on-navy: "#fafafb"
-  deep-navy: "#2f4561"
-  on-deep-muted: "#cfdcee"
-  bronze-mark: "#bf9e79"
-  bronze-ink: "#72522c"
-  danger-red: "#c53732"
+  plaster-100: "#f3ece1"
+  plaster-200: "#e2dacc"
+  plaster-500: "#90887c"
+  plaster-600: "#766f63"
+  hairline: "#e2dacc"
+  hairline-strong: "#aba397"
+  ink: "#211b11"
+  ink-muted: "#60584d"
+  screen-sand: "#cec1ad"
+  brass-mark: "#b4a287"
+  brass-ink: "#68563c"
+  teal-action: "#214c49"
+  teal-action-hover: "#133533"
+  on-teal: "#fff9f0"
+  deep-teal: "#254b49"
+  on-deep: "#fff9f0"
+  on-deep-muted: "#cbe0de"
+  danger: "#c53732"
 typography:
   display:
-    fontFamily: "Bodoni Moda, ui-serif, Georgia, serif"
-    fontSize: "clamp(2.25rem, min(4.6vw, 7.5vh), 5.5rem)"
+    fontFamily: "Gloock, ui-serif, Georgia, serif"
+    fontSize: "clamp(2.25rem, min(5.2vw, 8.4vh), 5.5rem)"
     fontWeight: 500
     lineHeight: 1.02
     letterSpacing: "-0.012em"
   headline:
-    fontFamily: "Bodoni Moda, ui-serif, Georgia, serif"
+    fontFamily: "Gloock, ui-serif, Georgia, serif"
     fontSize: "clamp(2.125rem, 4.2vw, 4rem)"
     fontWeight: 500
     lineHeight: 1.02
     letterSpacing: "-0.012em"
   title:
-    fontFamily: "Bodoni Moda, ui-serif, Georgia, serif"
+    fontFamily: "Gloock, ui-serif, Georgia, serif"
     fontSize: "clamp(1.5rem, 2.4vw, 2.25rem)"
     fontWeight: 500
     lineHeight: 1.02
     letterSpacing: "-0.012em"
   figure:
-    fontFamily: "Bodoni Moda, ui-serif, Georgia, serif"
+    fontFamily: "Gloock, ui-serif, Georgia, serif"
     fontSize: "clamp(1.125rem, 1.5vw, 1.5rem)"
     fontWeight: 500
     lineHeight: 1.15
-    fontFeature: "\"tnum\" 1, \"lnum\" 1"
+    fontFeature: "tabular-nums lining-nums"
   body:
-    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
-  body-small:
-    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 500
-    lineHeight: 1.45
   label:
-    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.3
@@ -63,206 +61,208 @@ typography:
 rounded:
   sm: "2px"
 spacing:
+  pitch: "26px"
+  hole: "5px"
   gutter: "clamp(20px, 4vw, 56px)"
-  container: "1440px"
-  masthead: "84px"
   section: "clamp(64px, 10vh, 120px)"
   section-tight: "clamp(36px, 6vh, 64px)"
-  xs: "6px"
-  sm: "12px"
-  md: "20px"
-  lg: "32px"
 components:
   button-action:
-    backgroundColor: "{colors.navy-action}"
-    textColor: "{colors.on-navy}"
-    typography: "{typography.body}"
+    backgroundColor: "{colors.teal-action}"
+    textColor: "{colors.on-teal}"
     rounded: "{rounded.sm}"
     padding: "14px 24px"
     height: "52px"
   button-action-hover:
-    backgroundColor: "{colors.navy-action-hover}"
+    backgroundColor: "{colors.teal-action-hover}"
   button-line:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
     padding: "14px 24px"
     height: "52px"
-  button-on-deep:
-    backgroundColor: "{colors.porcelain}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    padding: "14px 24px"
-    height: "52px"
-  caption-chip:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.porcelain}"
-    padding: "6px 12px"
-  masthead:
-    backgroundColor: "{colors.porcelain}"
-    textColor: "{colors.ink}"
-    height: "84px"
-  field-input:
+  button-small:
+    padding: "10px 16px"
+    height: "44px"
+  field:
     backgroundColor: "{colors.sheet-white}"
     textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
     padding: "12px 14px"
     height: "52px"
   form-panel:
-    backgroundColor: "{colors.porcelain}"
+    backgroundColor: "{colors.limewash-ground}"
     textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
     padding: "40px"
   advisor-spread:
-    backgroundColor: "{colors.deep-navy}"
-    textColor: "{colors.on-navy}"
+    backgroundColor: "{colors.deep-teal}"
+    textColor: "{colors.on-deep}"
+  chip-amenity:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "8px 14px"
+  plate-chip-phone:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.on-teal}"
+    height: "36px"
+  plate-chip-phone-selected:
+    backgroundColor: "{colors.teal-action}"
+    textColor: "{colors.on-teal}"
   footer:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.on-navy}"
+    textColor: "{colors.limewash-ground}"
 ---
 
-# Design System: Private Collection
+# Design System: Filtered Light
 
-This replaces the rejected "Painted Hull" world in full. It is recorded from the shipped build (`apps/landing/src/app/catalogue.css` and the components) with values compiled from the `privateCollection` preset in `packages/theme`. No colour in the stylesheet is a literal: every one is a CSS variable compiled per tenant. The hex values in the frontmatter are La Maison's compiled defaults; another tenant keeps the roles and replaces the values.
+Two layers are recorded here. The **invariant system** (composition, colour roles, type voices, motion, shape) is what every tenant inherits: the stylesheet `apps/landing/src/app/site.css` never contains a colour or font literal, only CSS variables compiled per tenant by `packages/theme`. **La Maison's defaults** are the `filteredLight` preset compiled to the hex values in the frontmatter above. Another agency changes the tokens, never the room.
 
 ## Overview
 
-**Creative North Star: "The Private-Sale Catalogue"**
+**Creative North Star: "The Screened Room"**
 
-Each Exclusive is a numbered plate: one decisive photograph, and beside it a measured catalogue entry. The page is porcelain paper, the type is ink, the structure is drawn in hairline rules, and the only colour that is not photography is a calm navy for next steps and a bronze for marks. Corners are square (2px), nothing is lifted, nothing is gradient. Margins are generous; entries read like a register, not a card grid.
+The public site is a sunlit interior behind a perforated screen. Each Exclusive is a catalogue entry that sits under a band of filtered light, beside one large photograph. The page itself is quiet: warm limewash, ink type, hairline rules and a single calm teal for the next step. Photography carries the colour; nothing on the page competes with it.
 
-The system has two layers. The invariant layer (composition, colour roles, type voices, rules, motion) is what every tenant inherits. The tenant layer (hues, chroma, font pairing, radius, density) is the theme: La Maison's `privateCollection` preset sets brand hue 255 / chroma 0.07 (navy), accent hue 70 / chroma 0.075 (bronze), action sharing the brand hue at chroma 0.085, neutral tint 0.08, light mode, sharp radius, airy density, and the `collection` font pairing.
+Density is airy and the corners are square. Depth comes from a ground-colour shift (limewash to plaster to deep teal to ink) and from rules, never from shadows. The only gradients are the screen's fade and the dappled edge of the photograph. English and Arabic mirror exactly; the layout is written in logical properties and `:dir(rtl)` flips only what must flip (arrow, wipe direction, dapple gradient and phase).
+
+The first La Maison setting is: brand hue 190 (teal), accent hue 78 (brass), action = brand hue, neutral hue 80 at tint 0.55 (the limewash), radius sharp, density airy, font pairing `filtered`.
 
 **Key Characteristics:**
-- Photography carries the colour; the interface is paper, ink, hairline and one navy.
-- Structure comes from rules (1px hairlines, a 1px fg rule heading each register), not boxes or shadows.
-- A high-contrast didone serif for names, titles and every figure; a quiet sans for reading and data.
-- Seven-to-five split: plate left, entry right, the entry set as a ruled list of facts.
-- English and right-to-left Arabic mirror exactly through logical properties; Arabic drops tracking and uppercase.
+- Ground is a token colour under a baked, seamless limewash tile (0.5 to 3% alpha, 256px).
+- One lattice for the room: `--pitch` 26px and `--hole` 5px, shared by the perforated band and the dappled photograph edge.
+- A serif voice for names, titles and figures; a grotesk voice for everything read.
+- Hairline rules do the work of cards, tiles and shadows.
+- One teal action per view; every other button is outlined ink.
+- Photography carries colour; labelled developer imagery stays labelled.
 
 ## Colors
 
-A cool porcelain-and-ink neutral ramp, one navy that does all the acting, and a bronze that only marks. Roles are semantic (`--color-*`); a tenant swaps hues, not roles.
+A warm sand-and-ink room with one teal and a brass trace. Every role below is a CSS variable the stylesheet reads; the hex values are La Maison's compiled defaults (frontmatter is normative).
 
 ### Primary
-- **Navy Action** (#2a4567, `--color-action`): every next step: filled buttons, focus ring, caret, checkbox accent, input focus border, project-link hover. Set equal to the brand hue by the preset, so action and brand read as one navy.
-- **Navy Action Hover** (#1b304b, `--color-action-hover`): hover fill for filled buttons.
-- **On Navy** (#fafafb, `--color-on-action`, `--color-on-deep`): label on action and deep surfaces.
+- **Teal Action** (`teal-action`, role `--color-action`): the single primary action per view ("Arrange a private viewing", form submit), the focus ring, the caret and checkbox accent, the selected plate chip on phones, and the hover colour of project links. Hover goes to `teal-action-hover` (`--color-action-hover`); label colour is `on-teal` (`--color-on-action`).
+- **Deep Teal** (`deep-teal`, role `--color-deep`): the advisor spread ground and the first segment of the payment ruler. Text is `on-deep` with `on-deep-muted` for secondary lines.
 
 ### Secondary
-- **Deep Navy** (#2f4561, `--color-deep`): the ground of the advisor spread, one dark band per page. Text on it is On Navy; secondary text is **Mist Blue** (#cfdcee, `--color-on-deep-muted`).
-
-### Tertiary
-- **Bronze Ink** (#72522c, `--color-mark-ink`): bronze as readable text and line on paper: the ornament rule, meta line, active plate underline, figures, ruler and distance fills, link underline, nav hover underline.
-- **Bronze Mark** (#bf9e79, `--color-mark`): bronze on dark: footer headings, company-fact figures on the deep spread, focus ring inside deep and footer areas, text selection highlight.
+- **Screen Sand** (`screen-sand`, `--accent-300`): the perforated band's colour, and nothing else. The holes show the page ground through it.
+- **Brass Mark** (`brass-mark`, `--color-mark`): the accent when it sits on dark grounds (footer headings, the figures in the deep factsline, focus ring on deep and footer, text selection ground).
+- **Brass Ink** (`brass-ink`, `--color-mark-ink`): the accent as readable text on the page (meta lines, figures, active-plate underline, link underlines, nav hover rule, distance bars, the ruler's middle segment).
 
 ### Neutral
-- **Porcelain** (#fbfcfc, `--color-bg`): page, masthead, form panel.
-- **Sheet White** (#ffffff, `--color-surface`): input fields only.
-- **Stone** (#ecedee, neutral-100): the alternate section band and row hover.
-- **Plate Grey** (#d9dbdc, neutral-200): placeholder behind photographs; also the soft hairline (`--color-border`).
-- **Hairline Strong** (#a2a5a8, `--color-border-strong`): masthead rule, entry divider, register row rules, field borders.
-- **Ink** (#1b1c1d, `--color-fg`, neutral-950): body text, register-heading rules, caption chip ground, footer ground.
-- **Ink Muted** (#6e7074, `--color-fg-muted`, neutral-600): secondary text, labels; also the third segment of the payment ruler.
-- **Danger Red** (#c53732, `--color-danger`): invalid field border and error status only.
+- **Limewash Ground** (`limewash-ground`, `--color-bg`): the page, masthead, form panel and the masthead drawer.
+- **Sheet White** (`sheet-white`, `--color-surface`): input fields only.
+- **Plaster 100 / 200** (`--neutral-100`, `--neutral-200`): the stone section ground, catalogue row hover, and the empty plate ground behind photographs.
+- **Plaster 500 / 600** (`--neutral-500`, `--neutral-600`): scrollbar thumb and the ruler's third segment.
+- **Hairline** (`--color-border`) and **Hairline Strong** (`--color-border-strong`): row rules, field borders, masthead underline. A full-ink rule (`--color-fg`) opens each register (catalogue, islands, roll, FAQ).
+- **Ink** (`--color-fg`, also `--neutral-950`): text, the footer ground, the figcaption chip, unselected phone plate chips. **Ink Muted** (`--color-fg-muted`): secondary text.
+- **Danger** (`--color-danger`): invalid field border and error status only.
 
 ### Named Rules
-**The One Navy Rule.** Navy is the only action colour. Bronze marks and rules but never fills a button; photography is the only other colour on the page.
+**The One Action Rule.** Teal is reserved for the single primary action in each view. The masthead WhatsApp is an outlined ink button for exactly this reason. On the deep advisor spread the primary button inverts to limewash with ink text, and only the form submit (inside the sand panel) is teal.
 
-**The Bronze Reading Rule.** Bronze on paper is always the dark Bronze Ink; the light Bronze Mark appears only on Deep Navy or Ink grounds.
+**The Photograph Carries Colour Rule.** The page palette stays sand, ink and teal; brass appears only as the band, small marks and figures. New surfaces do not add hues.
+
+**The Compiled Colour Rule.** No colour or font literal in the stylesheet. A new surface reads the semantic roles (`--color-*`) or the neutral and accent ramps; if a role is missing, it is added to `packages/theme`, not to the CSS.
 
 ## Typography
 
-**Display Font:** Bodoni Moda (500; fallback ui-serif, Georgia); Arabic voice Noto Naskh Arabic (500), Latin glyphs still in Bodoni.
-**Body Font:** Figtree (400/500/600; fallback ui-sans-serif, system-ui); Arabic voice Noto Sans Arabic.
+**Display Font:** Gloock (single weight 400, requested at 500; fallback `ui-serif, Georgia, serif`). Arabic: Noto Naskh Arabic (500, 600).
+**Body Font:** Hanken Grotesk (400, 500, 600; fallback `ui-sans-serif, system-ui`). Arabic: Noto Sans Arabic (400, 500, 600).
 
-**Character:** A Christie's-catalogue serif against a plain, legible sans. The serif is the voice of the collection (names, titles, figures, drawer links); the sans does the reading.
+**Character:** A fine single-weight serif for the catalogue's names and figures against a clear, plain grotesk for reading. On Arabic pages the Latin faces lead each stack so Latin runs (names, figures, "AED") keep their voice and Arabic glyphs fall through to the paired Arabic face.
 
 ### Hierarchy
-- **Display** (500, clamp(2.25rem, min(4.6vw, 7.5vh), 5.5rem), 1.02): the entry's project name. 2.5-4rem on mobile.
-- **Headline** (500, clamp(2.125rem, 4.2vw, 4rem), 1.02): section titles; advisor title runs clamp(2.25rem, 4.6vw, 4.25rem).
-- **Title** (500, clamp(1.5rem, 2.4vw, 2.25rem)): register entry and island names; deck titles 1.75-2.75rem.
-- **Figure** (500, 1.125-1.5rem, tabular lining numerals, serif): fact values in the entry, plate numbers, company facts (1.375rem), ruler shares.
-- **Body** (400, 17px, 1.6): reading text, max 44-68ch; muted text for summaries.
-- **Label** (500, 0.75rem, 0.12em tracking, uppercase, muted ink): the caption above each fact (status, price, bedrooms). Arabic: 0.875rem, no tracking, no uppercase.
+- **Display** (serif 500, `clamp(2.25rem, min(5.2vw, 8.4vh), 5.5rem)`, 1.02): the featured project name. Phones: `clamp(2.5rem, 12vw, 4rem)`. Arabic line-height 1.25, tracking 0.
+- **Headline** (serif 500, `clamp(2.125rem, 4.2vw, 4rem)`; advisor title `clamp(2.25rem, 4.6vw, 4.25rem)`): section titles.
+- **Title** (serif 500, `clamp(1.5rem, 2.4vw, 2.25rem)`; island names `clamp(1.75rem, 3vw, 2.75rem)`; deck titles `clamp(1.75rem, 3vw, 2.75rem)`): catalogue rows, islands, project sections.
+- **Figure** (serif, `clamp(1.125rem, 1.5vw, 1.5rem)`, tabular lining numerals): entry fact values, right-aligned against a grotesk label on the left. Company facts 1.375rem; ruler segments 1.5rem.
+- **Body** (grotesk 400, 1.0625rem, 1.6): reading text, prose at 1.125rem and at most 68ch; summaries 44 to 48ch; muted for secondary.
+- **Label** (grotesk 500, 0.75rem, +0.12em, uppercase, muted): fact names and field-group names only. In Arabic it drops uppercase and tracking and rises to 0.875rem.
 
 ### Named Rules
-**The Serif Figures Rule.** Every number a buyer weighs (price, handover, share, count) is set in the display serif with tabular lining numerals; in the register index they use Figtree 500 tabular.
+**The Two Voices Rule.** Serif for names, titles and figures; grotesk for everything a visitor reads or presses. Buttons, nav and form text are always grotesk (nav drawer links are the one serif exception, at 1.5rem).
 
-**The Arabic Reset Rule.** Under `:lang(ar)` display line-height becomes 1.25 and tracking and uppercase are removed everywhere (masthead mark, footer mark, labels, developer roll).
+**The Arabic Display Alone Rule.** Arabic fact values and the wordmark use `--font-display-arabic-only` so a line never changes face mid-phrase; every other Arabic stack puts the Latin faces first.
+
+**The Body-Face Plus Rule.** A "+" on a figure is set in the body face at 0.8em (the display serif draws it as a hairline).
 
 ## Layout
 
-A 1440px container with a fluid gutter (clamp(20px, 4vw, 56px)). Sections breathe at clamp(64px, 10vh, 120px); tight sections clamp(36px, 6vh, 64px). Section heads split seven to five. The first viewport is the feature: a 7fr / 5fr grid filling the viewport under an 84px sticky masthead (min-height clamp(580px, 100svh - 85px, 840px)); the entry column is separated from the plate by a 1px strong hairline and pushes its action foot to the bottom. Below it: a register index (thumb 176px, title, four facts, arrow), islands as catalogue sections (200px plate, name, summary, projects), a developer roll in auto-fill 280px columns, the deep advisor spread (6fr / 6fr), and a four-column ink footer. Project pages use an 8fr / 4fr deck with a sticky sheet (top 108px) holding facts and actions.
+A 1440px wrap with a fluid gutter (`clamp(20px, 4vw, 56px)`). Sections breathe with `clamp(64px, 10vh, 120px)` of block padding (tight: `clamp(36px, 6vh, 64px)`); the room is airy by design.
 
-Breakpoints: 1100px collapses register rows and the deck; 960px swaps the masthead nav for a details drawer; 900px stacks the feature (plate 2:1 above entry, summary clamped to two lines, full-width buttons). Short desktop viewports (max-height 860px) tighten entry spacing so the first viewport still holds the whole entry.
+**The entry.** The first viewport is a 5/7 split: the entry on the reading-start side, one photograph filling the other seven columns edge to edge. Section heads and islands use 7/5 and 5/7 splits; the advisor spread is 6/6; the project deck is 8/4 with a sticky ruled sheet. The first view's height is `clamp(580px, 100svh - 85px, 840px)`.
+
+**The lattice.** `--pitch` 26px and `--hole` 5px are defined once on the body. The perforated band is two staggered radial-hole layers over the screen colour, a height of `clamp(64px, 13vh, 116px)`, bleeding to the entry's edges and fading out downward. It appears once per page, at the head of the entry.
+
+**Registers.** Catalogue rows (thumbnail 176px, name, four facts, arrow), islands, the developer roll and the FAQ are ruled lists opening with a full-ink hairline. Company facts are a ruled list inside the advisor spread, never big-number tiles.
+
+**Phones (at or below 900px).** The photograph leads (height `clamp(230px, 34svh, 340px)`); the 01/02/03 plate switcher rides on it; the band shrinks to a 40px strip below it; the dapple is hidden; actions stack full width. The facts and the primary action stay above the fold. At 1100px catalogue rows reflow to thumbnail, title, arrow with a two-column facts row; islands and the deck go single-column. A 960px masthead collapses the nav into a disclosure drawer.
+
+**Short desktops** (901px and wider, 860px tall or less) tighten the entry's margins and button heights so the entry still fits one viewport.
 
 ## Elevation & Depth
 
-Flat. There are no shadows and no gradients anywhere in the build. Depth is tonal and linear: porcelain page, Stone band, Deep Navy band, Ink footer; hairlines separate everything else. The sticky masthead is separated from scrolled content by its bottom hairline, not a shadow.
+Flat. There are no shadows anywhere. Depth is tonal: limewash page, plaster stone section, deep teal advisor spread, ink footer. The single atmospheric effect is the dapple: a 10% ink shadow, masked by two staggered hole lattices intersected, fading across the first 22% of the photograph from the entry's edge. It is the band's light softened to a penumbra, phase-aligned across the column seam using container units and `mod()`. The same dapple class is reused on island plates (without a seam offset).
 
 ### Named Rules
-**The No Cast Shadow Rule.** Separation is a hairline or a tonal band. Hover is a tint (row hover is Stone; outlined buttons take an 8% current-colour wash).
+**The One Lattice Rule.** The band and the dapple share `--pitch` and `--hole`. Never give a new perforation its own pitch.
+
+**The Once Per Page Rule.** The perforated band appears once per page. The dapple is its light, not a second band.
+
+**The Flat Room Rule.** No box-shadow, no card lift, no blur. Separation is a rule, a ground shift, or whitespace.
 
 ## Shapes
 
-Square. Radius is 2px (`--radius-sm`, theme `sharp`) on buttons, inputs, form panel, amenity chips and the menu button; photographs, plates, thumbs and the ruler are fully rectangular. The signature silhouette is the ruled line: 1px hairlines in fg (heading a register), strong border (row ends) and bronze ink (the ornament rule above the project name). Checkbox is native at 22px. Plate placeholders are Plate Grey and aspect-locked (3:2 thumbs, 4:3 island, 16:9 or 2:1 on mobile).
+Square, with a 2px radius on buttons, fields, the form panel, the drawer toggle and amenity tags (`--radius-sm` of the `sharp` setting; the tenant may change it, and the stylesheet only uses `sm`). Hairlines at 1px are the main form device; the active plate underline and the ruler bars are the only heavier strokes (2px and 4px). Photographs are never rounded. Perforation holes are round. The FAQ marker is a drawn plus that rotates 45 degrees when open.
+
+Limewash: the ground colour is a token, and over it sits `public/limewash.png`, a seamless 256px tile baked by `scripts/limewash.mjs` at 0.5 to 3% alpha. The stone section reuses the same tile over plaster 100. An island without an image collapses its plate slot to a single column (`island--bare`).
 
 ## Components
 
 ### Buttons
-- **Shape:** 2px radius, 52px min-height (44px small, 48px on short desktops), 14px 24px padding, Figtree 600 at 1rem, 20px inline icon.
-- **Primary (action):** Navy Action fill, On Navy text; hover Navy Action Hover. On Deep Navy it inverts to a Porcelain fill with Ink text, hover neutral-200; inside the form on Deep Navy it returns to navy and is full width.
-- **Line:** 1px current-colour border, transparent fill, 8% current-colour wash on hover. Used for the masthead WhatsApp and entry WhatsApp.
-- **Focus:** 3px Navy Action outline, 3px offset (Bronze Mark on deep and footer).
-- **Label rule:** the entry WhatsApp button says only "WhatsApp".
+- **Shape:** 52px tall (44px small, 48px on short desktops), 2px radius, grotesk 600 at 1rem, 14px 24px padding, 10px gap to a 20px stroke icon.
+- **Primary (action):** teal ground, `on-teal` label; hover to the darker teal over 0.2s. One per view.
+- **Line:** 1px current-colour border, transparent; hover adds an 8% current-colour tint. Used for the masthead WhatsApp and the advisor phone button.
+- **On the deep spread:** the primary button becomes limewash ground with ink text (hover plaster 200); a button inside the form stays teal.
+- **Focus:** 3px action outline, 3px offset; brass mark (`--color-mark`) on deep and footer grounds. Disabled is 0.6 opacity.
 
 ### Masthead
-Sticky, 84px (68px under 960px), Porcelain with a strong bottom hairline. Tracked uppercase Bodoni mark (0.18em), nav in 15px sans with a Bronze Ink underline on hover, language switch, outlined WhatsApp. Under 960px: a bordered "menu" summary opens a drawer of 1.5rem serif links separated by hairlines.
+Sticky, limewash, 1px strong rule below, 84px tall (68px on phones). Serif wordmark (or a 32px logo image), nav in grotesk 0.9375rem with a brass underline on hover, an Arabic/English switch, and the outlined WhatsApp. On phones the nav moves into a 44px bordered "Menu" disclosure with a serif link drawer.
 
-### Feature (plate and entry)
-The signature. The plate is an edge-to-edge photograph with a bottom-start **caption chip**: solid Ink, Porcelain text, 13px, 6px 12px, no radius; it carries "No. 01 of the Collection" and the photograph provenance. The entry has no eyebrow: it opens with a plain Bronze Ink hairline rule, then the Display name, the Arabic name in the display serif at muted ink, the meta line (island · developer) in Bronze Ink 14px, a 44ch summary, a two-by-two facts list (hairline-ruled, label over serif figure), then the foot: Navy action, outlined WhatsApp, and the plate sequence.
+### The Entry
+Brass meta line, name, alternate-language name in muted serif, one muted summary, then four ruled fact lines (grotesk label left, serif figure right, hairline between, strong hairline on top). At the foot: the primary action, the outlined WhatsApp, and the plate sequence.
 
-### Plates (sequence control)
-Row of 44px-tall buttons: serif number and name, muted ink, 2px Bronze Ink underline on the pressed one. Choosing one turns the page: the photograph wipes in via clip-path from the reading edge (0.9s, cubic-bezier(0.16, 1, 0.3, 1)) while the image settles from scale 1.04 and the entry fades up 10px (0.7s, 0.15s delay). Arabic wipes from the opposite edge. Reduced motion collapses all durations to 0.01ms.
+### Plates (the page-turn)
+Numbered buttons "01 02 03" with the serif number and the project name; selected is ink with a 2px brass-ink underline. Choosing a plate turns the page: the photograph wipes in from the reading edge over 0.9s while the band's holes shift by half a pitch and the image settles from 104% scale; the entry text fades up 10px over 0.7s. All easing is `cubic-bezier(0.16, 1, 0.3, 1)`; reduced motion collapses every animation and transition to 0.01ms. On phones the chips sit on the photograph (40px by 36px, ink ground); the selected chip is the action colour.
 
-### Register index (Catalogue)
-Rows with a 1px Ink rule on top and strong hairlines between; thumbnail, serif name with muted place line, four tabular facts, and an arrow that nudges 6px toward the reading edge (mirrored in RTL). Row hover is Stone. No row numbers (they collided with plate numbers).
+### Catalogue and Islands
+Ruled registers: a thumbnail, serif name, muted place, four facts at 0.9375rem with tabular numerals, and an arrow that nudges 6px toward the reading end on hover (mirrored in RTL). Row hover is a plaster 100 wash (limewash on the stone section). Islands pair a 3:2 plate (dappled) with a name, an alternate name, a summary and project links underlined in brass-ink.
 
-### Islands and developer roll
-Islands: 200px plate, serif name with Arabic alt, summary, and a list of project links with Bronze Ink underlines. Developer roll: uppercase tracked 15px names in ruled auto-fill columns (no tracking or uppercase in Arabic).
+### Advisor Spread and Form
+Deep teal ground, serif title, muted-teal intro, a ruled company factsline in brass figures, then direct contact buttons under a 26% rule. The form is a limewash panel with 2px corners: label 0.9375rem 500, 52px fields on sheet white with a strong hairline, border turning teal on focus and danger when invalid, a 22px consent checkbox in the action accent, a full-width primary submit, and a honeypot placed off-canvas.
 
-### Advisor spread and company facts
-Deep Navy band: Headline title, Mist Blue intro, a hairline-topped direct-contact row (inverted Porcelain button plus outlined WhatsApp), and the Porcelain lead form beside it. Company facts are a ruled list (label left, serif figure right, 20% current-colour hairlines; Bronze Mark figures on deep), 34ch wide, never big-number tiles.
-
-### Inputs / Fields
-52px, 12px 14px padding, Sheet White fill, 1px strong border, 2px radius, muted placeholder. Focus: border becomes Navy Action with the 3px outline kept at 0 offset. Invalid: Danger Red border, error status in Danger Red 500. Label above at 15px 500; hint at 13px muted. A 22px consent checkbox with Navy accent and a visually hidden honeypot.
-
-### Project page parts
-Breadcrumbs (muted, slash-separated), payment ruler drawn to scale (56px bar, 2px gaps, segments cycling Deep Navy, Bronze Ink, Ink Muted, serif share figures), distance bars (4px hairline track with Bronze Ink fill), amenity chips (1px strong border, 2px radius), a gallery (two columns, 4:3 tiles, odd first tile spans 16:9), FAQ details (Ink top rule, hairline rows, plus icon rotates 45deg), and the sticky sheet (1px strong border, 28px padding).
+### Project Page
+Breadcrumbs with "/" separators; a prose column at 68ch; a payment plan drawn to scale as a ruler (56px, each share its true width, three-colour cycle of deep teal, brass-ink, plaster 600); distance bars (4px, brass-ink); amenity tags (1px border, 2px radius); a 2-column gallery whose odd first figure spans full width at 16:9; an FAQ of ruled details; a sticky ruled sheet repeating the entry and the advisor line.
 
 ### Footer
-Ink ground, Porcelain text at 80% / 70%, Bodoni mark tracked 0.12em, Bronze Mark column headings, four columns (5fr + 3x2fr), base row with a 16% hairline.
+Ink ground, limewash text at 80%, wordmark in serif uppercase tracked 0.12em (no tracking or case change in Arabic), brass headings, a 16% hairline above the base row.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** take every colour from a `--color-*` or `--neutral-*` variable; never write a hex into a stylesheet or component.
-- **Do** build structure with 1px hairlines (fg for register heads, strong border for rows, soft border inside lists).
-- **Do** set prices, dates, shares and counts in the display serif with tabular lining numerals.
-- **Do** keep one navy filled action per view region; secondary actions are outlined.
-- **Do** put photograph provenance in the solid Ink caption chip, since white text directly on a bright photograph fails contrast.
-- **Do** use logical properties and mirror directional motion in RTL (arrow scaleX(-1), reversed wipe).
-- **Do** keep minimum touch height at 44px and focus at a 3px outline.
+- **Do** read every colour and face from the `--color-*`, `--neutral-*`, `--accent-*`, `--font-*` variables; add missing roles to `packages/theme`.
+- **Do** spend teal on one primary action per view and render every other button as `btn--line`.
+- **Do** build any new perforation from `--pitch` 26px and `--hole` 5px, once per page.
+- **Do** separate content with 1px hairlines and open each register with a full-ink hairline.
+- **Do** write logical properties (`inline-start`, `padding-inline`) and mirror dapple, arrows and wipes under `:dir(rtl)`.
+- **Do** set figures in tabular lining numerals, and set a "+" on a figure in the body face.
+- **Do** give any new image-led block a collapse path when the image is missing (as `island--bare`).
+- **Do** collapse animation under `prefers-reduced-motion`.
 
 ### Don't:
-- **Don't** add cast shadows or gradients; the world has none.
-- **Don't** round corners beyond the theme radius (2px at La Maison).
-- **Don't** use bronze as a fill or navy as a decorative accent.
-- **Don't** replace the fact lists with big-number tiles or a card grid.
-- **Don't** put row numbers in the register index.
-- **Don't** return to the Painted Hull devices (teal hull ground, signal red actions, stencil display type, plank bands).
-
-## Not canonized
-
-The `.label` class is documented only as the fact caption above values. Its tracked uppercase style must not be reused as a kicker or eyebrow over headings on new surfaces.
+- **Don't** use shadows, rounded photographs, gradient fills or tiles of big numbers; company facts stay a ruled list.
+- **Don't** put teal on the masthead, on a secondary button, or on decoration.
+- **Don't** switch face mid-phrase in Arabic: fact values and wordmark take the Arabic display face alone.
+- **Don't** lay a second perforated band on a page or give the dapple its own pitch.
+- **Don't** hard-code hex, oklch or font names in the stylesheet or components.

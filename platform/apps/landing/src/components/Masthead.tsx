@@ -24,7 +24,11 @@ export function Masthead({ site, altPath }: { site: Site; altPath: string }) {
     <header className="masthead">
       <div className="wrap masthead__row">
         <Link href={localePath('/', site.locale)} className="masthead__mark" aria-label={name}>
-          {logo?.url ? <img src={mediaURL(logo.url)!} alt={name} width={logo.width ?? 140} height={logo.height ?? 32} /> : name}
+          {logo?.url ? (
+            <img src={mediaURL(logo.url)!} alt={name} width={logo.width ?? 140} height={logo.height ?? 32} />
+          ) : (
+            <img src="/lamaison-logo.png" alt={name} width={300} height={119} />
+          )}
         </Link>
 
         {items.length > 0 && (

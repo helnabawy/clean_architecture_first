@@ -1,7 +1,7 @@
 import { find, tags } from '@/lib/cms'
 import { url } from '@/lib/seo'
 import { getSite } from '@/lib/site'
-import type { Developer, Locale, Page, Post, Project } from '@/lib/types'
+import type { Developer, Listing, Locale, Page, Post, Project } from '@/lib/types'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
@@ -11,16 +11,20 @@ export async function GET(_: Request, { params }: { params: Promise<{ site: stri
   const t = site.tenant.id
   const opts = (c: string) => ({ locale: 'en' as Locale, tags: [tags.collection(t, c), tags.tenant(t)] })
   const where = { tenant: { equals: t } }
-  const [pages, projects, developers, posts] = await Promise.all([
+  const [pages, projects, developers, posts, listings] = await Promise.all([
     find<Page>('pages', { where, depth: 0, select: { slug: true, updatedAt: true } }, opts('pages')),
     find<Project>('projects', { where, depth: 0, select: { slug: true, updatedAt: true } }, opts('projects')),
     find<Developer>('developers', { where, depth: 0, joins: false, select: { slug: true, updatedAt: true }, sort: '-updatedAt' }, opts('developers')),
     find<Post>('posts', { where, depth: 0, select: { slug: true, updatedAt: true }, sort: '-updatedAt' }, opts('posts')),
+    find<Listing>('listings', { where, depth: 0, select: { slug: true, action: true, updatedAt: true }, sort: '-updatedAt' }, opts('listings')),
   ])
   const entries = [
     // The `blog` and `developers` pages are their indexes' copy; the indexes themselves are listed below.
     ...pages.filter((p) => p.slug !== 'blog' && p.slug !== 'developers').map((p) => ({ path: p.slug === 'home' ? '/' : `/${p.slug}`, updated: p.updatedAt })),
     { path: '/projects', updated: projects[0]?.updatedAt },
+    { path: '/action/buy', updated: listings.find((l) => l.action === 'buy')?.updatedAt },
+    { path: '/action/rent', updated: listings.find((l) => l.action === 'rent')?.updatedAt },
+    ...listings.map((l) => ({ path: `/action/${l.action}/${l.slug}`, updated: l.updatedAt })),
     ...projects.map((p) => ({ path: `/projects/${p.slug}`, updated: p.updatedAt })),
     ...(developers.length ? [{ path: '/developers', updated: developers[0]!.updatedAt }] : []),
     ...developers.map((d) => ({ path: `/developers/${d.slug}`, updated: d.updatedAt })),

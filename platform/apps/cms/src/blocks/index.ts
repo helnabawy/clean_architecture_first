@@ -218,6 +218,7 @@ export const RichText = block({
     variant([
       { label: 'Reading column', value: 'prose' },
       { label: 'Two columns: heading and text', value: 'split' },
+      { label: 'Side by side: one column per sub-heading', value: 'columns' },
     ]),
     ...sectionHeading,
     { name: 'content', type: 'richText', localized: true },
@@ -300,7 +301,11 @@ export const Gallery = block({
   slug: 'gallery',
   interfaceName: 'GalleryBlock',
   fields: [
-    variant([{ label: 'Masonry', value: 'masonry' }, { label: 'Filmstrip', value: 'strip' }]),
+    variant([
+      { label: 'Masonry', value: 'masonry' },
+      { label: 'Filmstrip', value: 'strip' },
+      { label: 'Slideshow with thumbnails', value: 'slideshow' },
+    ]),
     ...sectionHeading,
     { name: 'images', type: 'upload', relationTo: 'media', hasMany: true, required: true },
   ],

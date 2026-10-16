@@ -3,10 +3,10 @@
  * receive plain serialisable props and every fact is formatted once.
  */
 import { mediaURL } from '@/lib/cms'
-import { bedrooms, planShorthand, priceLabel, quarter, rel, size, whatsappHref } from '@/lib/format'
+import { bedrooms, number, planShorthand, price, priceLabel, quarter, rel, size, whatsappHref } from '@/lib/format'
 import { t } from '@/lib/i18n'
 import type { Site } from '@/lib/site'
-import type { Area, Developer, Media, Post, Project } from '@/lib/types'
+import type { Area, Developer, Listing, Media, Post, Project } from '@/lib/types'
 import { localePath } from './links'
 
 export type Fact = { label: string; value: string }
@@ -90,6 +90,37 @@ export function projectView(p: Project, site: Site, { altTitle }: { altTitle?: s
     image: picture(p.cover),
     waHref: whatsappHref(site.brand?.whatsapp, `${d.whatsapp}: ${p.title}`),
     entry,
+    row,
+  }
+}
+
+/** A property for sale or to rent, in the card's shape, linking to its own page. */
+export type ListingView = Omit<ProjectView, 'alt' | 'entry'> & { badge: string | null }
+
+export function listingView(l: Listing, site: Site): ListingView {
+  const d = t(site.locale)
+  const area = rel<Area>(l.area)
+  const amount = price(l.price, 'AED', site.locale)
+  const period = l.action === 'rent' ? (l.rentPeriod === 'monthly' ? d.listings.perMonth : d.listings.perYear) : null
+  const beds = l.bedrooms == null ? null : l.bedrooms === 0 ? d.studio : String(l.bedrooms)
+
+  const row: Fact[] = [
+    { label: d.price, value: period ? `${amount} ${period}` : amount },
+    ...(beds ? [{ label: d.bedrooms, value: beds }] : []),
+    ...(l.size ? [{ label: d.size, value: `${number(l.size, site.locale)} ${d.sqft}` }] : []),
+  ]
+
+  return {
+    id: l.id,
+    slug: l.slug,
+    href: localePath(`/action/${l.action}/${l.slug}`, site.locale),
+    name: l.title,
+    summary: l.summary ?? '',
+    island: area?.name ?? null,
+    developer: d.listings.types[l.type] ?? l.type,
+    image: picture(l.cover),
+    waHref: whatsappHref(site.brand?.whatsapp, `${d.whatsapp}: ${l.title}`),
+    badge: l.availability && l.availability !== 'available' ? (d.listings.availability[l.availability] ?? null) : null,
     row,
   }
 }

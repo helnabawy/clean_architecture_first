@@ -34,13 +34,15 @@ export default async function CMSPage({ params }: { params: Params }) {
   const site = await getSite(s, locale)
   const page = await getPage(site, slug)
   if (!page) notFound()
-  const startsWithHero = page.layout?.[0]?.blockType === 'hero'
+  const first = page.layout?.[0]
+  /* A page that opens on a hero, or on a headed text section (which then sets the h1), needs no title band. */
+  const opensWithTitle = first?.blockType === 'hero' || (first?.blockType === 'richText' && Boolean(first.heading))
 
   return (
     <>
       <Masthead site={site} altPath={`/${slug}`} />
       <main id="main">
-        {!startsWithHero && (
+        {!opensWithTitle && (
           <section className="section section--stone">
             <div className="wrap">
               <h1 className="section__title display">{page.title}</h1>

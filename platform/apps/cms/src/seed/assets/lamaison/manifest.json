@@ -298,5 +298,29 @@
     "kind": "post",
     "label": "Blog post featured image: al maryah island",
     "origin": "https://lamaison-re.com/wp-content/uploads/2025/07/image-5.png"
+  },
+  {
+    "file": "about-banner.png",
+    "kind": "about",
+    "label": "About us banner",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/03/2025-02-06.png"
+  },
+  {
+    "file": "about-event-1.jpeg",
+    "kind": "about",
+    "label": "About us slideshow, slide 1",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/03/1720002703806.jpeg"
+  },
+  {
+    "file": "about-event-2.jpeg",
+    "kind": "about",
+    "label": "About us slideshow, slide 2",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/03/1720002702833.jpeg"
+  },
+  {
+    "file": "about-event-3.jpeg",
+    "kind": "about",
+    "label": "About us slideshow, slide 3",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/03/1720002700021.jpeg"
   }
 ]

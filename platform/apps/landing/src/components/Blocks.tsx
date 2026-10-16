@@ -12,9 +12,12 @@ import { Catalogue } from './Catalogue'
 import { Consultation } from './Consultation'
 import { FactValue } from './FactValue'
 import { Hero } from './Hero'
+import { MailIcon, PhoneIcon, PinIcon } from './icons'
+import { LogoCarousel } from './LogoCarousel'
 import { Mosaic } from './Mosaic'
 import { Reviews } from './Reviews'
 import { RichText } from './RichText'
+import { Slideshow } from './Slideshow'
 import { TwoTone, plain } from './TwoTone'
 import { hrefFor, localePath } from './links'
 import { picture, projectView } from './view'
@@ -22,14 +25,15 @@ import { picture, projectView } from './view'
 type Block = NonNullable<Page['layout']>[number]
 type Of<T extends Block['blockType']> = Extract<Block, { blockType: T }>
 
-function SectionHead({ id, heading, intro }: { id: string; heading?: string | null; intro?: string | null }) {
+function SectionHead({ id, heading, intro, level = 'h2' }: { id: string; heading?: string | null; intro?: string | null; level?: 'h1' | 'h2' }) {
   if (!heading && !intro) return null
+  const Title = level
   return (
     <div className="section__head">
       {heading && (
-        <h2 id={id} className="section__title display">
+        <Title id={id} className="section__title display">
           <TwoTone text={heading} />
-        </h2>
+        </Title>
       )}
       {intro && <p className="section__intro">{intro}</p>}
     </div>
@@ -248,26 +252,32 @@ function LogosBlock({ block, site, index }: { block: Of<'logos'>; site: Site; in
   const devs = (block.developers ?? []).map((d) => rel<Developer>(d)).filter((d): d is Developer => Boolean(d))
   if (!devs.length) return null
   const id = `developers-${index}`
+  const items = devs.map((dev) => {
+    const logo = picture(dev.logo, 'thumb')
+    const inner = logo ? (
+      <Image src={logo.src} width={logo.width} height={logo.height} alt={dev.name} sizes="160px" />
+    ) : (
+      dev.name
+    )
+    return {
+      key: dev.id,
+      node: dev.slug ? <Link href={localePath(`/developers/${dev.slug}`, site.locale)}>{inner}</Link> : inner,
+    }
+  })
 
   return (
     <section className="section" aria-labelledby={block.heading ? id : undefined}>
       <div className="wrap">
         <SectionHead id={id} heading={block.heading} intro={block.intro} />
-        <ul className={block.variant === 'marquee' ? 'logos' : 'logos'}>
-          {devs.map((dev) => {
-            const logo = picture(dev.logo, 'thumb')
-            const inner = logo ? (
-              <Image src={logo.src} width={logo.width} height={logo.height} alt={dev.name} sizes="160px" />
-            ) : (
-              dev.name
-            )
-            return (
-              <li key={dev.id}>
-                {dev.slug ? <Link href={localePath(`/developers/${dev.slug}`, site.locale)}>{inner}</Link> : inner}
-              </li>
-            )
-          })}
-        </ul>
+        {block.variant === 'marquee' ? (
+          <LogoCarousel items={items} label={plain(block.heading ?? '') || 'Partners'} />
+        ) : (
+          <ul className="logos">
+            {items.map((it) => (
+              <li key={it.key}>{it.node}</li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   )
@@ -275,6 +285,8 @@ function LogosBlock({ block, site, index }: { block: Of<'logos'>; site: Site; in
 
 function RichTextBlock({ block, index }: { block: Of<'richText'>; index: number }) {
   const id = `text-${index}`
+  /* The page's opening section carries its title when there is no title band above it. */
+  const Title = index === 0 ? 'h1' : 'h2'
   /* Split sets the heading beside the passage and flush with it: a long passage
      needs a straight reading edge, which the centred section head cannot give. */
   if (block.variant === 'split') {
@@ -283,9 +295,9 @@ function RichTextBlock({ block, index }: { block: Of<'richText'>; index: number 
         <div className="wrap split">
           <div className="split__head">
             {block.heading && (
-              <h2 id={id} className="section__title display">
+              <Title id={id} className="section__title display">
                 <TwoTone text={block.heading} />
-              </h2>
+              </Title>
             )}
             {block.intro && <p className="section__intro">{block.intro}</p>}
           </div>
@@ -294,11 +306,19 @@ function RichTextBlock({ block, index }: { block: Of<'richText'>; index: number 
       </section>
     )
   }
+  /* Columns gives each sub-heading its own column, side by side and centred:
+     short statements that answer the same question, read across not down. */
+  const photo = picture(block.media, 'wide')
   return (
-    <section className="section">
+    <section className="section" aria-labelledby={block.heading ? id : undefined}>
       <div className="wrap">
-        <SectionHead id={id} heading={block.heading} intro={block.intro} />
-        <RichText value={block.content} className="perf" />
+        <SectionHead id={id} heading={block.heading} intro={block.intro} level={Title} />
+        <RichText value={block.content} className={block.variant === 'columns' ? 'perf perf--columns' : 'perf'} />
+        {photo && (
+          <figure className="imageband richtext__media">
+            <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 1200px) 100vw, 1200px" />
+          </figure>
+        )}
       </div>
     </section>
   )
@@ -460,6 +480,16 @@ function ImageBandBlock({ block, site, index }: { block: Of<'imageBand'>; site: 
 function GalleryBlock({ block, index }: { block: Of<'gallery'>; index: number }) {
   const images = (block.images ?? []).map((m) => picture(m, 'wide')).filter((p): p is NonNullable<typeof p> => Boolean(p))
   if (!images.length) return null
+  if (block.variant === 'slideshow') {
+    return (
+      <section className="section section--tight">
+        <div className="wrap">
+          <SectionHead id={`gallery-${index}`} heading={block.heading} intro={block.intro} />
+          <Slideshow slides={images} label={plain(block.heading ?? '') || 'Photographs'} />
+        </div>
+      </section>
+    )
+  }
   return (
     <section className="section">
       <div className="wrap">
@@ -511,6 +541,39 @@ function ContactDetailsBlock({ block, site, index }: { block: Of<'contactDetails
   const b = site.brand
   if (!b) return null
   const id = `contact-${index}`
+
+  /* Cards: one tile per way to reach the office, as on the live site's About page. */
+  if (block.variant === 'cards') {
+    const cards = [
+      b.address && { icon: <PinIcon />, title: d.footer.office, value: <address>{b.address}</address> },
+      b.email && { icon: <MailIcon />, title: d.footer.email, value: <a href={`mailto:${b.email}`}>{b.email}</a> },
+      b.phone && {
+        icon: <PhoneIcon />,
+        title: d.footer.call,
+        value: (
+          <a href={`tel:${b.phone}`} dir="ltr">
+            {b.phone}
+          </a>
+        ),
+      },
+    ].filter((c): c is { icon: React.ReactElement; title: string; value: React.ReactElement } => Boolean(c))
+    return (
+      <section className="section section--tight" aria-labelledby={block.heading ? id : undefined}>
+        <div className="wrap">
+          <SectionHead id={id} heading={block.heading} intro={block.intro} />
+          <ul className="contactcards">
+            {cards.map((c) => (
+              <li key={c.title}>
+                {c.icon}
+                <h3>{c.title}</h3>
+                {c.value}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section className="section section--tight" aria-labelledby={block.heading ? id : undefined}>

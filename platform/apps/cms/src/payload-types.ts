@@ -1032,7 +1032,7 @@ export interface RichTextBlock {
   /**
    * Layout of this section
    */
-  variant: 'prose' | 'split';
+  variant: 'prose' | 'split' | 'columns';
   heading?: string | null;
   intro?: string | null;
   content?: {
@@ -1291,7 +1291,7 @@ export interface GalleryBlock {
   /**
    * Layout of this section
    */
-  variant: 'masonry' | 'strip';
+  variant: 'masonry' | 'strip' | 'slideshow';
   heading?: string | null;
   intro?: string | null;
   images: (number | Media)[];

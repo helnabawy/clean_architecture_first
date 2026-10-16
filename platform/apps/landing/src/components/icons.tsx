@@ -28,6 +28,15 @@ export function PhoneIcon() {
   )
 }
 
+export function MailIcon() {
+  return (
+    <svg {...base}>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="1.5" />
+      <path d="M4 6.5l8 6 8-6" />
+    </svg>
+  )
+}
+
 export function MenuIcon() {
   return (
     <svg {...base}>

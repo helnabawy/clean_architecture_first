@@ -9,7 +9,7 @@ import { notFound } from 'next/navigation'
 import { compileTheme, type CompiledTheme, type ThemeTokens } from '@platform/theme'
 
 import { find, findOne, tags } from './cms'
-import type { Area, Brand, Comment, Developer, Locale, Navigation, Post, Project, Tenant, Testimonial, Theme } from './types'
+import type { Area, Brand, Comment, Developer, Listing, Locale, Navigation, Post, Project, Tenant, Testimonial, Theme } from './types'
 
 export type Site = {
   tenant: Tenant
@@ -87,6 +87,24 @@ export async function getProject(site: Site, slug: string) {
     'projects',
     { where: { and: [{ tenant: { equals: site.tenant.id } }, { slug: { equals: slug } }] }, depth: 2 },
     { ...listOpts(site, 'projects'), tags: [tags.doc(site.tenant.id, 'projects', slug), ...listOpts(site, 'projects').tags] },
+  )
+}
+
+/** Properties for sale or to rent, the newest first unless a sort is given. */
+export async function getListings(site: Site, action: Listing['action'], where: Record<string, unknown> = {}, sort = '-updatedAt') {
+  return find<Listing>(
+    'listings',
+    { where: { and: [{ tenant: { equals: site.tenant.id } }, { action: { equals: action } }, where] }, depth: 1, limit: 200, sort },
+    listOpts(site, 'listings'),
+  )
+}
+
+/** One property for sale or to rent; a slug filed under the other action is not found. */
+export async function getListing(site: Site, action: Listing['action'], slug: string) {
+  return findOne<Listing>(
+    'listings',
+    { where: { and: [{ tenant: { equals: site.tenant.id } }, { action: { equals: action } }, { slug: { equals: slug } }] }, depth: 2 },
+    { ...listOpts(site, 'listings'), tags: [tags.doc(site.tenant.id, 'listings', slug), ...listOpts(site, 'listings').tags] },
   )
 }
 

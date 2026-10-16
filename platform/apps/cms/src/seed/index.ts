@@ -33,6 +33,8 @@ const LM = {
   hero: 'lamaison/hero-skyline.jpg',
   team: 'lamaison/team-officially-certified.jpg',
   advisor: 'lamaison/agent-consultation-portrait.png',
+  aboutBanner: 'lamaison/about-banner.png',
+  aboutEvents: ['lamaison/about-event-1.jpeg', 'lamaison/about-event-2.jpeg', 'lamaison/about-event-3.jpeg'],
   areas: {
     'jubail-island': 'lamaison/area-jubail-island.jpg',
     'ramhan-island': 'lamaison/area-ramhan-island.jpg',
@@ -633,10 +635,15 @@ async function seed() {
   })
 
   /*
-   * About us: the page the masthead points at, carrying the sections the current
-   * site's /about-us/ carries — story, vision, mission, expertise, office. The
-   * figures come from Brand settings, so they cannot drift from the homepage.
+   * About us: the page the masthead points at, following the live site's
+   * /about-us/ section for section — intro and banner, story, the event
+   * slideshow, vision beside mission, the expertise accordion, the partner
+   * carousel and the three contact cards.
    */
+  const aboutBanner = await lmAsset(LM.aboutBanner, 'La Maison Real Estate: we’ve got the home that you’re looking for')
+  const aboutEvents = await Promise.all(
+    LM.aboutEvents.map((f, i) => lmAsset(f, `The La Maison team meeting buyers at a property exhibition, photograph ${i + 1}`)),
+  )
   const about = await payload.create({
     collection: 'pages',
     context: ctx,
@@ -655,122 +662,151 @@ async function seed() {
         {
           blockType: 'richText',
           variant: 'prose',
-          heading: 'About *La Maison*',
+          heading: 'Have a look about *La Maison Real Estate*',
           content: rich(
-            'La Maison Real Estate is an Abu Dhabi brokerage for residential, commercial and investment property, built on bespoke advice rather than volume. Our advisors pair close knowledge of the capital’s market with the tools to act on it, and the detail we go into is the point: you should end up owning the right thing, at the right number, for the right reason.',
+            'La Maison Real Estate epitomizes professional excellence in the real estate sector. Specializing in bespoke solutions, our agency offers a curated portfolio featuring luxury properties and strategic investment opportunities. Our seasoned team, characterized by market acumen and technological proficiency, is dedicated to delivering exceptional service. Clients entrust us for our meticulous attention to detail, innovative strategies, and unwavering commitment to achieving optimal outcomes. Choose La Maison Real Estate to elevate your real estate experience – a harmonious blend of professionalism, expertise, and success.',
+          ),
+          media: aboutBanner.id,
+        },
+        {
+          blockType: 'richText',
+          variant: 'split',
+          heading: 'Have a look about *our story*',
+          content: rich(
+            'La Maison was founded with a vision to redefine real estate services by delivering exceptional results and long-term value for our clients. Over the years, we have established ourselves as a market leader, successfully handling 2000+ completed projects, fostering 1130+ strong client relationships, and partnering with some of the most reputable real estate developers in the region. We believe in going beyond just transactions – our approach is built on trust, transparency, and customer-centric solutions that cater to the unique needs of homeowners, investors, and businesses alike.',
           ),
         },
-        { blockType: 'stats', variant: 'large', useBrandFacts: true },
         {
-          blockType: 'richText',
-          variant: 'split',
-          heading: 'Our *story*',
-          content: rich([
-            'La Maison was founded in 2018 to do real estate services differently in Abu Dhabi. Since then we have completed more than 2,000 projects and built over 1,130 client relationships, working directly with the developers shaping the capital.',
-            'Trust, transparency and putting the client first are what the firm is built on. We advise homeowners, investors and businesses, and the same standard applies to a first apartment and to a portfolio.',
-          ]),
+          blockType: 'gallery',
+          variant: 'slideshow',
+          images: aboutEvents.map((m) => m.id),
         },
         {
           blockType: 'richText',
-          variant: 'split',
-          // Two short statements that answer the same question; one section keeps
-          // them side by side instead of leaving two mostly empty bands.
-          heading: 'Vision and *mission*',
+          variant: 'columns',
           content: rich([
-            { h3: 'Our vision' },
-            'To provide unparalleled real estate services that turn dreams into reality — making every property decision seamless, informed and strategic.',
-            { h3: 'Our mission' },
-            'Win, make, give and do good. We strive for excellence in everything we take on, and we measure it by the success of the people around us: our clients, our agents and our employees alike.',
+            { h3: 'Our Vision' },
+            'At La Maison Real Estate, we are driven by a passion for excellence. Our vision is to provide unparalleled real estate services that turn dreams into reality. We aim to offer clients a seamless and rewarding experience, ensuring that every property decision is informed, strategic, and beneficial.',
+            { h3: 'Our Mission' },
+            'Our mission is simple: Win, Make, Give, and Do Good. We strive for excellence in everything we do, always aiming to be the best. We empower our clients, agents, and employees to achieve financial success, helping them build a strong and secure future.',
           ]),
         },
         {
-          blockType: 'richText',
-          variant: 'split',
+          blockType: 'faq',
+          variant: 'accordion',
           heading: 'Our *expertise*',
-          content: rich([
-            { h3: 'Property management' },
-            'Residential and commercial oversight, from tenant relations to maintenance, so an owned asset stays an earning one.',
-            { h3: 'Property sales and leasing' },
-            'We connect buyers with sellers and landlords with tenants, and stay with the transaction from the first viewing through to handover.',
-            { h3: 'Property investment' },
-            'Strategic advice across residential and commercial portfolios, aimed at the return rather than the listing.',
-            { h3: 'Innovative property solutions' },
-            'Marketing that uses the digital platforms buyers actually search on, with creative advertising behind every mandate we take.',
-          ]),
+          intro: 'Get the best from the builders',
+          items: [
+            {
+              question: 'Property management',
+              answer:
+                'This service involves overseeing and maintaining a variety of properties, both residential (homes, apartments) and commercial (offices, retail spaces). La Maison manages everything from tenant relationships and property maintenance to ensuring compliance with local laws. This helps property owners save time, avoid stress, and ensure their properties are well-maintained and profitable.',
+            },
+            {
+              question: 'Property sales & leasing',
+              answer:
+                'La Maison acts as an intermediary to connect buyers and sellers of real estate. Whether it’s helping people purchase a new home or leasing commercial spaces to businesses, this service provides expert guidance and support throughout the buying or leasing process, ensuring clients find the best property for their needs.',
+            },
+            {
+              question: 'Property investment',
+              answer:
+                'For those looking to invest in real estate, La Maison offers strategic advice on how to maximize returns. This includes identifying high-potential properties, managing investment portfolios, and guiding clients toward profitable property opportunities. Whether it’s residential or commercial properties, the goal is to help investors grow their wealth through smart real estate choices.',
+            },
+            {
+              question: 'Innovative property solutions',
+              answer:
+                'La Maison stays ahead of the competition by using innovative marketing strategies to sell or lease properties. This includes leveraging technology, digital platforms, and creative advertising techniques to attract more buyers or tenants. They provide unique solutions that set them apart from traditional real estate companies, ensuring a more successful outcome for their clients.',
+            },
+          ],
+        },
+        {
+          blockType: 'logos',
+          variant: 'marquee',
+          heading: 'Our *partners*',
+          intro: 'Get the best from the builders',
+          developers: Object.entries(developers)
+            .filter(([slug]) => slug !== 'la-maison-engineering')
+            .map(([, id]) => id),
         },
         {
           blockType: 'contactDetails',
           variant: 'cards',
-          heading: 'Come and *see us*',
-          intro: 'Our office is on Al Najdah Street in Abu Dhabi. Call, email, or ask us anything on WhatsApp.',
         },
         {
-          blockType: 'cta',
+          blockType: 'leadForm',
           variant: 'band',
           heading: 'Talk to an *advisor*',
           intro: 'Tell us what you are looking for and we will come back with what actually fits.',
-          actions: [
-            { link: { label: 'Book a free consultation', type: 'custom', url: '/#advisor' } },
-            { link: { label: 'WhatsApp an advisor', type: 'whatsapp' } },
-          ],
+          intent: 'consultation',
+          submitLabel: 'Send',
+          successMessage: 'Thank you. An advisor will contact you shortly.',
         },
       ],
     },
   })
   const AR_ABOUT: Record<string, unknown>[] = [
     {
-      heading: 'عن *لا ميزون*',
+      heading: 'تعرّف على *لا ميزون للعقارات*',
       content: rich(
-        'لا ميزون للعقارات وسيط عقاري في أبوظبي للعقارات السكنية والتجارية والاستثمارية، يقوم على الاستشارة المفصّلة لا على الكم. يجمع مستشارونا بين معرفة دقيقة بسوق العاصمة والأدوات اللازمة للتحرك فيه، والتفصيل الذي ندخل فيه هو جوهر العمل: أن ينتهي بك الأمر إلى تملّك الشيء الصحيح، بالرقم الصحيح، للسبب الصحيح.',
+        'تجسّد لا ميزون للعقارات التميّز المهني في القطاع العقاري. نتخصص في الحلول المصممة حسب الطلب، ونقدم محفظة مختارة من العقارات الفاخرة وفرص الاستثمار المدروسة. فريقنا الخبير، بمعرفته العميقة بالسوق وإتقانه للتقنية، ملتزم بتقديم خدمة استثنائية. يثق بنا عملاؤنا لاهتمامنا الدقيق بالتفاصيل واستراتيجياتنا المبتكرة والتزامنا الراسخ بتحقيق أفضل النتائج. اختر لا ميزون للعقارات لترتقي بتجربتك العقارية — مزيج متناغم من الاحترافية والخبرة والنجاح.',
+        'rtl',
+      ),
+    },
+    {
+      heading: 'تعرّف على *قصتنا*',
+      content: rich(
+        'تأسست لا ميزون برؤية تهدف إلى إعادة تعريف الخدمات العقارية من خلال تحقيق نتائج استثنائية وقيمة طويلة الأمد لعملائنا. وعلى مر السنين رسّخنا مكانتنا كشركة رائدة في السوق، فأنجزنا أكثر من 2000 مشروع، وبنينا أكثر من 1130 علاقة متينة مع العملاء، وتشاركنا مع نخبة من أكثر المطورين العقاريين سمعة في المنطقة. نؤمن بأن عملنا يتجاوز مجرد الصفقات — فنهجنا قائم على الثقة والشفافية والحلول التي تضع العميل أولاً وتلبي الاحتياجات الخاصة لأصحاب المنازل والمستثمرين والشركات على حد سواء.',
         'rtl',
       ),
     },
     {},
     {
-      heading: '*قصتنا*',
-      content: rich(
-        [
-          'تأسست لا ميزون عام 2018 لتقديم الخدمات العقارية في أبوظبي بأسلوب مختلف. أنجزنا منذ ذلك الحين أكثر من 2,000 مشروع وبنينا أكثر من 1,130 علاقة مع عملائنا، بالعمل المباشر مع المطورين الذين يصنعون ملامح العاصمة.',
-          'الثقة والشفافية وتقديم مصلحة العميل أولاً هي الأسس التي قامت عليها الشركة. نقدم الاستشارة لأصحاب المنازل والمستثمرين والشركات، والمعيار نفسه ينطبق على أول شقة كما ينطبق على محفظة كاملة.',
-        ],
-        'rtl',
-      ),
-    },
-    {
-      heading: 'رؤيتنا *ورسالتنا*',
       content: rich(
         [
           { h3: 'رؤيتنا' },
-          'أن نقدم خدمات عقارية لا تُضاهى تحوّل الأحلام إلى واقع — وتجعل كل قرار عقاري سلساً ومبنياً على المعرفة ومدروساً.',
+          'في لا ميزون للعقارات، يحركنا شغف بالتميّز. رؤيتنا أن نقدم خدمات عقارية لا تُضاهى تحوّل الأحلام إلى واقع، وأن نمنح عملاءنا تجربة سلسة ومجزية، تضمن أن يكون كل قرار عقاري مبنياً على المعرفة ومدروساً ومفيداً.',
           { h3: 'رسالتنا' },
-          'أن نكسب ونصنع ونعطي ونفعل الخير. نسعى إلى التميّز في كل ما نتولاه، ونقيسه بنجاح من حولنا: عملائنا ووكلائنا وموظفينا على حد سواء.',
+          'رسالتنا بسيطة: أن نكسب ونصنع ونعطي ونفعل الخير. نسعى إلى التميّز في كل ما نقوم به، ونطمح دائماً لأن نكون الأفضل. نمكّن عملاءنا ووكلاءنا وموظفينا من تحقيق النجاح المالي، ونساعدهم على بناء مستقبل قوي وآمن.',
         ],
         'rtl',
       ),
     },
     {
       heading: '*خبراتنا*',
-      content: rich(
-        [
-          { h3: 'إدارة الأملاك' },
-          'إشراف على العقارات السكنية والتجارية، من العلاقة مع المستأجرين إلى الصيانة، ليبقى العقار المملوك عقاراً مُدرّاً للدخل.',
-          { h3: 'بيع العقارات وتأجيرها' },
-          'نربط المشترين بالبائعين والملاك بالمستأجرين، ونرافق الصفقة من أول معاينة حتى التسليم.',
-          { h3: 'الاستثمار العقاري' },
-          'استشارات مدروسة في المحافظ السكنية والتجارية، تستهدف العائد لا الإعلان.',
-          { h3: 'حلول عقارية مبتكرة' },
-          'تسويق يستخدم المنصات الرقمية التي يبحث فيها المشترون فعلاً، مع إعلانات مبتكرة خلف كل تفويض نتولاه.',
-        ],
-        'rtl',
-      ),
+      intro: 'احصل على الأفضل من المطورين',
+      items: [
+        {
+          question: 'إدارة الأملاك',
+          answer:
+            'تشمل هذه الخدمة الإشراف على مجموعة متنوعة من العقارات وصيانتها، السكنية منها (المنازل والشقق) والتجارية (المكاتب والمحال). تتولى لا ميزون كل شيء من العلاقة مع المستأجرين وصيانة العقار إلى ضمان الالتزام بالأنظمة المحلية، ليوفّر الملاك وقتهم ويتجنبوا العناء وتبقى عقاراتهم في حالة جيدة ومُدرّة للدخل.',
+        },
+        {
+          question: 'بيع العقارات وتأجيرها',
+          answer:
+            'تعمل لا ميزون وسيطاً يربط بين مشتري العقارات وبائعيها. سواء كان ذلك مساعدة الناس على شراء منزل جديد أو تأجير مساحات تجارية للشركات، تقدم هذه الخدمة إرشاداً ودعماً متخصصاً طوال عملية الشراء أو التأجير، لضمان أن يجد العملاء العقار الأنسب لاحتياجاتهم.',
+        },
+        {
+          question: 'الاستثمار العقاري',
+          answer:
+            'لمن يتطلع إلى الاستثمار في العقار، تقدم لا ميزون استشارات مدروسة لتعظيم العائد، تشمل تحديد العقارات ذات الإمكانات العالية وإدارة المحافظ الاستثمارية وتوجيه العملاء نحو الفرص المربحة. سواء كانت عقارات سكنية أو تجارية، فالهدف مساعدة المستثمرين على تنمية ثرواتهم عبر خيارات عقارية ذكية.',
+        },
+        {
+          question: 'حلول عقارية مبتكرة',
+          answer:
+            'تتقدم لا ميزون على منافسيها باستخدام استراتيجيات تسويق مبتكرة لبيع العقارات وتأجيرها، تشمل توظيف التقنية والمنصات الرقمية وأساليب الإعلان الإبداعية لجذب مزيد من المشترين أو المستأجرين. نقدم حلولاً فريدة تميزنا عن شركات العقار التقليدية وتضمن نتائج أنجح لعملائنا.',
+        },
+      ],
     },
     {
-      heading: 'تفضل *بزيارتنا*',
-      intro: 'مكتبنا في شارع النجدة بأبوظبي. اتصل بنا أو راسلنا بالبريد أو اسألنا عبر واتساب.',
+      heading: '*شركاؤنا*',
+      intro: 'احصل على الأفضل من المطورين',
     },
+    {},
     {
       heading: 'تحدث إلى *مستشار*',
       intro: 'أخبرنا بما تبحث عنه وسنعود إليك بما يناسبك فعلاً.',
+      submitLabel: 'إرسال',
+      successMessage: 'شكراً لك. سيتواصل معك أحد مستشارينا قريباً.',
     },
   ]
   await payload.update({
@@ -786,7 +822,13 @@ async function seed() {
         description:
           'من نحن وكيف نعمل وما أنجزناه: وسيط عقاري في أبوظبي للعقارات السكنية والتجارية والاستثمارية، يقدم الاستشارة في جزر العاصمة.',
       },
-      layout: about.layout?.map((b, i) => arLinks({ ...b, ...(AR_ABOUT[i] ?? {}) })) as never,
+      // The expertise rows keep their ids, so Arabic lands on the same rows as English.
+      layout: about.layout?.map((b, i) => {
+        const ar = AR_ABOUT[i] ?? {}
+        const rows = 'items' in b ? b.items : undefined
+        const items = Array.isArray(ar.items) ? ar.items.map((row, j) => ({ ...row, id: rows?.[j]?.id })) : undefined
+        return arLinks({ ...b, ...ar, ...(items ? { items } : {}) })
+      }) as never,
     },
   })
 

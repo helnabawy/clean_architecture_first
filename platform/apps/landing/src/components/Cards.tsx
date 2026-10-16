@@ -4,23 +4,23 @@ import Link from 'next/link'
 import { t } from '@/lib/i18n'
 import type { Locale } from '@/lib/types'
 import { BuildingIcon, PinIcon } from './icons'
-import type { ProjectView } from './view'
+import type { ListingView, ProjectView } from './view'
 
 /**
  * The reference's project card: image with a deeper top corner, a name in
  * tracked caps, developer and place on icon lines, then two facts as tinted
  * chips. Used by both Exclusives and Latest Projects; the badge is what
- * distinguishes them.
+ * distinguishes them. Buy and rent listings reuse it with their own badge.
  */
 export function Cards({
   items,
   locale,
   badge,
 }: {
-  items: ProjectView[]
+  items: (ProjectView | ListingView)[]
   locale: Locale
-  /** `status` prints each project's own status as a pill, as the Latest Projects rail does. */
-  badge?: 'status' | 'exclusive' | false
+  /** `status` prints each project's own status as a pill, as the Latest Projects rail does; `own` prints a listing's badge. */
+  badge?: 'status' | 'exclusive' | 'own' | false
 }) {
   const d = t(locale)
   if (!items.length) return null
@@ -29,7 +29,14 @@ export function Cards({
     <ul className="cards">
       {items.map((p) => {
         const facts = p.row.filter((f) => f.label !== d.status).slice(0, 2)
-        const label = badge === 'exclusive' ? d.exclusive : badge === 'status' ? p.row.find((f) => f.label === d.status)?.value : null
+        const label =
+          badge === 'exclusive'
+            ? d.exclusive
+            : badge === 'status'
+              ? p.row.find((f) => f.label === d.status)?.value
+              : badge === 'own' && 'badge' in p
+                ? p.badge
+                : null
 
         return (
           <li key={p.id} className="card">
@@ -48,7 +55,7 @@ export function Cards({
 
             <div className="card__body">
               <h3 className="card__name">
-                <Link href={p.href}>{p.name}</Link>
+                {p.href ? <Link href={p.href}>{p.name}</Link> : p.name}
               </h3>
 
               <div className="card__meta">

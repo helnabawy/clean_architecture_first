@@ -176,7 +176,15 @@ export const VideoBlock = block({
     ...sectionHeading,
     { name: 'video', type: 'upload', relationTo: 'media', admin: { description: 'An MP4 or WebM file' } },
     { name: 'poster', type: 'upload', relationTo: 'media', admin: { description: 'The still shown before it plays' } },
-    { name: 'embedUrl', type: 'text', admin: { description: 'Use instead of a file for YouTube or Vimeo' } },
+    {
+      name: 'embedUrl',
+      type: 'text',
+      admin: { description: 'Use instead of a file: paste a YouTube or Vimeo link as copied, e.g. youtube.com/watch?v=… (a start time like &t=92s is kept)' },
+      validate: (value: unknown) =>
+        !value ||
+        /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be|youtube-nocookie\.com|vimeo\.com|player\.vimeo\.com)\//i.test(String(value).trim()) ||
+        'Paste a YouTube or Vimeo link',
+    },
     { name: 'autoplay', type: 'checkbox', defaultValue: false, admin: { description: 'Plays muted and looping, with no sound' } },
   ],
 })

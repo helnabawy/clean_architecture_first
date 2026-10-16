@@ -5,6 +5,7 @@ import { getAltAreaNames, getAreas, getProjects, getTestimonials, type Site } fr
 import { t } from '@/lib/i18n'
 import { rel } from '@/lib/format'
 import { mediaURL } from '@/lib/cms'
+import { embedURL } from '@/lib/embed'
 import type { Agent, Area, Developer, Media, Page, Project } from '@/lib/types'
 import { Advisor } from './Advisor'
 import { Cards } from './Cards'
@@ -414,7 +415,8 @@ function VideoBlockView({ block, site, index }: { block: Of<'video'>; site: Site
   const file = rel<Media>(block.video)
   const poster = picture(block.poster, 'wide')
   const src = file?.url ? mediaURL(file.url) : null
-  if (!src && !block.embedUrl) return null
+  const embed = src ? null : embedURL(block.embedUrl)
+  if (!src && !embed) return null
   const id = `video-${index}`
 
   return (
@@ -436,7 +438,7 @@ function VideoBlockView({ block, site, index }: { block: Of<'video'>; site: Site
             </video>
           ) : (
             <iframe
-              src={block.embedUrl!}
+              src={embed!}
               title={plain(block.heading ?? d.watch)}
               loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture"

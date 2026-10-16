@@ -1221,7 +1221,7 @@ export interface VideoBlock {
    */
   poster?: (number | null) | Media;
   /**
-   * Use instead of a file for YouTube or Vimeo
+   * Use instead of a file: paste a YouTube or Vimeo link as copied, e.g. youtube.com/watch?v=… (a start time like &t=92s is kept)
    */
   embedUrl?: string | null;
   /**

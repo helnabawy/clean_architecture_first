@@ -3,6 +3,8 @@ export type {
   Agent,
   Area,
   Brand,
+  Category,
+  Comment,
   Developer,
   Media,
   Navigation,

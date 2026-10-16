@@ -12,7 +12,7 @@ import { PRESETS } from '@platform/theme'
 
 import config from '@payload-config'
 import { toFields } from '@/collections/tenant-globals'
-import { AREAS, DEVELOPERS, GOOGLE_RATING, POSTS, PROJECTS, TESTIMONIALS } from './lamaison'
+import { AREAS, DEVELOPERS, GOOGLE_RATING, POST_CATEGORIES, POSTS, PROJECTS, TESTIMONIALS } from './lamaison'
 
 const PASSWORD = process.env.SEED_PASSWORD ?? 'change-me-locally'
 const ctx = { disableRevalidate: true }
@@ -220,7 +220,7 @@ async function seed() {
         _status: 'published',
         // The sections the current site carries, in its order.
         header: [
-          { link: { label: 'Homepage', type: 'custom', url: '/' } },
+          { link: { label: 'Home', type: 'custom', url: '/' } },
           { link: { label: 'Exclusives', type: 'custom', url: '/#exclusives' } },
           { link: { label: 'Projects', type: 'custom', url: '/projects' } },
           { link: { label: 'Developers', type: 'custom', url: '/developers' } },
@@ -242,7 +242,7 @@ async function seed() {
   }
 
   const AR_NAV: Record<string, string> = {
-    Homepage: 'الرئيسية',
+    Home: 'الرئيسية',
     Exclusives: 'الحصريات',
     Projects: 'المشاريع',
     Developers: 'المطورون',
@@ -895,13 +895,28 @@ async function seed() {
       },
     },
   })
+  const categories: Record<string, number> = {}
+  for (const c of POST_CATEGORIES) {
+    const doc = await payload.create({ collection: 'categories', locale: 'en', data: { tenant: t, title: c.title.en, slug: c.slug } })
+    await payload.update({ collection: 'categories', id: doc.id, locale: 'ar', data: { title: c.title.ar } })
+    categories[c.slug] = doc.id
+  }
   for (const post of POSTS) {
     const cover = await lmAsset(post.image, post.title)
     await payload.create({
       collection: 'posts',
       context: ctx,
       locale: 'en',
-      data: { tenant: t, _status: 'published', title: post.title, slug: post.slug, excerpt: post.summary, cover: cover.id, publishedAt: post.publishedAt },
+      data: {
+        tenant: t,
+        _status: 'published',
+        title: post.title,
+        slug: post.slug,
+        excerpt: post.summary,
+        cover: cover.id,
+        categories: (post.categories ?? []).map((c) => categories[c]!),
+        publishedAt: post.publishedAt,
+      },
     })
   }
 

@@ -29,12 +29,18 @@ import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea
 import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { AssignTenantFieldTrigger as AssignTenantFieldTrigger_1d0591e3cf4f332c83a86da13a0de59a } from '@payloadcms/plugin-multi-tenant/client'
+import { ProjectStatusCell as ProjectStatusCell_3ebd9fa4ab1a94cb7b96564c77513c7d } from '../../../components/admin/ProjectStatusCell'
+import { LeadStatusCell as LeadStatusCell_08ae8d8e212959ebcb7d4736dfe68ee0 } from '../../../components/admin/LeadStatusCell'
 import { WatchTenantCollection as WatchTenantCollection_1d0591e3cf4f332c83a86da13a0de59a } from '@payloadcms/plugin-multi-tenant/client'
+import { StudioIcon as StudioIcon_bfcf0e2cc1c0da3c36cfd8b8a24ed747 } from '../../../components/admin/StudioChrome'
 import { LoginLogo as LoginLogo_7610ac457af3bc190ff8e5e7f9c84f53 } from '../../../components/admin/LoginBrand'
 import { GlobalViewRedirect as GlobalViewRedirect_d6d5f193a167989e2ee7d14202901e62 } from '@payloadcms/plugin-multi-tenant/rsc'
 import { LoginIntro as LoginIntro_7610ac457af3bc190ff8e5e7f9c84f53 } from '../../../components/admin/LoginBrand'
 import { TenantSelector as TenantSelector_d6d5f193a167989e2ee7d14202901e62 } from '@payloadcms/plugin-multi-tenant/rsc'
+import { DashboardLink as DashboardLink_bfcf0e2cc1c0da3c36cfd8b8a24ed747 } from '../../../components/admin/StudioChrome'
+import { StudioTheme as StudioTheme_0e2a64580e7f743b204e449ea50aad50 } from '../../../components/admin/StudioTheme'
 import { TenantSelectionProvider as TenantSelectionProvider_d6d5f193a167989e2ee7d14202901e62 } from '@payloadcms/plugin-multi-tenant/rsc'
+import { Dashboard as Dashboard_16b88e9b8c48e393fa86591406efd08f } from '../../../components/admin/Dashboard'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -70,11 +76,17 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#MetaImageComponent": MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-multi-tenant/client#AssignTenantFieldTrigger": AssignTenantFieldTrigger_1d0591e3cf4f332c83a86da13a0de59a,
+  "/components/admin/ProjectStatusCell#ProjectStatusCell": ProjectStatusCell_3ebd9fa4ab1a94cb7b96564c77513c7d,
+  "/components/admin/LeadStatusCell#LeadStatusCell": LeadStatusCell_08ae8d8e212959ebcb7d4736dfe68ee0,
   "@payloadcms/plugin-multi-tenant/client#WatchTenantCollection": WatchTenantCollection_1d0591e3cf4f332c83a86da13a0de59a,
+  "/components/admin/StudioChrome#StudioIcon": StudioIcon_bfcf0e2cc1c0da3c36cfd8b8a24ed747,
   "/components/admin/LoginBrand#LoginLogo": LoginLogo_7610ac457af3bc190ff8e5e7f9c84f53,
   "@payloadcms/plugin-multi-tenant/rsc#GlobalViewRedirect": GlobalViewRedirect_d6d5f193a167989e2ee7d14202901e62,
   "/components/admin/LoginBrand#LoginIntro": LoginIntro_7610ac457af3bc190ff8e5e7f9c84f53,
   "@payloadcms/plugin-multi-tenant/rsc#TenantSelector": TenantSelector_d6d5f193a167989e2ee7d14202901e62,
+  "/components/admin/StudioChrome#DashboardLink": DashboardLink_bfcf0e2cc1c0da3c36cfd8b8a24ed747,
+  "/components/admin/StudioTheme#StudioTheme": StudioTheme_0e2a64580e7f743b204e449ea50aad50,
   "@payloadcms/plugin-multi-tenant/rsc#TenantSelectionProvider": TenantSelectionProvider_d6d5f193a167989e2ee7d14202901e62,
+  "/components/admin/Dashboard#Dashboard": Dashboard_16b88e9b8c48e393fa86591406efd08f,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

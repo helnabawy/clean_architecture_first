@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-16T00:00:00Z",
+  "generatedAt": "2026-10-16T12:00:00Z",
   "title": "Design System: Champagne House",
   "extensions": {
     "colorMeta": {
@@ -395,6 +395,781 @@
           "#8eecb4",
           "#d6f9e4"
         ]
+      },
+      "grp-sales": {
+        "role": "studio-group",
+        "displayName": "Sales Gold",
+        "canonical": "oklch(63.00% 0.1000 85.00)",
+        "token": "--grp-sales",
+        "dark": "oklch(72.00% 0.0850 85.00)",
+        "darkHex": "#bda165",
+        "group": "Sales",
+        "purpose": "Full strength: the group chip, the panel cap and the active sidebar row tint.",
+        "tonalRamp": [
+          "#261a00",
+          "#3d2c00",
+          "#574000",
+          "#715408",
+          "#a5843b",
+          "#bda165",
+          "#e7d9bd",
+          "#f4ecdd"
+        ]
+      },
+      "grp-sales-tint": {
+        "role": "studio-group",
+        "displayName": "Sales Gold Tint",
+        "canonical": "oklch(94.50% 0.0220 85.00)",
+        "token": "--grp-sales-tint",
+        "dark": "oklch(30.50% 0.0628 85.00)",
+        "darkHex": "#3d2c00",
+        "group": "Sales",
+        "purpose": "A quiet ground: a selected result option, a row or chip hover.",
+        "tonalRamp": [
+          "#261a00",
+          "#3d2c00",
+          "#574000",
+          "#715408",
+          "#a5843b",
+          "#bda165",
+          "#e7d9bd",
+          "#f4ecdd"
+        ]
+      },
+      "grp-sales-ink": {
+        "role": "studio-group",
+        "displayName": "Sales Gold Ink",
+        "canonical": "oklch(46.50% 0.0920 85.00)",
+        "token": "--grp-sales-ink",
+        "dark": "oklch(89.00% 0.0400 85.00)",
+        "darkHex": "#e7d9bd",
+        "group": "Sales",
+        "purpose": "Text on the tint: selected option meta, chip hover label, panel links, row actions.",
+        "tonalRamp": [
+          "#261a00",
+          "#3d2c00",
+          "#574000",
+          "#715408",
+          "#a5843b",
+          "#bda165",
+          "#e7d9bd",
+          "#f4ecdd"
+        ]
+      },
+      "grp-content": {
+        "role": "studio-group",
+        "displayName": "Sea Teal",
+        "canonical": "oklch(63.00% 0.0700 180.00)",
+        "token": "--grp-content",
+        "dark": "oklch(72.00% 0.0595 180.00)",
+        "darkHex": "#7bb1a6",
+        "group": "Content",
+        "purpose": "Full strength: the group chip, the panel cap and the active sidebar row tint.",
+        "tonalRamp": [
+          "#04211c",
+          "#0e3730",
+          "#1b4d45",
+          "#2a655b",
+          "#56978b",
+          "#7bb1a6",
+          "#c8e1db",
+          "#e2f0ed"
+        ]
+      },
+      "grp-content-tint": {
+        "role": "studio-group",
+        "displayName": "Sea Teal Tint",
+        "canonical": "oklch(94.50% 0.0154 180.00)",
+        "token": "--grp-content-tint",
+        "dark": "oklch(30.50% 0.0462 180.00)",
+        "darkHex": "#0e3730",
+        "group": "Content",
+        "purpose": "A quiet ground: a selected result option, a row or chip hover.",
+        "tonalRamp": [
+          "#04211c",
+          "#0e3730",
+          "#1b4d45",
+          "#2a655b",
+          "#56978b",
+          "#7bb1a6",
+          "#c8e1db",
+          "#e2f0ed"
+        ]
+      },
+      "grp-content-ink": {
+        "role": "studio-group",
+        "displayName": "Sea Teal Ink",
+        "canonical": "oklch(46.50% 0.0644 180.00)",
+        "token": "--grp-content-ink",
+        "dark": "oklch(89.00% 0.0280 180.00)",
+        "darkHex": "#c8e1db",
+        "group": "Content",
+        "purpose": "Text on the tint: selected option meta, chip hover label, panel links, row actions.",
+        "tonalRamp": [
+          "#04211c",
+          "#0e3730",
+          "#1b4d45",
+          "#2a655b",
+          "#56978b",
+          "#7bb1a6",
+          "#c8e1db",
+          "#e2f0ed"
+        ]
+      },
+      "grp-people": {
+        "role": "studio-group",
+        "displayName": "Dusk Rose",
+        "canonical": "oklch(63.00% 0.0850 22.00)",
+        "token": "--grp-people",
+        "dark": "oklch(72.00% 0.0723 22.00)",
+        "darkHex": "#ce9390",
+        "group": "People",
+        "purpose": "Full strength: the group chip, the panel cap and the active sidebar row tint.",
+        "tonalRamp": [
+          "#2d1312",
+          "#472322",
+          "#633433",
+          "#804745",
+          "#b77472",
+          "#ce9390",
+          "#f1d3d1",
+          "#f9e8e7"
+        ]
+      },
+      "grp-people-tint": {
+        "role": "studio-group",
+        "displayName": "Dusk Rose Tint",
+        "canonical": "oklch(94.50% 0.0187 22.00)",
+        "token": "--grp-people-tint",
+        "dark": "oklch(30.50% 0.0561 22.00)",
+        "darkHex": "#472322",
+        "group": "People",
+        "purpose": "A quiet ground: a selected result option, a row or chip hover.",
+        "tonalRamp": [
+          "#2d1312",
+          "#472322",
+          "#633433",
+          "#804745",
+          "#b77472",
+          "#ce9390",
+          "#f1d3d1",
+          "#f9e8e7"
+        ]
+      },
+      "grp-people-ink": {
+        "role": "studio-group",
+        "displayName": "Dusk Rose Ink",
+        "canonical": "oklch(46.50% 0.0782 22.00)",
+        "token": "--grp-people-ink",
+        "dark": "oklch(89.00% 0.0340 22.00)",
+        "darkHex": "#f1d3d1",
+        "group": "People",
+        "purpose": "Text on the tint: selected option meta, chip hover label, panel links, row actions.",
+        "tonalRamp": [
+          "#2d1312",
+          "#472322",
+          "#633433",
+          "#804745",
+          "#b77472",
+          "#ce9390",
+          "#f1d3d1",
+          "#f9e8e7"
+        ]
+      },
+      "grp-identity": {
+        "role": "studio-group",
+        "displayName": "Soft Violet",
+        "canonical": "oklch(63.00% 0.0800 295.00)",
+        "token": "--grp-identity",
+        "dark": "oklch(72.00% 0.0680 295.00)",
+        "darkHex": "#a79dcb",
+        "group": "Site identity",
+        "purpose": "Full strength: the group chip, the panel cap and the active sidebar row tint.",
+        "tonalRamp": [
+          "#1d172d",
+          "#312947",
+          "#463c62",
+          "#5c517e",
+          "#8c80b5",
+          "#a79dcb",
+          "#dcd7ee",
+          "#edebf8"
+        ]
+      },
+      "grp-identity-tint": {
+        "role": "studio-group",
+        "displayName": "Soft Violet Tint",
+        "canonical": "oklch(94.50% 0.0176 295.00)",
+        "token": "--grp-identity-tint",
+        "dark": "oklch(30.50% 0.0528 295.00)",
+        "darkHex": "#312947",
+        "group": "Site identity",
+        "purpose": "A quiet ground: a selected result option, a row or chip hover.",
+        "tonalRamp": [
+          "#1d172d",
+          "#312947",
+          "#463c62",
+          "#5c517e",
+          "#8c80b5",
+          "#a79dcb",
+          "#dcd7ee",
+          "#edebf8"
+        ]
+      },
+      "grp-identity-ink": {
+        "role": "studio-group",
+        "displayName": "Soft Violet Ink",
+        "canonical": "oklch(46.50% 0.0736 295.00)",
+        "token": "--grp-identity-ink",
+        "dark": "oklch(89.00% 0.0320 295.00)",
+        "darkHex": "#dcd7ee",
+        "group": "Site identity",
+        "purpose": "Text on the tint: selected option meta, chip hover label, panel links, row actions.",
+        "tonalRamp": [
+          "#1d172d",
+          "#312947",
+          "#463c62",
+          "#5c517e",
+          "#8c80b5",
+          "#a79dcb",
+          "#dcd7ee",
+          "#edebf8"
+        ]
+      },
+      "grp-platform": {
+        "role": "studio-group",
+        "displayName": "Slate Blue",
+        "canonical": "oklch(63.00% 0.0650 245.00)",
+        "token": "--grp-platform",
+        "dark": "oklch(72.00% 0.0553 245.00)",
+        "darkHex": "#88a9c5",
+        "group": "Platform",
+        "purpose": "Full strength: the group chip, the panel cap and the active sidebar row tint.",
+        "tonalRamp": [
+          "#0d1d2b",
+          "#1c3143",
+          "#2b475e",
+          "#3c5d79",
+          "#688eae",
+          "#88a9c5",
+          "#cdddeb",
+          "#e5eef6"
+        ]
+      },
+      "grp-platform-tint": {
+        "role": "studio-group",
+        "displayName": "Slate Blue Tint",
+        "canonical": "oklch(94.50% 0.0143 245.00)",
+        "token": "--grp-platform-tint",
+        "dark": "oklch(30.50% 0.0429 245.00)",
+        "darkHex": "#1c3143",
+        "group": "Platform",
+        "purpose": "A quiet ground: a selected result option, a row or chip hover.",
+        "tonalRamp": [
+          "#0d1d2b",
+          "#1c3143",
+          "#2b475e",
+          "#3c5d79",
+          "#688eae",
+          "#88a9c5",
+          "#cdddeb",
+          "#e5eef6"
+        ]
+      },
+      "grp-platform-ink": {
+        "role": "studio-group",
+        "displayName": "Slate Blue Ink",
+        "canonical": "oklch(46.50% 0.0598 245.00)",
+        "token": "--grp-platform-ink",
+        "dark": "oklch(89.00% 0.0260 245.00)",
+        "darkHex": "#cdddeb",
+        "group": "Platform",
+        "purpose": "Text on the tint: selected option meta, chip hover label, panel links, row actions.",
+        "tonalRamp": [
+          "#0d1d2b",
+          "#1c3143",
+          "#2b475e",
+          "#3c5d79",
+          "#688eae",
+          "#88a9c5",
+          "#cdddeb",
+          "#e5eef6"
+        ]
+      },
+      "grp-seo": {
+        "role": "studio-group",
+        "displayName": "Olive",
+        "canonical": "oklch(63.00% 0.0750 125.00)",
+        "token": "--grp-seo",
+        "dark": "oklch(72.00% 0.0638 125.00)",
+        "darkHex": "#9bac80",
+        "group": "SEO",
+        "purpose": "Full strength: the group chip, the panel cap and the active sidebar row tint.",
+        "tonalRamp": [
+          "#181f09",
+          "#293316",
+          "#3c4924",
+          "#506034",
+          "#7f915f",
+          "#9bac80",
+          "#d6dfc9",
+          "#eaefe3"
+        ]
+      },
+      "grp-seo-tint": {
+        "role": "studio-group",
+        "displayName": "Olive Tint",
+        "canonical": "oklch(94.50% 0.0165 125.00)",
+        "token": "--grp-seo-tint",
+        "dark": "oklch(30.50% 0.0495 125.00)",
+        "darkHex": "#293316",
+        "group": "SEO",
+        "purpose": "A quiet ground: a selected result option, a row or chip hover.",
+        "tonalRamp": [
+          "#181f09",
+          "#293316",
+          "#3c4924",
+          "#506034",
+          "#7f915f",
+          "#9bac80",
+          "#d6dfc9",
+          "#eaefe3"
+        ]
+      },
+      "grp-seo-ink": {
+        "role": "studio-group",
+        "displayName": "Olive Ink",
+        "canonical": "oklch(46.50% 0.0690 125.00)",
+        "token": "--grp-seo-ink",
+        "dark": "oklch(89.00% 0.0300 125.00)",
+        "darkHex": "#d6dfc9",
+        "group": "SEO",
+        "purpose": "Text on the tint: selected option meta, chip hover label, panel links, row actions.",
+        "tonalRamp": [
+          "#181f09",
+          "#293316",
+          "#3c4924",
+          "#506034",
+          "#7f915f",
+          "#9bac80",
+          "#d6dfc9",
+          "#eaefe3"
+        ]
+      },
+      "grp-neutral": {
+        "role": "studio-group",
+        "displayName": "Stone",
+        "canonical": "var(--neutral-400)",
+        "token": "--grp-neutral",
+        "dark": "var(--neutral-500)",
+        "darkHex": "#8b8982",
+        "group": "(ungrouped)",
+        "tonalRamp": [
+          "#1d1c16",
+          "#312f29",
+          "#45443d",
+          "#5b5953",
+          "#727069",
+          "#a6a59d",
+          "#dddbd3",
+          "#eeede7"
+        ]
+      },
+      "grp-neutral-tint": {
+        "role": "studio-group",
+        "displayName": "Stone Tint",
+        "canonical": "var(--neutral-100)",
+        "token": "--grp-neutral-tint",
+        "dark": "var(--neutral-800)",
+        "darkHex": "#45443d",
+        "group": "(ungrouped)",
+        "tonalRamp": [
+          "#1d1c16",
+          "#312f29",
+          "#45443d",
+          "#5b5953",
+          "#727069",
+          "#a6a59d",
+          "#dddbd3",
+          "#eeede7"
+        ]
+      },
+      "grp-neutral-ink": {
+        "role": "studio-group",
+        "displayName": "Stone Ink",
+        "canonical": "var(--neutral-700)",
+        "token": "--grp-neutral-ink",
+        "dark": "var(--neutral-200)",
+        "darkHex": "#dddbd3",
+        "group": "(ungrouped)",
+        "tonalRamp": [
+          "#1d1c16",
+          "#312f29",
+          "#45443d",
+          "#5b5953",
+          "#727069",
+          "#a6a59d",
+          "#dddbd3",
+          "#eeede7"
+        ]
+      },
+      "st-attention-tint": {
+        "role": "studio-status",
+        "displayName": "Attention Tint",
+        "canonical": "oklch(94.50% 0.0264 62.00)",
+        "token": "--st-attention-tint",
+        "dark": "oklch(30.50% 0.0705 62.00)",
+        "darkHex": "#482500",
+        "purpose": "Pill ground: new lead, draft, pending comments.",
+        "tonalRamp": [
+          "#2d1500",
+          "#482500",
+          "#643700",
+          "#834900",
+          "#bc7732",
+          "#d3965f",
+          "#f3d4bb",
+          "#fae9db"
+        ]
+      },
+      "st-attention-ink": {
+        "role": "studio-status",
+        "displayName": "Attention Ink",
+        "canonical": "oklch(38.50% 0.0888 62.00)",
+        "token": "--st-attention-ink",
+        "dark": "oklch(89.00% 0.0480 62.00)",
+        "darkHex": "#f3d4bb",
+        "purpose": "Pill text on the attention tint (8.5:1 light, 9.7:1 dark).",
+        "tonalRamp": [
+          "#2d1500",
+          "#482500",
+          "#643700",
+          "#834900",
+          "#bc7732",
+          "#d3965f",
+          "#f3d4bb",
+          "#fae9db"
+        ]
+      },
+      "st-attention-dot": {
+        "role": "studio-status",
+        "displayName": "Attention Dot",
+        "canonical": "oklch(63.00% 0.1200 62.00)",
+        "token": "--st-attention-dot",
+        "dark": "oklch(72.00% 0.1020 62.00)",
+        "darkHex": "#d3965f",
+        "purpose": "The leading dot of an attention pill.",
+        "tonalRamp": [
+          "#2d1500",
+          "#482500",
+          "#643700",
+          "#834900",
+          "#bc7732",
+          "#d3965f",
+          "#f3d4bb",
+          "#fae9db"
+        ]
+      },
+      "st-open-tint": {
+        "role": "studio-status",
+        "displayName": "Open Tint",
+        "canonical": "oklch(94.50% 0.0198 268.00)",
+        "token": "--st-open-N-tint",
+        "dark": "oklch(30.50% 0.0594 268.00)",
+        "darkHex": "#222d4d",
+        "purpose": "Shared ground of the four open stages.",
+        "tonalRamp": [
+          "#121a32",
+          "#222d4d",
+          "#33426a",
+          "#455788",
+          "#7287c0",
+          "#90a3d5",
+          "#d0dbf3",
+          "#e7edfb"
+        ]
+      },
+      "st-open-ink": {
+        "role": "studio-status",
+        "displayName": "Open Ink",
+        "canonical": "oklch(38.50% 0.0720 268.00)",
+        "token": "--st-open-N-ink",
+        "dark": "oklch(89.00% 0.0360 268.00)",
+        "darkHex": "#d0dbf3",
+        "purpose": "Shared text of the four open stages (8.4:1 light, 9.7:1 dark).",
+        "tonalRamp": [
+          "#121a32",
+          "#222d4d",
+          "#33426a",
+          "#455788",
+          "#7287c0",
+          "#90a3d5",
+          "#d0dbf3",
+          "#e7edfb"
+        ]
+      },
+      "st-open-1-dot": {
+        "role": "studio-status",
+        "displayName": "Open 1 Dot",
+        "canonical": "oklch(81.50% 0.0558 268.00)",
+        "token": "--st-open-1-dot",
+        "dark": "oklch(46.50% 0.0828 268.00)",
+        "darkHex": "#455788",
+        "purpose": "Dot for contacted: deepens as a lead moves on.",
+        "tonalRamp": [
+          "#121a32",
+          "#222d4d",
+          "#33426a",
+          "#455788",
+          "#7287c0",
+          "#90a3d5",
+          "#d0dbf3",
+          "#e7edfb"
+        ]
+      },
+      "st-open-2-dot": {
+        "role": "studio-status",
+        "displayName": "Open 2 Dot",
+        "canonical": "oklch(72.00% 0.0765 268.00)",
+        "token": "--st-open-2-dot",
+        "dark": "oklch(63.00% 0.0900 268.00)",
+        "darkHex": "#7287c0",
+        "purpose": "Dot for qualified; off-plan: deepens as a lead moves on.",
+        "tonalRamp": [
+          "#121a32",
+          "#222d4d",
+          "#33426a",
+          "#455788",
+          "#7287c0",
+          "#90a3d5",
+          "#d0dbf3",
+          "#e7edfb"
+        ]
+      },
+      "st-open-3-dot": {
+        "role": "studio-status",
+        "displayName": "Open 3 Dot",
+        "canonical": "oklch(63.00% 0.0900 268.00)",
+        "token": "--st-open-3-dot",
+        "dark": "oklch(72.00% 0.0765 268.00)",
+        "darkHex": "#90a3d5",
+        "purpose": "Dot for viewing; scheduled publish: deepens as a lead moves on.",
+        "tonalRamp": [
+          "#121a32",
+          "#222d4d",
+          "#33426a",
+          "#455788",
+          "#7287c0",
+          "#90a3d5",
+          "#d0dbf3",
+          "#e7edfb"
+        ]
+      },
+      "st-open-4-dot": {
+        "role": "studio-status",
+        "displayName": "Open 4 Dot",
+        "canonical": "oklch(46.50% 0.0828 268.00)",
+        "token": "--st-open-4-dot",
+        "dark": "oklch(81.50% 0.0558 268.00)",
+        "darkHex": "#b3c2e8",
+        "purpose": "Dot for negotiation; under construction: deepens as a lead moves on.",
+        "tonalRamp": [
+          "#121a32",
+          "#222d4d",
+          "#33426a",
+          "#455788",
+          "#7287c0",
+          "#90a3d5",
+          "#d0dbf3",
+          "#e7edfb"
+        ]
+      },
+      "st-done-tint": {
+        "role": "studio-status",
+        "displayName": "Done Tint",
+        "canonical": "oklch(94.50% 0.0220 150.00)",
+        "token": "--st-done-tint",
+        "dark": "oklch(30.50% 0.0660 150.00)",
+        "darkHex": "#11381c",
+        "purpose": "Pill ground: won, ready.",
+        "tonalRamp": [
+          "#06220e",
+          "#11381c",
+          "#1f4f2c",
+          "#2e683d",
+          "#5a9a68",
+          "#7eb488",
+          "#c9e3cd",
+          "#e3f1e5"
+        ]
+      },
+      "st-done-ink": {
+        "role": "studio-status",
+        "displayName": "Done Ink",
+        "canonical": "oklch(38.50% 0.0800 150.00)",
+        "token": "--st-done-ink",
+        "dark": "oklch(89.00% 0.0400 150.00)",
+        "darkHex": "#c9e3cd",
+        "purpose": "Pill text on the done tint (8.1:1 light, 9.5:1 dark).",
+        "tonalRamp": [
+          "#06220e",
+          "#11381c",
+          "#1f4f2c",
+          "#2e683d",
+          "#5a9a68",
+          "#7eb488",
+          "#c9e3cd",
+          "#e3f1e5"
+        ]
+      },
+      "st-done-dot": {
+        "role": "studio-status",
+        "displayName": "Done Dot",
+        "canonical": "oklch(63.00% 0.1000 150.00)",
+        "token": "--st-done-dot",
+        "dark": "oklch(72.00% 0.0850 150.00)",
+        "darkHex": "#7eb488",
+        "purpose": "The leading dot of a done pill.",
+        "tonalRamp": [
+          "#06220e",
+          "#11381c",
+          "#1f4f2c",
+          "#2e683d",
+          "#5a9a68",
+          "#7eb488",
+          "#c9e3cd",
+          "#e3f1e5"
+        ]
+      },
+      "st-closed-tint": {
+        "role": "studio-status",
+        "displayName": "Closed Tint",
+        "canonical": "var(--neutral-100)",
+        "token": "--st-closed-tint",
+        "dark": "var(--neutral-800)",
+        "darkHex": "#45443d",
+        "purpose": "Lost, and the fallback for an unmapped value.",
+        "tonalRamp": [
+          "#1d1c16",
+          "#312f29",
+          "#45443d",
+          "#5b5953",
+          "#727069",
+          "#a6a59d",
+          "#dddbd3",
+          "#eeede7"
+        ]
+      },
+      "st-closed-ink": {
+        "role": "studio-status",
+        "displayName": "Closed Ink",
+        "canonical": "var(--neutral-700)",
+        "token": "--st-closed-ink",
+        "dark": "var(--neutral-300)",
+        "darkHex": "#c4c2bb",
+        "purpose": "Lost, and the fallback for an unmapped value.",
+        "tonalRamp": [
+          "#1d1c16",
+          "#312f29",
+          "#45443d",
+          "#5b5953",
+          "#727069",
+          "#a6a59d",
+          "#dddbd3",
+          "#eeede7"
+        ]
+      },
+      "st-closed-dot": {
+        "role": "studio-status",
+        "displayName": "Closed Dot",
+        "canonical": "var(--neutral-400)",
+        "token": "--st-closed-dot",
+        "dark": "var(--neutral-500)",
+        "darkHex": "#8b8982",
+        "purpose": "Lost, and the fallback for an unmapped value.",
+        "tonalRamp": [
+          "#1d1c16",
+          "#312f29",
+          "#45443d",
+          "#5b5953",
+          "#727069",
+          "#a6a59d",
+          "#dddbd3",
+          "#eeede7"
+        ]
+      },
+      "studio-shell": {
+        "role": "studio-neutral",
+        "displayName": "Charcoal Gold Shell",
+        "canonical": "oklch(22.50% 0.0242 87.70)",
+        "token": "--studio-shell",
+        "formula": "color-mix(in oklab, var(--brand-950) 38%, var(--neutral-950))",
+        "dark": "color-mix(in oklab, var(--brand-950) 45%, var(--neutral-900)) = #2c2517",
+        "purpose": "The sidebar ground in both schemes; the one committed field of colour.",
+        "tonalRamp": [
+          "#1a160b",
+          "#201b0e",
+          "#2d281b",
+          "#383224",
+          "#5b5953",
+          "#99958c",
+          "#dddbd3",
+          "#eeede7"
+        ]
+      },
+      "studio-shell-raised": {
+        "role": "studio-neutral",
+        "displayName": "Shell Raised",
+        "canonical": "color-mix(in oklab, var(--studio-shell), var(--neutral-50) 7%)",
+        "token": "--studio-shell-raised",
+        "dark": "#383224",
+        "purpose": "Sidebar link hover and the tenant selector input.",
+        "tonalRamp": [
+          "#1a160b",
+          "#201b0e",
+          "#2d281b",
+          "#383224",
+          "#5b5953",
+          "#99958c",
+          "#dddbd3",
+          "#eeede7"
+        ]
+      },
+      "studio-shell-ink": {
+        "role": "studio-neutral",
+        "displayName": "Shell Ink",
+        "canonical": "var(--neutral-100)",
+        "token": "--studio-shell-ink",
+        "dark": "same",
+        "purpose": "Sidebar text, 14.6:1 on the shell (12.9:1 dark).",
+        "tonalRamp": [
+          "#1a160b",
+          "#201b0e",
+          "#2d281b",
+          "#383224",
+          "#5b5953",
+          "#99958c",
+          "#dddbd3",
+          "#eeede7"
+        ]
+      },
+      "studio-shell-muted": {
+        "role": "studio-neutral",
+        "displayName": "Shell Muted",
+        "canonical": "color-mix(in oklab, var(--neutral-100) 62%, var(--studio-shell))",
+        "token": "--studio-shell-muted",
+        "dark": "#9e9b90",
+        "purpose": "Secondary sidebar text, 5.8:1 on the shell (5.4:1 dark).",
+        "tonalRamp": [
+          "#1a160b",
+          "#201b0e",
+          "#2d281b",
+          "#383224",
+          "#5b5953",
+          "#99958c",
+          "#dddbd3",
+          "#eeede7"
+        ]
       }
     },
     "typographyMeta": {
@@ -493,6 +1268,38 @@
       "suffix": {
         "displayName": "Suffix",
         "purpose": "Relative, not absolute: a + or capacity suffix on a figure, at 0.8em."
+      },
+      "studio-greeting": {
+        "displayName": "Studio greeting",
+        "purpose": "The dashboard's one heading, 40px (28px below 768px); the first name a strong at 600 in --color-primary-ink."
+      },
+      "studio-panel-lead": {
+        "displayName": "Panel lead",
+        "purpose": "The sentence a dashboard panel opens with; turns --color-danger when it reports a problem."
+      },
+      "studio-panel-title": {
+        "displayName": "Panel title",
+        "purpose": "Leads, Content, Site panel heads."
+      },
+      "studio-nav-link": {
+        "displayName": "Sidebar link",
+        "purpose": "Sidebar collection and global links on the dark shell."
+      },
+      "studio-row": {
+        "displayName": "Row title",
+        "purpose": "Dashboard row titles (600); row meta and chips run 12-13px beside them."
+      },
+      "studio-group-label": {
+        "displayName": "Group label",
+        "purpose": "Sidebar group names in tracked caps, each led by its group chip; tracking drops under :lang(ar)."
+      },
+      "studio-column-head": {
+        "displayName": "Column head",
+        "purpose": "List table column heads, muted tracked caps; tracking drops under :lang(ar)."
+      },
+      "studio-status": {
+        "displayName": "Status pill",
+        "purpose": "Pipeline and delivery state, in dashboard rows and list columns."
       }
     },
     "elevation": "Layered and soft. Every shadow is diffuse, low-opacity and mixed from --neutral-950 through color-mix(in oklab). No hard offsets, no coloured glows, no backdrop blur; the one coloured shadow is the gold focus ring on a field. A 1px inset ring doubles as a hairline border on cards and the sheet. Beyond shadow, depth is tonal: white page, warm cream band, stone footer, deep gold advisor spread, joined by a gold hairline.",
@@ -551,6 +1358,33 @@
         "name": "field-focus",
         "value": "0 0 0 3px color-mix(in oklab, var(--brand-400) 35%, transparent)",
         "purpose": "The only coloured shadow: a focused field, with its border turned brand-600."
+      },
+      {
+        "name": "studio-rest",
+        "value": "0 0 0 1px var(--color-border), 0 1px 2px color-mix(in oklab, var(--neutral-950) 5%, transparent), 0 8px 24px color-mix(in oklab, var(--neutral-950) 6%, transparent)",
+        "dark": "0 0 0 1px var(--color-border), 0 8px 24px color-mix(in oklab, black 30%, transparent)",
+        "purpose": "Studio panels and the list table."
+      },
+      {
+        "name": "studio-lift",
+        "value": "0 0 0 1px var(--color-border-strong), 0 2px 4px color-mix(in oklab, var(--neutral-950) 6%, transparent), 0 14px 34px color-mix(in oklab, var(--neutral-950) 11%, transparent)",
+        "dark": "0 0 0 1px var(--color-border-strong), 0 14px 34px color-mix(in oklab, black 40%, transparent)",
+        "purpose": "The find pill's result panel. The dark values exceed the 26% cap because --neutral-950 is the dark page ground itself; Studio dark scheme only."
+      },
+      {
+        "name": "studio-find-rest",
+        "value": "0 0 0 1px var(--color-border), 0 12px 32px color-mix(in oklab, var(--neutral-950) 8%, transparent)",
+        "purpose": "The find-or-create pill at rest."
+      },
+      {
+        "name": "studio-action-hover",
+        "value": "inset 0 0 0 1px var(--color-border-strong), 0 6px 14px color-mix(in oklab, var(--neutral-950) 7%, transparent)",
+        "purpose": "Action chip hover, with a 1px raise."
+      },
+      {
+        "name": "studio-primary",
+        "value": "0 2px 8px color-mix(in oklab, var(--brand-700) 18%, transparent)",
+        "purpose": "Payload's primary button, the gold ambient under the gold fill."
       }
     ],
     "motion": [
@@ -578,6 +1412,16 @@
         "name": "reduced-motion",
         "value": "all animation and transition durations 0.01ms, scroll-behavior auto",
         "purpose": "prefers-reduced-motion: reduce. Nothing lifts, warms or rotates."
+      },
+      {
+        "name": "studio-ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1) at 0.16-0.25s",
+        "purpose": "Every Studio transition: rows, chips, nav links, the find pill."
+      },
+      {
+        "name": "studio-drop",
+        "value": "0.22s studio-ease, from opacity 0 and translate 0 -6px",
+        "purpose": "The find result panel opening; off under prefers-reduced-motion."
       }
     ],
     "breakpoints": [
@@ -600,6 +1444,10 @@
       {
         "name": "narrow",
         "value": "480px"
+      },
+      {
+        "name": "studio-phone",
+        "value": "768px (Studio): greeting 28px, ⌘K hint hidden, create chips become a horizontal scroller; 480px shortens the find placeholder"
       }
     ],
     "tenantLayer": {
@@ -640,6 +1488,94 @@
       "value": "2px",
       "token": "rounded.ring",
       "purpose": "The only radius literal in the stylesheet. :focus-visible sets border-radius: 2px so the focus ring reads as a near-square box around inline targets (links, summaries, spans) that carry no corner of their own. It is declared before the component rules at equal specificity, so a button, field or card keeps its own 10px or 18px corner when focused."
+    },
+    "studio": {
+      "scope": "The Payload admin (apps/cms). An Operate surface in the Champagne House world.",
+      "themeSource": "StudioTheme compiles the selected tenant's Theme when 'Use brand colours in this portal' (portal.applyToPortal) is on; otherwise, or with no tenant, no theme, or a theme with contrast issues, the La Maison preset. Both schemes are emitted and switched by Payload's data-theme.",
+      "followsTenant": [
+        "--brand-*",
+        "--neutral-*",
+        "--color-*",
+        "--font-*",
+        "--studio-shell (derived from brand-950)"
+      ],
+      "fixed": [
+        "--grp-*",
+        "--st-*"
+      ],
+      "payloadMapping": "Payload's --color-base-0..1000 maps onto the neutral ramp (half steps mixed in oklab); --theme-bg is --color-bg, --theme-input-bg is --color-surface; --style-radius-s/m/l are 8/12/18px; --accessibility-outline is 2px solid --color-ring at 2px offset. Rules are unlayered so they beat @layer payload-default without !important.",
+      "groupHues": {
+        "sales": {
+          "hue": 85,
+          "chroma": 0.1
+        },
+        "content": {
+          "hue": 180,
+          "chroma": 0.07
+        },
+        "people": {
+          "hue": 22,
+          "chroma": 0.085
+        },
+        "identity": {
+          "hue": 295,
+          "chroma": 0.08
+        },
+        "platform": {
+          "hue": 245,
+          "chroma": 0.065
+        },
+        "seo": {
+          "hue": 125,
+          "chroma": 0.075
+        }
+      },
+      "groupRoles": {
+        "light": {
+          "full": 500,
+          "tint": 100,
+          "ink": 700
+        },
+        "dark": {
+          "full": 400,
+          "tint": 900,
+          "ink": 200
+        }
+      },
+      "statusSeeds": {
+        "attention": {
+          "hue": 62,
+          "chroma": 0.12
+        },
+        "open": {
+          "hue": 268,
+          "chroma": 0.09
+        },
+        "done": {
+          "hue": 150,
+          "chroma": 0.1
+        },
+        "closed": "neutral ramp"
+      },
+      "stageStatus": {
+        "new": "attention",
+        "contacted": "open-1",
+        "qualified": "open-2",
+        "viewing": "open-3",
+        "negotiation": "open-4",
+        "won": "done",
+        "lost": "closed"
+      },
+      "projectStatus": {
+        "off-plan": "open-2",
+        "under-construction": "open-4",
+        "ready": "done"
+      },
+      "contentStatus": {
+        "draft": "attention",
+        "scheduled": "open-3",
+        "pending comments": "attention"
+      }
     }
   },
   "components": [
@@ -738,6 +1674,47 @@
       "description": "The payment plan drawn to scale: every share takes its true width, in a three-colour cycle of deep gold, champagne fill and stone.",
       "html": "<div class=\"ds-ruler\"><span style=\"flex:10\">10%</span><span style=\"flex:50\">50%</span><span style=\"flex:40\">40%</span></div>",
       "css": ".ds-ruler{display:flex;height:56px;border-radius:var(--radius-sm,10px);overflow:hidden;font-family:var(--font-body,Poppins,ui-sans-serif,system-ui,sans-serif)}.ds-ruler span{display:grid;place-items:center;min-width:0;font-size:1.125rem;font-weight:700;font-variant-numeric:tabular-nums lining-nums}.ds-ruler span:nth-child(3n+1){background:var(--color-deep,#55400c);color:var(--color-on-deep,#fcfaf4)}.ds-ruler span:nth-child(3n+2){background:var(--brand-400,#bba16c);color:var(--color-fg,#1d1c16)}.ds-ruler span:nth-child(3n+3){background:var(--neutral-200,#dddbd3);color:var(--color-fg,#1d1c16)}"
+    },
+    {
+      "name": "Studio Find or Create",
+      "kind": "input",
+      "refersTo": "studio-find",
+      "description": "The dashboard's lead: a pill combobox that finds any document across readable collections, or offers create actions for a query starting with 'new'.",
+      "html": "<form class=\"ds-sfind\" role=\"search\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m20 20-4.4-4.4\"/></svg><input type=\"text\" role=\"combobox\" aria-label=\"Find or create\" placeholder=\"Find a project, lead or page, or type &ldquo;new&rdquo; to create&hellip;\"><kbd class=\"ds-sfind-kbd\">&#8984;K</kbd><button class=\"ds-sfind-go\" type=\"submit\">Search</button></form>",
+      "css": ".ds-sfind{display:flex;align-items:center;gap:12px;width:min(860px,100%);padding-block:7px;padding-inline:22px 7px;border-radius:999px;background:var(--color-surface,#fff);font-family:var(--font-body,Poppins,ui-sans-serif,system-ui,sans-serif);box-shadow:0 0 0 1px var(--color-border,#dddbd3),0 12px 32px color-mix(in oklab,var(--neutral-950,#1d1c16) 8%,transparent);transition:box-shadow .25s cubic-bezier(.16,1,.3,1)}.ds-sfind:focus-within{box-shadow:0 0 0 2px var(--color-ring,#a28545),0 16px 40px color-mix(in oklab,var(--neutral-950,#1d1c16) 10%,transparent)}.ds-sfind>svg{flex:none;color:var(--color-fg-muted,#727069)}.ds-sfind input{flex:1;min-width:0;height:46px;border:0;background:transparent;font:inherit;font-size:15px;color:var(--color-fg,#1d1c16);outline:none}.ds-sfind input::placeholder{color:var(--color-fg-muted,#727069)}.ds-sfind-kbd{flex:none;padding:2px 8px;border:1px solid var(--color-border,#dddbd3);border-radius:6px;font:500 12px/1.4 inherit;color:var(--color-fg-muted,#727069)}.ds-sfind-go{flex:none;height:46px;padding-inline:28px;border:0;border-radius:999px;background:var(--brand-400,#bba16c);color:var(--neutral-950,#1d1c16);font:600 14px/1 inherit;cursor:pointer;transition:background-color .18s cubic-bezier(.16,1,.3,1)}.ds-sfind-go:hover{background:var(--brand-300,#d3c09a)}.ds-sfind-go:focus-visible{outline:2px solid var(--color-ring,#a28545);outline-offset:2px}",
+      "note": "The focus-within ring is a 2px --color-ring (3:1 or better on the page), with a soft brand-400 halo outside it; the input's own outline is suppressed because the field ring carries focus."
+    },
+    {
+      "name": "Studio Panel",
+      "kind": "card",
+      "refersTo": "studio-panel",
+      "description": "A dashboard panel: white, 18px, capped by a 3px band in its group's hue, a lead sentence, and hairline-separated rows that tint with the group on hover.",
+      "html": "<section class=\"ds-spanel\" data-hue=\"sales\"><header class=\"ds-spanel-head\"><h2>Leads</h2><a href=\"#\">All leads</a></header><p class=\"ds-spanel-lead\">3 new, 1 unassigned</p><ul class=\"ds-srows\"><li><a class=\"ds-srow\" href=\"#\"><span class=\"ds-srow-title\">Mariam Al Hashimi</span><span class=\"ds-status\" data-status=\"attention\">New</span><span class=\"ds-srow-meta\">Mayan &middot; 2 hr. ago</span></a></li><li><a class=\"ds-srow\" href=\"#\"><span class=\"ds-srow-title\">James Carter</span><span class=\"ds-status\" data-status=\"open-3\">Viewing</span><span class=\"ds-srow-meta\">Saadiyat Reserve &middot; 1 day ago</span></a></li></ul></section>",
+      "css": "[data-hue=content]{--h:#56978b;--h-tint:#e2f0ed;--h-ink:#2a655b}[data-hue=sales]{--h:#a5843b;--h-tint:#f4ecdd;--h-ink:#715408}[data-hue=identity]{--h:#8c80b5;--h-tint:#edebf8;--h-ink:#5c517e}[data-hue=people]{--h:#b77472;--h-tint:#f9e8e7;--h-ink:#804745}.ds-spanel{display:flex;flex-direction:column;max-width:380px;padding:18px 20px 12px;border-radius:18px;background:var(--color-surface,#fff) linear-gradient(var(--h),var(--h)) top/100% 3px no-repeat;color:var(--color-fg,#1d1c16);font-family:var(--font-body,Poppins,ui-sans-serif,system-ui,sans-serif);font-variant-numeric:tabular-nums lining-nums;box-shadow:0 0 0 1px var(--color-border,#dddbd3),0 1px 2px color-mix(in oklab,var(--neutral-950,#1d1c16) 5%,transparent),0 8px 24px color-mix(in oklab,var(--neutral-950,#1d1c16) 6%,transparent)}.ds-spanel-head{display:flex;align-items:baseline;gap:12px}.ds-spanel-head h2{margin:0;font-size:15px;font-weight:600;line-height:1.3}.ds-spanel-head a{margin-inline-start:auto;font-size:12px;font-weight:500;color:var(--color-fg-muted,#727069);text-decoration:none}.ds-spanel-head a:hover{color:var(--h-ink);text-decoration:underline;text-underline-offset:3px}.ds-spanel-lead{margin:6px 0 8px;font-size:20px;font-weight:600;line-height:1.3}.ds-srows{margin:0 -8px;padding:0;list-style:none}.ds-srows li+li{position:relative}.ds-srows li+li::before{content:'';position:absolute;inset:0 8px auto;height:1px;background:var(--color-border,#dddbd3)}.ds-srow{display:flex;align-items:center;gap:10px;min-height:42px;padding:8px;border-radius:8px;font-size:13px;color:inherit;text-decoration:none;transition:background-color .16s cubic-bezier(.16,1,.3,1)}.ds-srow:hover{background:color-mix(in oklab,var(--h-tint) 70%,transparent)}.ds-srow:focus-visible{outline:2px solid var(--color-ring,#a28545);outline-offset:2px}.ds-srow-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.ds-srow-meta{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--color-fg-muted,#727069)}.ds-status{display:inline-flex;align-items:center;flex:none;gap:6px;padding-block:2px;padding-inline:8px 10px;border-radius:999px;background:var(--st-tint);color:var(--st-ink);font-size:12px;font-weight:600;line-height:18px;white-space:nowrap}.ds-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--st-dot)}.ds-status[data-status=attention]{--st-tint:#fae9db;--st-ink:#643700;--st-dot:#bc7732}.ds-status[data-status=open-3]{--st-tint:#e7edfb;--st-ink:#33426a;--st-dot:#7287c0}"
+    },
+    {
+      "name": "Studio Status Pill",
+      "kind": "chip",
+      "refersTo": "studio-status",
+      "description": "A state, not a place: tinted pill, readable ink, round leading dot. Lead stages, project delivery and content state all use it.",
+      "html": "<div class=\"ds-stlist\"><span class=\"ds-st\" data-status=\"attention\">New</span><span class=\"ds-st\" data-status=\"open-1\">Contacted</span><span class=\"ds-st\" data-status=\"open-2\">Qualified</span><span class=\"ds-st\" data-status=\"open-3\">Viewing</span><span class=\"ds-st\" data-status=\"open-4\">Negotiation</span><span class=\"ds-st\" data-status=\"done\">Won</span><span class=\"ds-st\" data-status=\"closed\">Lost</span></div>",
+      "css": ".ds-stlist{display:flex;flex-wrap:wrap;gap:8px;font-family:var(--font-body,Poppins,ui-sans-serif,system-ui,sans-serif)}.ds-st{--st-tint:#eeede7;--st-ink:#5b5953;--st-dot:#a6a59d;display:inline-flex;align-items:center;gap:6px;padding-block:2px;padding-inline:8px 10px;border-radius:999px;background:var(--st-tint);color:var(--st-ink);font-size:12px;font-weight:600;line-height:18px;white-space:nowrap}.ds-st::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--st-dot)}.ds-st[data-status=attention]{--st-tint:#fae9db;--st-ink:#643700;--st-dot:#bc7732}.ds-st[data-status^=open]{--st-tint:#e7edfb;--st-ink:#33426a}.ds-st[data-status=open-1]{--st-dot:#b3c2e8}.ds-st[data-status=open-2]{--st-dot:#90a3d5}.ds-st[data-status=open-3]{--st-dot:#7287c0}.ds-st[data-status=open-4]{--st-dot:#455788}.ds-st[data-status=done]{--st-tint:#e3f1e5;--st-ink:#1f4f2c;--st-dot:#5a9a68}"
+    },
+    {
+      "name": "Studio Collection Chip",
+      "kind": "chip",
+      "refersTo": "studio-map-chip",
+      "description": "A place, not a state: a white pill with its group's square chip, a label and a muted count; hover takes the group's tint and ink. Action chips share the anatomy at 38px.",
+      "html": "<ul class=\"ds-smap\"><li><a class=\"ds-smap-chip\" data-hue=\"content\" href=\"#\"><span class=\"ds-chip\"></span>Projects<span class=\"ds-smap-n\">7</span></a></li><li><a class=\"ds-smap-chip\" data-hue=\"people\" href=\"#\"><span class=\"ds-chip\"></span>Testimonials<span class=\"ds-smap-n\">14</span></a></li><li><a class=\"ds-smap-chip\" data-hue=\"identity\" href=\"#\"><span class=\"ds-chip\"></span>Theme<span class=\"ds-smap-n\">1</span></a></li><li><a class=\"ds-smap-chip\" data-hue=\"sales\" href=\"#\"><span class=\"ds-chip\"></span>Leads<span class=\"ds-smap-n\">0</span></a></li></ul>",
+      "css": "[data-hue=content]{--h:#56978b;--h-tint:#e2f0ed;--h-ink:#2a655b}[data-hue=sales]{--h:#a5843b;--h-tint:#f4ecdd;--h-ink:#715408}[data-hue=identity]{--h:#8c80b5;--h-tint:#edebf8;--h-ink:#5c517e}[data-hue=people]{--h:#b77472;--h-tint:#f9e8e7;--h-ink:#804745}.ds-chip{display:inline-block;flex:none;width:8px;height:8px;border-radius:3px;background:var(--h)}.ds-smap{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;font-family:var(--font-body,Poppins,ui-sans-serif,system-ui,sans-serif)}.ds-smap-chip{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;border-radius:999px;background:var(--color-surface,#fff);box-shadow:inset 0 0 0 1px var(--color-border,#dddbd3);font-size:13px;font-weight:500;color:var(--color-fg,#1d1c16);text-decoration:none;transition:background-color .16s cubic-bezier(.16,1,.3,1),box-shadow .16s cubic-bezier(.16,1,.3,1)}.ds-smap-chip:hover{background:var(--h-tint);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--h) 45%,transparent);color:var(--h-ink)}.ds-smap-chip:focus-visible{outline:2px solid var(--color-ring,#a28545);outline-offset:2px}.ds-smap-n{font-size:12px;color:var(--color-fg-muted,#727069)}.ds-smap-chip:hover .ds-smap-n{color:var(--h-ink)}"
+    },
+    {
+      "name": "Studio Sidebar",
+      "kind": "nav",
+      "refersTo": "studio-sidebar",
+      "description": "The deep charcoal-gold shell: group labels in tracked caps led by their square chip, links that tint with their group when active.",
+      "html": "<nav class=\"ds-snav\" aria-label=\"Studio\"><a class=\"ds-snav-link\" href=\"#\">Dashboard</a><div class=\"ds-snav-group\" data-hue=\"content\"><p class=\"ds-snav-label\"><span class=\"ds-chip\"></span>Content</p><a class=\"ds-snav-link\" href=\"#\">Pages</a><a class=\"ds-snav-link is-active\" href=\"#\" aria-current=\"page\">Projects</a><a class=\"ds-snav-link\" href=\"#\">Blog posts</a></div><div class=\"ds-snav-group\" data-hue=\"sales\"><p class=\"ds-snav-label\"><span class=\"ds-chip\"></span>Sales</p><a class=\"ds-snav-link\" href=\"#\">Leads</a></div></nav>",
+      "css": "[data-hue=content]{--h:#56978b;--h-tint:#e2f0ed;--h-ink:#2a655b}[data-hue=sales]{--h:#a5843b;--h-tint:#f4ecdd;--h-ink:#715408}[data-hue=identity]{--h:#8c80b5;--h-tint:#edebf8;--h-ink:#5c517e}[data-hue=people]{--h:#b77472;--h-tint:#f9e8e7;--h-ink:#804745}.ds-chip{display:inline-block;flex:none;width:8px;height:8px;border-radius:3px;background:var(--h)}.ds-snav{display:flex;flex-direction:column;width:220px;padding:16px;background:#201b0e;color:#eeede7;font-family:var(--font-body,Poppins,ui-sans-serif,system-ui,sans-serif);color-scheme:dark}.ds-snav>.ds-snav-link{margin-bottom:14px}.ds-snav-group{display:flex;flex-direction:column;margin-bottom:14px}.ds-snav-label{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#99958c}.ds-snav-link{margin-inline-start:-10px;padding:4px 10px;border-radius:8px;font-size:14px;line-height:24px;color:#eeede7;text-decoration:none;transition:background-color .18s cubic-bezier(.16,1,.3,1)}.ds-snav-link:hover{background:#2d281b}.ds-snav-link.is-active{background:color-mix(in oklab,var(--h) 22%,#201b0e);color:#f8f7f1}.ds-snav-link:focus-visible{outline:2px solid #d3c09a;outline-offset:2px}"
     }
   ],
   "narrative": {
@@ -822,6 +1799,18 @@
         "name": "The Hover Lifts, Rest Is Calm Rule",
         "body": "At rest a surface carries its hairline ring and a faint ambient shadow. Elevation is a *response* — hover on a card, focus-within on the search pill — and it always resolves in 0.22–0.3s, collapsing to 0.01ms under `prefers-reduced-motion`.",
         "section": "elevation"
+      },
+      {
+        "name": "The Group Hue Rule",
+        "body": "The public site's One Hue Rule stays in force on the public site. The group hues are a scoped exception for the Studio only: they mark *where a thing lives*, at small size (8px chips, a 3px cap, a hover tint), and never fill a button, a heading or a panel ground. Gold keeps the primary action and the focus ring. A new group gets a new seed in `GROUP_HUES` and nothing else.",
+        "section": "colors",
+        "scope": "studio"
+      },
+      {
+        "name": "The State Is Not a Place Rule",
+        "body": "A group is a **square** chip with no tint behind its label. A status is a **round** dot inside a tinted pill. Status hues (amber, indigo, green) are drawn from hues no group uses, so a pill can never be read as a section, and a group chip never carries a dot.",
+        "section": "colors",
+        "scope": "studio"
       }
     ],
     "dos": [
@@ -847,6 +1836,27 @@
       "**Don't** use a glyph, emoji or icon font for a star, an arrow, a chevron or a marker.",
       "**Don't** make a heading's gold half markup; it is content, marked with asterisks by the editor.",
       "**Don't** fill a stat tile with an unconfirmed figure: only dated, confirmed company facts go in them."
-    ]
+    ],
+    "studio": {
+      "northStar": "The Concierge Desk",
+      "keyCharacteristics": [
+        "Payload's own 21-step grey is remapped onto the theme's warm neutral ramp, so stock lists, forms and drawers turn warm with no per-component override.",
+        "A deep charcoal-gold sidebar in both schemes; the main area stays on the theme's page ground.",
+        "One fixed hue per sidebar group, shown as an 8px square chip, a 3px panel cap, and a tint on selection or hover.",
+        "A separate status palette: tinted pills with a round leading dot, never confused with a group.",
+        "Gold remains the primary action and the focus ring; group hues never fill a button."
+      ],
+      "dos": [
+        "**Do** map Payload tokens onto the theme (`--color-base-*`, `--theme-*`, `--style-radius-*`) rather than restyling stock components one by one.",
+        "**Do** give a new sidebar group a seed in `GROUP_HUES` and route it through `buildRamp`; use its full, tint and ink roles only as chip, cap and selection ground.",
+        "**Do** show a state as a status pill with a dot, from the `st-*` palette, mapped in `STAGE_STATUS` or a cell's own table.",
+        "**Do** keep the gold fill for the primary action and the find pill's button, and gold for the focus ring."
+      ],
+      "donts": [
+        "**Don't** fill a button, heading or panel ground with a group hue, or carry a group hue onto the public site.",
+        "**Don't** use a group hue for a status or a status hue for a group, and don't give a group chip a dot.",
+        "**Don't** let the portal's group or status hues follow the tenant theme; only `--brand-*`, `--neutral-*` and `--color-*` do."
+      ]
+    }
   }
 }

@@ -126,6 +126,23 @@ export function FacebookIcon() {
   )
 }
 
+export function XIcon() {
+  return (
+    <svg {...base}>
+      <path d="M5 5l14 14M19 5l-5.6 6.4M10.6 13.6L5 19" />
+    </svg>
+  )
+}
+
+export function PinterestIcon() {
+  return (
+    <svg {...base}>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M11.2 9.8a2.2 2.2 0 1 1 1.8 4.2c-.9 0-1.4-.5-1.4-.5M11.8 11.5L10 20" />
+    </svg>
+  )
+}
+
 export function LinkedInIcon() {
   return (
     <svg {...base}>

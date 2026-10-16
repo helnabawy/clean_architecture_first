@@ -4,23 +4,21 @@ import { whatsappHref } from '@/lib/format'
 import { t } from '@/lib/i18n'
 import { getProjects, type Site } from '@/lib/site'
 import { BrandLogo } from './BrandLogo'
-import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from './icons'
+import { InstagramIcon, WhatsAppIcon } from './icons'
 import { hrefFor, localePath } from './links'
 
 const SOCIAL: Record<string, string> = {
   instagram: 'Instagram',
-  facebook: 'Facebook',
-  linkedin: 'LinkedIn',
   x: 'X',
   youtube: 'YouTube',
   tiktok: 'TikTok',
   'google-business': 'Google',
 }
 
+const HIDDEN_SOCIALS = new Set(['facebook', 'linkedin'])
+
 const SOCIAL_ICONS: Record<string, (() => React.ReactElement) | undefined> = {
   instagram: InstagramIcon,
-  facebook: FacebookIcon,
-  linkedin: LinkedInIcon,
 }
 
 export async function Footer({ site }: { site: Site }) {
@@ -30,6 +28,7 @@ export async function Footer({ site }: { site: Site }) {
   const legal = (site.navigation?.legal ?? [])
     .map((l) => ({ label: l.link?.label, href: hrefFor(l.link, site.locale) }))
     .filter((l): l is { label: string; href: string } => Boolean(l.label && l.href))
+  const socials = (b?.socials ?? []).filter((s) => !HIDDEN_SOCIALS.has(s.platform))
   const wa = whatsappHref(b?.whatsapp, d.whatsapp)
   const year = new Date().getFullYear()
   /* The reference's "Latest Listing" column: the most recently updated projects. */
@@ -45,9 +44,9 @@ export async function Footer({ site }: { site: Site }) {
                 <BrandLogo site={site} size={{ width: 160, height: 40 }} />
               </p>
               {b?.description && <p>{b.description}</p>}
-              {(b?.socials?.length ?? 0) > 0 && (
+              {socials.length > 0 && (
                 <ul className="footer__social">
-                  {b!.socials!.map((s) => {
+                  {socials.map((s) => {
                     const Icon = SOCIAL_ICONS[s.platform]
                     return (
                       <li key={s.url}>

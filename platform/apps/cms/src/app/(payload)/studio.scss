@@ -1,0 +1,779 @@
+/*
+ * The Studio: the admin portal in the Champagne House world.
+ *
+ * StudioTheme injects the portal's compiled theme (the selected agency's,
+ * or the studio default) for both colour schemes, plus one calm hue per
+ * sidebar group (`--grp-*`). This file maps Payload's own tokens onto those
+ * variables, so every stock view (lists, forms, drawers) turns warm without
+ * per-component overrides, then styles the dashboard.
+ *
+ * Unlayered on purpose: Payload ships in `@layer payload-default`, so these
+ * rules win without !important. The login template keeps its own scoped
+ * styles in custom.scss.
+ */
+
+/* ── Payload tokens → theme ─────────────────────────────── */
+
+:root {
+  /* Payload's 21-step grey becomes the theme's warm neutral ramp; the dark
+     scheme reads the same steps in reverse, so both modes follow. */
+  /* base-0 stays white: it is paper in light mode and the brightest ink in dark. */
+  --color-base-0: #fff;
+  --color-base-50: var(--neutral-50);
+  --color-base-100: var(--neutral-100);
+  --color-base-150: color-mix(in oklab, var(--neutral-100), var(--neutral-200));
+  --color-base-200: var(--neutral-200);
+  --color-base-250: color-mix(in oklab, var(--neutral-200), var(--neutral-300));
+  --color-base-300: var(--neutral-300);
+  --color-base-350: color-mix(in oklab, var(--neutral-300), var(--neutral-400));
+  --color-base-400: var(--neutral-400);
+  --color-base-450: color-mix(in oklab, var(--neutral-400), var(--neutral-500));
+  --color-base-500: var(--neutral-500);
+  --color-base-550: color-mix(in oklab, var(--neutral-500), var(--neutral-600));
+  --color-base-600: var(--neutral-600);
+  --color-base-650: color-mix(in oklab, var(--neutral-600), var(--neutral-700));
+  --color-base-700: var(--neutral-700);
+  --color-base-750: color-mix(in oklab, var(--neutral-700), var(--neutral-800));
+  --color-base-800: var(--neutral-800);
+  --color-base-850: var(--neutral-900);
+  --color-base-900: var(--neutral-950);
+  --color-base-950: color-mix(in oklab, var(--neutral-950) 75%, black);
+  --color-base-1000: color-mix(in oklab, var(--neutral-950) 50%, black);
+
+  --theme-bg: var(--color-bg);
+  --theme-input-bg: var(--color-surface);
+  --style-radius-s: 8px;
+  --style-radius-m: 12px;
+  --style-radius-l: 18px;
+  --accessibility-outline: 2px solid var(--color-ring);
+  --accessibility-outline-offset: 2px;
+
+  /* The sidebar is the one committed field of colour: deep charcoal-gold in both schemes. */
+  --studio-shell: color-mix(in oklab, var(--brand-950) 38%, var(--neutral-950));
+  --studio-shell-raised: color-mix(in oklab, var(--studio-shell), var(--neutral-50) 7%);
+  --studio-shell-ink: var(--neutral-100);
+  --studio-shell-muted: color-mix(in oklab, var(--neutral-100) 62%, var(--studio-shell));
+
+  --studio-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --studio-shadow: 0 0 0 1px var(--color-border), 0 1px 2px color-mix(in oklab, var(--neutral-950) 5%, transparent),
+    0 8px 24px color-mix(in oklab, var(--neutral-950) 6%, transparent);
+  --studio-shadow-lift: 0 0 0 1px var(--color-border-strong), 0 2px 4px color-mix(in oklab, var(--neutral-950) 6%, transparent),
+    0 14px 34px color-mix(in oklab, var(--neutral-950) 11%, transparent);
+
+  accent-color: var(--color-primary);
+  caret-color: var(--color-primary-ink);
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+html[data-theme='dark'] {
+  /* The light theme's charcoal-gold, a step above the page so the shell still reads as its own field. */
+  --studio-shell: color-mix(in oklab, var(--brand-950) 45%, var(--neutral-900));
+  --studio-shadow: 0 0 0 1px var(--color-border), 0 8px 24px color-mix(in oklab, black 30%, transparent);
+  --studio-shadow-lift: 0 0 0 1px var(--color-border-strong), 0 14px 34px color-mix(in oklab, black 40%, transparent);
+}
+
+::selection {
+  background: var(--color-primary-line);
+  color: var(--color-fg);
+}
+
+body {
+  background: var(--theme-bg);
+}
+
+/* ── The sidebar ────────────────────────────────────────── */
+
+.template-default .nav {
+  /* Payload's nav reads elevation tokens; re-scope them to the dark shell so
+     the tenant selector, labels and links all inherit it. */
+  --theme-elevation-0: var(--studio-shell);
+  --theme-elevation-50: var(--studio-shell-raised);
+  --theme-elevation-100: color-mix(in oklab, var(--studio-shell), var(--neutral-50) 12%);
+  --theme-elevation-150: color-mix(in oklab, var(--studio-shell), var(--neutral-50) 16%);
+  --theme-elevation-200: color-mix(in oklab, var(--studio-shell), var(--neutral-50) 24%);
+  --theme-elevation-400: var(--studio-shell-muted);
+  --theme-elevation-500: color-mix(in oklab, var(--neutral-100) 70%, var(--studio-shell));
+  --theme-elevation-800: var(--studio-shell-ink);
+  --theme-elevation-1000: var(--neutral-50);
+  --theme-text: var(--studio-shell-ink);
+  --theme-input-bg: var(--studio-shell-raised);
+  --theme-border-color: color-mix(in oklab, var(--studio-shell), var(--neutral-50) 14%);
+  --color-ring: var(--brand-300);
+
+  background: var(--studio-shell);
+  border-inline-end: 1px solid color-mix(in oklab, var(--studio-shell), var(--neutral-50) 10%);
+  color: var(--studio-shell-ink);
+  color-scheme: dark;
+
+  ::selection {
+    background: var(--brand-700);
+    color: var(--neutral-50);
+  }
+}
+
+.template-default .nav-group {
+  --grp: var(--grp-neutral);
+  margin-bottom: 14px;
+}
+#nav-group-Sales { --grp: var(--grp-sales); }
+#nav-group-Content { --grp: var(--grp-content); }
+#nav-group-People { --grp: var(--grp-people); }
+[id='nav-group-Site identity'] { --grp: var(--grp-identity); }
+#nav-group-Platform { --grp: var(--grp-platform); }
+#nav-group-SEO { --grp: var(--grp-seo); }
+
+.template-default .nav-group__toggle {
+  margin-bottom: 4px;
+}
+.template-default .nav-group__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 3px;
+    background: var(--grp);
+  }
+}
+:lang(ar) .template-default .nav-group__label {
+  letter-spacing: 0;
+}
+
+.template-default .nav__link {
+  margin-inline-start: -10px;
+  padding: 4px 10px;
+  border-radius: var(--style-radius-s);
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--studio-shell-ink);
+  transition: background-color 0.18s var(--studio-ease);
+
+  &:hover {
+    background: var(--studio-shell-raised);
+  }
+}
+.template-default .nav a.nav__link:hover,
+.template-default .nav a.nav__link:focus-visible {
+  text-decoration: none;
+}
+.template-default .nav__link.active,
+.template-default .nav__link:has(.nav__link-indicator) {
+  background: color-mix(in oklab, var(--grp) 22%, var(--studio-shell));
+  color: var(--neutral-50);
+}
+/* The tint marks the active row; Payload's side bar indicator is dropped. */
+.template-default .nav__link-indicator {
+  display: none;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+
+.template-default .app-header {
+  background: color-mix(in oklab, var(--theme-bg) 92%, transparent);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ── Controls ───────────────────────────────────────────── */
+
+/* The one gold fill is the primary action, as on the public site. */
+.btn.btn--style-primary {
+  --bg-color: var(--brand-400);
+  --color: var(--neutral-950);
+  --hover-bg: var(--brand-300);
+  --hover-color: var(--neutral-950);
+  background-color: var(--bg-color);
+  color: var(--color);
+  box-shadow: 0 2px 8px color-mix(in oklab, var(--brand-700) 18%, transparent);
+
+  &:hover:not(:disabled) {
+    background-color: var(--hover-bg);
+    color: var(--hover-color);
+  }
+  &:disabled,
+  &.btn--disabled {
+    background-color: var(--neutral-200);
+    color: var(--neutral-500);
+    box-shadow: none;
+  }
+}
+html[data-theme='dark'] .btn.btn--style-primary:disabled,
+html[data-theme='dark'] .btn.btn--style-primary.btn--disabled {
+  background-color: var(--neutral-800);
+  color: var(--neutral-400);
+}
+
+.btn.btn--style-secondary {
+  border-radius: var(--style-radius-s);
+}
+
+:focus-visible {
+  outline: var(--accessibility-outline);
+  outline-offset: var(--accessibility-outline-offset);
+}
+
+/* Tabs mark the current one in the brand, not in ink. */
+.tabs-field__tab-button::after {
+  background: var(--brand-500);
+}
+
+/* ── Lists: the table on paper ──────────────────────────── */
+
+.collection-list .table {
+  border-radius: var(--style-radius-l);
+  background: var(--color-surface);
+  box-shadow: var(--studio-shadow);
+
+  thead th {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+    border-bottom: 1px solid var(--color-border);
+  }
+  tbody tr:nth-child(odd) {
+    background: transparent;
+  }
+  tbody tr {
+    transition: background-color 0.16s var(--studio-ease);
+  }
+  tbody tr:not(:last-child) td {
+    border-bottom: 1px solid var(--color-border);
+  }
+  tbody tr:hover {
+    background: color-mix(in oklab, var(--color-primary-soft) 55%, transparent);
+  }
+  td a {
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-primary-ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+:lang(ar) .collection-list .table thead th {
+  letter-spacing: 0;
+}
+
+/* ── Group chips and the hue system ─────────────────────── */
+
+[data-hue] {
+  --h: var(--grp-neutral);
+  --h-tint: var(--grp-neutral-tint);
+  --h-ink: var(--grp-neutral-ink);
+}
+@each $key in sales, content, people, identity, platform, seo {
+  [data-hue='#{$key}'] {
+    --h: var(--grp-#{$key});
+    --h-tint: var(--grp-#{$key}-tint);
+    --h-ink: var(--grp-#{$key}-ink);
+  }
+}
+
+.studio-chip {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--h);
+}
+
+.studio-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Dashboard ──────────────────────────────────────────── */
+
+.studio {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 40px var(--gutter-h) var(--spacing-view-bottom);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.studio-hello {
+  text-align: center;
+}
+.studio-hello__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--color-fg);
+
+  strong {
+    font-weight: 600;
+    color: var(--color-primary-ink);
+  }
+}
+:lang(ar) .studio-hello__title {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+.studio-hello__line {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--color-fg-muted);
+}
+
+/* The find-or-create pill: the landing hero's search, at desk scale. */
+.studio-find {
+  position: relative;
+  align-self: center;
+  width: min(860px, 100%);
+  z-index: 3;
+}
+.studio-find__field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 7px 7px 22px;
+  padding-inline: 22px 7px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-border), 0 12px 32px color-mix(in oklab, var(--neutral-950) 8%, transparent);
+  transition: box-shadow 0.25s var(--studio-ease);
+
+  &:focus-within {
+    box-shadow: 0 0 0 2px var(--color-ring), 0 0 0 5px color-mix(in oklab, var(--brand-400) 28%, transparent),
+      0 16px 40px color-mix(in oklab, var(--neutral-950) 10%, transparent);
+  }
+
+  > svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: var(--color-fg-muted);
+
+    .stroke {
+      stroke: currentColor;
+    }
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 15px;
+    color: var(--color-fg);
+    outline: none;
+
+    &::placeholder {
+      color: var(--color-fg-muted);
+    }
+  }
+}
+.studio-find__kbd {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-fg-muted);
+}
+.studio-find__go {
+  flex: none;
+  height: 46px;
+  padding-inline: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-400);
+  color: var(--neutral-950);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s var(--studio-ease);
+
+  &:hover {
+    background: var(--brand-300);
+  }
+}
+
+.studio-find__panel {
+  position: absolute;
+  inset-inline: 12px;
+  top: calc(100% + 8px);
+  overflow: hidden;
+  border-radius: var(--style-radius-l);
+  background: var(--color-surface);
+  box-shadow: var(--studio-shadow-lift);
+  animation: studio-drop 0.22s var(--studio-ease);
+}
+@keyframes studio-drop {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+.studio-find__list {
+  max-height: min(420px, 60vh);
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+
+  &:empty {
+    display: none;
+  }
+}
+.studio-find__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--style-radius-m);
+  font-size: 14px;
+  cursor: pointer;
+
+  &[aria-selected='true'] {
+    background: var(--h-tint);
+  }
+}
+.studio-find__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--color-fg);
+}
+.studio-find__meta {
+  flex: none;
+  font-size: 12px;
+  color: var(--color-fg-muted);
+}
+.studio-find__option[aria-selected='true'] .studio-find__meta {
+  color: var(--h-ink);
+}
+.studio-find__status {
+  margin: 0;
+  padding: 10px 20px 12px;
+  border-top: 1px solid var(--color-border);
+  font-size: 12px;
+  color: var(--color-fg-muted);
+}
+.studio-find__list:empty + .studio-find__status {
+  border-top: 0;
+  padding-block: 16px;
+  font-size: 14px;
+}
+
+.studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.studio-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-fg);
+  text-decoration: none;
+  transition: box-shadow 0.2s var(--studio-ease), translate 0.2s var(--studio-ease);
+
+  &:hover {
+    box-shadow: inset 0 0 0 1px var(--color-border-strong), 0 6px 14px color-mix(in oklab, var(--neutral-950) 7%, transparent);
+    translate: 0 -1px;
+  }
+}
+
+.studio-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+  margin-top: 8px;
+}
+.studio-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 20px 12px;
+  border-radius: var(--style-radius-l);
+  background: var(--color-surface);
+  box-shadow: var(--studio-shadow);
+  /* The group's hue caps the panel: a 3px band inside the radius, not a side stripe. */
+  background-image: linear-gradient(var(--h), var(--h));
+  background-size: 100% 3px;
+  background-repeat: no-repeat;
+}
+.studio-panel__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+
+  h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  > :last-child:not(h2) {
+    margin-inline-start: auto;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-fg-muted);
+  }
+  a {
+    text-decoration: none;
+
+    &:hover {
+      color: var(--h-ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+.studio-panel__lead {
+  margin: 6px 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-fg);
+
+  &[data-tone='warn'] {
+    color: var(--color-danger);
+  }
+}
+
+.studio-rows {
+  margin: 0 -8px;
+  padding: 0;
+  list-style: none;
+}
+.studio-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 8px;
+  border-radius: var(--style-radius-s);
+  font-size: 13px;
+  color: var(--color-fg);
+  text-decoration: none;
+  transition: background-color 0.16s var(--studio-ease);
+}
+/* The rule sits between rows, inset to the text, so it never bends with a row's hover radius. */
+.studio-rows li + li {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 8px auto;
+    height: 1px;
+    background: var(--color-border);
+  }
+}
+a.studio-row:hover {
+  background: color-mix(in oklab, var(--h-tint) 70%, transparent);
+}
+.studio-row__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.studio-row__title[data-untitled] {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-fg-muted);
+}
+.studio-row__meta {
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--color-fg-muted);
+}
+.studio-empty {
+  margin: 4px 0 10px;
+  max-width: 42ch;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-fg-muted);
+}
+
+/* Everything else: one strip of chips, most-used first. */
+.studio-map {
+  margin-top: 12px;
+  padding-top: 22px;
+  border-top: 1px solid var(--color-border);
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+.studio-map__title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-fg-muted);
+}
+.studio-map__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-fg);
+  text-decoration: none;
+  transition: background-color 0.16s var(--studio-ease), box-shadow 0.16s var(--studio-ease);
+
+  &:hover {
+    background: var(--h-tint);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--h) 45%, transparent);
+    color: var(--h-ink);
+  }
+}
+.studio-map__chip:hover .studio-map__count {
+  color: var(--h-ink);
+}
+.studio-map__count {
+  font-size: 12px;
+  color: var(--color-fg-muted);
+}
+
+/* Status pills: a state, not a section, so they carry a dot and their own palette. */
+.studio-status {
+  --st-tint: var(--st-closed-tint);
+  --st-ink: var(--st-closed-ink);
+  --st-dot: var(--st-closed-dot);
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+  padding: 2px 10px 2px 8px;
+  padding-inline: 8px 10px;
+  border-radius: 999px;
+  background: var(--st-tint);
+  color: var(--st-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--st-dot);
+  }
+}
+@each $key in attention, open-1, open-2, open-3, open-4, done, closed {
+  .studio-status[data-status='#{$key}'] {
+    --st-tint: var(--st-#{$key}-tint);
+    --st-ink: var(--st-#{$key}-ink);
+    --st-dot: var(--st-#{$key}-dot);
+  }
+}
+
+.studio-row__act {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--h-ink);
+}
+
+/* The header and nav mark, and the sidebar's home row. */
+.studio-icon {
+  display: block;
+  width: auto;
+  height: 22px;
+}
+.template-default .studio-home-link {
+  --grp: var(--brand-400);
+  margin-bottom: 14px;
+}
+
+@media (max-width: 768px) {
+  .studio {
+    gap: 18px;
+    padding-top: 24px;
+  }
+  .studio-hello__title {
+    font-size: 28px;
+  }
+  .studio-find__kbd {
+    display: none;
+  }
+  .studio-find__go {
+    padding-inline: 18px;
+  }
+  .studio-actions {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter-h));
+    padding: 2px var(--gutter-h) 6px;
+    scrollbar-width: none;
+  }
+  .studio-action {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-find__panel {
+    animation: none;
+  }
+  .studio-action,
+  .studio-find__field,
+  .studio-row,
+  .template-default .nav__link {
+    transition: none;
+  }
+}

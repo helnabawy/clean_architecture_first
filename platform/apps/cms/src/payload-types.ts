@@ -74,6 +74,7 @@ export interface Config {
     developers: Developer;
     posts: Post;
     categories: Category;
+    comments: Comment;
     agents: Agent;
     testimonials: Testimonial;
     leads: Lead;
@@ -103,6 +104,7 @@ export interface Config {
     developers: DevelopersSelect<false> | DevelopersSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    comments: CommentsSelect<false> | CommentsSelect<true>;
     agents: AgentsSelect<false> | AgentsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
@@ -771,6 +773,10 @@ export interface Post {
   categories?: (number | Category)[] | null;
   relatedProjects?: (number | Project)[] | null;
   publishedAt?: string | null;
+  /**
+   * Show the reply form. Approved comments stay visible either way.
+   */
+  allowComments?: boolean | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -1400,6 +1406,36 @@ export interface Listing {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Comments left on blog posts. Approve one to publish it under its post.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "comments".
+ */
+export interface Comment {
+  id: number;
+  tenant?: (number | null) | Tenant;
+  post: number | Post;
+  /**
+   * Leave empty for a comment on the post itself.
+   */
+  parent?: (number | null) | Comment;
+  body: string;
+  authorName: string;
+  /**
+   * Never shown on the site.
+   */
+  email?: string | null;
+  website?: string | null;
+  status: 'pending' | 'approved' | 'spam';
+  /**
+   * Marks a reply written by the agency.
+   */
+  fromTeam?: boolean | null;
+  locale?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testimonials".
  */
@@ -1981,6 +2017,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'categories';
         value: number | Category;
+      } | null)
+    | ({
+        relationTo: 'comments';
+        value: number | Comment;
       } | null)
     | ({
         relationTo: 'agents';
@@ -2694,6 +2734,7 @@ export interface PostsSelect<T extends boolean = true> {
   categories?: T;
   relatedProjects?: T;
   publishedAt?: T;
+  allowComments?: T;
   meta?:
     | T
     | {
@@ -2714,6 +2755,24 @@ export interface CategoriesSelect<T extends boolean = true> {
   title?: T;
   generateSlug?: T;
   slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "comments_select".
+ */
+export interface CommentsSelect<T extends boolean = true> {
+  tenant?: T;
+  post?: T;
+  parent?: T;
+  body?: T;
+  authorName?: T;
+  email?: T;
+  website?: T;
+  status?: T;
+  fromTeam?: T;
+  locale?: T;
   updatedAt?: T;
   createdAt?: T;
 }

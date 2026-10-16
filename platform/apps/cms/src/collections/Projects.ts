@@ -56,9 +56,11 @@ export const Projects = contentCollection({
               fields: [
                 {
                   name: 'status',
+                  label: 'Project status',
                   type: 'select',
                   // Drafts already own enum_projects_status (for _status).
                   enumName: 'enum_projects_construction_status',
+                  admin: { components: { Cell: '/components/admin/ProjectStatusCell#ProjectStatusCell' } },
                   required: true,
                   defaultValue: 'off-plan',
                   options: [

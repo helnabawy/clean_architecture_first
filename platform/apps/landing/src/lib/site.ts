@@ -9,7 +9,7 @@ import { notFound } from 'next/navigation'
 import { compileTheme, type CompiledTheme, type ThemeTokens } from '@platform/theme'
 
 import { find, findOne, tags } from './cms'
-import type { Area, Brand, Developer, Locale, Navigation, Post, Project, Tenant, Testimonial, Theme } from './types'
+import type { Area, Brand, Comment, Developer, Locale, Navigation, Post, Project, Tenant, Testimonial, Theme } from './types'
 
 export type Site = {
   tenant: Tenant
@@ -183,6 +183,21 @@ export async function getProjectCounts(site: Site): Promise<Map<number, number>>
     if (id) counts.set(id, (counts.get(id) ?? 0) + 1)
   }
   return counts
+}
+
+/** A post's approved comments, oldest first so a thread reads top to bottom. */
+export async function getComments(site: Site, postId: number) {
+  return find<Comment>(
+    'comments',
+    {
+      where: { and: [{ tenant: { equals: site.tenant.id } }, { post: { equals: postId } }, { status: { equals: 'approved' } }] },
+      depth: 0,
+      limit: 500,
+      sort: 'createdAt',
+      select: { parent: true, authorName: true, website: true, body: true, fromTeam: true, createdAt: true },
+    },
+    { ...listOpts(site, 'comments'), draft: false },
+  )
 }
 
 export const pageOpts = listOpts

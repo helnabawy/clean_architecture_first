@@ -503,7 +503,17 @@ export type PostSeed = {
   sourceUrl: string
   /** The post's WordPress featured image, under assets/lamaison/ */
   image: string
+  /** Slugs from POST_CATEGORIES; WordPress's 'Uncategorized' is left out */
+  categories?: string[]
 }
+
+/** The WordPress categories (/wp-json/wp/v2/categories) the posts above use. */
+export const POST_CATEGORIES = [
+  { slug: 'real-estate', title: { en: 'Real Estate', ar: 'العقارات' } },
+  { slug: 'buying-properties', title: { en: 'Buying Properties', ar: 'شراء العقارات' } },
+  { slug: 'location', title: { en: 'Location', ar: 'الموقع' } },
+  { slug: 'price', title: { en: 'Price', ar: 'السعر' } },
+]
 
 export const POSTS: PostSeed[] = [
   {
@@ -552,6 +562,7 @@ export const POSTS: PostSeed[] = [
     sourceUrl:
       'https://lamaison-re.com/a-new-era-takes-off-dubai-completes-its-first-manned-electric-air-taxi-flight/',
     image: 'lamaison/post-air-taxi.jpg',
+    categories: ['real-estate'],
   },
   {
     slug: 'uae-banks-compete-for-homebuyers',
@@ -561,6 +572,7 @@ export const POSTS: PostSeed[] = [
     publishedAt: '2025-11-04T12:13:21Z',
     sourceUrl: 'https://lamaison-re.com/uae-banks-compete-for-homebuyers/',
     image: 'lamaison/post-uae-banks.jpg',
+    categories: ['real-estate'],
   },
   {
     slug: 'yas-island-tops-rental-prices-while-mussafah-records-the-lowest',
@@ -588,6 +600,7 @@ export const POSTS: PostSeed[] = [
     publishedAt: '2025-09-24T11:46:36Z',
     sourceUrl: 'https://lamaison-re.com/global-village-is-back/',
     image: 'lamaison/post-global-village.png',
+    categories: ['location', 'real-estate'],
   },
   {
     slug: 'real-estate-boom-along-the-etihad-rail-line',
@@ -606,6 +619,7 @@ export const POSTS: PostSeed[] = [
     publishedAt: '2025-07-28T06:13:02Z',
     sourceUrl: 'https://lamaison-re.com/faya-mansion-the-most-expensive-in-abu-dhabi/',
     image: 'lamaison/post-faya-mansion.png',
+    categories: ['buying-properties', 'price', 'real-estate'],
   },
   {
     slug: 'al-maryah-island-waterfront-development',
@@ -615,6 +629,7 @@ export const POSTS: PostSeed[] = [
     publishedAt: '2025-07-25T11:37:39Z',
     sourceUrl: 'https://lamaison-re.com/al-maryah-island-waterfront-development/',
     image: 'lamaison/post-al-maryah.png',
+    categories: ['location', 'real-estate'],
   },
 ]
 

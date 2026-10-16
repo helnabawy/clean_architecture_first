@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 
+import { mediaURL } from '@/lib/cms'
+
 type Node = {
   type: string
   text?: string
@@ -8,6 +10,8 @@ type Node = {
   listType?: string
   url?: string
   fields?: { url?: string; newTab?: boolean }
+  /** An upload node's media document, populated at depth ≥ 1 */
+  value?: { url?: string | null; alt?: string | null; width?: number | null; height?: number | null } | number
   children?: Node[]
 }
 
@@ -48,6 +52,15 @@ function block(node: Node, key: number): ReactNode {
         <Tag key={key} style={{ listStyle: node.listType === 'number' ? 'decimal' : 'disc', paddingInlineStart: '1.25em' }}>
           {node.children?.map((li, i) => <li key={i}>{li.children?.map(inline)}</li>)}
         </Tag>
+      )
+    }
+    case 'upload': {
+      const media = typeof node.value === 'object' ? node.value : null
+      if (!media?.url) return null
+      return (
+        <figure key={key}>
+          <img src={mediaURL(media.url)!} alt={media.alt ?? ''} width={media.width ?? undefined} height={media.height ?? undefined} loading="lazy" decoding="async" />
+        </figure>
       )
     }
     case 'quote':

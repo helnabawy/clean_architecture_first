@@ -15,7 +15,7 @@ import { canEditContent, isService, isSuperAdmin, TENANT_ROLES } from './access/
 import { Agents, Areas, Developers, Listings, Pages, Posts } from './collections/catalog'
 import { Media, Tenants, Users } from './collections/core'
 import { Projects } from './collections/Projects'
-import { Categories, Leads, Testimonials } from './collections/support'
+import { Categories, Comments, Leads, Testimonials } from './collections/support'
 import { Brand, Navigation, Themes } from './collections/tenant-globals'
 import { pathFor } from './lib/paths'
 import type { Config } from './payload-types'
@@ -31,8 +31,11 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' · Studio' },
     components: {
-      graphics: { Logo: '/components/admin/LoginBrand#LoginLogo' },
+      graphics: { Logo: '/components/admin/LoginBrand#LoginLogo', Icon: '/components/admin/StudioChrome#StudioIcon' },
+      beforeNavLinks: ['/components/admin/StudioChrome#DashboardLink'],
       beforeLogin: ['/components/admin/LoginBrand#LoginIntro'],
+      providers: ['/components/admin/StudioTheme#StudioTheme'],
+      views: { dashboard: { Component: '/components/admin/Dashboard#Dashboard' } },
     },
   },
   i18n: { supportedLanguages: { en, ar }, fallbackLanguage: 'en' },
@@ -52,6 +55,7 @@ export default buildConfig({
     Developers,
     Posts,
     Categories,
+    Comments,
     Agents,
     Testimonials,
     Leads,
@@ -125,6 +129,7 @@ export default buildConfig({
         developers: {},
         posts: {},
         categories: {},
+        comments: {},
         agents: {},
         testimonials: {},
         leads: {},

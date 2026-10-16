@@ -2,6 +2,7 @@ import type { Access, CollectionConfig, Where } from 'payload'
 
 import { anyone, authenticated, canAdminTenant, canEditContent, isSuperAdmin, tenantsWithRole } from '@/access/roles'
 import { slugIndex, tenantSlug } from '@/fields'
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { User } from '@/payload-types'
 
 export const Categories: CollectionConfig = {
@@ -100,6 +101,7 @@ export const Leads: CollectionConfig = {
           type: 'select',
           defaultValue: 'new',
           options: ['new', 'contacted', 'qualified', 'viewing', 'negotiation', 'won', 'lost'],
+          admin: { components: { Cell: '/components/admin/LeadStatusCell#LeadStatusCell' } },
         },
         {
           name: 'assignee',
@@ -137,6 +139,103 @@ export const Leads: CollectionConfig = {
       admin: { readOnly: true, description: 'Visitor agreed to be contacted (PDPL)' },
     },
     { name: 'notes', type: 'textarea' },
+  ],
+  timestamps: true,
+}
+
+/** Editors moderate; the landing app's service user may only file new comments. */
+const canModerate = (user: User | null) =>
+  isSuperAdmin(user) || tenantsWithRole(user, ['tenant-admin', 'editor']).length > 0
+
+/**
+ * Visitor comments on blog posts. The landing app's server route files them
+ * as `pending`; nothing appears on the site until an editor approves it.
+ * Editors answer from here too, as a reply marked "From the team".
+ */
+export const Comments: CollectionConfig = {
+  slug: 'comments',
+  admin: {
+    group: 'Content',
+    useAsTitle: 'authorName',
+    defaultColumns: ['authorName', 'post', 'status', 'createdAt'],
+    listSearchableFields: ['authorName', 'email', 'body'],
+    description: 'Comments left on blog posts. Approve one to publish it under its post.',
+  },
+  access: {
+    read: ({ req }) => (req.user ? true : { status: { equals: 'approved' } }),
+    create: authenticated,
+    update: canEditContent,
+    delete: canEditContent,
+  },
+  hooks: {
+    beforeChange: [
+      // Whatever a form sends, a visitor's comment starts unpublished and never wears the team badge.
+      ({ data, operation, req }) => {
+        if (operation === 'create' && !canModerate(req.user as User | null)) {
+          data.status = 'pending'
+          data.fromTeam = false
+        }
+        return data
+      },
+    ],
+    afterChange: [revalidateAfterChange('comments')],
+    afterDelete: [revalidateAfterDelete('comments')],
+  },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        { name: 'post', type: 'relationship', relationTo: 'posts', required: true, index: true },
+        {
+          name: 'parent',
+          label: 'In reply to',
+          type: 'relationship',
+          relationTo: 'comments',
+          admin: { description: 'Leave empty for a comment on the post itself.' },
+          filterOptions: ({ siblingData }) => {
+            const post = (siblingData as { post?: unknown })?.post
+            const id = typeof post === 'object' && post ? (post as { id: unknown }).id : post
+            return id ? { post: { equals: id } } : true
+          },
+        },
+      ],
+    },
+    { name: 'body', label: 'Comment', type: 'textarea', required: true, maxLength: 3000 },
+    {
+      type: 'row',
+      fields: [
+        { name: 'authorName', label: 'Name', type: 'text', required: true, maxLength: 120 },
+        {
+          name: 'email',
+          type: 'email',
+          // Collected for moderation only; the public API never returns it.
+          access: { read: ({ req }) => Boolean(req.user) },
+          admin: { description: 'Never shown on the site.' },
+        },
+        { name: 'website', type: 'text', maxLength: 300 },
+      ],
+    },
+    {
+      name: 'status',
+      type: 'select',
+      required: true,
+      defaultValue: 'pending',
+      index: true,
+      options: [
+        { label: 'Awaiting approval', value: 'pending' },
+        { label: 'Approved', value: 'approved' },
+        { label: 'Spam', value: 'spam' },
+      ],
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'fromTeam',
+      label: 'From the team',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: { position: 'sidebar', description: 'Marks a reply written by the agency.' },
+    },
+    { name: 'locale', type: 'text', admin: { position: 'sidebar', readOnly: true } },
   ],
   timestamps: true,
 }

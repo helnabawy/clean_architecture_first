@@ -246,6 +246,12 @@ export const Posts = contentCollection({
     { name: 'categories', type: 'relationship', relationTo: 'categories', hasMany: true, admin: { position: 'sidebar' } },
     { name: 'relatedProjects', type: 'relationship', relationTo: 'projects', hasMany: true, admin: { position: 'sidebar' } },
     { name: 'publishedAt', type: 'date', admin: { position: 'sidebar' } },
+    {
+      name: 'allowComments',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: { position: 'sidebar', description: 'Show the reply form. Approved comments stay visible either way.' },
+    },
   ],
 })
 

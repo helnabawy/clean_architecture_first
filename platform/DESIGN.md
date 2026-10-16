@@ -26,6 +26,46 @@ colors:
   danger: "#c53732"
   whatsapp-green: "#25d366"
   whatsapp-ink: "#0b3d20"
+  studio-shell: "#201b0e"
+  studio-shell-raised: "#2d281b"
+  studio-shell-ink: "#eeede7"
+  studio-shell-muted: "#99958c"
+  grp-sales: "#a5843b"
+  grp-sales-tint: "#f4ecdd"
+  grp-sales-ink: "#715408"
+  grp-content: "#56978b"
+  grp-content-tint: "#e2f0ed"
+  grp-content-ink: "#2a655b"
+  grp-people: "#b77472"
+  grp-people-tint: "#f9e8e7"
+  grp-people-ink: "#804745"
+  grp-identity: "#8c80b5"
+  grp-identity-tint: "#edebf8"
+  grp-identity-ink: "#5c517e"
+  grp-platform: "#688eae"
+  grp-platform-tint: "#e5eef6"
+  grp-platform-ink: "#3c5d79"
+  grp-seo: "#7f915f"
+  grp-seo-tint: "#eaefe3"
+  grp-seo-ink: "#506034"
+  grp-neutral: "#a6a59d"
+  grp-neutral-tint: "#eeede7"
+  grp-neutral-ink: "#5b5953"
+  st-attention-tint: "#fae9db"
+  st-attention-ink: "#643700"
+  st-attention-dot: "#bc7732"
+  st-open-tint: "#e7edfb"
+  st-open-ink: "#33426a"
+  st-open-1-dot: "#b3c2e8"
+  st-open-2-dot: "#90a3d5"
+  st-open-3-dot: "#7287c0"
+  st-open-4-dot: "#455788"
+  st-done-tint: "#e3f1e5"
+  st-done-ink: "#1f4f2c"
+  st-done-dot: "#5a9a68"
+  st-closed-tint: "#eeede7"
+  st-closed-ink: "#5b5953"
+  st-closed-dot: "#a6a59d"
 typography:
   display:
     fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
@@ -154,12 +194,56 @@ typography:
     fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.8em"
     fontWeight: 400
+  studio-greeting:
+    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "40px"
+    fontWeight: 300
+    lineHeight: 1.15
+    letterSpacing: "-0.015em"
+  studio-panel-lead:
+    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 600
+    lineHeight: 1.3
+  studio-panel-title:
+    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 600
+    lineHeight: 1.3
+  studio-nav-link:
+    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: "24px"
+  studio-row:
+    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 600
+  studio-group-label:
+    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 600
+    letterSpacing: "0.1em"
+  studio-column-head:
+    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 600
+    letterSpacing: "0.06em"
+  studio-status:
+    fontFamily: "Poppins, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 600
+    lineHeight: "18px"
 rounded:
   sm: "10px"
   md: "18px"
   lg: "28px"
   pill: "999px"
   ring: "2px"
+  studio-sm: "8px"
+  studio-md: "12px"
+  studio-lg: "18px"
+  studio-chip: "3px"
 spacing:
   wrap: "1280px"
   gutter: "clamp(20px, 4vw, 48px)"
@@ -167,6 +251,10 @@ spacing:
   section-tight: "clamp(36px, 6vh, 64px)"
   card-gap: "clamp(20px, 2.4vw, 30px)"
   tile-gap: "clamp(12px, 1.4vw, 18px)"
+  studio-stack: "24px"
+  studio-stack-phone: "18px"
+  studio-panel-gap: "18px"
+  studio-panel-min: "300px"
 components:
   masthead:
     backgroundColor: "{colors.page-white}"
@@ -258,6 +346,66 @@ components:
   footer:
     backgroundColor: "{colors.stone-100}"
     textColor: "{colors.charcoal}"
+  studio-sidebar:
+    backgroundColor: "{colors.studio-shell}"
+    textColor: "{colors.studio-shell-ink}"
+  studio-nav-link:
+    textColor: "{colors.studio-shell-ink}"
+    rounded: "{rounded.studio-sm}"
+    padding: "4px 10px"
+  studio-nav-link-hover:
+    backgroundColor: "{colors.studio-shell-raised}"
+  studio-button-primary:
+    backgroundColor: "{colors.champagne-400}"
+    textColor: "{colors.charcoal}"
+  studio-button-primary-hover:
+    backgroundColor: "{colors.champagne-300}"
+  studio-find:
+    backgroundColor: "{colors.page-white}"
+    rounded: "{rounded.pill}"
+    padding: "7px 7px 7px 22px"
+    width: "min(860px, 100%)"
+  studio-find-go:
+    backgroundColor: "{colors.champagne-400}"
+    textColor: "{colors.charcoal}"
+    rounded: "{rounded.pill}"
+    padding: "0 28px"
+    height: "46px"
+  studio-find-panel:
+    backgroundColor: "{colors.page-white}"
+    rounded: "{rounded.studio-lg}"
+    padding: "6px"
+  studio-action:
+    backgroundColor: "{colors.page-white}"
+    textColor: "{colors.charcoal}"
+    rounded: "{rounded.pill}"
+    padding: "0 16px"
+    height: "38px"
+  studio-panel:
+    backgroundColor: "{colors.page-white}"
+    textColor: "{colors.charcoal}"
+    rounded: "{rounded.studio-lg}"
+    padding: "18px 20px 12px"
+  studio-row:
+    textColor: "{colors.charcoal}"
+    rounded: "{rounded.studio-sm}"
+    padding: "8px"
+    height: "42px"
+  studio-map-chip:
+    backgroundColor: "{colors.page-white}"
+    textColor: "{colors.charcoal}"
+    rounded: "{rounded.pill}"
+    padding: "0 12px"
+    height: "34px"
+  studio-status:
+    backgroundColor: "{colors.st-closed-tint}"
+    textColor: "{colors.st-closed-ink}"
+    rounded: "{rounded.pill}"
+    padding: "2px 10px 2px 8px"
+  studio-list-table:
+    backgroundColor: "{colors.page-white}"
+    textColor: "{colors.charcoal}"
+    rounded: "{rounded.studio-lg}"
 ---
 
 # Design System: Champagne House
@@ -519,3 +667,111 @@ Stone-100 ground with charcoal text, a 5/2/2/2 grid, the logo mark, tracked-caps
 - **Don't** use a glyph, emoji or icon font for a star, an arrow, a chevron or a marker.
 - **Don't** make a heading's gold half markup; it is content, marked with asterisks by the editor.
 - **Don't** fill a stat tile with an unconfirmed figure: only dated, confirmed company facts go in them.
+
+## Studio (admin portal)
+
+The sections above describe the public site. This section records the **Studio**: the Payload admin, the same Champagne House world brought to a desk. It is an Operate surface, so it has a job the public site does not: telling apart a dozen collections and a sales pipeline at a glance. The build lives in `apps/cms/src/app/(payload)/studio.scss` and `apps/cms/src/components/admin/` (`studio.ts`, `StudioTheme.tsx`, `Dashboard.tsx`, `FindOrCreate.tsx`). Studio tokens in the frontmatter are prefixed `studio-`, `grp-` and `st-`. Where a scheme matters, the frontmatter holds light-scheme values; the dark values are in the sidecar.
+
+### Overview
+
+**Creative North Star: "The Concierge Desk"**
+
+The Studio is the Champagne House turned to face the staff: a warm cream ground, white panels in soft frames, Poppins 300 to 700, champagne gold on the one primary action. Two things are new. A **deep charcoal-gold sidebar** is the one committed field of colour. And **one calm hue per sidebar group** lets a collection be found by colour as well as by name. The dashboard leads with a greeting and a single find-or-create pill rather than a grid of collection tiles.
+
+**The portal wears its agency's theme.** `StudioTheme` compiles the selected tenant's Theme document when "Use brand colours in this portal" is on, and falls back to the La Maison preset in every other case: no tenant selected, no theme, the option switched off, or a theme that fails the contrast guard. Both colour schemes are emitted together and switched by Payload's own `data-theme`. Everything below that names `--brand-*`, `--neutral-*` or `--color-*` therefore follows the tenant. The group hues and the status palette do **not** follow it: they are fixed seeds, the same in every portal.
+
+**Key Characteristics:**
+- Payload's own 21-step grey is remapped onto the theme's warm neutral ramp, so stock lists, forms and drawers turn warm with no per-component override.
+- A deep charcoal-gold sidebar in both schemes; the main area stays on the theme's page ground.
+- One fixed hue per sidebar group, shown as an 8px square chip, a 3px panel cap, and a tint on selection or hover.
+- A separate status palette: tinted pills with a round leading dot, never confused with a group.
+- Gold remains the primary action and the focus ring; group hues never fill a button.
+
+### Colors
+
+**The sidebar shell.** `studio-shell` mixes `brand-950` 38% into `neutral-950` in oklab, so it is charcoal warmed by the tenant's own brand. In dark mode it becomes `brand-950` 45% into `neutral-900`, one step above the page so the shell still reads as a separate field. Sidebar text is `studio-shell-ink` (`neutral-100`, 14.6:1 on the shell), secondary text is `studio-shell-muted` (5.8:1), and hover is `studio-shell-raised` (7% `neutral-50`). Inside the shell the focus ring switches to `brand-300` and the selection colour to `brand-700`.
+
+**Group hues.** Each sidebar group gets one seed, built by the theme engine's own `buildRamp`. That gives it the same lightness ladder as the gold, so no group sits louder than the brand. Each group yields three roles: full strength (`--grp-<key>`, ramp 500 light / 400 dark) for chips and caps; a tint (`-tint`, 100 / 900) for a selected or hovered ground; and an ink (`-ink`, 700 / 200) for text on that tint, at 5.7:1 or better in both schemes.
+
+| Group | Seed (OKLCH hue, chroma) | Character |
+|---|---|---|
+| Sales | 85, 0.10 | Gold, a hair richer than La Maison's brand |
+| Content | 180, 0.07 | Sea teal |
+| People | 22, 0.085 | Dusk rose |
+| Site identity | 295, 0.08 | Soft violet |
+| Platform | 245, 0.065 | Slate blue |
+| SEO | 125, 0.075 | Olive |
+| (ungrouped) | `neutral-400` / `-100` / `-700` | Stone |
+
+**Status palette.** Status hues are kept separate from group hues on purpose. **Attention** (hue 62, chroma 0.12, amber) marks a new lead, a draft or pending comments. **Open** (hue 268, chroma 0.09, indigo) covers the four in-flight stages, and its dot deepens as a lead moves on (ramp 300 → 400 → 500 → 700 in light; the reverse in dark). **Done** (hue 150, chroma 0.10, green) means won or ready. **Closed** is the neutral ramp and means lost. Each pill pairs a 100 tint with 800 ink in light (8.1:1 or better) and a 900 tint with 200 ink in dark (9.5:1 or better). Lead stages map as new → attention, contacted → open-1, qualified → open-2, viewing → open-3, negotiation → open-4, won → done, lost → closed. Project delivery maps off-plan → open-2, under construction → open-4, ready → done. A scheduled publish is open-3.
+
+**Semantic roles in the Studio.** Links and the name in the greeting use `--color-primary-ink`. Table-row hover is `--color-primary-soft` at 55%. Tab underlines are `brand-500`. Text selection is `--color-primary-line`. The accent colour and the caret are `--color-primary` and `--color-primary-ink`. A warning lead (a theme with contrast issues) is `--color-danger`.
+
+**The Group Hue Rule.** The public site's One Hue Rule stays in force on the public site. The group hues are a scoped exception for the Studio only: they mark *where a thing lives*, at small size (8px chips, a 3px cap, a hover tint), and never fill a button, a heading or a panel ground. Gold keeps the primary action and the focus ring. A new group gets a new seed in `GROUP_HUES` and nothing else.
+
+**The State Is Not a Place Rule.** A group is a **square** chip with no tint behind its label. A status is a **round** dot inside a tinted pill. Status hues (amber, indigo, green) are drawn from hues no group uses, so a pill can never be read as a section, and a group chip never carries a dot.
+
+### Typography
+
+The same single family, Poppins, via the tenant's font pairing (`--font-display` / `--font-body`). The Studio sets sizes in px on Payload's base, and all of them except the greeting land on the public ladder: 12px (`0.75rem`) for meta, counts, status pills, group labels and column heads; 13px (`0.8125rem`) for rows, chips and action chips; 14px (`0.875rem`) for nav links, options and the date line; 15px (`0.9375rem`) for panel titles and the find input; 20px (`1.25rem`) for a panel's lead sentence.
+
+- **Greeting** (300, 40px, 1.15, `-0.015em`; 28px below 768px): the dashboard's one heading. The person's first name is a `strong` at 600 in `--color-primary-ink`, the Studio's version of the two-tone heading, set in code rather than authored. Arabic drops the tracking and opens line-height to 1.35.
+- **Panel lead** (600, 20px, 1.3): the one sentence a panel opens with ("No new leads", "1 draft"). It turns `--color-danger` when it reports a problem.
+- **Group label** (600, 12px, `+0.1em`, uppercase) and **column head** (600, 12px, `+0.06em`, uppercase, muted): the only tracked caps in the Studio. They name real structure, a sidebar group and a table column, and drop their tracking under `:lang(ar)`.
+- **Numbers** in the dashboard are tabular lining numerals throughout.
+
+### Layout
+
+**Shell.** Payload's own frame: the sidebar at the inline start, a translucent header (page ground at 92%, a hairline below), and the view. The dashboard is a centred 1280px column on Payload's gutter, padded 40px at the top, stacking at 24px (18px below 768px).
+
+**Dashboard order:** greeting and date line (centred), then the find-or-create pill (`min(860px, 100%)`, centred), then a centred row of create chips, then three panels (Leads in Sales hue, Content in Content hue, Site in Site identity hue) on an `auto-fit` grid with a 300px minimum and an 18px gap. Last comes "Everything else", one wrapping strip of collection chips sorted by count, most-used first, below a hairline. Below 768px the create chips become a single horizontal scroller that bleeds to the gutters, the ⌘K hint is hidden, and below 480px the placeholder shortens.
+
+**Sidebar.** Groups are 14px apart. Links pull 10px into the gutter so their hover ground aligns with the label text. A "Dashboard" home row in gold sits above the groups, so the home view has an active row like every other view.
+
+### Elevation & Depth
+
+The Studio keeps the public site's quiet, layered depth with its own two levels. Both are a 1px ring plus an ambient lift, mixed from `--neutral-950`:
+
+- **Studio rest** (`0 0 0 1px border, 0 1px 2px neutral-950/5%, 0 8px 24px neutral-950/6%`): panels and the list table.
+- **Studio lift** (`0 0 0 1px border-strong, 0 2px 4px neutral-950/6%, 0 14px 34px neutral-950/11%`): the find pill's result panel.
+- **Dark scheme**: the ambient layer becomes `black` at 30% (rest) and 40% (lift). `--neutral-950` is the dark page ground itself, so a shadow mixed from it would not show. This is the one disclosed exception to the Soft Low Shadow Rule's 26% cap, and it applies to the Studio's dark scheme only.
+- **Action chip hover** lifts 1px with `0 6px 14px neutral-950/7%`; the primary button carries the public site's gold ambient shadow at `0 2px 8px brand-700/18%`.
+
+Motion runs on one curve, `cubic-bezier(0.16, 1, 0.3, 1)`, at 0.16–0.25s. The result panel drops in over 0.22s (6px and a fade). Every transition and the drop animation are switched off under `prefers-reduced-motion`.
+
+### Shapes
+
+The Studio uses Payload's radius scale, set to the world: **8px** (`studio-sm`) on nav links, rows and secondary buttons; **12px** (`studio-md`) on result options; **18px** (`studio-lg`) on panels, the list table and the result panel, the same as the public site's photographic frame. The find pill, its button, action chips, collection chips and status pills are full pills. Group chips are 8px squares at a **3px** corner (`studio-chip`). Status dots are 6px circles. The ⌘K key hint is a 6px-cornered hairline box. A panel's group cap is a 3px background band, so it follows the panel's top radius.
+
+### Components
+
+**Sidebar navigation.** Payload's elevation tokens are re-scoped to the shell, so the tenant selector, labels and links all inherit it, and the shell declares `color-scheme: dark`. Each group label is preceded by its 8px chip. The active row is tinted with the group's own hue (22% into the shell, `neutral-50` text), and Payload's side indicator bar is removed. The tint marks the row.
+
+**Primary button.** The public action, unchanged in role: `brand-400` fill, charcoal text, `brand-300` on hover. Disabled goes to `neutral-200` / `neutral-500` (`neutral-800` / `neutral-400` in dark) with no shadow. Secondary buttons only take the 8px corner.
+
+**Focus.** Everywhere it is a 2px solid `--color-ring` outline at a 2px offset (`brand-500` light, 3.5:1 on the page; `brand-300` dark and inside the sidebar).
+
+**Find or Create (signature).** The landing hero's search pill at desk scale: a white pill with a hairline ring and an ambient shadow, a 22px search icon, a 46px input, the ⌘K / Ctrl K hint, and a gold "Search" end. It is a standard combobox. It searches every collection this user can read, live after two characters. A query that starts with "new" offers create actions instead. Results drop into an 18px-cornered panel. Each option leads with its group chip, and the selected option takes its group's tint, with its meta line in the group's ink.
+
+**Action chips.** 38px white pills with a hairline inset ring, a group chip and a 13px 600 label: one per create action the user is allowed, plus "Edit theme" and "Preview site".
+
+**Panels.** White, 18px, studio rest shadow, capped by a 3px band in the group's hue. The head holds a 15px title and a muted link or note at the inline end; a 20px lead sentence follows, then rows. Rows are 42px links with a single-line title (600), an optional status pill, and muted meta at the end. Between rows is a hairline inset 8px from each side, so the rule never bends with a row's hover radius. Hover is the group tint at 70%. An untitled document shows as muted italic. An empty panel says what will arrive and from where, in muted 13px, max 42ch.
+
+**Collection chips.** 34px white pills: group chip, label, muted count. Hover fills the group tint, warms the ring to the hue at 45%, and turns label and count to the group ink.
+
+**Status pill.** Tint ground, ink text, 12px 600, a 6px dot of the state's strength at the inline start. The same component appears in dashboard rows and in the Leads and Projects list columns (`LeadStatusCell`, `ProjectStatusCell`).
+
+**List table.** Payload's table set on paper: a white surface at 18px with the studio rest shadow, muted tracked-caps column heads above a hairline, no zebra striping, hairlines between rows, a `primary-soft` hover, and the title link at 600 turning `primary-ink` with an underline on hover.
+
+### Do's and Don'ts
+
+**Do:**
+- **Do** map Payload tokens onto the theme (`--color-base-*`, `--theme-*`, `--style-radius-*`) rather than restyling stock components one by one.
+- **Do** give a new sidebar group a seed in `GROUP_HUES` and route it through `buildRamp`; use its full, tint and ink roles only as chip, cap and selection ground.
+- **Do** show a state as a status pill with a dot, from the `st-*` palette, mapped in `STAGE_STATUS` or a cell's own table.
+- **Do** keep the gold fill for the primary action and the find pill's button, and gold for the focus ring.
+
+**Don't:**
+- **Don't** fill a button, heading or panel ground with a group hue, or carry a group hue onto the public site.
+- **Don't** use a group hue for a status or a status hue for a group, and don't give a group chip a dot.
+- **Don't** let the portal's group or status hues follow the tenant theme; only `--brand-*`, `--neutral-*` and `--color-*` do.

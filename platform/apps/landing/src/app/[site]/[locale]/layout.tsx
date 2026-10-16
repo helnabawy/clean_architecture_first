@@ -32,6 +32,9 @@ export default async function SiteLayout({ children, params }: { children: React
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href={site.theme.fontHref} />
+        <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+        <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <style dangerouslySetInnerHTML={{ __html: themeToSwitchableCss(site.theme) }} />
         {(['light', 'dark'] as const).map((scheme) => (
           <meta

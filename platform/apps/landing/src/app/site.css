@@ -1766,6 +1766,46 @@ select {
   opacity: 0.85;
   transition: opacity 0.25s ease;
 }
+/*
+ * Each mark rests on the page and rises onto a white card on hover: the card
+ * fades in under it with a gold hairline and a soft warm shadow, the cell lifts
+ * a few pixels and the mark swells slightly. White, because the marks are drawn
+ * for white paper, in either theme.
+ */
+.logos li {
+  padding: 18px 16px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 1px transparent;
+  transition:
+    transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 0.35s ease,
+    box-shadow 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.logos img {
+  transition:
+    opacity 0.25s ease,
+    transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+@media (hover: hover) {
+  .logos li:hover {
+    transform: translateY(-4px);
+    background-color: #fff;
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--color-mark) 40%, transparent),
+      0 14px 28px -16px color-mix(in oklab, var(--color-mark) 45%, rgb(0 0 0 / 0.3));
+  }
+  .logos li:hover img {
+    transform: scale(1.06);
+  }
+}
+.logos li:has(a:focus-visible) {
+  transform: translateY(-4px);
+  background-color: #fff;
+  box-shadow: 0 0 0 2px var(--color-mark);
+}
+.logos li > a:focus-visible {
+  outline: none;
+}
 .logos li:hover img {
   opacity: 1;
 }
@@ -3268,6 +3308,43 @@ span.pager__step {
   max-width: 100%;
   max-height: 64px;
   object-fit: contain;
+}
+/*
+ * Hover lifts the tile off the page: a short rise, a soft warm shadow, a gold
+ * hairline and a slight swell of the mark. The track scrolls on x, which clips
+ * y too, so it carries block padding (cancelled by a negative margin) to give
+ * the rise and the shadow room without moving the layout.
+ */
+.logorail__track {
+  padding-block: 14px;
+  margin-block: -14px;
+}
+.logorail__track li {
+  box-shadow: 0 0 0 1px transparent;
+  transition:
+    transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.logorail__track img {
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+@media (hover: hover) {
+  .logorail__track li:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--color-mark) 45%, transparent),
+      0 10px 22px -12px color-mix(in oklab, var(--color-mark) 40%, rgb(0 0 0 / 0.25));
+  }
+  .logorail__track li:hover img {
+    transform: scale(1.06);
+  }
+}
+.logorail__track li:has(a:focus-visible) {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 2px var(--color-mark);
+}
+.logorail__track li > a:focus-visible {
+  outline: none;
 }
 .logorail__arrow {
   background: transparent;

@@ -15,7 +15,7 @@ import { canEditContent, isService, isSuperAdmin, TENANT_ROLES } from './access/
 import { Agents, Areas, Developers, Listings, Pages, Posts } from './collections/catalog'
 import { Media, Tenants, Users } from './collections/core'
 import { Projects } from './collections/Projects'
-import { Categories, Comments, Leads, Testimonials } from './collections/support'
+import { Categories, Chats, Comments, Leads, Testimonials } from './collections/support'
 import { Brand, Navigation, Themes } from './collections/tenant-globals'
 import { pathFor } from './lib/paths'
 import type { Config } from './payload-types'
@@ -59,6 +59,7 @@ export default buildConfig({
     Agents,
     Testimonials,
     Leads,
+    Chats,
     Media,
     Brand,
     Themes,
@@ -133,6 +134,7 @@ export default buildConfig({
         agents: {},
         testimonials: {},
         leads: {},
+        chats: {},
         media: {},
         redirects: {},
         brand: { isGlobal: true },

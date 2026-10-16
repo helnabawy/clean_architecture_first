@@ -20,6 +20,15 @@ export function WhatsAppIcon() {
   )
 }
 
+export function ChatIcon() {
+  return (
+    <svg {...base}>
+      <path d="M4.5 6A1.5 1.5 0 0 1 6 4.5h12A1.5 1.5 0 0 1 19.5 6v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5H6A1.5 1.5 0 0 1 4.5 15z" />
+      <path d="M8.5 9.5h7M8.5 12.5h4.5" />
+    </svg>
+  )
+}
+
 export function PhoneIcon() {
   return (
     <svg {...base}>
@@ -67,6 +76,26 @@ export function SearchIcon() {
     <svg {...base}>
       <circle cx="11" cy="11" r="6.5" />
       <path d="M15.8 15.8L20 20" />
+    </svg>
+  )
+}
+
+export function GridIcon() {
+  return (
+    <svg {...base}>
+      <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" />
+      <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" />
+      <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" />
+      <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" />
+    </svg>
+  )
+}
+
+export function ListIcon() {
+  return (
+    <svg {...base}>
+      <path d="M9 6h11M9 12h11M9 18h11" />
+      <path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" strokeWidth={2.6} />
     </svg>
   )
 }

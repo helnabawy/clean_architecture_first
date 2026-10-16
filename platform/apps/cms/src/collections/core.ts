@@ -97,7 +97,10 @@ export const Media: CollectionConfig = {
       type: 'text',
       required: true,
       localized: true,
-      admin: { description: 'Describe what is in the image. Read by screen readers, search engines and AI.' },
+      admin: {
+        description: 'Describe what is in the image. Read by screen readers, search engines and AI.',
+        components: { Field: '/components/admin/AltTextField#AltTextField' },
+      },
     },
     { name: 'caption', type: 'text', localized: true },
   ],

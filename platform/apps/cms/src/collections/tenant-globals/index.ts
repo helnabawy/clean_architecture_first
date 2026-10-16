@@ -281,12 +281,29 @@ const navItem: Field[] = [
   },
 ]
 
+/** AI chat settings appear only once the tenant turns the chat on. */
+const whenChatOn = { condition: (_: unknown, s: { enabled?: boolean }) => s?.enabled === true }
+
 export const Navigation = tenantGlobal({
   slug: 'navigation',
   labels: { singular: 'Navigation', plural: 'Navigation' },
   fields: [
     { name: 'header', type: 'array', fields: navItem, admin: { description: 'Items with sub-items become menus' } },
-    { name: 'headerCta', type: 'group', fields: [link] },
+    {
+      name: 'headerCta',
+      type: 'group',
+      label: 'Header button',
+      fields: [
+        {
+          name: 'enabled',
+          type: 'checkbox',
+          label: 'Show a button in the header',
+          defaultValue: true,
+          admin: { description: 'Leave the link empty to use WhatsApp with the Brand number' },
+        },
+        { ...link, admin: { condition: (_, s) => s?.enabled !== false } } as Field,
+      ],
+    },
     {
       name: 'footerColumns',
       type: 'array',
@@ -306,6 +323,37 @@ export const Navigation = tenantGlobal({
       type: 'checkbox',
       defaultValue: false,
       admin: { description: 'Floating WhatsApp button using the Brand number' },
+    },
+    {
+      name: 'aiChat',
+      type: 'group',
+      label: 'AI chat',
+      admin: { description: 'Optional. When on, the chat takes the floating spot and WhatsApp moves inside it.' },
+      fields: [
+        { name: 'enabled', type: 'checkbox', label: 'Show the AI chat', defaultValue: false },
+        { name: 'launcherLabel', type: 'text', localized: true, admin: { ...whenChatOn, description: 'Text on the floating button' } },
+        { name: 'greeting', type: 'text', localized: true, admin: { ...whenChatOn, description: 'First message visitors see' } },
+        {
+          name: 'instructions',
+          type: 'textarea',
+          localized: true,
+          admin: { ...whenChatOn, description: 'Tone and rules for the assistant, added to its standard prompt' },
+        },
+        {
+          name: 'handoffToWhatsApp',
+          type: 'checkbox',
+          defaultValue: true,
+          label: 'Offer to continue on WhatsApp (Brand number)',
+          admin: whenChatOn,
+        },
+        {
+          name: 'captureLead',
+          type: 'checkbox',
+          defaultValue: true,
+          label: 'Ask for name and phone, and file a lead',
+          admin: whenChatOn,
+        },
+      ],
     },
   ],
 })

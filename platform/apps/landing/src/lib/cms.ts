@@ -51,9 +51,17 @@ async function get<T>(path: string, params: Query, { locale, draft, tags: cacheT
 
 type List<T> = { docs: T[]; totalDocs: number }
 
+/** One page of a list, with the counts a pager needs. */
+export type Paged<T> = { docs: T[]; page: number; totalPages: number; totalDocs: number }
+
 export async function find<T>(collection: string, params: Query, opts: ReadOptions): Promise<T[]> {
   const data = await get<List<T>>(collection, { depth: 1, limit: 100, ...params }, opts)
   return data.docs
+}
+
+export async function findPage<T>(collection: string, params: Query & { page: number; limit: number }, opts: ReadOptions): Promise<Paged<T>> {
+  const data = await get<List<T> & { page?: number; totalPages?: number }>(collection, { depth: 1, ...params }, opts)
+  return { docs: data.docs, page: data.page ?? params.page, totalPages: data.totalPages ?? 1, totalDocs: data.totalDocs }
 }
 
 export async function findOne<T>(collection: string, params: Query, opts: ReadOptions): Promise<T | null> {

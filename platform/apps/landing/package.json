@@ -12,6 +12,7 @@
     "assets:limewash": "node scripts/limewash.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.135.0",
     "@payloadcms/live-preview-react": "3.90.2",
     "@platform/theme": "workspace:*",
     "next": "16.3.3",
@@ -22,9 +23,9 @@
     "@types/node": "22.19.9",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
-    "typescript": "5.9.3",
-    "vitest": "4.0.18",
     "payload": "3.90.2",
-    "sharp": "0.35.4"
+    "sharp": "0.35.4",
+    "typescript": "5.9.3",
+    "vitest": "4.0.18"
   }
 }

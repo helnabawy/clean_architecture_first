@@ -31,6 +31,7 @@ import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 }
 import { AssignTenantFieldTrigger as AssignTenantFieldTrigger_1d0591e3cf4f332c83a86da13a0de59a } from '@payloadcms/plugin-multi-tenant/client'
 import { ProjectStatusCell as ProjectStatusCell_3ebd9fa4ab1a94cb7b96564c77513c7d } from '../../../components/admin/ProjectStatusCell'
 import { LeadStatusCell as LeadStatusCell_08ae8d8e212959ebcb7d4736dfe68ee0 } from '../../../components/admin/LeadStatusCell'
+import { AltTextField as AltTextField_55da38232949406e0f5f7b1e788426ac } from '../../../components/admin/AltTextField'
 import { WatchTenantCollection as WatchTenantCollection_1d0591e3cf4f332c83a86da13a0de59a } from '@payloadcms/plugin-multi-tenant/client'
 import { StudioIcon as StudioIcon_bfcf0e2cc1c0da3c36cfd8b8a24ed747 } from '../../../components/admin/StudioChrome'
 import { LoginLogo as LoginLogo_7610ac457af3bc190ff8e5e7f9c84f53 } from '../../../components/admin/LoginBrand'
@@ -78,6 +79,7 @@ export const importMap = {
   "@payloadcms/plugin-multi-tenant/client#AssignTenantFieldTrigger": AssignTenantFieldTrigger_1d0591e3cf4f332c83a86da13a0de59a,
   "/components/admin/ProjectStatusCell#ProjectStatusCell": ProjectStatusCell_3ebd9fa4ab1a94cb7b96564c77513c7d,
   "/components/admin/LeadStatusCell#LeadStatusCell": LeadStatusCell_08ae8d8e212959ebcb7d4736dfe68ee0,
+  "/components/admin/AltTextField#AltTextField": AltTextField_55da38232949406e0f5f7b1e788426ac,
   "@payloadcms/plugin-multi-tenant/client#WatchTenantCollection": WatchTenantCollection_1d0591e3cf4f332c83a86da13a0de59a,
   "/components/admin/StudioChrome#StudioIcon": StudioIcon_bfcf0e2cc1c0da3c36cfd8b8a24ed747,
   "/components/admin/LoginBrand#LoginLogo": LoginLogo_7610ac457af3bc190ff8e5e7f9c84f53,

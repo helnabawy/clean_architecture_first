@@ -8,7 +8,7 @@ import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { compileTheme, type CompiledTheme, type ThemeTokens } from '@platform/theme'
 
-import { find, findOne, tags } from './cms'
+import { find, findOne, findPage, tags } from './cms'
 import type { Area, Brand, Comment, Developer, Listing, Locale, Navigation, Post, Project, Tenant, Testimonial, Theme } from './types'
 
 export type Site = {
@@ -176,6 +176,17 @@ export async function getDevelopers(site: Site) {
   return find<Developer>(
     'developers',
     { where: { tenant: { equals: site.tenant.id } }, depth: 1, sort: 'name', joins: false },
+    listOpts(site, 'developers'),
+  )
+}
+
+/** Developers on the index, a page at a time. */
+export const DEVELOPERS_PER_PAGE = 12
+
+export async function getDeveloperPage(site: Site, page: number) {
+  return findPage<Developer>(
+    'developers',
+    { where: { tenant: { equals: site.tenant.id } }, depth: 1, sort: 'name', joins: false, page, limit: DEVELOPERS_PER_PAGE },
     listOpts(site, 'developers'),
   )
 }

@@ -25,7 +25,7 @@ export function DeveloperCards({ developers, counts, locale }: { developers: Dev
         return (
           <li key={dev.id} className="dev">
             <span className="dev__mark" aria-hidden>
-              {logo ? <Image src={logo.src} width={logo.width} height={logo.height} alt="" sizes="200px" /> : <span className="dev__initial display">{dev.name.slice(0, 1)}</span>}
+              {logo ? <Image src={logo.src} width={logo.width} height={logo.height} alt="" sizes="(max-width: 760px) 100vw, 420px" /> : <span className="dev__initial display">{dev.name.slice(0, 1)}</span>}
             </span>
             <div className="dev__body">
               <h2 className="dev__name">

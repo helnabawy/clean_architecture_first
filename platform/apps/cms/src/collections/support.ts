@@ -1,6 +1,6 @@
 import type { Access, CollectionConfig, Where } from 'payload'
 
-import { anyone, authenticated, canAdminTenant, canEditContent, isSuperAdmin, tenantsWithRole } from '@/access/roles'
+import { anyone, authenticated, canAdminTenant, canEditContent, isService, isSuperAdmin, tenantsWithRole } from '@/access/roles'
 import { slugIndex, tenantSlug } from '@/fields'
 import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { User } from '@/payload-types'
@@ -94,7 +94,7 @@ export const Leads: CollectionConfig = {
           name: 'intent',
           type: 'select',
           defaultValue: 'consultation',
-          options: ['consultation', 'callback', 'viewing', 'brochure', 'listing-enquiry'],
+          options: ['consultation', 'callback', 'viewing', 'brochure', 'listing-enquiry', 'ai-chat'],
         },
         {
           name: 'status',
@@ -120,6 +120,12 @@ export const Leads: CollectionConfig = {
       fields: [
         { name: 'project', type: 'relationship', relationTo: 'projects' },
         { name: 'listing', type: 'relationship', relationTo: 'listings' },
+        {
+          name: 'chat',
+          type: 'relationship',
+          relationTo: 'chats',
+          admin: { readOnly: true, description: 'The AI chat this lead came from' },
+        },
       ],
     },
     {
@@ -139,6 +145,79 @@ export const Leads: CollectionConfig = {
       admin: { readOnly: true, description: 'Visitor agreed to be contacted (PDPL)' },
     },
     { name: 'notes', type: 'textarea' },
+  ],
+  timestamps: true,
+}
+
+/**
+ * A chat is visible to whoever can see its lead; unconverted chats only to managers.
+ * The landing app's service user keeps the transcript, so it reads and appends too.
+ */
+const ownChats: Access = ({ req }): boolean | Where => {
+  const user = req.user as User | null
+  if (!user) return false
+  if (isSuperAdmin(user) || isService(user)) return true
+  const managed = tenantsWithRole(user, ['tenant-admin', 'editor'])
+  if (managed.length) return { or: [{ tenant: { in: managed } }, { 'lead.assignee': { equals: user.id } }] }
+  return { 'lead.assignee': { equals: user.id } }
+}
+
+/**
+ * Conversations from the optional AI chat on the site. Like leads, the landing
+ * app's server route writes them; a chat that collects contact details links to
+ * the lead it filed.
+ */
+export const Chats: CollectionConfig = {
+  slug: 'chats',
+  admin: {
+    group: 'Sales',
+    defaultColumns: ['status', 'lead', 'createdAt', 'updatedAt'],
+  },
+  access: {
+    create: authenticated,
+    read: ownChats,
+    update: ownChats,
+    delete: canAdminTenant,
+  },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'status',
+          type: 'select',
+          defaultValue: 'open',
+          options: ['open', 'converted', 'closed'],
+        },
+        { name: 'lead', type: 'relationship', relationTo: 'leads' },
+      ],
+    },
+    {
+      name: 'messages',
+      type: 'array',
+      admin: { readOnly: true },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'role', type: 'select', required: true, options: ['user', 'assistant'] },
+            { name: 'at', type: 'date', admin: { date: { pickerAppearance: 'dayAndTime' } } },
+          ],
+        },
+        { name: 'content', type: 'textarea', required: true },
+      ],
+    },
+    {
+      name: 'context',
+      type: 'group',
+      admin: { description: 'Captured automatically' },
+      fields: [
+        { name: 'pageUrl', type: 'text', admin: { readOnly: true } },
+        { name: 'locale', type: 'text', admin: { readOnly: true } },
+        { name: 'project', type: 'relationship', relationTo: 'projects', admin: { readOnly: true } },
+        { name: 'listing', type: 'relationship', relationTo: 'listings', admin: { readOnly: true } },
+      ],
+    },
   ],
   timestamps: true,
 }

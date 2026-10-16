@@ -4,6 +4,7 @@ import type { Site } from '@/lib/site'
 import { BrandLogo } from './BrandLogo'
 import { MenuIcon, WhatsAppIcon } from './icons'
 import { NavLink } from './NavLink'
+import { NavMenu, type NavChild } from './NavMenu'
 import { ThemeToggle } from './ThemeToggle'
 import { hrefFor, localePath } from './links'
 
@@ -11,10 +12,31 @@ import { hrefFor, localePath } from './links'
 export function Masthead({ site, altPath }: { site: Site; altPath: string }) {
   const d = t(site.locale)
   const name = site.brand?.siteName ?? site.tenant.name
+  const resolve = (link: Parameters<typeof hrefFor>[0]) => hrefFor(link, site.locale, site.brand?.whatsapp)
+  /* An item with sub-items is a menu: its own link, if any, is not used, so the
+     label only has to name the group. */
   const items = (site.navigation?.header ?? [])
-    .map((item) => ({ label: item.link?.label, href: hrefFor(item.link, site.locale, site.brand?.whatsapp) }))
-    .filter((i): i is { label: string; href: string } => Boolean(i.label && i.href))
+    .map((item) => ({
+      label: item.link?.label,
+      href: resolve(item.link),
+      children: (item.children ?? [])
+        .map((c) => ({ label: c.link?.label, href: resolve(c.link) }))
+        .filter((c): c is NavChild => Boolean(c.label && c.href)),
+    }))
+    .filter((i): i is { label: string; href: string | null; children: NavChild[] } => Boolean(i.label && (i.href || i.children.length)))
   const wa = whatsappHref(site.brand?.whatsapp, d.whatsapp)
+  /* The header button is the editor's to switch off. Left on with no link set,
+     it is the WhatsApp line, as it always was; a WhatsApp link keeps the
+     prefilled message rather than opening an empty chat. */
+  const ctaSettings = site.navigation?.headerCta
+  const ctaLink = ctaSettings?.link
+  const ctaIsWhatsApp = !ctaLink?.type || ctaLink.type === 'whatsapp' || !resolve(ctaLink)
+  const cta =
+    ctaSettings?.enabled === false
+      ? null
+      : ctaIsWhatsApp
+        ? wa && { href: wa, label: ctaLink?.label || d.whatsapp, whatsapp: true }
+        : { href: resolve(ctaLink)!, label: ctaLink?.label || d.whatsapp, whatsapp: false }
   const other = site.locale === 'en' ? 'ar' : 'en'
   const bilingual = site.tenant.enabledLocales?.includes(other)
 
@@ -34,11 +56,15 @@ export function Masthead({ site, altPath }: { site: Site; altPath: string }) {
 
         {items.length > 0 && (
           <nav className="masthead__nav" aria-label={d.menu}>
-            {items.map((i) => (
-              <NavLink key={i.href} href={i.href}>
-                {i.label}
-              </NavLink>
-            ))}
+            {items.map((i) =>
+              i.children.length ? (
+                <NavMenu key={i.label} label={i.label} items={i.children} />
+              ) : (
+                <NavLink key={i.href} href={i.href!}>
+                  {i.label}
+                </NavLink>
+              ),
+            )}
           </nav>
         )}
 
@@ -50,13 +76,18 @@ export function Masthead({ site, altPath }: { site: Site; altPath: string }) {
 
         <ThemeToggle labels={{ theme: d.theme, toDark: d.themeToDark, toLight: d.themeToLight }} />
 
-        {wa && (
-          <a className="btn btn--line btn--small" href={wa} target="_blank" rel="noopener">
-            <WhatsAppIcon />
-            <span className="masthead__cta-text">{d.whatsapp}</span>
-            <span className="visually-hidden">{d.whatsappShort}</span>
-          </a>
-        )}
+        {cta &&
+          (cta.whatsapp ? (
+            <a className="btn btn--line btn--small" href={cta.href} target="_blank" rel="noopener">
+              <WhatsAppIcon />
+              <span className="masthead__cta-text">{cta.label}</span>
+              <span className="visually-hidden">{d.whatsappShort}</span>
+            </a>
+          ) : (
+            <a className="btn btn--line btn--small" href={cta.href}>
+              {cta.label}
+            </a>
+          ))}
 
         <details className="masthead__menu">
           <summary>
@@ -64,11 +95,22 @@ export function Masthead({ site, altPath }: { site: Site; altPath: string }) {
             {d.menu}
           </summary>
           <nav className="masthead__drawer" aria-label={d.menu}>
-            {items.map((i) => (
-              <NavLink key={i.href} href={i.href}>
-                {i.label}
-              </NavLink>
-            ))}
+            {items.map((i) =>
+              i.children.length ? (
+                <div key={i.label} className="masthead__group" role="group" aria-label={i.label}>
+                  <span aria-hidden>{i.label}</span>
+                  {i.children.map((c) => (
+                    <NavLink key={c.href} href={c.href}>
+                      {c.label}
+                    </NavLink>
+                  ))}
+                </div>
+              ) : (
+                <NavLink key={i.href} href={i.href!}>
+                  {i.label}
+                </NavLink>
+              ),
+            )}
             {bilingual && (
               <a href={localePath(altPath, other)} hrefLang={other} lang={other}>
                 {d.languageName}

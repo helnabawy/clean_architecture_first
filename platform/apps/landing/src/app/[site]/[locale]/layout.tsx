@@ -5,7 +5,7 @@ import { themeToSwitchableCss } from '@platform/theme'
 
 import '../../site.css'
 import { JsonLd } from '@/components/JsonLd'
-import { themeScript } from '@/components/ThemeToggle'
+import { ThemeScript } from '@/components/ThemeToggle'
 import { CMS_URL } from '@/lib/cms'
 import { t } from '@/lib/i18n'
 import { organization } from '@/lib/seo'
@@ -42,7 +42,7 @@ export default async function SiteLayout({ children, params }: { children: React
             data-scheme={scheme}
           />
         ))}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ThemeScript />
       </head>
       <body>
         <a className="skip" href="#main">

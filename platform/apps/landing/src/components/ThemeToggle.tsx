@@ -15,6 +15,22 @@ const DARK = '(prefers-color-scheme: dark)'
  */
 export const themeScript = `(function(){try{var m=localStorage.getItem('${KEY}');if(m==='light'||m==='dark'){document.documentElement.dataset.theme=m;document.querySelectorAll('meta[name="theme-color"][data-scheme]').forEach(function(t){t.media=t.dataset.scheme===m?'all':'not all'})}}catch(e){}})()`
 
+/**
+ * Emits themeScript into <head>. It only needs to run from the server HTML;
+ * when React builds the element in the browser (a remount, e.g. in the CMS
+ * live preview) it would never execute and React warns, so on the client it
+ * is marked as an inert data block instead.
+ */
+export function ThemeScript() {
+  return (
+    <script
+      type={typeof window === 'undefined' ? undefined : 'text/plain'}
+      suppressHydrationWarning
+      dangerouslySetInnerHTML={{ __html: themeScript }}
+    />
+  )
+}
+
 function current(): Mode {
   const pinned = document.documentElement.dataset.theme
   if (pinned === 'light' || pinned === 'dark') return pinned

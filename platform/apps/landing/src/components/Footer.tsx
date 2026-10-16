@@ -4,8 +4,9 @@ import { whatsappHref } from '@/lib/format'
 import { t } from '@/lib/i18n'
 import { getProjects, type Site } from '@/lib/site'
 import { BrandLogo } from './BrandLogo'
+import { ChatWidget } from './ChatWidget'
 import { InstagramIcon, WhatsAppIcon } from './icons'
-import { hrefFor, localePath } from './links'
+import { hrefFor, localePath, privacyHref } from './links'
 
 const SOCIAL: Record<string, string> = {
   instagram: 'Instagram',
@@ -30,6 +31,7 @@ export async function Footer({ site }: { site: Site }) {
     .filter((l): l is { label: string; href: string } => Boolean(l.label && l.href))
   const socials = (b?.socials ?? []).filter((s) => !HIDDEN_SOCIALS.has(s.platform))
   const wa = whatsappHref(b?.whatsapp, d.whatsapp)
+  const chat = site.navigation?.aiChat
   const year = new Date().getFullYear()
   /* The reference's "Latest Listing" column: the most recently updated projects. */
   const projects = (await getProjects(site, {}, 4)).slice(0, 4)
@@ -124,11 +126,24 @@ export async function Footer({ site }: { site: Site }) {
           </div>
         </div>
       </footer>
-      {wa && site.navigation?.floatingWhatsApp !== false && (
-        <a className="btn btn--wa float-wa" href={wa} target="_blank" rel="noopener" aria-label={d.whatsapp}>
-          <WhatsAppIcon />
-          <span className="float-wa__text">{d.whatsappShort}</span>
-        </a>
+      {chat?.enabled ? (
+        <ChatWidget
+          labels={{ ...d.chat, consent: d.form.consent(name), privacy: d.form.privacy }}
+          locale={site.locale}
+          greeting={chat.greeting}
+          launcherLabel={chat.launcherLabel}
+          whatsappHref={chat.handoffToWhatsApp !== false ? wa : null}
+          captureLead={chat.captureLead !== false}
+          privacyHref={privacyHref(site)}
+        />
+      ) : (
+        wa &&
+        site.navigation?.floatingWhatsApp !== false && (
+          <a className="btn btn--wa float-wa" href={wa} target="_blank" rel="noopener" aria-label={d.whatsapp}>
+            <WhatsAppIcon />
+            <span className="float-wa__text">{d.whatsappShort}</span>
+          </a>
+        )
       )}
     </>
   )

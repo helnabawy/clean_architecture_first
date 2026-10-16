@@ -11,7 +11,7 @@ const ROUTES: Record<string, (doc: Doc) => string> = {
   projects: (d) => `/projects/${d.slug}`,
   areas: (d) => `/areas${d.breadcrumbs?.at(-1)?.url ?? `/${d.slug}`}`,
   developers: (d) => `/developers/${d.slug}`,
-  listings: (d) => `/${d.action === 'rent' ? 'rent' : 'buy'}/${d.slug}`,
+  listings: (d) => `/action/${d.action === 'rent' ? 'rent' : 'buy'}/${d.slug}`,
   posts: (d) => `/blog/${d.slug}`,
   agents: (d) => `/team/${d.slug}`,
 }

@@ -78,6 +78,7 @@ export interface Config {
     agents: Agent;
     testimonials: Testimonial;
     leads: Lead;
+    chats: Chat;
     media: Media;
     brand: Brand;
     themes: Theme;
@@ -108,6 +109,7 @@ export interface Config {
     agents: AgentsSelect<false> | AgentsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
+    chats: ChatsSelect<false> | ChatsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     brand: BrandSelect<false> | BrandSelect<true>;
     themes: ThemesSelect<false> | ThemesSelect<true>;
@@ -1469,12 +1471,16 @@ export interface Lead {
   name: string;
   email?: string | null;
   phone: string;
-  intent?: ('consultation' | 'callback' | 'viewing' | 'brochure' | 'listing-enquiry') | null;
+  intent?: ('consultation' | 'callback' | 'viewing' | 'brochure' | 'listing-enquiry' | 'ai-chat') | null;
   status?: ('new' | 'contacted' | 'qualified' | 'viewing' | 'negotiation' | 'won' | 'lost') | null;
   assignee?: (number | null) | User;
   message?: string | null;
   project?: (number | null) | Project;
   listing?: (number | null) | Listing;
+  /**
+   * The AI chat this lead came from
+   */
+  chat?: (number | null) | Chat;
   /**
    * Captured automatically
    */
@@ -1537,6 +1543,35 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "chats".
+ */
+export interface Chat {
+  id: number;
+  tenant?: (number | null) | Tenant;
+  status?: ('open' | 'converted' | 'closed') | null;
+  lead?: (number | null) | Lead;
+  messages?:
+    | {
+        role: 'user' | 'assistant';
+        at?: string | null;
+        content: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Captured automatically
+   */
+  context?: {
+    pageUrl?: string | null;
+    locale?: string | null;
+    project?: (number | null) | Project;
+    listing?: (number | null) | Listing;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1728,6 +1763,10 @@ export interface Navigation {
       }[]
     | null;
   headerCta?: {
+    /**
+     * Leave the link empty to use WhatsApp with the Brand number
+     */
+    enabled?: boolean | null;
     link?: {
       label?: string | null;
       type?: ('internal' | 'custom' | 'whatsapp' | 'phone') | null;
@@ -1830,6 +1869,26 @@ export interface Navigation {
    * Floating WhatsApp button using the Brand number
    */
   floatingWhatsApp?: boolean | null;
+  /**
+   * Optional. When on, the chat takes the floating spot and WhatsApp moves inside it.
+   */
+  aiChat?: {
+    enabled?: boolean | null;
+    /**
+     * Text on the floating button
+     */
+    launcherLabel?: string | null;
+    /**
+     * First message visitors see
+     */
+    greeting?: string | null;
+    /**
+     * Tone and rules for the assistant, added to its standard prompt
+     */
+    instructions?: string | null;
+    handoffToWhatsApp?: boolean | null;
+    captureLead?: boolean | null;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -2033,6 +2092,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'leads';
         value: number | Lead;
+      } | null)
+    | ({
+        relationTo: 'chats';
+        value: number | Chat;
       } | null)
     | ({
         relationTo: 'media';
@@ -2842,6 +2905,7 @@ export interface LeadsSelect<T extends boolean = true> {
   message?: T;
   project?: T;
   listing?: T;
+  chat?: T;
   context?:
     | T
     | {
@@ -2851,6 +2915,33 @@ export interface LeadsSelect<T extends boolean = true> {
       };
   consent?: T;
   notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "chats_select".
+ */
+export interface ChatsSelect<T extends boolean = true> {
+  tenant?: T;
+  status?: T;
+  lead?: T;
+  messages?:
+    | T
+    | {
+        role?: T;
+        at?: T;
+        content?: T;
+        id?: T;
+      };
+  context?:
+    | T
+    | {
+        pageUrl?: T;
+        locale?: T;
+        project?: T;
+        listing?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
@@ -3049,6 +3140,7 @@ export interface NavigationSelect<T extends boolean = true> {
   headerCta?:
     | T
     | {
+        enabled?: T;
         link?:
           | T
           | {
@@ -3091,6 +3183,16 @@ export interface NavigationSelect<T extends boolean = true> {
         id?: T;
       };
   floatingWhatsApp?: T;
+  aiChat?:
+    | T
+    | {
+        enabled?: T;
+        launcherLabel?: T;
+        greeting?: T;
+        instructions?: T;
+        handoffToWhatsApp?: T;
+        captureLead?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

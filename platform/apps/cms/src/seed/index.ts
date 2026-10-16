@@ -156,6 +156,9 @@ async function reset(payload: Payload) {
   await payload.delete({ collection: 'users', where: { email: { like: '@platform.local' } } })
   const seeded = await payload.find({ collection: 'tenants', where: { slug: { in: ['lamaison', 'demo-agency'] } }, limit: 10 })
   for (const t of seeded.docs) await payload.delete({ collection: 'tenants', id: t.id, context: ctx })
+  // Deleting a tenant leaves its uploads behind with no owner. Left to pile up,
+  // their filenames collide with the next run's, and the upload is refused.
+  await payload.delete({ collection: 'media', where: { tenant: { exists: false } }, overrideAccess: true, context: ctx })
 }
 
 async function seed() {
@@ -220,20 +223,27 @@ async function seed() {
       data: {
         tenant,
         _status: 'published',
-        // The sections the current site carries, in its order.
+        // Everything that is listed for sale or rent sits under one menu, so the
+        // bar stays short: home, the work, the partners, the writing, the firm.
         header: [
           { link: { label: 'Home', type: 'custom', url: '/' } },
-          { link: { label: 'Exclusives', type: 'custom', url: '/#exclusives' } },
-          { link: { label: 'Projects', type: 'custom', url: '/projects' } },
-          { link: { label: 'Developers', type: 'custom', url: '/developers' } },
-          { link: { label: 'Areas', type: 'custom', url: '/#areas' } },
+          {
+            link: { label: 'Our work', type: 'custom' },
+            children: [
+              { link: { label: 'Areas', type: 'custom', url: '/#areas' } },
+              { link: { label: 'Projects', type: 'custom', url: '/projects' } },
+              { link: { label: 'Buy', type: 'custom', url: '/action/buy' } },
+              { link: { label: 'Rent', type: 'custom', url: '/action/rent' } },
+            ],
+          },
+          { link: { label: 'Partners', type: 'custom', url: '/developers' } },
           { link: { label: 'Blog', type: 'custom', url: '/blog' } },
           // About us closes the bar, as it does on the current site, and points at
           // the page rather than a homepage anchor. Contact lives on that page,
           // in the footer and behind the floating WhatsApp button.
           { link: { label: 'About us', type: 'custom', url: '/about-us' } },
         ],
-        headerCta: { link: { label: 'WhatsApp an advisor', type: 'whatsapp' } },
+        headerCta: { enabled: true, link: { label: 'WhatsApp an advisor', type: 'whatsapp' } },
         floatingWhatsApp: true,
         // UAE PDPL requires a published privacy policy; the page below ships as a
         // marked placeholder so the link is never dead while legal text is drafted.
@@ -245,9 +255,11 @@ async function seed() {
 
   const AR_NAV: Record<string, string> = {
     Home: 'الرئيسية',
-    Exclusives: 'الحصريات',
+    'Our work': 'أعمالنا',
     Projects: 'المشاريع',
-    Developers: 'المطورون',
+    Buy: 'شراء',
+    Rent: 'إيجار',
+    Partners: 'شركاؤنا',
     Areas: 'المناطق',
     Blog: 'المدونة',
     'About us': 'من نحن',
@@ -262,8 +274,12 @@ async function seed() {
       context: ctx,
       data: {
         _status: 'published',
-        header: nav.header?.map((h) => ({ ...h, link: { ...h.link, label: AR_NAV[h.link?.label ?? ''] ?? h.link?.label } })),
-        headerCta: { link: { ...nav.headerCta?.link, label: AR_NAV[nav.headerCta?.link?.label ?? ''] } },
+        header: nav.header?.map((h) => ({
+          ...h,
+          link: { ...h.link, label: AR_NAV[h.link?.label ?? ''] ?? h.link?.label },
+          children: h.children?.map((c) => ({ ...c, link: { ...c.link, label: AR_NAV[c.link?.label ?? ''] ?? c.link?.label } })),
+        })),
+        headerCta: { ...nav.headerCta, link: { ...nav.headerCta?.link, label: AR_NAV[nav.headerCta?.link?.label ?? ''] } },
         legal: nav.legal?.map((l) => ({ ...l, link: { ...l.link, label: AR_NAV[l.link?.label ?? ''] ?? l.link?.label } })),
       },
     })

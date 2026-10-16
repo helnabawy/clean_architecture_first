@@ -4,7 +4,7 @@ import type { User } from '@/payload-types'
 
 /**
  * `service` is the landing app's machine user: it may read drafts (for preview)
- * across tenants and create leads, nothing else.
+ * across tenants, create leads and keep AI chat transcripts, nothing else.
  */
 export const PLATFORM_ROLES = ['super-admin', 'service', 'user'] as const
 export const TENANT_ROLES = ['tenant-admin', 'editor', 'agent'] as const

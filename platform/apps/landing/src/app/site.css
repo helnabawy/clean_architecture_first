@@ -360,6 +360,82 @@ select {
   scale: 1 1;
 }
 
+
+/* A bar item with sub-items: same type as its siblings, with a panel under it. */
+.navmenu {
+  position: relative;
+}
+.navmenu__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-fg);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+:lang(ar) .navmenu__trigger {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.9375rem;
+}
+.navmenu__trigger svg {
+  transition: rotate 0.2s ease;
+}
+.navmenu[data-open] .navmenu__trigger svg {
+  rotate: 180deg;
+}
+.navmenu__trigger:hover,
+.navmenu[data-open] .navmenu__trigger,
+.navmenu__trigger[data-current] {
+  color: var(--color-mark-ink);
+}
+.navmenu__list {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: -16px;
+  z-index: 10;
+  display: grid;
+  min-width: 200px;
+  padding: 8px;
+  /* Bridges the gap under the trigger so the pointer can travel into the panel. */
+  margin-block-start: 6px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 28px color-mix(in oklab, var(--neutral-950) 14%, transparent);
+}
+.navmenu__list[hidden] {
+  display: none;
+}
+.navmenu__list::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: -8px;
+  height: 8px;
+}
+.masthead__nav .navmenu__list a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+}
+.masthead__nav .navmenu__list a::after {
+  display: none;
+}
+.masthead__nav .navmenu__list a:hover,
+.masthead__nav .navmenu__list a[aria-current='page'] {
+  background: var(--color-sunken);
+}
+
 .masthead__lang {
   flex: none;
   font-size: 0.8125rem;
@@ -442,6 +518,21 @@ select {
   font-size: 1.125rem;
   font-weight: 500;
   text-decoration: none;
+}
+/* In the drawer a menu is a labelled group: its label, then its pages indented under it. */
+.masthead__group {
+  display: grid;
+  padding-block: 12px 4px;
+}
+.masthead__group > span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-fg-muted);
+}
+.masthead__group a {
+  padding-inline-start: 16px;
 }
 
 /* ── Hero ────────────────────────────────────────────────── */
@@ -614,10 +705,81 @@ select {
   text-transform: none;
   font-size: 0.9375rem;
 }
-/* Buy and rent: three equal filters, sitting under the pills rather than a hero. */
+/*
+ * Buy and rent: the reference's full set of criteria. Too many for one pill,
+ * so the bar opens into a card of boxed fields, the action closing the last row.
+ */
 .searchbar--filters {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-  margin: 0 auto clamp(28px, 4vh, 44px);
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  gap: 8px;
+  margin: 0 auto clamp(20px, 3vh, 28px);
+  padding: 10px;
+  border-radius: var(--radius-md);
+}
+.searchbar--filters .searchbar__field + .searchbar__field {
+  border: 0;
+}
+.searchbar--filters select {
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+.searchbar--filters .searchbar__go {
+  border-radius: var(--radius-sm);
+}
+
+/* Count and clear on one side, the grid / list switch on the other. */
+.results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  width: min(1040px, 100%);
+  margin: 0 auto clamp(20px, 3vh, 32px);
+}
+.results-bar__count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  color: var(--color-fg-muted);
+  font-size: 0.9375rem;
+}
+.results-bar__clear {
+  color: var(--color-fg);
+  text-underline-offset: 3px;
+}
+.view-toggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+.view-toggle__option {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  color: var(--color-fg-muted);
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+.view-toggle__option svg {
+  width: 18px;
+  height: 18px;
+}
+.view-toggle__option:hover {
+  color: var(--color-fg);
+  background: color-mix(in oklab, var(--brand-400) 12%, var(--color-surface));
+}
+.view-toggle__option[aria-current='true'] {
+  background: var(--brand-400);
+  /* Gold fills carry dark ink in either mode. */
+  color: var(--neutral-950);
 }
 
 /* ── Sections ────────────────────────────────────────────── */
@@ -677,9 +839,14 @@ select {
  * of tinted chips. The brief pinned this arrangement.
  */
 .cards {
+  --cards-gap: clamp(20px, 2.4vw, 30px);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: clamp(20px, 2.4vw, 30px);
+  /*
+   * At most three to a row, and auto-fill keeps the empty tracks, so one or two
+   * cards hold a third of the row each instead of stretching across it.
+   */
+  grid-template-columns: repeat(auto-fill, minmax(max(min(290px, 100%), (100% - 2 * var(--cards-gap)) / 3), 1fr));
+  gap: var(--cards-gap);
 }
 .card {
   display: flex;
@@ -1619,6 +1786,72 @@ select {
  * plate with the same contained box the partner strip uses, so a wide wordmark
  * and a tall monogram carry equal weight; the whole card is the link.
  */
+/* ── Pager ───────────────────────────────────────────────── */
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-block-start: clamp(32px, 5vh, 56px);
+}
+.pager ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.pager__page,
+.pager__step,
+.pager__gap {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding-inline: 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.pager__page,
+.pager__step {
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  transition:
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+a.pager__page:hover,
+a.pager__step:hover {
+  box-shadow: inset 0 0 0 1px var(--brand-400);
+  background: color-mix(in oklab, var(--brand-400) 12%, var(--color-surface));
+}
+.pager__page[aria-current='page'] {
+  background: var(--brand-400);
+  /* Gold fills carry dark ink in either mode. */
+  color: var(--neutral-950);
+  font-weight: 600;
+  box-shadow: none;
+}
+.pager__step svg {
+  width: 18px;
+  height: 18px;
+}
+/* The arrow points forward; the previous step turns it around (the rtl rule mirrors both). */
+.pager__step--prev svg {
+  rotate: 180deg;
+}
+span.pager__step {
+  opacity: 0.35;
+}
+.pager__gap {
+  min-width: 24px;
+  padding-inline: 0;
+  color: var(--color-fg-muted);
+}
+
 .devs {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -1648,15 +1881,18 @@ select {
 .dev__mark {
   display: grid;
   place-items: center;
+  position: relative;
   aspect-ratio: 16 / 9;
-  padding: 24px 32px;
+  overflow: hidden;
   background: #fff;
   border-block-end: 1px solid var(--color-border);
 }
+/* The mark fills the whole plate; contain keeps it undistorted. */
 .dev__mark img {
-  width: auto;
-  max-width: 100%;
-  max-height: 64px;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 .dev__initial {
@@ -2602,6 +2838,109 @@ select {
 }
 .float-wa__text {
   display: none;
+}
+
+/* AI chat: takes the floating spot when a tenant turns it on. */
+.chat {
+  position: fixed;
+  inset-inline-end: clamp(14px, 2vw, 28px);
+  bottom: calc(clamp(14px, 2vw, 28px) + 72px);
+  z-index: 31;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 32px));
+  max-height: min(600px, calc(100dvh - 120px));
+  background: var(--color-surface);
+  color: var(--color-fg);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    inset 0 0 0 1px var(--color-border-strong),
+    0 16px 40px color-mix(in oklab, var(--neutral-950) 22%, transparent);
+  overflow: hidden;
+}
+.chat__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border-strong);
+}
+.chat__title {
+  font-weight: 600;
+}
+.chat__close {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--color-fg);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.chat__log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.chat__msg {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chat__msg--assistant {
+  align-self: flex-start;
+  background: var(--color-primary-soft);
+}
+.chat__msg--user {
+  align-self: flex-end;
+  background: var(--brand-400);
+  color: var(--neutral-950);
+}
+.chat__thinking {
+  color: var(--color-fg-muted);
+}
+.chat__lead {
+  gap: 12px;
+}
+.chat__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 12px;
+}
+.chat__compose {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-border-strong);
+}
+.chat__compose textarea {
+  flex: 1;
+  min-height: 44px;
+  max-height: 120px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font: inherit;
+  resize: none;
+}
+.chat__error {
+  padding: 0 16px;
+}
+.chat__error:not(:empty) {
+  padding-bottom: 12px;
 }
 
 /* ── Not found ───────────────────────────────────────────── */

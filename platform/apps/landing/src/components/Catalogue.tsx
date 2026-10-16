@@ -4,8 +4,8 @@ import Link from 'next/link'
 import { ArrowIcon } from './icons'
 import type { ProjectView } from './view'
 
-/** The collection index: numbered entries an investor can scan in seconds. */
-export function Catalogue({ items }: { items: ProjectView[] }) {
+/** The collection index: numbered entries an investor can scan in seconds. Listings draw it too, as the list view. */
+export function Catalogue({ items }: { items: Pick<ProjectView, 'id' | 'href' | 'image' | 'name' | 'island' | 'developer' | 'row'>[] }) {
   return (
     <ol className="catalogue">
       {items.map((p) => (

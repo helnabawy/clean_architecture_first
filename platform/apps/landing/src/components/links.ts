@@ -42,3 +42,12 @@ export function hrefFor(link: CMSLink | null | undefined, locale: Locale, whatsa
       return null
   }
 }
+
+/** The agency's privacy policy, as the first entry of its legal navigation. */
+export function privacyHref(site: {
+  locale: Locale
+  navigation?: { legal?: ({ link?: CMSLink | null } | null)[] | null } | null
+}): string | null {
+  const first = site.navigation?.legal?.[0]
+  return first?.link ? (hrefFor(first.link, site.locale) ?? null) : null
+}

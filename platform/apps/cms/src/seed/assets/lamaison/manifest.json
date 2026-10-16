@@ -1,0 +1,302 @@
+[
+  {
+    "file": "logo-header.png",
+    "kind": "logo",
+    "label": "La Maison logo (header)",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/09/LAMAISON-LOGO-05.png"
+  },
+  {
+    "file": "logo-header-dark.png",
+    "kind": "logo",
+    "label": "La Maison logo (header, on dark)",
+    "origin": "http://lamaison-re.com/wp-content/uploads/2024/12/image.png"
+  },
+  {
+    "file": "logo-footer.png",
+    "kind": "logo",
+    "label": "La Maison logo (footer)",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/09/LAMAISON-LOGO-05.png"
+  },
+  {
+    "file": "logo-mobile.png",
+    "kind": "logo",
+    "label": "La Maison logo (mobile header)",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/12/image.png"
+  },
+  {
+    "file": "hero-skyline.jpg",
+    "kind": "hero",
+    "label": "Hero background - Abu Dhabi skyline",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2026/04/Abu-dhabii-1.jpg"
+  },
+  {
+    "file": "hero-cloud-1.png",
+    "kind": "decor",
+    "label": "Revolution Slider cloud layer 1",
+    "origin": "https://lamaison-re.com/wp-content/uploads/revslider/cloud1.png"
+  },
+  {
+    "file": "hero-cloud-2.png",
+    "kind": "decor",
+    "label": "Revolution Slider cloud layer 2",
+    "origin": "https://lamaison-re.com/wp-content/uploads/revslider/cloud2.png"
+  },
+  {
+    "file": "hero-cloud-3.png",
+    "kind": "decor",
+    "label": "Revolution Slider cloud layer 3",
+    "origin": "https://lamaison-re.com/wp-content/uploads/revslider/cloud3.png"
+  },
+  {
+    "file": "project-yas-lea-villas.png",
+    "kind": "project",
+    "label": "Yas Lea Villas by La Maison",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/04/1.png"
+  },
+  {
+    "file": "project-saadiyat-reserve.png",
+    "kind": "project",
+    "label": "Saadiyat Reserve by La Maison",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/02/saadiyat.png"
+  },
+  {
+    "file": "project-jubail-villas.png",
+    "kind": "project",
+    "label": "Jubail Villas by La Maison",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/02/jubile.png"
+  },
+  {
+    "file": "project-novayas.webp",
+    "kind": "project",
+    "label": "NOVAYAS",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2026/02/NovaYas5.webp"
+  },
+  {
+    "file": "project-yas-riva-residences.webp",
+    "kind": "project",
+    "label": "Yas Riva Residences",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/11/Yas-Riva-Residences-4.webp"
+  },
+  {
+    "file": "project-the-row-saadiyat.webp",
+    "kind": "project",
+    "label": "The Row Saadiyat",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/11/row6.webp"
+  },
+  {
+    "file": "area-jubail-island.jpg",
+    "kind": "area",
+    "label": "Jubail Island",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/02/JUBAIL.jpg"
+  },
+  {
+    "file": "area-ramhan-island.jpg",
+    "kind": "area",
+    "label": "Ramhan Island",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/02/Ramhan-Island.jpg"
+  },
+  {
+    "file": "area-al-reem-island.jpg",
+    "kind": "area",
+    "label": "Al Reem Island",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/05/Al_reem_island.jpg"
+  },
+  {
+    "file": "area-saadiyat-island.jpg",
+    "kind": "area",
+    "label": "Saadiyat Island",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/05/Saadiyat-Cultural-District-hero.jpg"
+  },
+  {
+    "file": "area-zayed-city.jpg",
+    "kind": "area",
+    "label": "Zayed City",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/02/zayed.jpg"
+  },
+  {
+    "file": "area-yas-island.webp",
+    "kind": "area",
+    "label": "Yas Island",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/05/yas-island.webp"
+  },
+  {
+    "file": "developer-nord.png",
+    "kind": "developer",
+    "label": "Nord Development",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/02/Nord-Development-Logo_N.pdf-1.png"
+  },
+  {
+    "file": "developer-q-properties.webp",
+    "kind": "developer",
+    "label": "Q Properties",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/11/q-properties.webp"
+  },
+  {
+    "file": "developer-binghatti.webp",
+    "kind": "developer",
+    "label": "Binghatti",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/11/binghatti.webp"
+  },
+  {
+    "file": "developer-bloom.webp",
+    "kind": "developer",
+    "label": "Bloom",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/11/bloom.webp"
+  },
+  {
+    "file": "developer-damac.webp",
+    "kind": "developer",
+    "label": "DAMAC",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/11/damac.webp"
+  },
+  {
+    "file": "developer-dar-global.webp",
+    "kind": "developer",
+    "label": "Dar Global",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/11/darglobal.webp"
+  },
+  {
+    "file": "developer-eagle-hills.webp",
+    "kind": "developer",
+    "label": "Eagle Hills",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/11/eagle-hills.webp"
+  },
+  {
+    "file": "developer-reportage.webp",
+    "kind": "developer",
+    "label": "Reportage",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/11/reportage.webp"
+  },
+  {
+    "file": "developer-tilal.webp",
+    "kind": "developer",
+    "label": "Tilal",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/11/tilal.webp"
+  },
+  {
+    "file": "developer-9-yards.webp",
+    "kind": "developer",
+    "label": "9 Yards",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/11/9yards.webp"
+  },
+  {
+    "file": "developer-aldar.png",
+    "kind": "developer",
+    "label": "Aldar",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/11/aldar.png"
+  },
+  {
+    "file": "developer-emaar.webp",
+    "kind": "developer",
+    "label": "Emaar",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/11/emaar.webp"
+  },
+  {
+    "file": "developer-imkan.webp",
+    "kind": "developer",
+    "label": "Imkan",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/11/imkan.webp"
+  },
+  {
+    "file": "developer-mag.webp",
+    "kind": "developer",
+    "label": "MAG",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/11/mag.webp"
+  },
+  {
+    "file": "developer-nakheel.webp",
+    "kind": "developer",
+    "label": "Nakheel",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/11/nakheel.webp"
+  },
+  {
+    "file": "team-officially-certified.jpg",
+    "kind": "team",
+    "label": "Team group photo",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/11/Screenshot-2025-11-06-113725.jpg"
+  },
+  {
+    "file": "agent-consultation-portrait.png",
+    "kind": "agent",
+    "label": "Consultation expert portrait",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2026/04/Nawras-Call-to-action.png"
+  },
+  {
+    "file": "decor-brochure-download.png",
+    "kind": "decor",
+    "label": "Download Your Brochure promo graphic",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2024/11/Artboard-3.png"
+  },
+  {
+    "file": "post-dubai-q1-2026.jpg",
+    "kind": "post",
+    "label": "Blog post featured image: dubai real estate market reaches",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2026/04/image-1.jpg"
+  },
+  {
+    "file": "post-starlink-uae.jpg",
+    "kind": "post",
+    "label": "Blog post featured image: starlink has officially",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2026/03/image-3.jpg"
+  },
+  {
+    "file": "post-abu-dhabi-march.jpg",
+    "kind": "post",
+    "label": "Blog post featured image: strong real estate market activity",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2026/03/image-2.jpg"
+  },
+  {
+    "file": "post-integrated-cities.jpg",
+    "kind": "post",
+    "label": "Blog post featured image: integrated cities",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2026/02/image.jpg"
+  },
+  {
+    "file": "post-air-taxi.jpg",
+    "kind": "post",
+    "label": "Blog post featured image: a new era takes off",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/11/image-2.jpg"
+  },
+  {
+    "file": "post-uae-banks.jpg",
+    "kind": "post",
+    "label": "Blog post featured image: uae banks compete",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/11/image-1.jpg"
+  },
+  {
+    "file": "post-yas-rents.webp",
+    "kind": "post",
+    "label": "Blog post featured image: yas island tops rental",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/05/yas-island.webp"
+  },
+  {
+    "file": "post-roof-walk.png",
+    "kind": "post",
+    "label": "Blog post featured image: touch the sky",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/10/image.png"
+  },
+  {
+    "file": "post-global-village.png",
+    "kind": "post",
+    "label": "Blog post featured image: global village is back",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/09/image-3.png"
+  },
+  {
+    "file": "post-etihad-rail.png",
+    "kind": "post",
+    "label": "Blog post featured image: real estate boom along",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/09/image.png"
+  },
+  {
+    "file": "post-faya-mansion.png",
+    "kind": "post",
+    "label": "Blog post featured image: faya mansion",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/07/image-7.png"
+  },
+  {
+    "file": "post-al-maryah.png",
+    "kind": "post",
+    "label": "Blog post featured image: al maryah island",
+    "origin": "https://lamaison-re.com/wp-content/uploads/2025/07/image-5.png"
+  }
+]

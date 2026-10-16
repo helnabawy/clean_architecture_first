@@ -2,8 +2,9 @@ import Link from 'next/link'
 
 import { whatsappHref } from '@/lib/format'
 import { t } from '@/lib/i18n'
-import type { Site } from '@/lib/site'
-import { WhatsAppIcon } from './icons'
+import { getProjects, type Site } from '@/lib/site'
+import { BrandLogo } from './BrandLogo'
+import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from './icons'
 import { hrefFor, localePath } from './links'
 
 const SOCIAL: Record<string, string> = {
@@ -16,7 +17,13 @@ const SOCIAL: Record<string, string> = {
   'google-business': 'Google',
 }
 
-export function Footer({ site }: { site: Site }) {
+const SOCIAL_ICONS: Record<string, (() => React.ReactElement) | undefined> = {
+  instagram: InstagramIcon,
+  facebook: FacebookIcon,
+  linkedin: LinkedInIcon,
+}
+
+export async function Footer({ site }: { site: Site }) {
   const d = t(site.locale)
   const b = site.brand
   const name = b?.siteName ?? site.tenant.name
@@ -25,6 +32,8 @@ export function Footer({ site }: { site: Site }) {
     .filter((l): l is { label: string; href: string } => Boolean(l.label && l.href))
   const wa = whatsappHref(b?.whatsapp, d.whatsapp)
   const year = new Date().getFullYear()
+  /* The reference's "Latest Listing" column: the most recently updated projects. */
+  const projects = (await getProjects(site, {}, 4)).slice(0, 4)
 
   return (
     <>
@@ -32,17 +41,33 @@ export function Footer({ site }: { site: Site }) {
         <div className="wrap">
           <div className="footer__grid">
             <div>
-              <p className="footer__mark">{name}</p>
+              <p className="footer__mark">
+                <BrandLogo site={site} size={{ width: 160, height: 40 }} />
+              </p>
               {b?.description && <p>{b.description}</p>}
+              {(b?.socials?.length ?? 0) > 0 && (
+                <ul className="footer__social">
+                  {b!.socials!.map((s) => {
+                    const Icon = SOCIAL_ICONS[s.platform]
+                    return (
+                      <li key={s.url}>
+                        <a href={s.url} target="_blank" rel="noopener me" aria-label={SOCIAL[s.platform] ?? s.platform}>
+                          {Icon ? <Icon /> : (SOCIAL[s.platform] ?? s.platform)}
+                        </a>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
             </div>
             {b?.address && (
               <div>
-                <h2 className="label">{d.footer.office}</h2>
+                <h2>{d.footer.office}</h2>
                 <address>{b.address}</address>
               </div>
             )}
             <div>
-              <h2 className="label">{d.footer.contact}</h2>
+              <h2>{d.footer.contact}</h2>
               <ul>
                 {b?.phone && (
                   <li>
@@ -65,15 +90,13 @@ export function Footer({ site }: { site: Site }) {
                 )}
               </ul>
             </div>
-            {(b?.socials?.length ?? 0) > 0 && (
+            {projects.length > 0 && (
               <div>
-                <h2 className="label">{d.footer.follow}</h2>
+                <h2>{d.projects}</h2>
                 <ul>
-                  {b!.socials!.map((s) => (
-                    <li key={s.url}>
-                      <a href={s.url} target="_blank" rel="noopener me">
-                        {SOCIAL[s.platform] ?? s.platform}
-                      </a>
+                  {projects.map((p) => (
+                    <li key={p.id}>
+                      <Link href={localePath(`/projects/${p.slug}`, site.locale)}>{p.title}</Link>
                     </li>
                   ))}
                 </ul>
@@ -103,7 +126,7 @@ export function Footer({ site }: { site: Site }) {
         </div>
       </footer>
       {wa && site.navigation?.floatingWhatsApp !== false && (
-        <a className="btn btn--action float-wa" href={wa} target="_blank" rel="noopener" aria-label={d.whatsapp}>
+        <a className="btn btn--wa float-wa" href={wa} target="_blank" rel="noopener" aria-label={d.whatsapp}>
           <WhatsAppIcon />
           <span className="float-wa__text">{d.whatsappShort}</span>
         </a>

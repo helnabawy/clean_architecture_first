@@ -1,0 +1,73 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Docker: start Postgres (db:up)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm db:up",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Docker: stop (db:down)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm db:down",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "CMS: dev (:3000)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm --filter cms dev",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Landing: dev (:3001)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm --filter landing dev",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Seed database",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm seed",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "CMS: production (migrate + build + start)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm --filter cms ci && pnpm --filter cms start",
+      "cwd": "${workspaceFolder}",
+      "env": { "NODE_ENV": "production" }
+    },
+    {
+      "name": "Landing: production (build + start)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm --filter landing build && pnpm --filter landing start",
+      "cwd": "${workspaceFolder}",
+      "env": { "NODE_ENV": "production" }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Platform: dev (CMS + Landing)",
+      "configurations": ["CMS: dev (:3000)", "Landing: dev (:3001)"],
+      "stopAll": true
+    },
+    {
+      "name": "Platform: dev with Docker (DB + CMS + Landing)",
+      "configurations": ["Docker: start Postgres (db:up)", "CMS: dev (:3000)", "Landing: dev (:3001)"],
+      "stopAll": true
+    },
+    {
+      "name": "Platform: production (CMS + Landing)",
+      "configurations": ["CMS: production (migrate + build + start)", "Landing: production (build + start)"],
+      "stopAll": true
+    }
+  ]
+}

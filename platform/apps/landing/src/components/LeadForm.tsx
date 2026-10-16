@@ -28,12 +28,17 @@ export function LeadForm({
   project,
   locale,
   withMessage = true,
+  privacyHref,
+  privacyLabel,
 }: {
   labels: Labels
   intent: string
   project?: string
   locale: string
   withMessage?: boolean
+  /** The consent line names a policy, so it has to be reachable from here. */
+  privacyHref?: string | null
+  privacyLabel?: string
 }) {
   const id = useId()
   const [state, setState] = useState<State>({ kind: 'idle' })
@@ -132,7 +137,15 @@ export function LeadForm({
       </div>
       <label className="consent">
         <input type="checkbox" name="consent" required />
-        <span>{labels.consent}</span>
+        <span>
+          {labels.consent}
+          {privacyHref && (
+            <>
+              {' '}
+              <a href={privacyHref}>{privacyLabel}</a>
+            </>
+          )}
+        </span>
       </label>
       <button className="btn btn--action" type="submit" disabled={sending}>
         {sending ? labels.sending : labels.submit}

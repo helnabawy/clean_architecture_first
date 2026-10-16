@@ -30,6 +30,10 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' · Studio' },
+    components: {
+      graphics: { Logo: '/components/admin/LoginBrand#LoginLogo' },
+      beforeLogin: ['/components/admin/LoginBrand#LoginIntro'],
+    },
   },
   i18n: { supportedLanguages: { en, ar }, fallbackLanguage: 'en' },
   localization: {

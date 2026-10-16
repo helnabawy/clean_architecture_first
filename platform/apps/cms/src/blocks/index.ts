@@ -141,6 +141,59 @@ export const Reviews = block({
     { name: 'showRating', type: 'checkbox', defaultValue: true },
     { name: 'minRating', type: 'number', min: 1, max: 5, defaultValue: 4 },
     { name: 'limit', type: 'number', defaultValue: 6 },
+    {
+      name: 'aggregate',
+      type: 'group',
+      admin: {
+        condition: (_, s) => s?.showRating !== false,
+        description: 'The overall score as the review site reports it. Enter the real figure; it is never calculated from the quotes shown here.',
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'score', type: 'number', min: 0, max: 5, admin: { step: 0.1 } },
+            { name: 'count', type: 'number', min: 0, label: 'Number of reviews' },
+            { name: 'source', type: 'select', defaultValue: 'google', options: ['google', 'manual', 'propertyfinder', 'bayut'] },
+          ],
+        },
+        { name: 'profileName', type: 'text', admin: { description: 'The listing name, e.g. the business as it appears on Google' } },
+        { name: 'profileUrl', type: 'text' },
+      ],
+    },
+  ],
+})
+
+export const VideoBlock = block({
+  slug: 'video',
+  interfaceName: 'VideoBlock',
+  labels: { singular: 'Video', plural: 'Videos' },
+  fields: [
+    variant([
+      { label: 'Full width', value: 'full' },
+      { label: 'Inside the reading column', value: 'contained' },
+    ], 'full'),
+    ...sectionHeading,
+    { name: 'video', type: 'upload', relationTo: 'media', admin: { description: 'An MP4 or WebM file' } },
+    { name: 'poster', type: 'upload', relationTo: 'media', admin: { description: 'The still shown before it plays' } },
+    { name: 'embedUrl', type: 'text', admin: { description: 'Use instead of a file for YouTube or Vimeo' } },
+    { name: 'autoplay', type: 'checkbox', defaultValue: false, admin: { description: 'Plays muted and looping, with no sound' } },
+  ],
+})
+
+export const ImageBand = block({
+  slug: 'imageBand',
+  interfaceName: 'ImageBandBlock',
+  labels: { singular: 'Image band', plural: 'Image bands' },
+  fields: [
+    variant([
+      { label: 'Full width', value: 'full' },
+      { label: 'Inside the page width', value: 'contained' },
+    ], 'contained'),
+    ...sectionHeading,
+    { name: 'media', type: 'upload', relationTo: 'media', required: true },
+    { name: 'caption', type: 'text', localized: true },
+    { name: 'link', type: 'group', fields: [link] },
   ],
 })
 
@@ -194,6 +247,15 @@ export const LeadForm = block({
       ],
     },
     { name: 'agent', type: 'relationship', relationTo: 'agents' },
+    {
+      name: 'portrait',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        condition: (_, s) => s?.variant !== 'band',
+        description: 'The photograph beside the form. Use this when the picture is not tied to a named agent.',
+      },
+    },
     { name: 'submitLabel', type: 'text', localized: true },
     { name: 'successMessage', type: 'text', localized: true },
     { name: 'showWhatsApp', type: 'checkbox', defaultValue: true },
@@ -275,6 +337,8 @@ export const PAGE_BLOCKS: Block[] = [
   FAQ,
   LeadForm,
   CTA,
+  VideoBlock,
+  ImageBand,
   Gallery,
   Team,
   ContactDetails,

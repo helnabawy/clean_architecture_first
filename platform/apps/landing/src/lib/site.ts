@@ -9,7 +9,7 @@ import { notFound } from 'next/navigation'
 import { compileTheme, type CompiledTheme, type ThemeTokens } from '@platform/theme'
 
 import { find, findOne, tags } from './cms'
-import type { Area, Brand, Locale, Navigation, Project, Tenant, Theme } from './types'
+import type { Area, Brand, Developer, Locale, Navigation, Post, Project, Tenant, Testimonial, Theme } from './types'
 
 export type Site = {
   tenant: Tenant
@@ -118,6 +118,71 @@ export async function getAltAreaNames(site: Site): Promise<Map<number, string>> 
     { ...listOpts(site, 'areas'), locale: other },
   )
   return new Map(docs.map((d) => [d.id, d.name]))
+}
+
+/** Only reviews the agency has approved; the collection's read access enforces it too. */
+export async function getTestimonials(site: Site, minRating = 1, limit = 6) {
+  return find<Testimonial>(
+    'testimonials',
+    {
+      where: {
+        and: [{ tenant: { equals: site.tenant.id } }, { approved: { equals: true } }, { rating: { greater_than_equal: minRating } }],
+      },
+      depth: 1,
+      limit,
+      sort: '-date',
+    },
+    listOpts(site, 'testimonials'),
+  )
+}
+
+/** Published posts, newest first. */
+export async function getPosts(site: Site, where: Record<string, unknown> = {}, limit = 100) {
+  return find<Post>(
+    'posts',
+    { where: { and: [{ tenant: { equals: site.tenant.id } }, where] }, depth: 1, limit, sort: '-publishedAt' },
+    listOpts(site, 'posts'),
+  )
+}
+
+export async function getPost(site: Site, slug: string) {
+  return findOne<Post>(
+    'posts',
+    { where: { and: [{ tenant: { equals: site.tenant.id } }, { slug: { equals: slug } }] }, depth: 2 },
+    { ...listOpts(site, 'posts'), tags: [tags.doc(site.tenant.id, 'posts', slug), ...listOpts(site, 'posts').tags] },
+  )
+}
+
+/** Developers A–Z. The projects join is skipped: pages read projects with their own filters. */
+export async function getDevelopers(site: Site) {
+  return find<Developer>(
+    'developers',
+    { where: { tenant: { equals: site.tenant.id } }, depth: 1, sort: 'name', joins: false },
+    listOpts(site, 'developers'),
+  )
+}
+
+export async function getDeveloper(site: Site, slug: string) {
+  return findOne<Developer>(
+    'developers',
+    { where: { and: [{ tenant: { equals: site.tenant.id } }, { slug: { equals: slug } }] }, depth: 1, joins: false },
+    { ...listOpts(site, 'developers'), tags: [tags.doc(site.tenant.id, 'developers', slug), ...listOpts(site, 'developers').tags] },
+  )
+}
+
+/** How many published projects each developer has, keyed by developer id. */
+export async function getProjectCounts(site: Site): Promise<Map<number, number>> {
+  const docs = await find<Pick<Project, 'id' | 'developer'>>(
+    'projects',
+    { where: { tenant: { equals: site.tenant.id } }, depth: 0, limit: 1000, select: { developer: true } },
+    listOpts(site, 'projects'),
+  )
+  const counts = new Map<number, number>()
+  for (const p of docs) {
+    const id = typeof p.developer === 'object' ? p.developer?.id : p.developer
+    if (id) counts.set(id, (counts.get(id) ?? 0) + 1)
+  }
+  return counts
 }
 
 export const pageOpts = listOpts

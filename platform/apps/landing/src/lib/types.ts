@@ -1,11 +1,13 @@
 // The CMS is the schema's single source of truth; the landing app only reads it.
 export type {
+  Agent,
   Area,
   Brand,
   Developer,
   Media,
   Navigation,
   Page,
+  Post,
   Project,
   Tenant,
   Testimonial,

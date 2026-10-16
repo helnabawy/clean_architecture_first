@@ -61,21 +61,86 @@ export const Developers = contentCollection({
   slug: 'developers',
   useAsTitle: 'name',
   labels: { singular: 'Developer', plural: 'Developers' },
+  admin: {
+    defaultColumns: ['name', 'headquarters', 'partner', '_status'],
+    description: 'Each published developer gets a page at /developers/<slug> and a card on /developers.',
+  },
+  defaultSort: 'name',
   fields: [
     { name: 'name', type: 'text', required: true, localized: true },
     tenantSlug('name'),
-    { name: 'logo', type: 'upload', relationTo: 'media' },
-    { name: 'summary', type: 'textarea', localized: true, maxLength: 320 },
-    { name: 'about', type: 'richText', localized: true },
     {
-      type: 'row',
-      fields: [
-        { name: 'founded', type: 'number' },
-        { name: 'headquarters', type: 'text', localized: true },
-        { name: 'website', type: 'text' },
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Overview',
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                { name: 'logo', type: 'upload', relationTo: 'media' },
+                {
+                  name: 'cover',
+                  type: 'upload',
+                  relationTo: 'media',
+                  admin: { description: 'Wide image for the developer page. Falls back to the cover of their latest project.' },
+                },
+              ],
+            },
+            {
+              name: 'summary',
+              type: 'textarea',
+              localized: true,
+              maxLength: 320,
+              admin: {
+                description: 'Answer-first (≤ 320 chars): who they are, where they build, what they are known for. Used on the developers list and in meta descriptions.',
+              },
+            },
+            { name: 'about', type: 'richText', localized: true },
+          ],
+        },
+        {
+          label: 'Company',
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                { name: 'founded', type: 'number', min: 1800, max: 2100 },
+                { name: 'headquarters', type: 'text', localized: true },
+                { name: 'website', type: 'text' },
+              ],
+            },
+            {
+              ...facts(),
+              labels: { singular: 'Key fact', plural: 'Key facts' },
+              admin: { description: 'Dated, sourced figures, e.g. "Projects delivered: 26", "Markets: UAE, Egypt, Morocco".' },
+            },
+            sameAs,
+          ],
+        },
+        {
+          label: 'Answers',
+          description: 'FAQs render on the developer page and as FAQPage structured data.',
+          fields: [faqs()],
+        },
+        {
+          label: 'Projects',
+          fields: [
+            {
+              name: 'projects',
+              type: 'join',
+              collection: 'projects',
+              on: 'developer',
+              defaultSort: '-updatedAt',
+              admin: {
+                description: 'Projects by this developer. Set the developer on a project to add it here.',
+                defaultColumns: ['title', 'area', 'status', '_status'],
+              },
+            },
+          ],
+        },
       ],
     },
-    sameAs,
     { name: 'partner', type: 'checkbox', admin: { position: 'sidebar', description: 'Show in partner logos' } },
   ],
 })
@@ -141,7 +206,26 @@ export const Posts = contentCollection({
     { name: 'title', type: 'text', required: true, localized: true },
     tenantSlug(),
     { name: 'excerpt', type: 'textarea', localized: true, maxLength: 320 },
-    { name: 'cover', type: 'upload', relationTo: 'media' },
+    {
+      name: 'cover',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Upload the cover image, or leave empty and paste an image URL below.' },
+    },
+    {
+      type: 'row',
+      admin: { condition: (d) => !d?.cover },
+      fields: [
+        {
+          name: 'coverUrl',
+          label: 'Cover image URL',
+          type: 'text',
+          admin: { description: 'A public https:// image link. Ignored when an image is uploaded above.' },
+          validate: (v: string | null | undefined) => !v || /^https:\/\/\S+$/i.test(v) || 'Enter a full https:// image URL.',
+        },
+        { name: 'coverAlt', label: 'Cover image description', type: 'text', localized: true, admin: { description: 'What the image shows, for screen readers.' } },
+      ],
+    },
     { name: 'content', type: 'richText', localized: true },
     {
       name: 'sources',

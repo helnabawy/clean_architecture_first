@@ -1,18 +1,16 @@
-import Link from 'next/link'
-
-import { mediaURL } from '@/lib/cms'
-import { rel, whatsappHref } from '@/lib/format'
+import { whatsappHref } from '@/lib/format'
 import { t } from '@/lib/i18n'
 import type { Site } from '@/lib/site'
-import type { Media } from '@/lib/types'
+import { BrandLogo } from './BrandLogo'
 import { MenuIcon, WhatsAppIcon } from './icons'
+import { NavLink } from './NavLink'
+import { ThemeToggle } from './ThemeToggle'
 import { hrefFor, localePath } from './links'
 
 /** The catalogue masthead: mark, sections, language and the advisor line. */
 export function Masthead({ site, altPath }: { site: Site; altPath: string }) {
   const d = t(site.locale)
   const name = site.brand?.siteName ?? site.tenant.name
-  const logo = rel<Media>(site.brand?.logo)
   const items = (site.navigation?.header ?? [])
     .map((item) => ({ label: item.link?.label, href: hrefFor(item.link, site.locale, site.brand?.whatsapp) }))
     .filter((i): i is { label: string; href: string } => Boolean(i.label && i.href))
@@ -23,20 +21,23 @@ export function Masthead({ site, altPath }: { site: Site; altPath: string }) {
   return (
     <header className="masthead">
       <div className="wrap masthead__row">
-        <Link href={localePath('/', site.locale)} className="masthead__mark" aria-label={name}>
-          {logo?.url ? (
-            <img src={mediaURL(logo.url)!} alt={name} width={logo.width ?? 140} height={logo.height ?? 32} />
-          ) : (
-            <img src="/lamaison-logo.png" alt={name} width={300} height={119} />
-          )}
-        </Link>
+        <NavLink href={localePath('/', site.locale)} className="masthead__mark" aria-label={name}>
+          <BrandLogo
+            site={site}
+            size={{ width: 140, height: 32 }}
+            fallback={{
+              light: { src: '/lamaison-logo.png', width: 300, height: 119 },
+              dark: { src: '/lamaison-logo-dark.png', width: 300, height: 119 },
+            }}
+          />
+        </NavLink>
 
         {items.length > 0 && (
           <nav className="masthead__nav" aria-label={d.menu}>
             {items.map((i) => (
-              <Link key={i.href} href={i.href}>
+              <NavLink key={i.href} href={i.href}>
                 {i.label}
-              </Link>
+              </NavLink>
             ))}
           </nav>
         )}
@@ -46,6 +47,8 @@ export function Masthead({ site, altPath }: { site: Site; altPath: string }) {
             {d.languageName}
           </a>
         )}
+
+        <ThemeToggle labels={{ theme: d.theme, toDark: d.themeToDark, toLight: d.themeToLight }} />
 
         {wa && (
           <a className="btn btn--line btn--small" href={wa} target="_blank" rel="noopener">
@@ -62,9 +65,9 @@ export function Masthead({ site, altPath }: { site: Site; altPath: string }) {
           </summary>
           <nav className="masthead__drawer" aria-label={d.menu}>
             {items.map((i) => (
-              <Link key={i.href} href={i.href}>
+              <NavLink key={i.href} href={i.href}>
                 {i.label}
-              </Link>
+              </NavLink>
             ))}
             {bilingual && (
               <a href={localePath(altPath, other)} hrefLang={other} lang={other}>

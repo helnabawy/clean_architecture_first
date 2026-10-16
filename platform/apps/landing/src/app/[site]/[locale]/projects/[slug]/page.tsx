@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       <Masthead site={site} altPath={`/projects/${p.slug}`} />
       <main id="main">
         <section className="feature feature--project" aria-labelledby="project-title">
-          <figure className="feature__plate dapple">
+          <figure className="feature__plate">
             {view.image && (
               <Image src={view.image.src} width={view.image.width} height={view.image.height} alt={view.image.alt} sizes="(max-width: 900px) 100vw, 58vw" priority />
             )}
@@ -81,7 +81,6 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </figure>
 
           <div className="feature__entry">
-            <span className="perf" aria-hidden />
             <div className="feature__body">
               <nav className="crumbs" aria-label="Breadcrumb">
                 <ol>

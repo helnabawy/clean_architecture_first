@@ -1,0 +1,254 @@
+/*
+ * Sign-in: the public site's first viewport, at the size of one form.
+ * The skyline sits on the floor and dissolves into white, the two-tone line
+ * and the form sit on paper above it, and the form card crosses the
+ * photograph the way the search pill does on the landing hero.
+ *
+ * Every colour and face reads the La Maison theme that LoginBrand injects on
+ * `.template-minimal.login`, so nothing here leaks into the rest of the admin.
+ */
+.template-minimal.login {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  align-items: flex-start;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(40px, 9vh, 104px) clamp(20px, 4vw, 48px) clamp(96px, 16vh, 168px);
+  background-color: var(--color-surface);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  caret-color: var(--brand-600);
+  -webkit-font-smoothing: antialiased;
+
+  ::selection {
+    background: var(--brand-200);
+    color: var(--color-fg);
+  }
+
+  /* The skyline, anchored to the floor so the towers never sit behind the type. */
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 64%;
+    pointer-events: none;
+  }
+  &::before {
+    z-index: -2;
+    background: url('/login/skyline.webp') center bottom / cover no-repeat;
+  }
+  /* The dissolve: the photograph fades to the page on every edge but the floor. */
+  &::after {
+    z-index: -1;
+    background:
+      linear-gradient(
+        to bottom,
+        var(--color-surface) 0%,
+        color-mix(in oklab, var(--color-surface) 55%, transparent) 24%,
+        transparent 56%,
+        color-mix(in oklab, var(--color-surface) 30%, transparent) 90%,
+        var(--color-surface) 100%
+      ),
+      linear-gradient(to right, var(--color-surface) 0%, transparent 22%, transparent 78%, var(--color-surface) 100%);
+  }
+
+  .template-minimal__wrap {
+    max-width: 440px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--brand-600);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ── Mark and line ─────────────────────────────────────── */
+
+  .login__brand {
+    margin-block-end: clamp(24px, 4vh, 36px);
+  }
+  .login-brand__logo {
+    display: block;
+    width: 172px;
+    height: auto;
+  }
+
+  /* A charcoal phrase and a gold one: the house heading, light with a bold gold half. */
+  .login-brand__title {
+    margin: 0 0 clamp(24px, 4vh, 32px);
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--color-fg);
+
+    strong {
+      font-weight: 700;
+      color: var(--brand-500);
+    }
+  }
+  &:lang(ar) .login-brand__title {
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+
+  /* ── The card ──────────────────────────────────────────── */
+
+  .login__form {
+    display: grid;
+    padding: clamp(22px, 4vw, 34px);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow:
+      0 0 0 1px var(--color-border),
+      0 1px 2px color-mix(in oklab, var(--neutral-950) 8%, transparent),
+      0 12px 32px color-mix(in oklab, var(--neutral-950) 10%, transparent);
+    transition: box-shadow 0.3s ease;
+
+    &:focus-within {
+      box-shadow:
+        0 0 0 1px var(--brand-300),
+        0 1px 2px color-mix(in oklab, var(--neutral-950) 10%, transparent),
+        0 18px 44px color-mix(in oklab, var(--neutral-950) 16%, transparent);
+    }
+  }
+  .login__form__inputWrap {
+    gap: 18px;
+    margin-block-end: 0;
+  }
+
+  /* ── Fields ────────────────────────────────────────────── */
+
+  .field-type .field-label:not(.unstyled) {
+    padding-block-end: 7px;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-fg);
+
+    .required {
+      color: var(--color-danger);
+    }
+  }
+
+  .field-type input {
+    height: auto;
+    min-height: 54px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    box-shadow: none;
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+
+    &::placeholder {
+      color: var(--color-fg-muted);
+    }
+    &:not(:disabled):hover {
+      border-color: var(--brand-500);
+      box-shadow: none;
+    }
+    &:focus,
+    &:focus-visible {
+      outline: none;
+      border-color: var(--brand-600);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand-400) 35%, transparent);
+    }
+    /* Autofill keeps the paper ground instead of the browser's yellow. */
+    &:-webkit-autofill {
+      -webkit-text-fill-color: var(--color-fg);
+      box-shadow: 0 0 0 100px var(--brand-50) inset;
+    }
+  }
+
+  .field-type.error input {
+    border-color: var(--color-danger);
+    background-color: color-mix(in oklab, var(--color-danger) 5%, var(--color-surface));
+  }
+
+  /* ── Forgot link ───────────────────────────────────────── */
+
+  .login__form > a {
+    justify-self: end;
+    margin-block: 14px 22px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-mark-ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-mark-ink) 35%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 0.22s ease;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* ── The action: champagne fill under ink text ────────── */
+
+  .form-submit {
+    width: 100%;
+  }
+  .form-submit .btn {
+    --bg-color: var(--brand-400);
+    --color: var(--color-fg);
+    --hover-bg: var(--brand-300);
+    --hover-color: var(--color-fg);
+    --btn-border: 1px solid transparent;
+    width: 100%;
+    min-height: 54px;
+    margin: 0;
+    padding: 14px 28px;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-color);
+    color: var(--color);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    box-shadow: 0 2px 10px color-mix(in oklab, var(--brand-700) 18%, transparent);
+    transition:
+      background-color 0.22s ease,
+      box-shadow 0.22s ease;
+
+    &:hover:not(:disabled) {
+      background-color: var(--hover-bg);
+      box-shadow: 0 6px 18px color-mix(in oklab, var(--brand-700) 26%, transparent);
+    }
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  @media (max-width: 760px) {
+    &::before,
+    &::after {
+      height: 44%;
+    }
+    .login-brand__logo {
+      width: 148px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    .login__form {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

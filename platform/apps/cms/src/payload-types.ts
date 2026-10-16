@@ -90,7 +90,11 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    developers: {
+      projects: 'projects';
+    };
+  };
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
@@ -184,6 +188,8 @@ export interface Page {
         | FAQBlock
         | LeadFormBlock
         | CTABlock
+        | VideoBlock
+        | ImageBandBlock
         | GalleryBlock
         | TeamBlock
         | ContactDetailsBlock
@@ -521,6 +527,8 @@ export interface Project {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Each published developer gets a page at /developers/<slug> and a card on /developers.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "developers".
  */
@@ -534,6 +542,13 @@ export interface Developer {
   generateSlug?: boolean | null;
   slug: string;
   logo?: (number | null) | Media;
+  /**
+   * Wide image for the developer page. Falls back to the cover of their latest project.
+   */
+  cover?: (number | null) | Media;
+  /**
+   * Answer-first (≤ 320 chars): who they are, where they build, what they are known for. Used on the developers list and in meta descriptions.
+   */
   summary?: string | null;
   about?: {
     root: {
@@ -554,6 +569,18 @@ export interface Developer {
   headquarters?: string | null;
   website?: string | null;
   /**
+   * Dated, sourced figures, e.g. "Projects delivered: 26", "Markets: UAE, Egypt, Morocco".
+   */
+  facts?:
+    | {
+        label: string;
+        value: string;
+        asOf?: string | null;
+        source?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Official profiles of this entity (LinkedIn, Wikipedia, Google Business…). Used for entity linking.
    */
   sameAs?:
@@ -562,6 +589,24 @@ export interface Developer {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Short, direct answers. They render as an FAQ section and FAQPage structured data for search and AI answers.
+   */
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Projects by this developer. Set the developer on a project to add it here.
+   */
+  projects?: {
+    docs?: (number | Project)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   /**
    * Show in partner logos
    */
@@ -675,7 +720,18 @@ export interface Post {
   generateSlug?: boolean | null;
   slug: string;
   excerpt?: string | null;
+  /**
+   * Upload the cover image, or leave empty and paste an image URL below.
+   */
   cover?: (number | null) | Media;
+  /**
+   * A public https:// image link. Ignored when an image is uploaded above.
+   */
+  coverUrl?: string | null;
+  /**
+   * What the image shows, for screen readers.
+   */
+  coverAlt?: string | null;
   content?: {
     root: {
       type: string;
@@ -922,6 +978,19 @@ export interface ReviewsBlock {
   minRating?: number | null;
   limit?: number | null;
   /**
+   * The overall score as the review site reports it. Enter the real figure; it is never calculated from the quotes shown here.
+   */
+  aggregate?: {
+    score?: number | null;
+    count?: number | null;
+    source?: ('google' | 'manual' | 'propertyfinder' | 'bayut') | null;
+    /**
+     * The listing name, e.g. the business as it appears on Google
+     */
+    profileName?: string | null;
+    profileUrl?: string | null;
+  };
+  /**
    * Hide this section without deleting it
    */
   hidden?: boolean | null;
@@ -1058,6 +1127,10 @@ export interface LeadFormBlock {
   intro?: string | null;
   intent?: ('consultation' | 'callback' | 'viewing' | 'brochure') | null;
   agent?: (number | null) | Agent;
+  /**
+   * The photograph beside the form. Use this when the picture is not tied to a named agent.
+   */
+  portrait?: (number | null) | Media;
   submitLabel?: string | null;
   successMessage?: string | null;
   showWhatsApp?: boolean | null;
@@ -1119,6 +1192,90 @@ export interface CTABlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'cta';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VideoBlock".
+ */
+export interface VideoBlock {
+  /**
+   * Layout of this section
+   */
+  variant: 'full' | 'contained';
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * An MP4 or WebM file
+   */
+  video?: (number | null) | Media;
+  /**
+   * The still shown before it plays
+   */
+  poster?: (number | null) | Media;
+  /**
+   * Use instead of a file for YouTube or Vimeo
+   */
+  embedUrl?: string | null;
+  /**
+   * Plays muted and looping, with no sound
+   */
+  autoplay?: boolean | null;
+  /**
+   * Hide this section without deleting it
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'video';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImageBandBlock".
+ */
+export interface ImageBandBlock {
+  /**
+   * Layout of this section
+   */
+  variant: 'full' | 'contained';
+  heading?: string | null;
+  intro?: string | null;
+  media: number | Media;
+  caption?: string | null;
+  link?: {
+    link?: {
+      label?: string | null;
+      type?: ('internal' | 'custom' | 'whatsapp' | 'phone') | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: number | Page;
+          } | null)
+        | ({
+            relationTo: 'projects';
+            value: number | Project;
+          } | null)
+        | ({
+            relationTo: 'areas';
+            value: number | Area;
+          } | null)
+        | ({
+            relationTo: 'developers';
+            value: number | Developer;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: number | Post;
+          } | null);
+      url?: string | null;
+    };
+  };
+  /**
+   * Hide this section without deleting it
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'imageBand';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1255,6 +1412,10 @@ export interface Testimonial {
   date?: string | null;
   body: string;
   sourceUrl?: string | null;
+  /**
+   * The reviewer's picture. Left empty, the site draws their initial instead.
+   */
+  photo?: (number | null) | Media;
   /**
    * Only approved reviews appear on the site
    */
@@ -1423,7 +1584,9 @@ export interface Theme {
   /**
    * Start from a preset, then fine-tune below
    */
-  preset?: ('filteredLight' | 'privateCollection' | 'paintedHull' | 'coastal' | 'desertStone' | 'marinaNight') | null;
+  preset?:
+    | ('laMaison' | 'filteredLight' | 'privateCollection' | 'paintedHull' | 'coastal' | 'desertStone' | 'marinaNight')
+    | null;
   brandHue: number;
   brandChroma: number;
   accentHue: number;
@@ -1439,7 +1602,7 @@ export interface Theme {
   radius?: ('sharp' | 'soft' | 'round') | null;
   density?: ('compact' | 'comfortable' | 'airy') | null;
   buttonStyle?: ('solid' | 'outline' | 'underline') | null;
-  fontPairing?: ('filtered' | 'collection' | 'hull' | 'plex' | 'readex' | 'classic' | 'alexandria') | null;
+  fontPairing?: ('filtered' | 'maison' | 'collection' | 'hull' | 'plex' | 'readex' | 'classic' | 'alexandria') | null;
   portal?: {
     applyToPortal?: boolean | null;
     portalMode?: ('auto' | 'light' | 'dark') | null;
@@ -1925,6 +2088,8 @@ export interface PagesSelect<T extends boolean = true> {
         faq?: T | FAQBlockSelect<T>;
         leadForm?: T | LeadFormBlockSelect<T>;
         cta?: T | CTABlockSelect<T>;
+        video?: T | VideoBlockSelect<T>;
+        imageBand?: T | ImageBandBlockSelect<T>;
         gallery?: T | GalleryBlockSelect<T>;
         team?: T | TeamBlockSelect<T>;
         contactDetails?: T | ContactDetailsBlockSelect<T>;
@@ -2050,6 +2215,15 @@ export interface ReviewsBlockSelect<T extends boolean = true> {
   showRating?: T;
   minRating?: T;
   limit?: T;
+  aggregate?:
+    | T
+    | {
+        score?: T;
+        count?: T;
+        source?: T;
+        profileName?: T;
+        profileUrl?: T;
+      };
   hidden?: T;
   id?: T;
   blockName?: T;
@@ -2132,6 +2306,7 @@ export interface LeadFormBlockSelect<T extends boolean = true> {
   intro?: T;
   intent?: T;
   agent?: T;
+  portrait?: T;
   submitLabel?: T;
   successMessage?: T;
   showWhatsApp?: T;
@@ -2160,6 +2335,48 @@ export interface CTABlockSelect<T extends boolean = true> {
               url?: T;
             };
         id?: T;
+      };
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VideoBlock_select".
+ */
+export interface VideoBlockSelect<T extends boolean = true> {
+  variant?: T;
+  heading?: T;
+  intro?: T;
+  video?: T;
+  poster?: T;
+  embedUrl?: T;
+  autoplay?: T;
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImageBandBlock_select".
+ */
+export interface ImageBandBlockSelect<T extends boolean = true> {
+  variant?: T;
+  heading?: T;
+  intro?: T;
+  media?: T;
+  caption?: T;
+  link?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              reference?: T;
+              url?: T;
+            };
       };
   hidden?: T;
   id?: T;
@@ -2404,17 +2621,35 @@ export interface DevelopersSelect<T extends boolean = true> {
   generateSlug?: T;
   slug?: T;
   logo?: T;
+  cover?: T;
   summary?: T;
   about?: T;
   founded?: T;
   headquarters?: T;
   website?: T;
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        asOf?: T;
+        source?: T;
+        id?: T;
+      };
   sameAs?:
     | T
     | {
         url?: T;
         id?: T;
       };
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  projects?: T;
   partner?: T;
   meta?:
     | T
@@ -2438,6 +2673,8 @@ export interface PostsSelect<T extends boolean = true> {
   slug?: T;
   excerpt?: T;
   cover?: T;
+  coverUrl?: T;
+  coverAlt?: T;
   content?: T;
   sources?:
     | T
@@ -2526,6 +2763,7 @@ export interface TestimonialsSelect<T extends boolean = true> {
   date?: T;
   body?: T;
   sourceUrl?: T;
+  photo?: T;
   approved?: T;
   updatedAt?: T;
   createdAt?: T;

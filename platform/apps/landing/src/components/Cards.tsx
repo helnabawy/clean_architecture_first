@@ -1,0 +1,85 @@
+import Image from 'next/image'
+import Link from 'next/link'
+
+import { t } from '@/lib/i18n'
+import type { Locale } from '@/lib/types'
+import { BuildingIcon, PinIcon } from './icons'
+import type { ProjectView } from './view'
+
+/**
+ * The reference's project card: image with a deeper top corner, a name in
+ * tracked caps, developer and place on icon lines, then two facts as tinted
+ * chips. Used by both Exclusives and Latest Projects; the badge is what
+ * distinguishes them.
+ */
+export function Cards({
+  items,
+  locale,
+  badge,
+}: {
+  items: ProjectView[]
+  locale: Locale
+  /** `status` prints each project's own status as a pill, as the Latest Projects rail does. */
+  badge?: 'status' | 'exclusive' | false
+}) {
+  const d = t(locale)
+  if (!items.length) return null
+
+  return (
+    <ul className="cards">
+      {items.map((p) => {
+        const facts = p.row.filter((f) => f.label !== d.status).slice(0, 2)
+        const label = badge === 'exclusive' ? d.exclusive : badge === 'status' ? p.row.find((f) => f.label === d.status)?.value : null
+
+        return (
+          <li key={p.id} className="card">
+            <figure className="card__figure">
+              {p.image ? (
+                <Image
+                  src={p.image.src}
+                  alt={p.image.alt || p.name}
+                  width={p.image.width}
+                  height={p.image.height}
+                  sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                />
+              ) : null}
+              {label && <figcaption className="card__badge">{label}</figcaption>}
+            </figure>
+
+            <div className="card__body">
+              <h3 className="card__name">
+                <Link href={p.href}>{p.name}</Link>
+              </h3>
+
+              <div className="card__meta">
+                {p.developer && (
+                  <span>
+                    <BuildingIcon />
+                    {p.developer}
+                  </span>
+                )}
+                {p.island && (
+                  <span>
+                    <PinIcon />
+                    {p.island}
+                  </span>
+                )}
+              </div>
+
+              {facts.length > 0 && (
+                <dl className="card__facts">
+                  {facts.map((f) => (
+                    <div key={f.label}>
+                      <dt>{f.label}</dt>
+                      <dd>{f.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}

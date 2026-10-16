@@ -34,6 +34,12 @@ export const Testimonials: CollectionConfig = {
     { name: 'body', type: 'textarea', required: true, localized: true },
     { name: 'sourceUrl', type: 'text' },
     {
+      name: 'photo',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: "The reviewer's picture. Left empty, the site draws their initial instead." },
+    },
+    {
       name: 'approved',
       type: 'checkbox',
       defaultValue: false,

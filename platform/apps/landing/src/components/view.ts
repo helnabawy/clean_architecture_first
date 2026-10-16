@@ -6,11 +6,18 @@ import { mediaURL } from '@/lib/cms'
 import { bedrooms, planShorthand, priceLabel, quarter, rel, size, whatsappHref } from '@/lib/format'
 import { t } from '@/lib/i18n'
 import type { Site } from '@/lib/site'
-import type { Area, Developer, Media, Project } from '@/lib/types'
+import type { Area, Developer, Media, Post, Project } from '@/lib/types'
 import { localePath } from './links'
 
 export type Fact = { label: string; value: string }
-export type Picture = { src: string; width: number; height: number; alt: string }
+export type Picture = {
+  src: string
+  width: number
+  height: number
+  alt: string
+  /** Hosted outside the CMS, so served as-is rather than through the image optimiser */
+  remote?: boolean
+}
 
 export type ProjectView = {
   id: number
@@ -35,6 +42,15 @@ export function picture(media: number | Media | null | undefined, size: 'card' |
   const s = m.sizes?.[size]
   const src = mediaURL(s?.url ?? m.url)!
   return { src, width: s?.width ?? m.width ?? 1600, height: s?.height ?? m.height ?? 1000, alt: m.alt ?? '' }
+}
+
+/** A post's cover: the uploaded image when there is one, else the pasted image URL. */
+export function postCover(p: Post, size: 'card' | 'wide' = 'wide'): Picture | null {
+  const uploaded = picture(p.cover, size)
+  if (uploaded) return { ...uploaded, alt: uploaded.alt || (p.coverAlt ?? '') }
+  if (!p.coverUrl) return null
+  // The source's dimensions are unknown; CSS crops cards and lets the article cover keep its own ratio.
+  return { src: p.coverUrl, width: 1600, height: 1000, alt: p.coverAlt ?? '', remote: true }
 }
 
 export function projectView(p: Project, site: Site, { altTitle }: { altTitle?: string | null } = {}): ProjectView {

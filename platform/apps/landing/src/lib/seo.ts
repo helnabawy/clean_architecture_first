@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { mediaURL } from './cms'
 import { bedrooms, rel } from './format'
 import type { Site } from './site'
-import type { Area, Developer, Media, Project } from './types'
+import type { Area, Developer, Media, Post, Project } from './types'
 
 /** Public URL of a path in a locale (English unprefixed, Arabic under /ar). */
 export function url(site: Site, path: string, locale = site.locale) {
@@ -83,6 +83,23 @@ export function breadcrumbs(site: Site, trail: { name: string; path: string }[])
   }
 }
 
+export function postSchema(site: Site, p: Post) {
+  const cover = rel<Media>(p.cover)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: p.title,
+    description: p.excerpt ?? undefined,
+    url: url(site, `/blog/${p.slug}`),
+    inLanguage: site.locale,
+    ...(p.publishedAt ? { datePublished: p.publishedAt } : {}),
+    dateModified: p.updatedAt,
+    ...(cover?.url ? { image: mediaURL(cover.url) } : p.coverUrl ? { image: p.coverUrl } : {}),
+    publisher: { '@id': `${site.origin}/#organization` },
+    ...(p.sources?.length ? { citation: p.sources.map((s) => s.url) } : {}),
+  }
+}
+
 export function projectSchema(site: Site, p: Project) {
   const area = rel<Area>(p.area)
   const dev = rel<Developer>(p.developer)
@@ -120,6 +137,22 @@ export function projectSchema(site: Site, p: Project) {
       : {}),
     brand: dev ? { '@type': 'Organization', name: dev.name, url: dev.website ?? undefined } : undefined,
     identifier: p.permitNumber ? { '@type': 'PropertyValue', name: 'Permit number', value: p.permitNumber } : undefined,
+  }
+}
+
+export function developerSchema(site: Site, d: Developer) {
+  const logo = rel<Media>(d.logo)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${url(site, `/developers/${d.slug}`)}#organization`,
+    name: d.name,
+    description: d.summary ?? undefined,
+    url: d.website ?? url(site, `/developers/${d.slug}`),
+    logo: logo?.url ? mediaURL(logo.url) : undefined,
+    foundingDate: d.founded ? String(d.founded) : undefined,
+    address: d.headquarters ? { '@type': 'PostalAddress', addressLocality: d.headquarters } : undefined,
+    sameAs: d.sameAs?.length ? d.sameAs.map((s) => s.url) : undefined,
   }
 }
 

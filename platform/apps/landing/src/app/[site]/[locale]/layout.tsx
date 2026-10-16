@@ -1,10 +1,11 @@
 import { RefreshRouteOnSave } from './RefreshRouteOnSave'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
-import { themeToCss } from '@platform/theme'
+import { themeToSwitchableCss } from '@platform/theme'
 
 import '../../site.css'
 import { JsonLd } from '@/components/JsonLd'
+import { themeScript } from '@/components/ThemeToggle'
 import { CMS_URL } from '@/lib/cms'
 import { t } from '@/lib/i18n'
 import { organization } from '@/lib/seo'
@@ -18,13 +19,30 @@ export default async function SiteLayout({ children, params }: { children: React
   if (!(site.tenant.enabledLocales ?? ['en']).includes(locale)) notFound()
 
   return (
-    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+    /*
+     * site.css sets `scroll-behavior: smooth` so in-page anchors glide. Next 16
+     * no longer suspends that during a route change unless this attribute says
+     * to: without it a navigation animates from the old scroll position, and a
+     * shorter new page clamps the animation at its own foot. Hash-only changes
+     * keep their smooth scroll either way.
+     */
+    /* suppressHydrationWarning: themeScript sets data-theme on <html> before React hydrates. */
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href={site.theme.fontHref} />
-        <style dangerouslySetInnerHTML={{ __html: themeToCss(site.theme) }} />
-        <meta name="theme-color" content={site.theme.semantic.bg.hex} />
+        <style dangerouslySetInnerHTML={{ __html: themeToSwitchableCss(site.theme) }} />
+        {(['light', 'dark'] as const).map((scheme) => (
+          <meta
+            key={scheme}
+            name="theme-color"
+            media={`(prefers-color-scheme: ${scheme})`}
+            content={site.theme.schemes[scheme].semantic.bg.hex}
+            data-scheme={scheme}
+          />
+        ))}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <a className="skip" href="#main">

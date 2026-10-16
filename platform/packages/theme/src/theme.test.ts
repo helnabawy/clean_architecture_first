@@ -119,3 +119,21 @@ describe('css output', () => {
     expect(theme.fontHref).toContain('family=IBM+Plex+Sans+Arabic:wght@400;500;600')
   })
 })
+
+describe('surface modes', () => {
+  it('compiles both schemes, with the tenant mode as the default', () => {
+    const theme = compileTheme(PRESETS.laMaison!.tokens)
+    expect(theme.schemes.light.semantic.bg.hex).toBe(theme.semantic.bg.hex)
+    expect(theme.schemes.dark.semantic.bg.oklch.l).toBeLessThan(0.3)
+    expect(theme.declarations).toContain('color-scheme: light;')
+  })
+
+  it('keeps every preset readable in both modes', () => {
+    for (const { tokens } of Object.values(PRESETS)) {
+      for (const mode of ['light', 'dark'] as const) {
+        const issues = compileTheme({ ...tokens, mode }).issues
+        expect(issues.map((i) => `${tokens.fontPairing}/${mode}: ${i.label} ${i.ratio.toFixed(2)}`)).toEqual([])
+      }
+    }
+  })
+})

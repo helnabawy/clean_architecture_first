@@ -52,3 +52,112 @@ export function ArrowIcon() {
     </svg>
   )
 }
+
+export function SearchIcon() {
+  return (
+    <svg {...base}>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="M15.8 15.8L20 20" />
+    </svg>
+  )
+}
+
+export function PinIcon() {
+  return (
+    <svg {...base}>
+      <path d="M12 21s6.5-6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21z" />
+      <circle cx="12" cy="10.5" r="2.4" />
+    </svg>
+  )
+}
+
+export function BuildingIcon() {
+  return (
+    <svg {...base}>
+      <path d="M4 20.5V5.5A1.5 1.5 0 0 1 5.5 4h7A1.5 1.5 0 0 1 14 5.5v15" />
+      <path d="M14 10h4.5A1.5 1.5 0 0 1 20 11.5v9M3 20.5h18" />
+      <path d="M7 8h4M7 12h4M7 16h4M17 14v3" />
+    </svg>
+  )
+}
+
+export function KeyIcon() {
+  return (
+    <svg {...base}>
+      <circle cx="8" cy="8" r="4" />
+      <path d="M11 11l8 8m-3 0l2-2m-5-1l2-2" />
+    </svg>
+  )
+}
+
+export function HandshakeIcon() {
+  return (
+    <svg {...base}>
+      <path d="M3 11l3.5-3.5a2 2 0 0 1 2.8 0L12 10l2.7-2.5a2 2 0 0 1 2.8 0L21 11" />
+      <path d="M12 10l-2.5 2.5a1.6 1.6 0 0 0 2.3 2.3l.7-.7.9.9a1.5 1.5 0 0 0 2.2-2m-2.2 2l1.3 1.3a1.5 1.5 0 0 0 2.1-2.1" />
+    </svg>
+  )
+}
+
+/** Filled when `on`, outlined when not: one shape, two states. */
+export function StarIcon({ on = true }: { on?: boolean }) {
+  return (
+    <svg {...base} fill={on ? 'currentColor' : 'none'} className={on ? undefined : 'is-empty'}>
+      <path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.15 1 5.85L12 16.95 6.75 19.7l1-5.85L3.5 9.7l5.9-.9z" />
+    </svg>
+  )
+}
+
+export function PlayIcon() {
+  return (
+    <svg {...base}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M10 8.5l6 3.5-6 3.5z" />
+    </svg>
+  )
+}
+
+export function FacebookIcon() {
+  return (
+    <svg {...base}>
+      <path d="M14.5 8.5h2M14.5 21V9.8c0-1.3.9-2.3 2.2-2.3h1.3" />
+      <path d="M11 12.5h5.5" />
+    </svg>
+  )
+}
+
+export function LinkedInIcon() {
+  return (
+    <svg {...base}>
+      <rect x="4" y="4" width="16" height="16" rx="2.5" />
+      <path d="M8 10.5V16M8 7.8v.2M12 16v-3.2a1.8 1.8 0 0 1 3.6 0V16" />
+    </svg>
+  )
+}
+
+export function InstagramIcon() {
+  return (
+    <svg {...base}>
+      <rect x="4" y="4" width="16" height="16" rx="4.5" />
+      <circle cx="12" cy="12" r="3.4" />
+      <path d="M16.8 7.2v.1" />
+    </svg>
+  )
+}
+
+export function SunIcon({ className }: { className?: string }) {
+  return (
+    <svg {...base} className={className}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1" />
+    </svg>
+  )
+}
+
+export function MoonIcon({ className }: { className?: string }) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" />
+    </svg>
+  )
+}

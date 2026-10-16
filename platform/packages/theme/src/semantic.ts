@@ -5,6 +5,8 @@ export const SEMANTIC_KEYS = [
   'bg',
   'surface',
   'surface-raised',
+  'sunken',
+  'sunken-strong',
   'fg',
   'fg-muted',
   'border',
@@ -14,6 +16,8 @@ export const SEMANTIC_KEYS = [
   'on-primary',
   'primary-soft',
   'on-primary-soft',
+  'primary-line',
+  'primary-ink',
   'accent',
   'on-accent',
   'action',
@@ -46,6 +50,7 @@ export const CONTRAST_RULES: Pair[] = [
   { fg: 'on-deep-muted', bg: 'deep', min: 4.5, label: 'Secondary text on deep sections' },
   { fg: 'mark', bg: 'deep', min: 3, label: 'Marks on deep sections' },
   { fg: 'mark-ink', bg: 'bg', min: 4.5, label: 'Accent text on page' },
+  { fg: 'primary-ink', bg: 'bg', min: 4.5, label: 'Brand text on page' },
   { fg: 'primary', bg: 'bg', min: 3, label: 'Primary as link/icon on page' },
   { fg: 'ring', bg: 'bg', min: 3, label: 'Focus ring visibility' },
 ]
@@ -115,6 +120,9 @@ export function buildSemantic(tokens: ThemeTokens, palettes: Palettes = buildPal
     bg,
     surface,
     'surface-raised': dark ? neutral[800] : neutral[50],
+    // Recessed grounds (image placeholders, tinted panels) sit one step off the page either way.
+    sunken: dark ? neutral[900] : neutral[100],
+    'sunken-strong': dark ? neutral[800] : neutral[200],
     fg: dark ? lightText : darkText,
     // Checked against the harder of page and card: the page is the darker ground in light mode.
     'fg-muted': nearestPassing(neutral, dark ? 300 : 600, dark ? surface : bg, 4.5),
@@ -125,6 +133,10 @@ export function buildSemantic(tokens: ThemeTokens, palettes: Palettes = buildPal
     'on-primary': onColor(primary, lightText, darkText),
     'primary-soft': primarySoft,
     'on-primary-soft': nearestPassing(brand, dark ? 100 : 900, primarySoft, 4.5),
+    // The brand hairline: structural rules and selection.
+    'primary-line': brand[dark ? 800 : 200],
+    // The brand as text at reading size.
+    'primary-ink': nearestPassing(brand, dark ? 400 : 600, bg, 4.5),
     accent: accentColor,
     'on-accent': onColor(accentColor, lightText, darkText),
     ring: nearestPassing(brand, dark ? 300 : 500, bg, 3),

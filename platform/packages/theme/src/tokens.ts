@@ -37,7 +37,12 @@ export type FontFace = { family: string; weights: number[] }
 export type FontPairing = {
   id: string
   label: string
-  display: { latin: FontFace; arabic: FontFace }
+  /**
+   * `generic` is the CSS generic family the display stack falls back to before
+   * the webfont loads. It follows the chosen face: a pairing built on a sans
+   * must not flash a system serif on the way in.
+   */
+  display: { latin: FontFace; arabic: FontFace; generic?: 'serif' | 'sans-serif' }
   body: { latin: FontFace; arabic: FontFace }
   /** Optional face for figures (prices, sizes, permit numbers); falls back to body */
   numerals?: FontFace
@@ -61,6 +66,19 @@ export const FONT_PAIRINGS = [
     },
   },
   {
+    id: 'maison',
+    label: 'Maison: one geometric sans, light to bold',
+    display: {
+      latin: { family: 'Poppins', weights: [300, 400, 500, 600, 700] },
+      arabic: { family: 'Noto Kufi Arabic', weights: [300, 400, 500, 600, 700] },
+      generic: 'sans-serif',
+    },
+    body: {
+      latin: { family: 'Poppins', weights: [300, 400, 500, 600, 700] },
+      arabic: { family: 'Noto Sans Arabic', weights: [300, 400, 500, 600, 700] },
+    },
+  },
+  {
     id: 'collection',
     label: 'Collection: catalogue serif with a quiet sans',
     display: {
@@ -78,6 +96,7 @@ export const FONT_PAIRINGS = [
     display: {
       latin: { family: 'Reem Kufi', weights: [500, 700] },
       arabic: { family: 'Reem Kufi', weights: [500, 700] },
+      generic: 'sans-serif',
     },
     body: {
       latin: { family: 'Readex Pro', weights: [300, 400, 500, 600] },
@@ -103,6 +122,7 @@ export const FONT_PAIRINGS = [
     display: {
       latin: { family: 'Readex Pro', weights: [500, 700] },
       arabic: { family: 'Readex Pro', weights: [500, 700] },
+      generic: 'sans-serif',
     },
     body: {
       latin: { family: 'Readex Pro', weights: [300, 400, 500] },
@@ -127,6 +147,7 @@ export const FONT_PAIRINGS = [
     display: {
       latin: { family: 'Alexandria', weights: [600, 800] },
       arabic: { family: 'Alexandria', weights: [600, 800] },
+      generic: 'sans-serif',
     },
     body: {
       latin: { family: 'Alexandria', weights: [300, 400, 500] },
@@ -154,6 +175,23 @@ export const DEFAULT_TOKENS: ThemeTokens = {
 }
 
 export const PRESETS: Record<string, { label: string; tokens: ThemeTokens }> = {
+  laMaison: {
+    label: 'La Maison',
+    tokens: {
+      // Champagne gold (#c5ac77 lands on brand-400) carries the whole identity:
+      // brand, accent and action share one hue so the page never shows a second colour.
+      brand: { hue: 85, chroma: 0.09 },
+      accent: { hue: 85, chroma: 0.09 },
+      action: { hue: 85, chroma: 0.09 },
+      neutralTint: 0.22,
+      neutralHue: 95,
+      mode: 'light',
+      radius: 'round',
+      density: 'comfortable',
+      buttonStyle: 'solid',
+      fontPairing: 'maison',
+    },
+  },
   filteredLight: {
     label: 'Filtered Light',
     tokens: {

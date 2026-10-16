@@ -53,10 +53,58 @@ export const AREAS: AreaSeed[] = [
     paint: '#2c4f30',
     cover: 'jubail-villas-1.jpg',
   },
+  {
+    slug: 'ramhan-island',
+    name: { en: 'Ramhan Island', ar: 'جزيرة رمحان' },
+    summary: {
+      en: 'Island off Abu Dhabi’s eastern shore, reached by a dedicated bridge, where Eagle Hills is building the Zen and Flow villa communities among mangroves, 15–20 minutes from the city centre.',
+      ar: 'جزيرة قبالة الساحل الشرقي لأبوظبي يصلها جسر مخصص، حيث تبني إيجل هيلز مجتمعي الفلل زِن وفلو بين أشجار القرم، على بُعد 15 إلى 20 دقيقة من وسط المدينة.',
+    },
+    paint: '#6b4423',
+  },
+  {
+    slug: 'zayed-city',
+    name: { en: 'Zayed City', ar: 'مدينة زايد' },
+    summary: {
+      en: 'Planned mainland district in Abu Dhabi’s capital district, where Bloom’s Almeria, Seville and Granada neighbourhoods are adding villas and townhouses inland of the airport.',
+      ar: 'حي مخطط في البر الرئيسي ضمن المنطقة العاصمة بأبوظبي، حيث تضيف أحياء ألميريا وإشبيلية وغرناطة من بلوم فللاً وتاون هاوس في الداخل قرب المطار.',
+    },
+    paint: '#3f3a5e',
+  },
 ]
 
-export const DEVELOPERS: { slug: string; name: string; summary?: string; website?: string; partner: boolean }[] = [
-  { slug: 'aldar', name: 'Aldar Properties', summary: 'Abu Dhabi’s largest listed developer, behind Yas Island, Saadiyat and Al Raha Beach communities.', website: 'https://www.aldar.com', partner: true },
+export type DeveloperSeed = {
+  slug: string
+  name: string
+  summary?: string
+  website?: string
+  partner: boolean
+  founded?: number
+  headquarters?: string
+  /** Paragraphs of the About section */
+  about?: string[]
+  facts?: { label: string; value: string }[]
+  faqs?: { question: string; answer: string }[]
+}
+
+export const DEVELOPERS: DeveloperSeed[] = [
+  {
+    slug: 'aldar',
+    name: 'Aldar Properties',
+    summary: 'Abu Dhabi’s largest listed developer, behind Yas Island, Saadiyat and Al Raha Beach communities.',
+    website: 'https://www.aldar.com',
+    partner: true,
+    founded: 2004,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Aldar is the master developer behind much of modern Abu Dhabi, from the Yas Island and Saadiyat Island communities to Al Raha Beach and Al Reem.',
+      'Its residential releases range from waterfront apartments to golf-course villas, typically sold off-plan with payment plans spread across construction.',
+    ],
+    faqs: [
+      { question: 'Can foreigners buy Aldar property?', answer: 'Yes. Aldar’s major communities are in Abu Dhabi investment zones, where buyers of any nationality can own freehold.' },
+      { question: 'Does Aldar offer payment plans?', answer: 'Most off-plan releases do, usually with a deposit at booking and the balance in instalments through construction and handover. An advisor can share the plan for a specific release.' },
+    ],
+  },
   { slug: 'la-maison-engineering', name: 'La Maison Engineering', summary: 'The group’s own villa developer, building La Maison’s exclusive villa collections.', partner: false },
   { slug: 'nord-development', name: 'Nord Development', partner: true },
   { slug: 'emaar', name: 'Emaar', partner: true },
@@ -64,7 +112,23 @@ export const DEVELOPERS: { slug: string; name: string; summary?: string; website
   { slug: 'eagle-hills', name: 'Eagle Hills', partner: true },
   { slug: 'bloom', name: 'Bloom Holding', partner: true },
   { slug: 'reportage', name: 'Reportage Properties', partner: true },
-  { slug: 'imkan', name: 'IMKAN', partner: true },
+  {
+    slug: 'imkan',
+    name: 'IMKAN',
+    summary: 'Abu Dhabi developer owned by Abu Dhabi Capital Group, behind Nudra on Saadiyat, Pixel in Makers District and AlJurf.',
+    partner: true,
+    founded: 2017,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'IMKAN is a wholly owned subsidiary of Abu Dhabi Capital Group (ADCG). It sets out to create places that enrich the lives of the people who live in them, and runs a research and development platform to find solutions for each project.',
+      'Its portfolio includes Nudra, a collection of 37 residences on Saadiyat Island; Pixel, seven towers in Makers District on Al Reem Island; and AlJurf, a coastal villa community at Sahel Al Emarat.',
+    ],
+    facts: [
+      { label: 'Projects worldwide', value: '26' },
+      { label: 'Markets', value: 'UAE, Morocco, Egypt, Seychelles, Montenegro, Sri Lanka' },
+      { label: 'Parent company', value: 'Abu Dhabi Capital Group' },
+    ],
+  },
   { slug: 'nakheel', name: 'Nakheel', partner: true },
   { slug: 'q-properties', name: 'Q Properties', partner: true },
   { slug: 'binghatti', name: 'Binghatti', partner: true },
@@ -272,3 +336,299 @@ export const PROJECTS: ProjectSeed[] = [
     ],
   },
 ]
+
+/**
+ * Google reviews, read from the reviews widget embedded on the live homepage
+ * (lamaison-re.com, 22 reviews in the widget payload, read 2026-10-16).
+ * Quotes are verbatim, including the reviewers' own spelling; where one long
+ * review is shortened the cut is marked […] and nothing is reworded.
+ * `relativeDate`
+ * is the string the widget rendered; `reviewedOn` is the widget's own
+ * timestamp for the same review. Reviews the widget carried with a rating but
+ * no written text are not listed, since there is nothing to quote.
+ */
+export type TestimonialSeed = {
+  author: string
+  rating: number
+  quote: string
+  /** As displayed by the source widget, e.g. '4 months ago' */
+  relativeDate: string
+  /** ISO date from the widget's own timestamp for the review */
+  reviewedOn: string
+  source: 'Google'
+}
+
+export const GOOGLE_RATING: { rating: number; count: number; source: 'Google' } = {
+  rating: 4.9,
+  count: 87,
+  source: 'Google',
+}
+
+export const TESTIMONIALS: TestimonialSeed[] = [
+  {
+    author: 'Ahmed Alh',
+    rating: 5,
+    quote:
+      'My experience with Tariq was excellent. He\'s a true professional and very helpful, following up with me every step of the way and ensuring complete transparency in all details. His approach is refined and honest, and there was absolutely no pressure or insistence. I highly recommend him to anyone looking for a top-notch real estate broker in the UAE.',
+    relativeDate: '4 months ago',
+    reviewedOn: '2026-06-12',
+    source: 'Google',
+  },
+  {
+    author: 'maya tang',
+    rating: 5,
+    quote: 'Mohamed Tariq this guy work is very nice isgood partner work together',
+    relativeDate: '4 months ago',
+    reviewedOn: '2026-06-11',
+    source: 'Google',
+  },
+  {
+    author: 'Shabbar Muhammad',
+    rating: 4,
+    quote: 'Very co operative staff',
+    relativeDate: '6 months ago',
+    reviewedOn: '2026-04-18',
+    source: 'Google',
+  },
+  {
+    author: 'Irina Othman',
+    rating: 5,
+    quote: 'The best agency we ever worked with. Highly recommended. Good network, seamless process.',
+    relativeDate: '7 months ago',
+    reviewedOn: '2026-03-14',
+    source: 'Google',
+  },
+  {
+    author: 'Ahmed Marzouk',
+    rating: 5,
+    quote:
+      'A huge thanks to Mr .Ahmed Gamal for all his help! He guided us through so many different areas in Abu Dhabi and was incredibly patient, showing us countless properties. He never rushed us and was always supportive. We\'ve had to pause our search for now, but the moment we are ready to buy, we will 100% be reaching out to Ahmed again. He is the only agent we trust. Highly recommended!',
+    relativeDate: '11 months ago',
+    reviewedOn: '2025-11-24',
+    source: 'Google',
+  },
+  {
+    author: 'Alazem Legal Consultants',
+    rating: 5,
+    quote:
+      'An excellent company characterized by transparency and credibility with its customers. Thanks to Engineer Hisham and Engineer Montaser',
+    relativeDate: '2 years ago',
+    reviewedOn: '2025-02-24',
+    source: 'Google',
+  },
+  {
+    author: 'Carole Elia',
+    rating: 5,
+    quote:
+      'Nicole is probably the most professional and correct real estate agent I have encountered. Unfortunately I’m not interested in an acquisition or sale at the present time, but will surely contact her when needed and recommend her to interested parties',
+    relativeDate: '2 years ago',
+    reviewedOn: '2025-02-08',
+    source: 'Google',
+  },
+  {
+    author: 'Omar Adi',
+    rating: 5,
+    quote:
+      'Michael provided exceptional service to. Apartment was up to par, and the services promised were over delivered. His follow-up was a bit frequent—but in a good way, showcasing his genuine dedication. His professional approach and attention to detail made all the difference. Based on these experiences, Michael is highly recommended for anyone seeking real estate expertise in the area.',
+    relativeDate: '2 years ago',
+    reviewedOn: '2025-02-08',
+    source: 'Google',
+  },
+  {
+    author: 'Ninar Mella',
+    rating: 5,
+    quote:
+      'Great and professional company. The atmosphere is positive, and their service is excellent. All the clients are happy to work with lamaison , as we stand out for our honesty, speed, and cooperation. One of the best experiences ever',
+    relativeDate: '2 years ago',
+    reviewedOn: '2025-02-07',
+    source: 'Google',
+  },
+  {
+    author: 'Kholod Khaled',
+    rating: 5,
+    quote: 'Thank you for your kind cooperation',
+    relativeDate: '2 years ago',
+    reviewedOn: '2024-05-02',
+    source: 'Google',
+  },
+  {
+    author: 'Mak Sai',
+    rating: 5,
+    quote: 'Professional company with quality services and experience',
+    relativeDate: '3 years ago',
+    reviewedOn: '2024-02-03',
+    source: 'Google',
+  },
+  {
+    author: 'Rabiaa Arab',
+    rating: 5,
+    quote:
+      'La Maison Real estate provided exceptional service throughout my home buying process. Their team\'s expertise and dedication made the experience stress-free, and I\'m thrilled with the outcome. I highly recommend their services to anyone in search of a reliable and trustworthy real estate agency.',
+    relativeDate: '3 years ago',
+    reviewedOn: '2024-01-16',
+    source: 'Google',
+  },
+  {
+    author: 'Sywar Njim',
+    rating: 5,
+    quote:
+      'I recently had the pleasure of working with LA MAISON REAL ESTATE to purchase my new home, and I couldn\'t be more impressed with their level of service. From the moment I contacted them, they were attentive, professional, and incredibly knowledgeable about the local market. The team at LA MAISON REAL ESTATE took the time to understand my needs and preferences, and they were able to show me a variety of properties that matched what I was looking for. They were patient and never made me feel rushed to make a decision. Throughout the entire process, they were excellent communicators, keeping me updated on new listings, scheduled viewings, and any developments with the properties we were considering. […]',
+    relativeDate: '3 years ago',
+    reviewedOn: '2024-01-16',
+    source: 'Google',
+  },
+  {
+    author: 'Don Cox',
+    rating: 5,
+    quote:
+      'Thanks to Mr. Hisham Selah and his team for helping me find an apartment in Al Raha, Abu Dhabi. I worked with Nabil, and he was very professional and courteous at finding the perfect home for me. I would use this service again.',
+    relativeDate: '4 years ago',
+    reviewedOn: '2023-01-03',
+    source: 'Google',
+  },
+]
+
+/**
+ * Blog posts from the WordPress REST API (/wp-json/wp/v2/posts, 24 published
+ * posts, read 2026-10-16), most recent twelve. Summaries are the WordPress
+ * excerpt with HTML stripped and trimmed to a clean sentence; no text is added.
+ */
+export type PostSeed = {
+  slug: string
+  title: string
+  summary: string
+  /** ISO 8601, from the WordPress publish date */
+  publishedAt: string
+  /** Original WordPress permalink, for the redirect map */
+  sourceUrl: string
+  /** The post's WordPress featured image, under assets/lamaison/ */
+  image: string
+}
+
+export const POSTS: PostSeed[] = [
+  {
+    slug: 'dubai-real-estate-market-reaches-aed-176-7b-in-q1-2026-driven-by-strong-off-plan-sales',
+    title: 'Dubai real estate market reaches AED 176.7B in Q1 2026, driven by strong off-plan sales',
+    summary:
+      'Dubai’s real estate sector has entered 2026 with impressive momentum, recording AED 176.7 billion in property sales during the first quarter alone.',
+    publishedAt: '2026-04-09T07:48:47Z',
+    sourceUrl:
+      'https://lamaison-re.com/dubai-real-estate-market-reaches-aed-176-7b-in-q1-2026-driven-by-strong-off-plan-sales/',
+    image: 'lamaison/post-dubai-q1-2026.jpg',
+  },
+  {
+    slug: 'starlink-has-officially-landed-in-the-uae',
+    title: 'Starlink has officially landed in the UAE',
+    summary:
+      'In an era defined by constant connectivity, Starlink stands as a new solution, reshaping how internet access is delivered through a network of satellites rather than ground infrastructure.',
+    publishedAt: '2026-03-30T11:25:19Z',
+    sourceUrl: 'https://lamaison-re.com/starlink-has-officially-landed-in-the-uae/',
+    image: 'lamaison/post-starlink-uae.jpg',
+  },
+  {
+    slug: 'strong-real-estate-market-activity-in-abu-dhabi-during-march',
+    title: 'Strong real estate market activity in Abu Dhabi during March',
+    summary:
+      'The real estate sector in Abu Dhabi continued its strong performance from the beginning to mid-March, recording sales of nearly AED 4 billion, reflecting the growing confidence in the local property market.',
+    publishedAt: '2026-03-09T06:52:04Z',
+    sourceUrl: 'https://lamaison-re.com/strong-real-estate-market-activity-in-abu-dhabi-during-march/',
+    image: 'lamaison/post-abu-dhabi-march.jpg',
+  },
+  {
+    slug: 'integrated-cities-a-new-milestone-in-the-uae-real-estate-market',
+    title: 'Integrated Cities – A New Milestone in the UAE Real Estate Market',
+    summary:
+      'During 2025, the UAE real estate sector witnessed notable activity, reflected in the announcement of major projects that went beyond traditional development, introducing models of integrated and sustainable cities that bring together living, working, entertainment and services within a single system.',
+    publishedAt: '2026-02-09T06:23:43Z',
+    sourceUrl: 'https://lamaison-re.com/integrated-cities-a-new-milestone-in-the-uae-real-estate-market/',
+    image: 'lamaison/post-integrated-cities.jpg',
+  },
+  {
+    slug: 'a-new-era-takes-off-dubai-completes-its-first-manned-electric-air-taxi-flight',
+    title: 'A New Era Takes Off: Dubai Completes Its First Manned Electric Air Taxi Flight',
+    summary:
+      'The Roads and Transport Authority, in collaboration with Joby Aviation, carried out the first manned flight of the electric air taxi capable of vertical take-off and landing between two different locations.',
+    publishedAt: '2025-11-20T10:31:47Z',
+    sourceUrl:
+      'https://lamaison-re.com/a-new-era-takes-off-dubai-completes-its-first-manned-electric-air-taxi-flight/',
+    image: 'lamaison/post-air-taxi.jpg',
+  },
+  {
+    slug: 'uae-banks-compete-for-homebuyers',
+    title: 'UAE Banks Compete for Homebuyers',
+    summary:
+      'Banks in the UAE are witnessing growing competition in offering mortgage financing deals for citizens and residents, including flexible repayment start periods of up to 90 days for new financing and 180 days for transferring an existing mortgage.',
+    publishedAt: '2025-11-04T12:13:21Z',
+    sourceUrl: 'https://lamaison-re.com/uae-banks-compete-for-homebuyers/',
+    image: 'lamaison/post-uae-banks.jpg',
+  },
+  {
+    slug: 'yas-island-tops-rental-prices-while-mussafah-records-the-lowest',
+    title: 'Yas Island Tops Rental Prices, While Mussafah Records the Lowest',
+    summary:
+      'Abu Dhabi’s real estate market showed balanced availability and demand dynamics in August and September, with slight movements in prices.',
+    publishedAt: '2025-10-20T12:51:28Z',
+    sourceUrl: 'https://lamaison-re.com/yas-island-tops-rental-prices-while-mussafah-records-the-lowest/',
+    image: 'lamaison/post-yas-rents.webp',
+  },
+  {
+    slug: 'touch-the-sky-the-roof-walk-experience-is-back',
+    title: 'Touch the Sky: The Roof Walk Experience is Back!',
+    summary:
+      'After 3 years of absence, one of Yas Island’s most exciting experiences is back, giving guests the chance to see Ferrari World from a completely new perspective.',
+    publishedAt: '2025-10-16T06:37:40Z',
+    sourceUrl: 'https://lamaison-re.com/touch-the-sky-the-roof-walk-experience-is-back/',
+    image: 'lamaison/post-roof-walk.png',
+  },
+  {
+    slug: 'global-village-is-back',
+    title: 'Global Village is Back!',
+    summary:
+      'Global Village is one of Dubai’s top entertainment destinations, offering attractions, activities, cultural exhibits, and cuisines from around the world.',
+    publishedAt: '2025-09-24T11:46:36Z',
+    sourceUrl: 'https://lamaison-re.com/global-village-is-back/',
+    image: 'lamaison/post-global-village.png',
+  },
+  {
+    slug: 'real-estate-boom-along-the-etihad-rail-line',
+    title: 'Real Estate Boom Along the Etihad Rail Line',
+    summary:
+      'The launch of Etihad Rail marks a major milestone in the UAE’s infrastructure. It is expected to directly contribute to the growth of the real estate market and the increase in its value in the coming years.',
+    publishedAt: '2025-09-08T07:06:49Z',
+    sourceUrl: 'https://lamaison-re.com/real-estate-boom-along-the-etihad-rail-line/',
+    image: 'lamaison/post-etihad-rail.png',
+  },
+  {
+    slug: 'faya-mansion-the-most-expensive-in-abu-dhabi',
+    title: 'Faya Mansion – The Most Expensive in Abu Dhabi',
+    summary:
+      'Aldar Properties has announced the completion of the sale of an ultra-luxurious mansion on Saadiyat Island, marking it as the most expensive deal in Abu Dhabi’s history.',
+    publishedAt: '2025-07-28T06:13:02Z',
+    sourceUrl: 'https://lamaison-re.com/faya-mansion-the-most-expensive-in-abu-dhabi/',
+    image: 'lamaison/post-faya-mansion.png',
+  },
+  {
+    slug: 'al-maryah-island-waterfront-development',
+    title: 'Al Maryah Island Waterfront Development',
+    summary:
+      'Mubadala has announced the development of Al Maryah Island’s waterfront to enhance its status and transform it into a world-class destination, ready for living, working, investing, and entertainment in Abu Dhabi.',
+    publishedAt: '2025-07-25T11:37:39Z',
+    sourceUrl: 'https://lamaison-re.com/al-maryah-island-waterfront-development/',
+    image: 'lamaison/post-al-maryah.png',
+  },
+]
+
+/**
+ * Named agents. The WordPress site exposes no agent post type and only two
+ * WordPress accounts, both generic admin logins ('admin',
+ * 'admilamarketingmaison'), so there are no real named people to migrate.
+ * Reviewers name advisors in passing, which is not a verified roster.
+ * Left empty until La Maison supplies names, titles and photographs.
+ */
+export type AgentSeed = {
+  name: string
+  role: { en: string; ar: string }
+  photo?: string
+}
+
+export const AGENTS: AgentSeed[] = []

@@ -116,6 +116,8 @@ describe('content rules', () => {
   it('compiles theme CSS on save and applies presets', async () => {
     const theme = (await payload.find({ collection: 'themes', where: { tenant: { equals: lamaisonId } }, depth: 0 })).docs[0]!
     expect(theme.compiled?.css).toContain('--color-primary:')
+    // Whatever preset the tenant ships with; the point below is that a draft cannot change it.
+    const pairingBefore = theme.fontPairing
 
     const draft = await payload.update({
       collection: 'themes',
@@ -129,7 +131,7 @@ describe('content rules', () => {
 
     // The draft must not leak into the published theme.
     const published = await payload.findByID({ collection: 'themes', id: theme.id, draft: false, depth: 0 })
-    expect(published.fontPairing).toBe('filtered')
+    expect(published.fontPairing).toBe(pairingBefore)
   })
 
   it('publishes a scheduled draft when the jobs queue runs', async () => {

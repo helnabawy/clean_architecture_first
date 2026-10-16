@@ -1,0 +1,124 @@
+import Image from 'next/image'
+import Link from 'next/link'
+
+import { t } from '@/lib/i18n'
+import type { Site } from '@/lib/site'
+import { localePath } from './links'
+import { SearchIcon } from './icons'
+import { TwoTone } from './TwoTone'
+import type { Picture } from './view'
+
+export type HeroAction = { label: string; href: string }
+
+/**
+ * The first viewport: the skyline bleeding to the page edges and dissolving
+ * into white, the display line across it, and the search pill crossing the
+ * photograph's lower third.
+ */
+export function Hero({
+  site,
+  title,
+  subtitle,
+  photo,
+  actions = [],
+  showSearch = false,
+  types = [],
+  heading = 'h1',
+}: {
+  site: Site
+  title: string
+  subtitle?: string | null
+  photo?: Picture | null
+  actions?: HeroAction[]
+  showSearch?: boolean
+  types?: string[]
+  heading?: 'h1' | 'h2'
+}) {
+  const H = heading
+
+  return (
+    <section className="hero">
+      {photo && (
+        <div className="hero__photo">
+          <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" />
+        </div>
+      )}
+      <div className="wrap">
+        <H className="hero__title display">
+          <TwoTone text={title} />
+        </H>
+        {subtitle && <p className="hero__sub">{subtitle}</p>}
+
+        {actions.length > 0 && (
+          <div className="hero__actions">
+            {actions.map((a, i) => (
+              <Link key={a.href} className={`btn ${i === 0 ? 'btn--action' : 'btn--line'}`} href={a.href}>
+                {a.label}
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {showSearch && <SearchBar site={site} types={types} />}
+      </div>
+    </section>
+  )
+}
+
+/**
+ * A plain GET form, so the search works before any JavaScript loads and the
+ * result is a shareable URL. It filters the projects index, which is what this
+ * site actually holds.
+ */
+export function SearchBar({ site, types = [] }: { site: Site; types?: string[] }) {
+  const d = t(site.locale)
+  const statuses = ['off-plan', 'under-construction', 'ready'] as const
+
+  return (
+    <form className="searchbar" action={localePath('/projects', site.locale)} method="get" role="search">
+      <span className="visually-hidden" id="search-legend">
+        {d.search.legend}
+      </span>
+
+      <div className="searchbar__field">
+        <label className="visually-hidden" htmlFor="q">
+          {d.search.where}
+        </label>
+        <input id="q" name="q" type="search" placeholder={d.search.wherePlaceholder} autoComplete="off" />
+      </div>
+
+      <div className="searchbar__field">
+        <label className="visually-hidden" htmlFor="type">
+          {d.search.type}
+        </label>
+        <select id="type" name="type" defaultValue="">
+          <option value="">{d.search.anyType}</option>
+          {types.map((v) => (
+            <option key={v} value={v}>
+              {v}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="searchbar__field">
+        <label className="visually-hidden" htmlFor="status">
+          {d.search.status}
+        </label>
+        <select id="status" name="status" defaultValue="">
+          <option value="">{d.search.anyStatus}</option>
+          {statuses.map((v) => (
+            <option key={v} value={v}>
+              {d.statuses[v]}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <button className="btn btn--action searchbar__go" type="submit">
+        <SearchIcon />
+        {d.search.submit}
+      </button>
+    </form>
+  )
+}

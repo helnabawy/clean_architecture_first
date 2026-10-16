@@ -1,7 +1,7 @@
 import { find, tags } from '@/lib/cms'
 import { url } from '@/lib/seo'
 import { getSite } from '@/lib/site'
-import type { Locale, Page, Project } from '@/lib/types'
+import type { Developer, Locale, Page, Post, Project } from '@/lib/types'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
@@ -11,14 +11,21 @@ export async function GET(_: Request, { params }: { params: Promise<{ site: stri
   const t = site.tenant.id
   const opts = (c: string) => ({ locale: 'en' as Locale, tags: [tags.collection(t, c), tags.tenant(t)] })
   const where = { tenant: { equals: t } }
-  const [pages, projects] = await Promise.all([
+  const [pages, projects, developers, posts] = await Promise.all([
     find<Page>('pages', { where, depth: 0, select: { slug: true, updatedAt: true } }, opts('pages')),
     find<Project>('projects', { where, depth: 0, select: { slug: true, updatedAt: true } }, opts('projects')),
+    find<Developer>('developers', { where, depth: 0, joins: false, select: { slug: true, updatedAt: true }, sort: '-updatedAt' }, opts('developers')),
+    find<Post>('posts', { where, depth: 0, select: { slug: true, updatedAt: true }, sort: '-updatedAt' }, opts('posts')),
   ])
   const entries = [
-    ...pages.map((p) => ({ path: p.slug === 'home' ? '/' : `/${p.slug}`, updated: p.updatedAt })),
+    // The `blog` and `developers` pages are their indexes' copy; the indexes themselves are listed below.
+    ...pages.filter((p) => p.slug !== 'blog' && p.slug !== 'developers').map((p) => ({ path: p.slug === 'home' ? '/' : `/${p.slug}`, updated: p.updatedAt })),
     { path: '/projects', updated: projects[0]?.updatedAt },
     ...projects.map((p) => ({ path: `/projects/${p.slug}`, updated: p.updatedAt })),
+    ...(developers.length ? [{ path: '/developers', updated: developers[0]!.updatedAt }] : []),
+    ...developers.map((d) => ({ path: `/developers/${d.slug}`, updated: d.updatedAt })),
+    ...(posts.length ? [{ path: '/blog', updated: posts[0]!.updatedAt }] : []),
+    ...posts.map((p) => ({ path: `/blog/${p.slug}`, updated: p.updatedAt })),
   ]
   const locales = (site.tenant.enabledLocales ?? ['en']) as Locale[]
   const body = entries

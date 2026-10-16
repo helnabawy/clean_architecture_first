@@ -4,6 +4,7 @@ import type { Site } from '@/lib/site'
 import { PhoneIcon, WhatsAppIcon } from './icons'
 import { FactValue } from './FactValue'
 import { LeadForm } from './LeadForm'
+import { privacyHref } from './links'
 
 /** The close of every page: a painted band with the form and a direct line. */
 export function Advisor({
@@ -76,6 +77,8 @@ export function Advisor({
           locale={site.locale}
           intent={intent}
           project={project?.slug}
+          privacyHref={privacyHref(site)}
+          privacyLabel={d.form.privacy}
           labels={{
             ...d.form,
             consent: d.form.consent(agency),

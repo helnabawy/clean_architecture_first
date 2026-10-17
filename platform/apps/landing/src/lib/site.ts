@@ -138,6 +138,29 @@ export async function getAltAreaNames(site: Site): Promise<Map<number, string>> 
   return new Map(docs.map((d) => [d.id, d.name]))
 }
 
+export async function getArea(site: Site, slug: string) {
+  return findOne<Area>(
+    'areas',
+    { where: { and: [{ tenant: { equals: site.tenant.id } }, { slug: { equals: slug } }] }, depth: 1 },
+    { ...listOpts(site, 'areas'), tags: [tags.doc(site.tenant.id, 'areas', slug), ...listOpts(site, 'areas').tags] },
+  )
+}
+
+/** How many published projects each area has, keyed by area id. */
+export async function getAreaProjectCounts(site: Site): Promise<Map<number, number>> {
+  const docs = await find<Pick<Project, 'id' | 'area'>>(
+    'projects',
+    { where: { tenant: { equals: site.tenant.id } }, depth: 0, limit: 1000, select: { area: true } },
+    listOpts(site, 'projects'),
+  )
+  const counts = new Map<number, number>()
+  for (const p of docs) {
+    const id = typeof p.area === 'object' ? p.area?.id : p.area
+    if (id) counts.set(id, (counts.get(id) ?? 0) + 1)
+  }
+  return counts
+}
+
 /** Only reviews the agency has approved; the collection's read access enforces it too. */
 export async function getTestimonials(site: Site, minRating = 1, limit = 6) {
   return find<Testimonial>(

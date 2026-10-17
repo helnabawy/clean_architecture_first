@@ -156,6 +156,20 @@ export function developerSchema(site: Site, d: Developer) {
   }
 }
 
+export function areaSchema(site: Site, a: Area) {
+  const cover = rel<Media>(a.cover)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Place',
+    '@id': `${url(site, `/areas/${a.slug}`)}#place`,
+    name: a.name,
+    description: a.summary,
+    url: url(site, `/areas/${a.slug}`),
+    image: cover?.url ? mediaURL(cover.url) : undefined,
+    geo: a.geo?.lat && a.geo.lng ? { '@type': 'GeoCoordinates', latitude: a.geo.lat, longitude: a.geo.lng } : undefined,
+  }
+}
+
 export function faqSchema(faqs: { question: string; answer: string }[] | null | undefined) {
   if (!faqs?.length) return null
   return {

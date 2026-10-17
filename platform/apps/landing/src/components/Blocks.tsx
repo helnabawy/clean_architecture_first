@@ -6,6 +6,7 @@ import { t } from '@/lib/i18n'
 import { rel } from '@/lib/format'
 import { mediaURL } from '@/lib/cms'
 import { embedURL } from '@/lib/embed'
+import { getGoogleReviews, writeReviewURL } from '@/lib/google-reviews'
 import type { Agent, Area, Developer, Media, Page, Project } from '@/lib/types'
 import { Advisor } from './Advisor'
 import { Cards } from './Cards'
@@ -16,7 +17,7 @@ import { Hero } from './Hero'
 import { MailIcon, PhoneIcon, PinIcon } from './icons'
 import { LogoCarousel } from './LogoCarousel'
 import { Mosaic } from './Mosaic'
-import { Reviews } from './Reviews'
+import { Reviews, fromGoogle, fromTestimonial } from './Reviews'
 import { RichText } from './RichText'
 import { Slideshow } from './Slideshow'
 import { TwoTone, plain } from './TwoTone'
@@ -228,8 +229,27 @@ function StatsBlock({ block, site, index }: { block: Of<'stats'>; site: Site; in
 }
 
 async function ReviewsBlock({ block, site, index }: { block: Of<'reviews'>; site: Site; index: number }) {
-  const items = await getTestimonials(site, block.minRating ?? 1, block.limit ?? 6)
-  const aggregate = block.showRating === false ? null : block.aggregate
+  const minRating = block.minRating ?? 1
+  const limit = block.limit ?? 6
+  // Google's live listing when the block names one; the approved testimonials otherwise, or if Google fails.
+  const google = block.googlePlaceId ? await getGoogleReviews(block.googlePlaceId, site.locale) : null
+  const items = google
+    ? fromGoogle(google)
+        .filter((r) => r.rating >= minRating)
+        .slice(0, limit)
+    : (await getTestimonials(site, minRating, limit)).map(fromTestimonial)
+  const aggregate =
+    block.showRating === false
+      ? null
+      : google?.rating
+        ? {
+            score: google.rating,
+            count: google.count,
+            source: 'google',
+            profileName: block.aggregate?.profileName || google.name,
+            profileUrl: google.url ?? block.aggregate?.profileUrl,
+          }
+        : block.aggregate
   if (!items.length && !aggregate?.score) return null
   const id = `reviews-${index}`
 
@@ -243,6 +263,7 @@ async function ReviewsBlock({ block, site, index }: { block: Of<'reviews'>; site
           aggregate={aggregate}
           title={aggregate?.profileName}
           profileUrl={aggregate?.profileUrl}
+          writeUrl={block.googlePlaceId ? writeReviewURL(block.googlePlaceId) : null}
         />
       </div>
     </section>

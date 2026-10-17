@@ -15,6 +15,8 @@ type Labels = {
   error: string
   required: string
   invalidPhone: string
+  project?: string
+  projectAny?: string
 }
 
 type State = { kind: 'idle' } | { kind: 'sending' } | { kind: 'done' } | { kind: 'error'; message: string }
@@ -30,6 +32,8 @@ export function LeadForm({
   withMessage = true,
   privacyHref,
   privacyLabel,
+  projects,
+  onDone,
 }: {
   labels: Labels
   intent: string
@@ -39,6 +43,9 @@ export function LeadForm({
   /** The consent line names a policy, so it has to be reachable from here. */
   privacyHref?: string | null
   privacyLabel?: string
+  /** Offer a project picker; the chosen slug overrides `project`. */
+  projects?: { slug: string; title: string }[]
+  onDone?: () => void
 }) {
   const id = useId()
   const [state, setState] = useState<State>({ kind: 'idle' })
@@ -76,7 +83,7 @@ export function LeadForm({
           company: data.get('company'),
           consent,
           intent,
-          project,
+          project: data.get('project') || project,
           locale,
           pageUrl: window.location.href,
           utm: Object.keys(utm).length ? utm : undefined,
@@ -84,6 +91,7 @@ export function LeadForm({
       })
       if (!res.ok) throw new Error(String(res.status))
       setState({ kind: 'done' })
+      onDone?.()
     } catch {
       setState({ kind: 'error', message: labels.error })
     }
@@ -125,6 +133,19 @@ export function LeadForm({
         <label htmlFor={`${id}-email`}>{labels.email}</label>
         <input id={`${id}-email`} name="email" type="email" autoComplete="email" dir="ltr" />
       </div>
+      {projects && projects.length > 0 && (
+        <div className="field">
+          <label htmlFor={`${id}-project`}>{labels.project}</label>
+          <select id={`${id}-project`} name="project" defaultValue={project ?? ''}>
+            <option value="">{labels.projectAny}</option>
+            {projects.map((p) => (
+              <option key={p.slug} value={p.slug}>
+                {p.title}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
       {withMessage && (
         <div className="field">
           <label htmlFor={`${id}-message`}>{labels.message}</label>

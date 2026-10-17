@@ -138,6 +138,15 @@ export const Reviews = block({
       { label: 'Single quote', value: 'quote' },
     ]),
     ...sectionHeading,
+    {
+      name: 'googlePlaceId',
+      type: 'text',
+      label: 'Google Place ID',
+      admin: {
+        description:
+          'Shows the reviews and the overall rating live from Google Maps instead of the Testimonials collection. Find it with Google’s Place ID Finder, e.g. ChIJ… Left empty, or if Google cannot be reached, the approved testimonials are shown.',
+      },
+    },
     { name: 'showRating', type: 'checkbox', defaultValue: true },
     { name: 'minRating', type: 'number', min: 1, max: 5, defaultValue: 4 },
     { name: 'limit', type: 'number', defaultValue: 6 },

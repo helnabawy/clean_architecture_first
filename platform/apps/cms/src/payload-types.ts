@@ -982,6 +982,10 @@ export interface ReviewsBlock {
   variant: 'carousel' | 'wall' | 'quote';
   heading?: string | null;
   intro?: string | null;
+  /**
+   * Shows the reviews and the overall rating live from Google Maps instead of the Testimonials collection. Find it with Google’s Place ID Finder, e.g. ChIJ… Left empty, or if Google cannot be reached, the approved testimonials are shown.
+   */
+  googlePlaceId?: string | null;
   showRating?: boolean | null;
   minRating?: number | null;
   limit?: number | null;
@@ -2315,6 +2319,7 @@ export interface ReviewsBlockSelect<T extends boolean = true> {
   variant?: T;
   heading?: T;
   intro?: T;
+  googlePlaceId?: T;
   showRating?: T;
   minRating?: T;
   limit?: T;

@@ -5,6 +5,7 @@ import { t } from '@/lib/i18n'
 import { getProjects, type Site } from '@/lib/site'
 import { BrandLogo } from './BrandLogo'
 import { ChatWidget } from './ChatWidget'
+import { ContactPopup } from './ContactPopup'
 import { InstagramIcon, WhatsAppIcon } from './icons'
 import { hrefFor, localePath, privacyHref } from './links'
 
@@ -34,7 +35,11 @@ export async function Footer({ site }: { site: Site }) {
   const chat = site.navigation?.aiChat
   const year = new Date().getFullYear()
   /* The reference's "Latest Listing" column: the most recently updated projects. */
-  const projects = (await getProjects(site, {}, 4)).slice(0, 4)
+  const recent = await getProjects(site, {}, 60)
+  const projects = recent.slice(0, 4)
+  const picker = recent
+    .map((p) => ({ slug: p.slug, title: p.title }))
+    .sort((a, b) => a.title.localeCompare(b.title, site.locale))
 
   return (
     <>
@@ -126,6 +131,27 @@ export async function Footer({ site }: { site: Site }) {
           </div>
         </div>
       </footer>
+      {/* Not over the live preview: editors would dismiss it on every refresh. */}
+      {!site.draft && (
+        <ContactPopup
+          mark={<BrandLogo site={site} size={{ width: 160, height: 40 }} />}
+          title={d.popup.title}
+          intro={d.popup.intro}
+          closeLabel={d.popup.close}
+          whatsappHref={wa}
+          whatsappLabel={d.whatsapp}
+          orLabel={d.form.or}
+          form={{
+            locale: site.locale,
+            intent: 'callback',
+            withMessage: false,
+            projects: picker,
+            privacyHref: privacyHref(site),
+            privacyLabel: d.form.privacy,
+            labels: { ...d.form, consent: d.form.consent(name), submit: d.popup.submit },
+          }}
+        />
+      )}
       {chat?.enabled ? (
         <ChatWidget
           labels={{ ...d.chat, consent: d.form.consent(name), privacy: d.form.privacy }}

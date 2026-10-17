@@ -1,5 +1,7 @@
 import { getSite } from '@/lib/site'
 
+export const dynamic = 'force-dynamic'
+
 /** Per-tenant crawl policy, including which AI crawlers may read the site. */
 export async function GET(_: Request, { params }: { params: Promise<{ site: string }> }) {
   const site = await getSite((await params).site, 'en')

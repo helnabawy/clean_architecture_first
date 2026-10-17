@@ -3,6 +3,8 @@ import { url } from '@/lib/seo'
 import { getSite } from '@/lib/site'
 import type { Developer, Listing, Locale, Page, Post, Project } from '@/lib/types'
 
+export const dynamic = 'force-dynamic'
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 /** Every public URL in every enabled locale, each with its hreflang siblings. */

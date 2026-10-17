@@ -155,10 +155,21 @@ async function reset(payload: Payload) {
   // Users first: their tenant rows reference the tenants deleted below.
   await payload.delete({ collection: 'users', where: { email: { like: '@platform.local' } } })
   const seeded = await payload.find({ collection: 'tenants', where: { slug: { in: ['lamaison', 'demo-agency'] } }, limit: 10 })
-  for (const t of seeded.docs) await payload.delete({ collection: 'tenants', id: t.id, context: ctx })
-  // Deleting a tenant leaves its uploads behind with no owner. Left to pile up,
-  // their filenames collide with the next run's, and the upload is refused.
-  await payload.delete({ collection: 'media', where: { tenant: { exists: false } }, overrideAccess: true, context: ctx })
+  const ids = seeded.docs.map((t) => t.id)
+  // Deleting a tenant leaves its documents behind with no owner. Left to pile
+  // up, editors open a stale copy whose edits never reach the site (its slug
+  // now belongs to the fresh copy), and media filenames collide with the next
+  // run's. So clear the seeded tenants' content, and anything orphaned before.
+  const scoped = payload.config.collections.filter((c) => c.fields.some((f) => 'name' in f && f.name === 'tenant'))
+  for (const { slug } of scoped) {
+    await payload.delete({
+      collection: slug as 'pages',
+      where: { or: [{ tenant: { in: ids } }, { tenant: { exists: false } }] },
+      overrideAccess: true,
+      context: ctx,
+    })
+  }
+  for (const id of ids) await payload.delete({ collection: 'tenants', id, context: ctx })
 }
 
 async function seed() {

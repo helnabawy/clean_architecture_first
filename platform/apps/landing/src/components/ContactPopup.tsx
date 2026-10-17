@@ -85,7 +85,7 @@ export function ContactPopup({
         <p className="popup__intro" id={`${id}-intro`}>
           {intro}
         </p>
-        <LeadForm {...form} onDone={() => mark(() => localStorage, SENT)} />
+        <LeadForm {...form} compact onDone={() => mark(() => localStorage, SENT)} />
         {whatsappHref && (
           <div className="popup__direct">
             <span>{orLabel}</span>

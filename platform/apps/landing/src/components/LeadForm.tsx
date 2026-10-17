@@ -34,6 +34,7 @@ export function LeadForm({
   privacyLabel,
   projects,
   onDone,
+  compact = false,
 }: {
   labels: Labels
   intent: string
@@ -46,6 +47,8 @@ export function LeadForm({
   /** Offer a project picker; the chosen slug overrides `project`. */
   projects?: { slug: string; title: string }[]
   onDone?: () => void
+  /** Name+phone and email+project read as grouped pill bars, label text moving to a placeholder. */
+  compact?: boolean
 }) {
   const id = useId()
   const [state, setState] = useState<State>({ kind: 'idle' })
@@ -106,45 +109,97 @@ export function LeadForm({
   }
 
   const sending = state.kind === 'sending'
-  return (
-    <form className="form" onSubmit={submit} noValidate aria-describedby={`${id}-status`}>
-      <div className="field">
-        <label htmlFor={`${id}-name`}>{labels.name}</label>
-        <input id={`${id}-name`} name="name" autoComplete="name" required />
-      </div>
-      <div className="field">
-        <label htmlFor={`${id}-phone`}>{labels.phone}</label>
-        <input
-          id={`${id}-phone`}
-          name="phone"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          dir="ltr"
-          required
-          aria-invalid={phoneInvalid}
-          aria-describedby={`${id}-phone-hint`}
-        />
+  const labelClass = compact ? 'visually-hidden' : undefined
+
+  const nameField = (
+    <div className="field" key="name">
+      <label htmlFor={`${id}-name`} className={labelClass}>
+        {labels.name}
+      </label>
+      <input id={`${id}-name`} name="name" autoComplete="name" placeholder={compact ? labels.name : undefined} required />
+    </div>
+  )
+  const phoneField = (
+    <div className="field" key="phone">
+      <label htmlFor={`${id}-phone`} className={labelClass}>
+        {labels.phone}
+      </label>
+      <input
+        id={`${id}-phone`}
+        name="phone"
+        type="tel"
+        inputMode="tel"
+        autoComplete="tel"
+        dir="ltr"
+        required
+        placeholder={compact ? labels.phone : undefined}
+        aria-invalid={phoneInvalid}
+        aria-describedby={`${id}-phone-hint`}
+      />
+      {!compact && (
         <span className="hint" id={`${id}-phone-hint`}>
           {labels.phoneHint}
         </span>
+      )}
+    </div>
+  )
+  const emailField = (
+    <div className="field" key="email">
+      <label htmlFor={`${id}-email`} className={labelClass}>
+        {labels.email}
+      </label>
+      <input
+        id={`${id}-email`}
+        name="email"
+        type="email"
+        autoComplete="email"
+        dir="ltr"
+        placeholder={compact ? labels.email : undefined}
+      />
+    </div>
+  )
+  const projectField =
+    projects && projects.length > 0 ? (
+      <div className="field" key="project">
+        <label htmlFor={`${id}-project`} className={labelClass}>
+          {labels.project}
+        </label>
+        <select id={`${id}-project`} name="project" defaultValue={project ?? ''}>
+          <option value="">{labels.projectAny}</option>
+          {projects.map((p) => (
+            <option key={p.slug} value={p.slug}>
+              {p.title}
+            </option>
+          ))}
+        </select>
       </div>
-      <div className="field">
-        <label htmlFor={`${id}-email`}>{labels.email}</label>
-        <input id={`${id}-email`} name="email" type="email" autoComplete="email" dir="ltr" />
-      </div>
-      {projects && projects.length > 0 && (
-        <div className="field">
-          <label htmlFor={`${id}-project`}>{labels.project}</label>
-          <select id={`${id}-project`} name="project" defaultValue={project ?? ''}>
-            <option value="">{labels.projectAny}</option>
-            {projects.map((p) => (
-              <option key={p.slug} value={p.slug}>
-                {p.title}
-              </option>
-            ))}
-          </select>
-        </div>
+    ) : null
+
+  return (
+    <form className="form" onSubmit={submit} noValidate aria-describedby={`${id}-status`}>
+      {compact ? (
+        <>
+          <div className="field-pair">
+            {nameField}
+            {phoneField}
+          </div>
+          <div className="hint-row">
+            <span className="hint" id={`${id}-phone-hint`}>
+              {labels.phoneHint}
+            </span>
+          </div>
+          <div className="field-pair">
+            {emailField}
+            {projectField}
+          </div>
+        </>
+      ) : (
+        <>
+          {nameField}
+          {phoneField}
+          {emailField}
+          {projectField}
+        </>
       )}
       {withMessage && (
         <div className="field">

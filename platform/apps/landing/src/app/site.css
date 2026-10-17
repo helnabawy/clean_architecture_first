@@ -3213,7 +3213,7 @@ span.pager__step {
  * runs the same transition back (allow-discrete keeps it in the top layer).
  */
 .popup {
-  width: min(480px, calc(100% - 32px));
+  width: min(600px, calc(100% - 32px));
   max-width: none;
   max-height: none;
   margin: auto;
@@ -3331,6 +3331,75 @@ html:has(.popup[open]) {
 .popup .form {
   gap: 14px;
 }
+/*
+ * Short fields read as one grouped bar, reusing the search bar's own
+ * pill-and-hairline construction instead of a stack of boxed inputs. This
+ * also halves the form's height, so the card stays clear of an inner
+ * scrollbar at common viewport heights.
+ */
+.popup .field-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  transition: box-shadow 0.2s ease;
+}
+.popup .field-pair:has(> .field:only-child) {
+  grid-template-columns: 1fr;
+}
+.popup .field-pair:has(input:focus, select:focus) {
+  box-shadow:
+    inset 0 0 0 1px var(--brand-600),
+    0 0 0 3px color-mix(in oklab, var(--brand-400) 35%, transparent);
+}
+.popup .field-pair:has(input[aria-invalid='true']) {
+  box-shadow: inset 0 0 0 1px var(--color-danger);
+}
+.popup .field-pair > .field {
+  gap: 0;
+}
+.popup .field-pair > .field + .field {
+  border-inline-start: 1px solid var(--color-border);
+}
+.popup .field-pair input,
+.popup .field-pair select {
+  min-height: 54px;
+  padding-inline: 20px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: 0.9375rem;
+}
+.popup .field-pair input:focus,
+.popup .field-pair select:focus {
+  outline: none;
+  box-shadow: none;
+}
+.popup .field-pair select {
+  appearance: none;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-fg-muted) 50%),
+    linear-gradient(135deg, var(--color-fg-muted) 50%, transparent 50%);
+  background-size: 6px 6px, 6px 6px;
+  background-position: right 20px top 55%, right 14px top 55%;
+  background-repeat: no-repeat;
+  padding-inline-end: 38px;
+}
+:dir(rtl) .popup .field-pair select {
+  background-position: left 14px top 55%, left 20px top 55%;
+  padding-inline-end: 20px;
+  padding-inline-start: 38px;
+}
+.popup .hint-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-block-start: -6px;
+}
+.popup .hint-row .hint {
+  grid-column: 2;
+  padding-inline-start: 20px;
+}
 .popup .btn--action {
   margin-block-start: 4px;
 }
@@ -3381,6 +3450,22 @@ html:has(.popup[open]) {
   }
   .popup__direct .btn {
     flex: 1 1 auto;
+  }
+  .popup .field-pair input,
+  .popup .field-pair select {
+    padding-inline: 14px;
+  }
+  .popup .field-pair select {
+    background-position: right 14px top 55%, right 8px top 55%;
+    padding-inline-end: 28px;
+  }
+  :dir(rtl) .popup .field-pair select {
+    background-position: left 8px top 55%, left 14px top 55%;
+    padding-inline-end: 14px;
+    padding-inline-start: 28px;
+  }
+  .popup .hint-row .hint {
+    padding-inline-start: 14px;
   }
 }
 

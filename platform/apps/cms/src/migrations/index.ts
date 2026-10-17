@@ -7,6 +7,7 @@ import * as migration_20261016_191002_about_page_variants from './20261016_19100
 import * as migration_20261016_194921_header_cta_optional from './20261016_194921_header_cta_optional';
 import * as migration_20261016_200533_ai_chat from './20261016_200533_ai_chat';
 import * as migration_20261017_130857_google_place_reviews from './20261017_130857_google_place_reviews';
+import * as migration_20261017_144558_blob_prefix from './20261017_144558_blob_prefix';
 
 export const migrations = [
   {
@@ -52,6 +53,11 @@ export const migrations = [
   {
     up: migration_20261017_130857_google_place_reviews.up,
     down: migration_20261017_130857_google_place_reviews.down,
-    name: '20261017_130857_google_place_reviews'
+    name: '20261017_130857_google_place_reviews',
+  },
+  {
+    up: migration_20261017_144558_blob_prefix.up,
+    down: migration_20261017_144558_blob_prefix.down,
+    name: '20261017_144558_blob_prefix'
   },
 ];

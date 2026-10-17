@@ -3,6 +3,7 @@ import { multiTenantPlugin } from '@payloadcms/plugin-multi-tenant'
 import { nestedDocsPlugin } from '@payloadcms/plugin-nested-docs'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { seoPlugin } from '@payloadcms/plugin-seo'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { ar } from '@payloadcms/translations/languages/ar'
 import { en } from '@payloadcms/translations/languages/en'
@@ -88,6 +89,16 @@ export default buildConfig({
   },
   sharp,
   plugins: [
+    // Serverless hosts have no persistent disk, so media goes to Vercel Blob when a token is set.
+    // Without one (local dev) uploads stay on disk; the prefix field exists either way so both share one schema.
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+      collections: { media: true },
+      alwaysInsertFields: true,
+      // Vercel caps function request bodies at 4.5 MB; the admin uploads straight to Blob instead.
+      clientUploads: true,
+    }),
     nestedDocsPlugin({
       collections: ['areas'],
       generateLabel: (_, doc) => String(doc.name ?? ''),

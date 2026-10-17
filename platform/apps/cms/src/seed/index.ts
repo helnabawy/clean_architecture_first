@@ -94,8 +94,23 @@ function uploader(payload: Payload, tenant: number) {
   }
 }
 
-/** Hands the service user's API key to the landing app for local development. */
+/** Extra La Maison hosts for deployed sites, e.g. `SEED_LAMAISON_DOMAINS=lamaison-landing.vercel.app`. */
+const EXTRA_DOMAINS = (process.env.SEED_LAMAISON_DOMAINS ?? '')
+  .split(',')
+  .map((d) => d.trim().toLowerCase())
+  .filter(Boolean)
+  .map((domain) => ({ domain }))
+
+/**
+ * Hands the service user's API key to the landing app for local development.
+ * Seeding a remote database prints the key instead, for the host's env vars.
+ */
 async function writeLandingEnv(apiKey: string) {
+  const dbHost = new URL(process.env.DATABASE_URL ?? 'postgres://localhost').hostname
+  if (!['localhost', '127.0.0.1'].includes(dbHost)) {
+    console.log(`\nRemote database: set CMS_API_KEY=${apiKey} on the landing app.\n`)
+    return
+  }
   const file = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../landing/.env.local')
   const env = [
     `CMS_URL=http://localhost:3000`,
@@ -181,7 +196,7 @@ async function seed() {
     data: {
       name: 'La Maison Real Estate',
       slug: 'lamaison',
-      domains: [{ domain: 'localhost' }, { domain: 'lamaison.localhost' }],
+      domains: [...EXTRA_DOMAINS, { domain: 'localhost' }, { domain: 'lamaison.localhost' }],
       defaultLocale: 'en',
       enabledLocales: ['en', 'ar'],
     },

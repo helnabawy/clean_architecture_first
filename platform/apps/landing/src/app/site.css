@@ -82,6 +82,29 @@ select {
   color: inherit;
 }
 
+/*
+ * Native controls (a select's open list, date pickers, scrollbars) are drawn
+ * by the browser, which only knows the theme through color-scheme. Without it
+ * a dark page opens a white option list holding the page's light text.
+ */
+:root {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+  }
+}
+/* Where the list honours author colours, give it the page's own surface. */
+option,
+optgroup {
+  background-color: var(--color-surface);
+  color: var(--color-fg);
+}
+
 :focus-visible {
   outline: 3px solid var(--color-ring);
   outline-offset: 3px;
@@ -867,6 +890,32 @@ select {
     0 14px 34px color-mix(in oklab, var(--neutral-950) 12%, transparent);
   translate: 0 -4px;
 }
+/*
+ * The dark page ground is the surface colour itself, so a card on it would
+ * vanish: it steps up to the raised surface and keeps a visible edge.
+ */
+:root[data-theme='dark'] .card {
+  background: var(--color-surface-raised);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-fg) 9%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .card {
+    background: var(--color-surface-raised);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-fg) 9%, transparent);
+  }
+}
+:root[data-theme='dark'] .card:hover {
+  box-shadow:
+    0 0 0 1px var(--color-primary-line),
+    0 14px 34px color-mix(in oklab, var(--neutral-950) 40%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .card:hover {
+    box-shadow:
+      0 0 0 1px var(--color-primary-line),
+      0 14px 34px color-mix(in oklab, var(--neutral-950) 40%, transparent);
+  }
+}
 .card__figure {
   position: relative;
   margin: 0;
@@ -1456,6 +1505,11 @@ select {
 .mosaic__tile:nth-child(6) {
   grid-area: 2 / 4;
 }
+.mosaic__link {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+}
 .mosaic__tile img {
   width: 100%;
   height: 100%;
@@ -1476,6 +1530,7 @@ select {
     color-mix(in oklab, var(--neutral-950) 62%, transparent) 22%,
     transparent 58%
   );
+  pointer-events: none;
 }
 .mosaic__name {
   position: absolute;
@@ -1486,30 +1541,6 @@ select {
   font-weight: 600;
   color: var(--neutral-50);
 }
-.mosaic__name a {
-  text-decoration: none;
-}
-.mosaic__name a::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-/*
- * Always occupies its line, so suppressing a count never drops the title.
- * The reserved height has to equal the *rendered line box*, not the font size:
- * pinning line-height here makes the em-based floor exact, and `1lh` matches it
- * wherever it is supported.
- */
-.mosaic__count {
-  display: block;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.25;
-  min-height: 1.25em;
-  min-height: 1lh;
-  color: var(--neutral-50);
-}
-
 /* ── Stat register ───────────────────────────────────────── */
 
 /*
@@ -2032,6 +2063,24 @@ select {
 }
 .logos li:hover img {
   opacity: 1;
+}
+/*
+ * On a dark page the marks (many in black ink) would sink into the ground, so
+ * each rests on its white tile from the start, as in the carousel.
+ */
+:root[data-theme='dark'] .logos li {
+  background-color: #fff;
+}
+:root[data-theme='dark'] .logos img {
+  opacity: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .logos li {
+    background-color: #fff;
+  }
+  :root:not([data-theme]) .logos img {
+    opacity: 1;
+  }
 }
 /* The developer register, where names read better than marks. */
 .roll {

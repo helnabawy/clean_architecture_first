@@ -119,8 +119,6 @@ async function AreaTilesBlock({ block, site, index }: { block: Of<'areaTiles'>; 
   if (!areas.length) return null
   const id = `areas-${index}`
 
-  const count = (a: Area) => projects.filter((p) => (typeof p.area === 'object' ? p.area?.id : p.area) === a.id).length
-
   return (
     <section id="areas" className="section section--stone" aria-labelledby={block.heading ? id : undefined}>
       <div className="wrap">
@@ -174,7 +172,6 @@ async function AreaTilesBlock({ block, site, index }: { block: Of<'areaTiles'>; 
               name: a.name,
               href: localePath(`/areas/${a.slug}`, site.locale),
               image: picture(a.cover, 'card'),
-              count: count(a),
             }))}
           />
         )}

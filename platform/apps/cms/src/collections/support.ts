@@ -1,6 +1,15 @@
 import type { Access, CollectionConfig, Where } from 'payload'
 
-import { anyone, authenticated, canAdminTenant, canEditContent, isService, isSuperAdmin, tenantsWithRole } from '@/access/roles'
+import {
+  anyone,
+  authenticated,
+  canAdminTenant,
+  canEditContent,
+  hiddenFromMarketing,
+  isService,
+  isSuperAdmin,
+  tenantsWithRole,
+} from '@/access/roles'
 import { slugIndex, tenantSlug } from '@/fields'
 import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { User } from '@/payload-types'
@@ -8,14 +17,14 @@ import type { User } from '@/payload-types'
 export const Categories: CollectionConfig = {
   slug: 'categories',
   indexes: slugIndex,
-  admin: { group: 'Content', useAsTitle: 'title' },
+  admin: { group: 'Content', useAsTitle: 'title', hidden: hiddenFromMarketing },
   access: { read: anyone, create: canEditContent, update: canEditContent, delete: canEditContent },
   fields: [{ name: 'title', type: 'text', required: true, localized: true }, tenantSlug()],
 }
 
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
-  admin: { group: 'People', useAsTitle: 'author', defaultColumns: ['author', 'rating', 'source', 'approved'] },
+  admin: { group: 'People', useAsTitle: 'author', defaultColumns: ['author', 'rating', 'source', 'approved'], hidden: hiddenFromMarketing },
   access: {
     read: ({ req }) => (req.user ? true : { approved: { equals: true } }),
     create: canEditContent,
@@ -70,6 +79,7 @@ export const Leads: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'intent', 'project', 'status', 'assignee', 'createdAt'],
     listSearchableFields: ['name', 'email', 'phone'],
+    hidden: hiddenFromMarketing,
   },
   access: {
     create: authenticated,
@@ -172,6 +182,7 @@ export const Chats: CollectionConfig = {
   admin: {
     group: 'Sales',
     defaultColumns: ['status', 'lead', 'createdAt', 'updatedAt'],
+    hidden: hiddenFromMarketing,
   },
   access: {
     create: authenticated,
@@ -239,6 +250,7 @@ export const Comments: CollectionConfig = {
     defaultColumns: ['authorName', 'post', 'status', 'createdAt'],
     listSearchableFields: ['authorName', 'email', 'body'],
     description: 'Comments left on blog posts. Approve one to publish it under its post.',
+    hidden: hiddenFromMarketing,
   },
   access: {
     read: ({ req }) => (req.user ? true : { status: { equals: 'approved' } }),

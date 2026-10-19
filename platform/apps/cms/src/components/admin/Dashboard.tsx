@@ -260,14 +260,16 @@ export async function Dashboard(props: DashboardViewServerProps) {
   const admin = payload.config.routes.admin
   const api = payload.config.routes.api
   const tenant = selectedTenant((await cookies()).get('payload-tenant')?.value)
+  const visible = (slug: string) => props.visibleEntities?.collections.includes(slug as CollectionSlug) ?? true
   const ctx: Ctx = {
     payload,
     user: user as User,
     req,
     tenant,
-    canRead: (slug) => Boolean(permissions?.collections?.[slug as CollectionSlug]?.read),
+    // Readable is not enough: a collection hidden from this user (e.g. pages for marketing) 404s in the admin.
+    canRead: (slug) => Boolean(permissions?.collections?.[slug as CollectionSlug]?.read) && visible(slug),
   }
-  const canCreate = (slug: string) => Boolean(permissions?.collections?.[slug as CollectionSlug]?.create)
+  const canCreate = (slug: string) => Boolean(permissions?.collections?.[slug as CollectionSlug]?.create) && visible(slug)
   const singular = (slug: string) => getTranslation(payload.collections[slug as CollectionSlug]!.config.labels.singular, i18n)
 
   const [leads, content, site, map] = await Promise.all([

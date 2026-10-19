@@ -1522,7 +1522,7 @@ export interface User {
   tenants?:
     | {
         tenant: number | Tenant;
-        roles: ('tenant-admin' | 'editor' | 'agent')[];
+        roles: ('tenant-admin' | 'editor' | 'agent' | 'marketing')[];
         id?: string | null;
       }[]
     | null;

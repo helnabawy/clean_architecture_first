@@ -12,7 +12,7 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
-import { canEditContent, isService, isSuperAdmin, TENANT_ROLES } from './access/roles'
+import { canAssignTenantRoles, canEditContent, hiddenFromMarketing, isService, isSuperAdmin, TENANT_ROLES } from './access/roles'
 import { Agents, Areas, Developers, Listings, Pages, Posts } from './collections/catalog'
 import { Media, Tenants, Users } from './collections/core'
 import { Projects } from './collections/Projects'
@@ -106,7 +106,7 @@ export default buildConfig({
     }),
     redirectsPlugin({
       collections: ['pages', 'projects', 'areas', 'developers', 'listings', 'posts'],
-      overrides: { admin: { group: 'SEO' }, access: { read: () => true, create: canEditContent, update: canEditContent, delete: canEditContent } },
+      overrides: { admin: { group: 'SEO', hidden: hiddenFromMarketing }, access: { read: () => true, create: canEditContent, update: canEditContent, delete: canEditContent } },
     }),
     seoPlugin({
       collections: [...SEO_COLLECTIONS],
@@ -130,6 +130,8 @@ export default buildConfig({
             required: true,
             defaultValue: ['editor'],
             options: [...TENANT_ROLES],
+            // Only admins hand out roles, so a marketing user or editor cannot promote themselves.
+            access: { create: canAssignTenantRoles, update: canAssignTenantRoles },
           },
         ],
       },

@@ -8,6 +8,7 @@ import * as migration_20261016_194921_header_cta_optional from './20261016_19492
 import * as migration_20261016_200533_ai_chat from './20261016_200533_ai_chat';
 import * as migration_20261017_130857_google_place_reviews from './20261017_130857_google_place_reviews';
 import * as migration_20261017_144558_blob_prefix from './20261017_144558_blob_prefix';
+import * as migration_20261019_080814_marketing_role from './20261019_080814_marketing_role';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261017_144558_blob_prefix.up,
     down: migration_20261017_144558_blob_prefix.down,
-    name: '20261017_144558_blob_prefix'
+    name: '20261017_144558_blob_prefix',
+  },
+  {
+    up: migration_20261019_080814_marketing_role.up,
+    down: migration_20261019_080814_marketing_role.down,
+    name: '20261019_080814_marketing_role'
   },
 ];

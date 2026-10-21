@@ -52,7 +52,6 @@ export default async function ProjectPage({ params }: { params: Params }) {
     ...(size(p, locale) ? [{ label: d.size, value: size(p, locale)! }] : []),
     ...(quarter(p.handover, locale) ? [{ label: d.handover, value: quarter(p.handover, locale)! }] : []),
     ...(developer ? [{ label: d.developer, value: developer.name }] : []),
-    ...(p.permitNumber ? [{ label: d.permit, value: p.permitNumber }] : []),
   ]
 
   const plan = p.paymentPlan ?? []
@@ -228,6 +227,12 @@ export default async function ProjectPage({ params }: { params: Params }) {
             <aside className="sheet" aria-label={p.title}>
               <p className="sheet__title display">{p.title}</p>
               <Entry facts={more} />
+              {p.permitNumber && (
+                <dl className="sheet__permit">
+                  <dt className="label">{d.permit}</dt>
+                  <dd dir="ltr">{p.permitNumber}</dd>
+                </dl>
+              )}
               <div className="sheet__actions">
                 {wa && (
                   <a className="btn btn--action" href={wa} target="_blank" rel="noopener">

@@ -60,7 +60,6 @@ export default async function ListingPage({ params }: { params: Params }) {
     ...(l.furnishing ? [{ label: ld.furnishing, value: ld.furnishings[l.furnishing] ?? l.furnishing }] : []),
     ...(area ? [{ label: ld.area, value: area.name }] : []),
     ...(project ? [{ label: ld.project, value: project.title }] : []),
-    ...(l.permitNumber ? [{ label: d.permit, value: l.permitNumber }] : []),
   ]
   const gallery = [l.cover, ...(l.gallery ?? [])].map((m) => picture(m)).filter(Boolean).slice(1)
 
@@ -183,6 +182,12 @@ export default async function ListingPage({ params }: { params: Params }) {
             <aside className="sheet" aria-label={l.title}>
               <p className="sheet__title display">{l.title}</p>
               <Entry facts={facts} />
+              {l.permitNumber && (
+                <dl className="sheet__permit">
+                  <dt className="label">{d.permit}</dt>
+                  <dd dir="ltr">{l.permitNumber}</dd>
+                </dl>
+              )}
               <div className="sheet__actions">
                 {view.waHref && (
                   <a className="btn btn--action" href={view.waHref} target="_blank" rel="noopener">

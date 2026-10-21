@@ -6,7 +6,8 @@ export const dynamic = 'force-dynamic'
 export async function GET(_: Request, { params }: { params: Promise<{ site: string }> }) {
   const site = await getSite((await params).site, 'en')
   const lines: string[] = []
-  if (site.tenant.crawlers?.indexable === false) {
+  // Staging and per-PR previews must never be indexed, whatever the tenant allows.
+  if (site.tenant.crawlers?.indexable === false || (process.env.APP_ENV ?? process.env.VERCEL_ENV) !== 'production') {
     lines.push('User-agent: *', 'Disallow: /')
   } else {
     for (const bot of site.tenant.crawlers?.blockedAiBots ?? []) lines.push(`User-agent: ${bot}`, 'Disallow: /', '')

@@ -1,4 +1,4 @@
-# Deploying the test environment
+# Environments and deployment
 
 Free-tier stack: **Vercel Hobby** (two projects: CMS and landing), **Neon** Postgres, **Vercel Blob** for media.
 The git repository root is `clean_architecture_first/`; this platform lives in `platform/`.
@@ -8,67 +8,125 @@ The git repository root is `clean_architecture_first/`; this platform lives in `
 | CMS + admin portal | `platform/apps/cms` | `/admin`, REST/GraphQL API, media at `/api/media/file/*` |
 | Landing | `platform/apps/landing` | La Maison public site (EN + `/ar`) |
 
-The CMS build runs `pnpm run ci` (`apps/cms/vercel.json`), which applies migrations to `DATABASE_URL` before `next build`. The landing build prerenders against the CMS, so **the CMS must be deployed and reachable before the landing build**.
+## The three environments
 
-## Env vars
+Each environment has its own database, media store, secrets and domains, so work in one cannot touch another.
 
-Generate secrets with `openssl rand -hex 32`. Use the same values in both projects where marked.
+| | Local | Staging | Production |
+|---|---|---|---|
+| Git branch | any | `develop` (and every other non-`main` branch / PR) | `main` |
+| Vercel env scope | – (`.env` files) | **Preview** | **Production** |
+| Database | Docker Postgres `localhost:54329/platform` | Neon branch `staging` | Neon branch `main` |
+| Media | `apps/cms/media/` on disk | Blob store `cms-staging` | Blob store (production) |
+| CMS | `http://localhost:3000` | `https://cms-staging.<domain>` | production CMS domain |
+| Landing | `http://localhost:3001` | `https://staging.lamaison-re.com` | `https://lamaison-re.com` |
+| Search indexing | – | blocked (`robots.txt` disallow + `X-Robots-Tag: noindex`) | per-tenant settings |
+
+`APP_ENV` (`local` / `staging` / `production`) is derived from `VERCEL_ENV` on Vercel; set it only when self-hosting. The admin title shows `(local)` or `(staging)` outside production.
+
+Guards in code:
+
+- The CMS refuses to start locally against a non-localhost `DATABASE_URL` unless `ALLOW_REMOTE_DB=true` (`apps/cms/src/lib/env.ts`).
+- Schema push (Payload dev auto-sync) runs only for the local Docker DB. Neon branches change only through committed migrations.
+- `pnpm seed` against a remote DB needs `SEED_TARGET=staging`, or `SEED_TARGET=production SEED_CONFIRM_PRODUCTION=yes`.
+
+## Workflow
+
+```
+feature/* ──PR──▶ develop ──(auto deploy: staging)──▶ PR ──▶ main ──(auto deploy: production)
+```
+
+Schema changes:
+
+1. Change collections locally (Docker DB; dev push keeps it in sync).
+2. `pnpm --filter cms migrate:create <name>` and commit `apps/cms/src/migrations/`.
+3. Merge to `develop`: the staging CMS build (`pnpm run ci`) applies the migration to the Neon `staging` branch.
+4. Merge to `main`: the production build applies it to Neon `main`.
+
+The landing build prerenders against its CMS, so after a CMS API change let the CMS deployment of the same environment finish first.
+
+## Local setup
+
+```sh
+cp apps/cms/.env.example apps/cms/.env       # local Docker values; no Blob token
+pnpm install
+pnpm db:up                                   # Postgres, MinIO, Mailpit
+pnpm seed                                    # writes apps/landing/.env.local with CMS_API_KEY
+pnpm dev                                     # CMS :3000, landing :3001
+```
+
+To reset local data: `pnpm db:down && docker volume rm platform_pgdata && pnpm db:up && pnpm seed`.
+
+## Vercel env vars
+
+Generate secrets with `openssl rand -hex 32`. **Every secret differs between Preview and Production.** API keys are hashed with `PAYLOAD_SECRET`, so a production `CMS_API_KEY` cannot work against staging.
+
+In each project: Settings → Environment Variables. Add each var once with **Production** ticked (production values) and once with **Preview** ticked (staging values). Do not tick **Development**; local dev uses `.env` files.
 
 **CMS project**
 
-| Var | Value |
-|---|---|
-| `DATABASE_URL` | Neon **pooled** connection string (`…-pooler…/neondb?sslmode=require`) |
-| `PAYLOAD_SECRET` | random; also used when seeding (API keys are hashed with it) |
-| `BLOB_READ_WRITE_TOKEN` | added automatically when the Blob store is connected to the project |
-| `LANDING_URL` | `https://<landing>.vercel.app` (live preview + revalidation) |
-| `PREVIEW_SECRET` | random, **same as landing** |
-| `REVALIDATE_SECRET` | random, **same as landing** |
-| `CRON_SECRET` | random |
-| `JOBS_AUTORUN` | `false` (no in-process cron on serverless; scheduled publishing is off for now) |
+| Var | Production | Preview (staging) |
+|---|---|---|
+| `DATABASE_URL` | Neon `main` **pooled** URL | Neon `staging` **pooled** URL |
+| `PAYLOAD_SECRET` | random A | random B |
+| `BLOB_READ_WRITE_TOKEN` | from the production Blob store | from `cms-staging` (added automatically when connected) |
+| `LANDING_URL` | `https://lamaison-re.com` | `https://staging.lamaison-re.com` |
+| `PREVIEW_SECRET` | random, **same as landing Production** | random, **same as landing Preview** |
+| `REVALIDATE_SECRET` | random, **same as landing Production** | random, **same as landing Preview** |
+| `CRON_SECRET` | random | random |
+| `JOBS_AUTORUN` | `false` | `false` |
 
 **Landing project**
 
-| Var | Value |
-|---|---|
-| `CMS_URL` | `https://<cms>.vercel.app` (no trailing slash; also read at build time for image hosts) |
-| `CMS_API_KEY` | printed by the seed (see below) |
-| `PREVIEW_SECRET`, `REVALIDATE_SECRET` | same as the CMS |
-| `GOOGLE_PLACES_API_KEY`, `ANTHROPIC_API_KEY`, `CHAT_SECRET` | optional (live Google reviews, AI chat) |
+| Var | Production | Preview (staging) |
+|---|---|---|
+| `CMS_URL` | production CMS URL (no trailing slash) | `https://cms-staging.<domain>` |
+| `CMS_API_KEY` | printed by the production seed | printed by the staging seed |
+| `PREVIEW_SECRET`, `REVALIDATE_SECRET` | same as CMS Production | same as CMS Preview |
+| `GOOGLE_PLACES_API_KEY`, `ANTHROPIC_API_KEY`, `CHAT_SECRET` | optional | optional (separate keys/limits advised) |
 
-## First deploy
+Env var changes apply only to new deployments: Deployments → ⋯ → Redeploy.
 
-1. **Neon**: create a free project (region `AWS Europe Central 1 / Frankfurt`), copy the pooled connection string.
-2. **Vercel → Add New → Project**, import the GitHub repo, set Root Directory `platform/apps/cms`, region Frankfurt (`fra1`, Settings → Functions). Add the CMS env vars above; leave `LANDING_URL` as a placeholder for now.
-3. In that project: **Storage → Create → Blob**, connect it to the project (all environments). This adds `BLOB_READ_WRITE_TOKEN`. Deploy (or redeploy) — migrations run during the build.
-4. **Create the landing project** the same way with Root Directory `platform/apps/landing`. Note its production domain (Settings → Domains), e.g. `lamaison-landing.vercel.app`. Set `CMS_URL`, `PREVIEW_SECRET`, `REVALIDATE_SECRET`; skip the deploy until step 6.
-5. **Seed** from your machine into Neon + Blob (copy `BLOB_READ_WRITE_TOKEN` from the CMS project's env vars):
+## Setting up staging (one-time)
+
+1. **Neon**: Branches → Create branch `staging` from `main`. Copy its **pooled** connection string. (Reset it from `main` any time to refresh staging data. After a reset, re-run step 6, because staging tenant domains and API keys come from prod.)
+2. **Blob**: CMS project → Storage → Create → Blob, named `cms-staging`, and connect it to **Preview** only. Edit the existing store's connection to **Production** only.
+3. **CMS env vars**: add the Preview column above.
+4. **Domains**: CMS project → Settings → Domains → add `cms-staging.<domain>` and set **Git Branch = `develop`**. Do the same for `staging.lamaison-re.com` in the landing project. Add the DNS records Vercel shows.
+5. **Deploy the CMS staging**: push to `develop`. The build applies migrations to the `staging` branch.
+6. **Seed staging** from your machine:
    ```sh
    cd platform/apps/cms
-   DATABASE_URL='<neon pooled url>' \
-   PAYLOAD_SECRET='<same as CMS project>' \
-   BLOB_READ_WRITE_TOKEN='<blob token>' \
-   SEED_PASSWORD='<test password to share with testers>' \
-   SEED_LAMAISON_DOMAINS='lamaison-landing.vercel.app' \
+   ALLOW_REMOTE_DB=true SEED_TARGET=staging \
+   DATABASE_URL='<neon staging pooled url>' \
+   PAYLOAD_SECRET='<staging PAYLOAD_SECRET>' \
+   BLOB_READ_WRITE_TOKEN='<cms-staging token>' \
+   SEED_PASSWORD='<staging tester password>' \
+   SEED_LAMAISON_DOMAINS='staging.lamaison-re.com' \
    pnpm seed
    ```
-   Against a remote database the seed prints `CMS_API_KEY=…` instead of rewriting `apps/landing/.env.local`. `SEED_LAMAISON_DOMAINS` (comma-separated) adds the public hosts the landing app resolves La Maison by; the first one becomes the site's canonical origin.
-6. Set `CMS_API_KEY` on the landing project and deploy it.
-7. Set `LANDING_URL` on the CMS project to the landing domain and redeploy the CMS.
+   It prints `CMS_API_KEY=…`. `SEED_LAMAISON_DOMAINS` (comma-separated) is the public host list the landing app resolves La Maison by; the first one becomes the canonical origin.
+7. **Landing env vars**: add the Preview column, including that `CMS_API_KEY`. Redeploy the `develop` landing deployment.
 
-Testers sign in at `https://<cms>.vercel.app/admin` as `editor@platform.local` (La Maison tenant-admin) or `admin@platform.local` (super-admin) with `SEED_PASSWORD`.
+Testers sign in at `https://cms-staging.<domain>/admin` as `editor@platform.local` (La Maison tenant-admin) or `admin@platform.local` (super-admin) with the staging `SEED_PASSWORD`.
 
-## Redeploy
+## Production
 
-- **Code**: push to `main`; both projects rebuild. The CMS build applies new migrations first, so commit `apps/cms/src/migrations/` with schema changes. If a change touches the CMS API, let the CMS finish before the landing build.
-- **Env var change**: Vercel → project → Deployments → ⋯ → Redeploy.
-- **From the CLI** (after `vercel login` and `vercel link` in each app directory): `vercel deploy --prod`.
-- **Reset content**: re-run step 5. It deletes and recreates only the two seeded tenants and `@platform.local` users, and prints a new `CMS_API_KEY` — update the landing project and redeploy it.
+Production already runs. To re-seed it (this **deletes and recreates** the seeded tenants and `@platform.local` users, and real content in those tenants is lost):
+
+```sh
+ALLOW_REMOTE_DB=true SEED_TARGET=production SEED_CONFIRM_PRODUCTION=yes \
+DATABASE_URL='<neon main pooled url>' PAYLOAD_SECRET='<prod>' BLOB_READ_WRITE_TOKEN='<prod token>' \
+SEED_PASSWORD='…' SEED_LAMAISON_DOMAINS='lamaison-re.com' pnpm seed
+```
+
+Then update the landing Production `CMS_API_KEY` and redeploy it.
 
 ## Limits and caveats
 
-- **Tenant routing**: the landing app picks the tenant from the `Host` header, so only the domains in `SEED_LAMAISON_DOMAINS` render La Maison. Per-commit preview URLs (`…-git-…vercel.app`) return 404. Admin live preview still works (it picks the tenant from a cookie). To add a domain later, edit the tenant's Domains in the admin.
+- **Tenant routing**: the landing app picks the tenant from the `Host` header, so only the domains in the tenant's Domains render La Maison. Per-commit preview URLs (`…-git-…vercel.app`) return 404; use the fixed staging domain. Admin live preview still works (it picks the tenant from a cookie).
+- **Feature-branch previews** also use the Preview (staging) env vars, so they share the staging DB. A branch with an unmerged migration will migrate staging when it builds. Merge schema changes through `develop` to keep staging consistent.
 - **Demo Agency** tenant has no public domain; add one in the admin (and a Vercel domain alias) to test it.
-- **Cold starts**: Neon suspends after 5 min idle (~0.5–1 s first query); a cold CMS function takes a few seconds. Landing pages are cached and fast once warm.
-- **Free limits**: Neon 0.5 GB storage, Blob 1 GB, Vercel Hobby is non-commercial. Uploads over 4.5 MB go straight from the admin to Blob (`clientUploads`).
-- **Scheduled publishing** is off (`JOBS_AUTORUN=false`, no cron). To enable it, have a cron hit `GET https://<cms>.vercel.app/api/payload-jobs/run?allQueues=true` with `Authorization: Bearer $CRON_SECRET` (Vercel Hobby cron runs at most daily; cron-job.org can run every few minutes).
+- **Cold starts**: Neon suspends after 5 min idle (~0.5–1 s first query); a cold CMS function takes a few seconds.
+- **Free limits**: Neon 0.5 GB storage per project (shared by branches), Blob 1 GB, Vercel Hobby is non-commercial. Uploads over 4.5 MB go straight from the admin to Blob (`clientUploads`).
+- **Scheduled publishing** is off (`JOBS_AUTORUN=false`, no cron). To enable it, have a cron hit `GET https://<cms>/api/payload-jobs/run?allQueues=true` with `Authorization: Bearer $CRON_SECRET`, one cron per environment with its own secret.

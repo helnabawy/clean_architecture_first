@@ -18,11 +18,14 @@ import { Media, Tenants, Users } from './collections/core'
 import { Projects } from './collections/Projects'
 import { Categories, Chats, Comments, Leads, Testimonials } from './collections/support'
 import { Brand, Navigation, Themes } from './collections/tenant-globals'
+import { appEnv, assertSafeDatabase, isLocalDatabase } from './lib/env'
 import { pathFor } from './lib/paths'
 import type { Config } from './payload-types'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+assertSafeDatabase()
 
 const SEO_COLLECTIONS = ['pages', 'projects', 'areas', 'developers', 'listings', 'posts', 'agents'] as const
 
@@ -30,7 +33,7 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
-    meta: { titleSuffix: ' · Studio' },
+    meta: { titleSuffix: appEnv === 'production' ? ' · Studio' : ` · Studio (${appEnv})` },
     components: {
       graphics: { Logo: '/components/admin/LoginBrand#LoginLogo', Icon: '/components/admin/StudioChrome#StudioIcon' },
       beforeNavLinks: ['/components/admin/StudioChrome#DashboardLink'],
@@ -73,7 +76,8 @@ export default buildConfig({
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || '' },
-    // Dev pushes schema automatically; production applies committed migrations (`pnpm migrate`).
+    // Only the local Docker database gets schema pushed in dev; Neon branches change through committed migrations (`pnpm migrate`).
+    push: appEnv === 'local' && isLocalDatabase(),
     migrationDir: path.resolve(dirname, 'migrations'),
   }),
   jobs: {

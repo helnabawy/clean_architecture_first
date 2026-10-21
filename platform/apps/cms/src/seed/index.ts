@@ -12,6 +12,7 @@ import { PRESETS } from '@platform/theme'
 
 import config from '@payload-config'
 import { toFields } from '@/collections/tenant-globals'
+import { isLocalDatabase } from '@/lib/env'
 import { AREAS, DEVELOPERS, GOOGLE_RATING, POST_CATEGORIES, POSTS, PROJECTS, TESTIMONIALS } from './lamaison'
 
 const PASSWORD = process.env.SEED_PASSWORD ?? 'change-me-locally'
@@ -106,8 +107,7 @@ const EXTRA_DOMAINS = (process.env.SEED_LAMAISON_DOMAINS ?? '')
  * Seeding a remote database prints the key instead, for the host's env vars.
  */
 async function writeLandingEnv(apiKey: string) {
-  const dbHost = new URL(process.env.DATABASE_URL ?? 'postgres://localhost').hostname
-  if (!['localhost', '127.0.0.1'].includes(dbHost)) {
+  if (!isLocalDatabase()) {
     console.log(`\nRemote database: set CMS_API_KEY=${apiKey} on the landing app.\n`)
     return
   }
@@ -187,7 +187,25 @@ async function reset(payload: Payload) {
   for (const id of ids) await payload.delete({ collection: 'tenants', id, context: ctx })
 }
 
+/**
+ * The seed wipes its tenants, so a remote database must be named on purpose:
+ * `SEED_TARGET=staging`, or `SEED_TARGET=production SEED_CONFIRM_PRODUCTION=yes`.
+ */
+function assertSeedTarget() {
+  if (isLocalDatabase()) return
+  const target = process.env.SEED_TARGET
+  if (target === 'staging') return
+  if (target === 'production' && process.env.SEED_CONFIRM_PRODUCTION === 'yes') return
+  console.error(
+    target === 'production'
+      ? 'Refusing to seed production without SEED_CONFIRM_PRODUCTION=yes (it deletes and recreates the seeded tenants).'
+      : 'Refusing to seed a remote database without SEED_TARGET=staging (or SEED_TARGET=production).',
+  )
+  process.exit(1)
+}
+
 async function seed() {
+  assertSeedTarget()
   const payload = await getPayload({ config })
   await reset(payload)
 

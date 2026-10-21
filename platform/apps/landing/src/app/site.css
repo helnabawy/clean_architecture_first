@@ -2827,6 +2827,7 @@ span.pager__step {
   margin-block-start: 8px;
 }
 .entry-facts > div {
+  min-width: 0;
   padding: 12px 14px;
   border-radius: var(--radius-sm);
   background: var(--color-sunken);
@@ -2836,6 +2837,8 @@ span.pager__step {
   font-weight: 700;
   font-variant-numeric: tabular-nums lining-nums;
   color: var(--color-mark-ink);
+  /* Permit numbers are one long digit run with no break opportunity. */
+  overflow-wrap: anywhere;
 }
 
 .crumbs,

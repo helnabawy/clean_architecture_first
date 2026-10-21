@@ -10,12 +10,14 @@ async function send(tags: string[], req: { payload: { logger: { warn: (m: string
   const secret = process.env.REVALIDATE_SECRET
   if (!url || !secret) return
   try {
-    await fetch(`${url}/api/revalidate`, {
+    const res = await fetch(`${url}/api/revalidate`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${secret}` },
       body: JSON.stringify({ tags }),
       signal: AbortSignal.timeout(3000),
     })
+    // fetch resolves on 401/404/redirects too; without this a wrong secret or LANDING_URL fails silently.
+    if (!res.ok) req.payload.logger.warn(`Revalidate rejected for ${tags.join(', ')}: ${res.status} from ${url}`)
   } catch (err) {
     // A failed revalidation must never block an editor's save; ISR will catch up.
     req.payload.logger.warn(`Revalidate failed for ${tags.join(', ')}: ${String(err)}`)
@@ -28,8 +30,9 @@ function tagsFor(collection: string, doc: Record<string, unknown>): string[] {
   const t = tenant as string | number
   const tags = [tagFor.collection(t, collection)]
   if (typeof doc.slug === 'string') tags.push(tagFor.doc(t, collection, doc.slug))
-  // Brand, theme and navigation affect every page of the tenant.
-  if (['brand', 'themes', 'navigation'].includes(collection)) tags.push(tagFor.tenant(t))
+  // Pages embed related docs (a listing carries its area, agent, project and media) cached under
+  // their own collection's tags, so any publish clears the whole tenant to show everywhere at once.
+  tags.push(tagFor.tenant(t))
   return tags
 }
 

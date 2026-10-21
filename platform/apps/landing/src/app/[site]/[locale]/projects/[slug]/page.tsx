@@ -7,6 +7,7 @@ import { Advisor } from '@/components/Advisor'
 import { Catalogue } from '@/components/Catalogue'
 import { Entry } from '@/components/Entry'
 import { Footer } from '@/components/Footer'
+import { Gallery } from '@/components/Gallery'
 import { DownloadIcon, PhoneIcon, WhatsAppIcon } from '@/components/icons'
 import { JsonLd } from '@/components/JsonLd'
 import { localePath } from '@/components/links'
@@ -167,13 +168,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
                       {d.gallery}
                     </h2>
                   )}
-                  <div className="gallery">
-                    {gallery.map((g) => (
-                      <figure key={g!.src}>
-                        <Image src={g!.src} width={g!.width} height={g!.height} alt={g!.alt} sizes="(max-width: 900px) 100vw, 40vw" />
-                      </figure>
-                    ))}
-                  </div>
+                  <Gallery
+                    images={gallery.map((g) => ({ ...g!, alt: g!.alt }))}
+                    labels={{ ...d.viewer, close: d.close }}
+                    sizes="(max-width: 900px) 100vw, 40vw"
+                  />
                 </section>
               )}
 

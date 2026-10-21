@@ -11,6 +11,7 @@ import {
   superAdminOnly,
   tenantsWithRole,
 } from '@/access/roles'
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { User } from '@/payload-types'
 
 export const AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider']
@@ -102,6 +103,8 @@ export const Media: CollectionConfig = {
   admin: { group: 'Content' },
   // Marketing uploads listing images; changing or removing existing media stays with editors.
   access: { read: anyone, create: canEditListings, update: canEditContent, delete: canEditContent },
+  // Alt text, captions and replaced files show on whatever pages use the image.
+  hooks: { afterChange: [revalidateAfterChange('media')], afterDelete: [revalidateAfterDelete('media')] },
   fields: [
     {
       name: 'alt',

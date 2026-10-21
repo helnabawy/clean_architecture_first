@@ -17,6 +17,8 @@ export type Picture = {
   alt: string
   /** Hosted outside the CMS, so served as-is rather than through the image optimiser */
   remote?: boolean
+  /** The uploaded original, for viewing at full resolution */
+  full?: { src: string; width: number; height: number }
 }
 
 export type ProjectView = {
@@ -41,7 +43,9 @@ export function picture(media: number | Media | null | undefined, size: 'card' |
   if (!m?.url) return null
   const s = m.sizes?.[size]
   const src = mediaURL(s?.url ?? m.url)!
-  return { src, width: s?.width ?? m.width ?? 1600, height: s?.height ?? m.height ?? 1000, alt: m.alt ?? '' }
+  const width = m.width ?? 1600
+  const height = m.height ?? 1000
+  return { src, width: s?.width ?? width, height: s?.height ?? height, alt: m.alt ?? '', full: { src: mediaURL(m.url)!, width, height } }
 }
 
 /** A post's cover: the uploaded image when there is one, else the pasted image URL. */

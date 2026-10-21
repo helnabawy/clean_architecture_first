@@ -18,8 +18,9 @@
     "typecheck": "tsc --noEmit",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts",
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
+    "migrate:clear-dev-push": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/clear-dev-push.ts",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
-    "ci": "pnpm migrate && pnpm build"
+    "ci": "pnpm migrate:clear-dev-push && pnpm migrate && pnpm build"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.90.2",

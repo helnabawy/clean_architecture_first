@@ -669,6 +669,10 @@ optgroup {
     0 12px 32px color-mix(in oklab, var(--neutral-950) 10%, transparent);
   transition: box-shadow 0.3s ease;
 }
+/* On the projects index the bar sits right above the results; give it room. */
+.searchbar + * {
+  margin-block-start: clamp(36px, 5vh, 56px);
+}
 .searchbar:focus-within {
   box-shadow:
     0 1px 2px color-mix(in oklab, var(--neutral-950) 10%, transparent),

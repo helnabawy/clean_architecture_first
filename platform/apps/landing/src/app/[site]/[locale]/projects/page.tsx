@@ -15,7 +15,7 @@ import { getProjects, getSite } from '@/lib/site'
 import type { Area, Locale, Project } from '@/lib/types'
 
 type Params = Promise<{ site: string; locale: Locale }>
-type Query = Promise<{ q?: string; type?: string; status?: string }>
+type Query = Promise<{ q?: string; type?: string; status?: string; exclusive?: string }>
 
 /**
  * The hero's search runs against this page as a plain GET, so a result is a
@@ -37,11 +37,20 @@ function matches(p: Project, { q, type, status }: { q?: string; type?: string; s
     .every((term) => haystack.includes(term))
 }
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+/** `?exclusive=1` narrows the index to the agency's exclusive mandates — the exclusives grid's "All exclusives" lands here. */
+function heading(site: Awaited<ReturnType<typeof getSite>>, exclusive: boolean) {
+  const d = t(site.locale)
+  return exclusive
+    ? { title: d.allExclusives(site.brand?.siteName ?? site.tenant.name), intro: d.allExclusivesIntro }
+    : { title: d.allProjects, intro: d.allProjectsIntro }
+}
+
+export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Query }): Promise<Metadata> {
   const { site: s, locale } = await params
+  const { exclusive } = await searchParams
   const site = await getSite(s, locale)
-  const d = t(locale)
-  return buildMetadata(site, '/projects', null, { title: d.allProjects, description: d.allProjectsIntro })
+  const { title, intro } = heading(site, Boolean(exclusive))
+  return buildMetadata(site, '/projects', null, { title, description: intro })
 }
 
 export default async function Projects({ params, searchParams }: { params: Params; searchParams: Query }) {
@@ -49,10 +58,13 @@ export default async function Projects({ params, searchParams }: { params: Param
   const query = await searchParams
   const site = await getSite(s, locale)
   const d = t(locale)
-  const all = await getProjects(site)
+  const exclusive = Boolean(query.exclusive)
+  const all = await getProjects(site, exclusive ? { exclusive: { equals: true } } : {})
   const searched = Boolean(query.q || query.type || query.status)
   const projects = searched ? all.filter((p) => matches(p, query)) : all
   const types = [...new Set(all.flatMap((p) => p.propertyTypes ?? []))].sort()
+  const { title, intro } = heading(site, exclusive)
+  const base = exclusive ? '/projects?exclusive=1' : '/projects'
 
   return (
     <>
@@ -62,17 +74,17 @@ export default async function Projects({ params, searchParams }: { params: Param
           <div className="wrap">
             <div className="section__head">
               <h1 id="projects-title" className="section__title display">
-                {d.allProjects}
+                {title}
               </h1>
-              <p className="section__intro">{d.allProjectsIntro}</p>
+              <p className="section__intro">{intro}</p>
             </div>
 
-            <SearchBar site={site} types={types} />
+            <SearchBar site={site} types={types} exclusive={exclusive} />
 
             {searched && (
               <div className="section__more">
                 <p aria-live="polite">{projects.length ? d.search.results(projects.length) : d.search.none}</p>
-                <Link className="btn btn--line btn--small" href={localePath('/projects', locale)}>
+                <Link className="btn btn--line btn--small" href={localePath(base, locale)}>
                   {d.search.clear}
                 </Link>
               </div>

@@ -88,7 +88,10 @@ async function ProjectGridBlock({ block, site, index }: { block: Of<'projectGrid
   const id = `projects-${index}`
   const items = projects.map((p) => projectView(p, site))
   const cta = block.cta?.link
-  const ctaHref = hrefFor(cta, site.locale, site.brand?.whatsapp)
+  /* An exclusives grid's "see all" opens the index already narrowed to exclusives. */
+  const allHref = block.filter?.exclusiveOnly ? '/projects?exclusive=1' : '/projects'
+  const linked = hrefFor(cta, site.locale, site.brand?.whatsapp)
+  const ctaHref = linked === localePath('/projects', site.locale) ? localePath(allHref, site.locale) : linked
 
   return (
     /* The exclusives grid is what the masthead's "Exclusives" points at, so it
@@ -102,7 +105,7 @@ async function ProjectGridBlock({ block, site, index }: { block: Of<'projectGrid
           <Cards items={items} locale={site.locale} badge={block.filter?.exclusiveOnly ? 'exclusive' : 'status'} />
         )}
         <p className="section__more">
-          <Link className="btn btn--line" href={ctaHref || localePath('/projects', site.locale)}>
+          <Link className="btn btn--line" href={ctaHref || localePath(allHref, site.locale)}>
             {cta?.label || d.viewAllProjects}
           </Link>
         </p>

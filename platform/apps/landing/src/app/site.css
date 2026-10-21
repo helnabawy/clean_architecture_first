@@ -974,6 +974,28 @@ optgroup {
 .card__name a:hover {
   color: var(--color-mark-ink);
 }
+/* The name's link stretches over the whole card, so any click on it opens the entry. */
+.card:has(.card__name a) {
+  position: relative;
+  cursor: pointer;
+}
+.card__name a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.card:hover .card__name a {
+  color: var(--color-mark-ink);
+}
+/* The focus ring belongs to the card the link now covers, not the name alone. */
+.card__name a:focus-visible {
+  outline: none;
+}
+.card:has(.card__name a:focus-visible) {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 3px;
+}
 .card__meta {
   display: grid;
   gap: 5px;

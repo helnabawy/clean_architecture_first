@@ -195,7 +195,7 @@ export const Listings = contentCollection({
         { name: 'agent', type: 'relationship', relationTo: 'agents' },
       ],
     },
-    { name: 'summary', type: 'textarea', localized: true, maxLength: 320 },
+    { name: 'summary', type: 'textarea', localized: true, maxLength: 600 },
     { name: 'description', type: 'richText', localized: true },
     { name: 'cover', type: 'upload', relationTo: 'media', required: true },
     { name: 'gallery', type: 'upload', relationTo: 'media', hasMany: true },

@@ -25,3 +25,18 @@ index ee49efb31429bde274beed8d8c763d19b84973c7..999bbf7891ce38306fb1ffe1c16fafe3
                      cacheControlMaxAge,
                      mimeType,
                      storageFilePath,
+diff --git a/dist/authorizeFileOverwrite.js b/dist/authorizeFileOverwrite.js
+index 2f9b2e934b542fbd445184072d64bef308f6aa14..98ec541a4cc6eeba0b5fc4234ecb40e7e22604ca 100644
+--- a/dist/authorizeFileOverwrite.js
++++ b/dist/authorizeFileOverwrite.js
+@@ -6,7 +6,9 @@ function getDocumentFileKeys({ collectionPrefix, doc, useCompositePrefixes }) {
+         ...Object.values(doc.sizes || {}).map((size)=>size?.filename)
+     ].filter((filename)=>typeof filename === 'string').map((filename)=>buildStoragePathData({
+             collectionPrefix,
+-            docPrefix: doc.prefix,
++            // Client uploads live under `prefix/_objectKey/`; matching on `prefix` alone treats a
++            // same-named new upload as an overwrite and refuses users who can create but not update.
++            docPrefix: [doc.prefix, doc._objectKey].filter(Boolean).join('/'),
+             filename,
+             useCompositePrefixes
+         }).storageFilePath);

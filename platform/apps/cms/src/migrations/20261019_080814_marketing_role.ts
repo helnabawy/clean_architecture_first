@@ -2,7 +2,7 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
 
 export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
-   ALTER TYPE "public"."enum_users_tenants_roles" ADD VALUE 'marketing';`)
+   ALTER TYPE "public"."enum_users_tenants_roles" ADD VALUE IF NOT EXISTS 'marketing';`)
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {

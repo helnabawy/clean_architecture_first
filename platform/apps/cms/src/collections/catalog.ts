@@ -152,8 +152,8 @@ export const Listings = contentCollection({
   slug: 'listings',
   labels: { singular: 'Listing', plural: 'Listings (buy & rent)' },
   admin: { defaultColumns: ['title', 'action', 'price', 'availability', '_status'] },
-  // Marketing may write listings; removing one stays with editors.
-  access: { read: publishedOrSignedIn, create: canEditListings, update: canEditListings, delete: canEditContent },
+  // Marketing may manage listings in their tenant, including permanently deleting them.
+  access: { read: publishedOrSignedIn, create: canEditListings, update: canEditListings, delete: canEditListings },
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },
     tenantSlug(),

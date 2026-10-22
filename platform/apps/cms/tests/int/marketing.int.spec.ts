@@ -84,6 +84,19 @@ afterAll(async () => {
 })
 
 describe('marketing role', () => {
+  it('can permanently delete a listing in its own tenant', async () => {
+    const listing = await listingFor(lamaisonId)
+    await payload.delete({
+      collection: 'listings',
+      id: listing.id,
+      user: marketing,
+      overrideAccess: false,
+      context: ctx,
+    })
+
+    await expect(payload.findByID({ collection: 'listings', id: listing.id, overrideAccess: true })).rejects.toThrow()
+  })
+
   it('edits a listing of its own tenant', async () => {
     const updated = await payload.update({
       collection: 'listings',
@@ -119,8 +132,8 @@ describe('marketing role', () => {
     await payload.delete({ collection: 'listings', id: doc.id, context: ctx })
   })
 
-  it('cannot delete listings', async () => {
-    await expect(payload.delete({ collection: 'listings', id: ownListing.id, user: marketing, overrideAccess: false, context: ctx })).rejects.toThrow()
+  it('cannot delete a listing from another tenant', async () => {
+    await expect(payload.delete({ collection: 'listings', id: otherListing.id, user: marketing, overrideAccess: false, context: ctx })).rejects.toThrow()
   })
 
   it('refuses edits to another tenant’s listing', async () => {

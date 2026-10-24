@@ -70,13 +70,25 @@ export function Hero({
  * result is a shareable URL. It filters the projects index, which is what this
  * site actually holds.
  */
-export function SearchBar({ site, types = [], exclusive = false }: { site: Site; types?: string[]; exclusive?: boolean }) {
+export function SearchBar({
+  site,
+  types = [],
+  exclusive = false,
+  view,
+}: {
+  site: Site
+  types?: string[]
+  exclusive?: boolean
+  /** Carried through the search so the results keep the chosen layout */
+  view?: string
+}) {
   const d = t(site.locale)
   const statuses = ['off-plan', 'under-construction', 'ready'] as const
 
   return (
     <form className="searchbar" action={localePath('/projects', site.locale)} method="get" role="search">
       {exclusive && <input type="hidden" name="exclusive" value="1" />}
+      {view && <input type="hidden" name="view" value={view} />}
       <span className="visually-hidden" id="search-legend">
         {d.search.legend}
       </span>

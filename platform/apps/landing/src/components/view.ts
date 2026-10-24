@@ -36,6 +36,8 @@ export type ProjectView = {
   entry: Fact[]
   /** The facts of an index row */
   row: Fact[]
+  /** Short labels a card prints as tags: the exclusive mandate first, then the property types */
+  tags: string[]
 }
 
 export function picture(media: number | Media | null | undefined, size: 'card' | 'wide' | 'thumb' = 'wide'): Picture | null {
@@ -95,11 +97,12 @@ export function projectView(p: Project, site: Site, { altTitle }: { altTitle?: s
     waHref: whatsappHref(site.brand?.whatsapp, `${d.whatsapp}: ${p.title}`),
     entry,
     row,
+    tags: [...(p.exclusive ? [d.exclusive] : []), ...(p.propertyTypes ?? []).map((v) => d.listings.types[v] ?? v)],
   }
 }
 
 /** A property for sale or to rent, in the card's shape, linking to its own page. */
-export type ListingView = Omit<ProjectView, 'alt' | 'entry'> & { badge: string | null }
+export type ListingView = Omit<ProjectView, 'alt' | 'entry' | 'tags'> & { badge: string | null }
 
 export function listingView(l: Listing, site: Site): ListingView {
   const d = t(site.locale)

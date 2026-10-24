@@ -5,8 +5,14 @@ import type { Locale } from '@/lib/types'
 import { ArrowIcon } from './icons'
 import { localePath } from './links'
 
-/** Page 1 is the bare path, so the index keeps one canonical URL. */
-const hrefOf = (path: string, page: number, locale: Locale) => localePath(page > 1 ? `${path}?page=${page}` : path, locale)
+/** Page 1 drops `?page=`, so the index keeps one canonical URL; any other query (a search, a view) rides along. */
+function hrefOf(path: string, page: number, locale: Locale, query: Record<string, string> = {}) {
+  const qs = new URLSearchParams(query)
+  if (page > 1) qs.set('page', String(page))
+  else qs.delete('page')
+  const s = qs.toString()
+  return localePath(s ? `${path}?${s}` : path, locale)
+}
 
 /** Every page when there are few; otherwise the ends and the current page's neighbours, gaps as null. */
 function pagesFor(current: number, total: number): (number | null)[] {
@@ -17,14 +23,27 @@ function pagesFor(current: number, total: number): (number | null)[] {
 }
 
 /** Numbered links between pages of an index; renders nothing for a single page. */
-export function Pager({ path, page, totalPages, locale }: { path: string; page: number; totalPages: number; locale: Locale }) {
+export function Pager({
+  path,
+  page,
+  totalPages,
+  locale,
+  query,
+}: {
+  path: string
+  page: number
+  totalPages: number
+  locale: Locale
+  /** The rest of the current query, kept on every page link */
+  query?: Record<string, string>
+}) {
   if (totalPages <= 1) return null
   const d = t(locale).pager
 
   return (
     <nav className="pager" aria-label={d.label}>
       {page > 1 ? (
-        <Link className="pager__step pager__step--prev" href={hrefOf(path, page - 1, locale)} rel="prev" aria-label={d.previous}>
+        <Link className="pager__step pager__step--prev" href={hrefOf(path, page - 1, locale, query)} rel="prev" aria-label={d.previous}>
           <ArrowIcon />
         </Link>
       ) : (
@@ -40,7 +59,7 @@ export function Pager({ path, page, totalPages, locale }: { path: string; page: 
             </li>
           ) : (
             <li key={n}>
-              <Link className="pager__page" href={hrefOf(path, n, locale)} aria-label={d.page(n)} aria-current={n === page ? 'page' : undefined}>
+              <Link className="pager__page" href={hrefOf(path, n, locale, query)} aria-label={d.page(n)} aria-current={n === page ? 'page' : undefined}>
                 {n}
               </Link>
             </li>
@@ -48,7 +67,7 @@ export function Pager({ path, page, totalPages, locale }: { path: string; page: 
         )}
       </ol>
       {page < totalPages ? (
-        <Link className="pager__step" href={hrefOf(path, page + 1, locale)} rel="next" aria-label={d.next}>
+        <Link className="pager__step" href={hrefOf(path, page + 1, locale, query)} rel="next" aria-label={d.next}>
           <ArrowIcon />
         </Link>
       ) : (

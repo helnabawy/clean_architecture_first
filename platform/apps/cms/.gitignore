@@ -48,3 +48,6 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Scraped project photos for the local abu-dhabi.realestate import (hundreds of MB)
+/src/seed/data/abu-dhabi-realestate-images/

@@ -764,6 +764,10 @@ optgroup {
   width: min(1040px, 100%);
   margin: 0 auto clamp(20px, 3vh, 32px);
 }
+/* Clear of the search card above it; the block margins collapse, so a filter form's own spacing still wins. */
+.searchbar + .results-bar {
+  margin-block-start: clamp(20px, 3vh, 32px);
+}
 .results-bar__count {
   display: flex;
   flex-wrap: wrap;
@@ -1012,6 +1016,33 @@ optgroup {
   height: 16px;
   flex: none;
   color: var(--color-mark-ink);
+}
+/* Property types as outlined pills, the amenity tag at card size; the exclusive mandate takes the gold hairline. */
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-start: 2px;
+}
+.card__tag {
+  padding: 3px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  color: var(--color-fg);
+}
+.card__tag--mark {
+  border-color: var(--brand-400);
+  background: color-mix(in oklab, var(--brand-400) 12%, var(--color-surface));
+  color: var(--color-mark-ink);
+  font-weight: 600;
+}
+:lang(ar) .card__tag {
+  letter-spacing: 0;
+  font-size: 0.8125rem;
 }
 .card__facts {
   display: grid;

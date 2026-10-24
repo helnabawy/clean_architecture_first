@@ -37,6 +37,8 @@ export function Cards({
               : badge === 'own' && 'badge' in p
                 ? p.badge
                 : null
+        // The Exclusives badge already says it, so the tag would only repeat it.
+        const tags = 'tags' in p ? p.tags.filter((tag) => !(badge === 'exclusive' && tag === d.exclusive)) : []
 
         return (
           <li key={p.id} className="card">
@@ -72,6 +74,16 @@ export function Cards({
                   </span>
                 )}
               </div>
+
+              {tags.length > 0 && (
+                <ul className="card__tags">
+                  {tags.map((tag) => (
+                    <li key={tag} className={tag === d.exclusive ? 'card__tag card__tag--mark' : 'card__tag'}>
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               {facts.length > 0 && (
                 <dl className="card__facts">

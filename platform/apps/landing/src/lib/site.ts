@@ -205,6 +205,8 @@ export async function getDevelopers(site: Site) {
 
 /** Developers on the index, a page at a time. */
 export const DEVELOPERS_PER_PAGE = 12
+/** Four rows of three on the projects index. */
+export const PROJECTS_PER_PAGE = 12
 
 export async function getDeveloperPage(site: Site, page: number) {
   return findPage<Developer>(

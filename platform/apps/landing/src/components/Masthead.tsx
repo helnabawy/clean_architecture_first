@@ -2,7 +2,7 @@ import { whatsappHref } from '@/lib/format'
 import { t } from '@/lib/i18n'
 import type { Site } from '@/lib/site'
 import { BrandLogo } from './BrandLogo'
-import { MenuIcon, WhatsAppIcon } from './icons'
+import { CloseIcon, MenuIcon, WhatsAppIcon } from './icons'
 import { NavLink } from './NavLink'
 import { NavMenu, type NavChild } from './NavMenu'
 import { ThemeToggle } from './ThemeToggle'
@@ -90,9 +90,16 @@ export function Masthead({ site, altPath }: { site: Site; altPath: string }) {
           ))}
 
         <details className="masthead__menu">
+          {/* The same button closes the drawer, so it says so while it is open. */}
           <summary>
-            <MenuIcon />
-            {d.menu}
+            <span className="masthead__menu-closed">
+              <MenuIcon />
+              {d.menu}
+            </span>
+            <span className="masthead__menu-open">
+              <CloseIcon />
+              {d.close}
+            </span>
           </summary>
           <nav className="masthead__drawer" aria-label={d.menu}>
             {items.map((i) =>

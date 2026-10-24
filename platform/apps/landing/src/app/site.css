@@ -529,11 +529,29 @@ optgroup {
   width: 20px;
   height: 20px;
 }
-/* The drawer hangs under the full-width bar, not under the button. */
+.masthead__menu-closed,
+.masthead__menu-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.masthead__menu-open,
+.masthead__menu[open] .masthead__menu-closed {
+  display: none;
+}
+.masthead__menu[open] .masthead__menu-open {
+  display: inline-flex;
+}
+/* The drawer hangs under the full-width bar, not under the button, and scrolls
+   within the screen so the button above it stays in reach. */
 .masthead__drawer {
   position: absolute;
+  top: 100%;
   inset-inline: 0;
   z-index: 5;
+  max-height: calc(100dvh - 100%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: grid;
   gap: 4px;
   padding: 12px clamp(20px, 4vw, 48px) 20px;

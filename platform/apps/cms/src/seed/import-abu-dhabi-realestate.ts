@@ -12,7 +12,8 @@
  *
  * A remote database (IMPORT_TARGET=staging, or IMPORT_TARGET=production with
  * IMPORT_CONFIRM_PRODUCTION=yes) only gets the publishable projects, and only
- * new ones: an existing slug there is left alone.
+ * new ones: an existing slug there is left alone. Add IMPORT_PHOTOS=yes to upload
+ * the saved photos as well; projects still on the placeholder cover then get them.
  *
  * Run with `pnpm import:abu-dhabi`.
  */
@@ -186,7 +187,14 @@ function status(p: Scraped, handover: string | undefined): 'off-plan' | 'ready' 
 }
 
 async function placeholderCover(payload: Payload, tenant: number) {
-  const found = await payload.find({ collection: 'media', where: { tenant: { equals: tenant }, filename: { equals: PLACEHOLDER } }, limit: 1, depth: 0 })
+  // Storage may convert and number the upload (project-placeholder-8.webp), so match the stem; oldest wins.
+  const found = await payload.find({
+    collection: 'media',
+    where: { tenant: { equals: tenant }, filename: { like: PLACEHOLDER.replace(/\.\w+$/, '') } },
+    sort: 'id',
+    limit: 1,
+    depth: 0,
+  })
   if (found.docs[0]) return found.docs[0].id
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900">
     <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3a4e"/><stop offset="1" stop-color="#0f2330"/></linearGradient></defs>
@@ -282,6 +290,8 @@ function facts(p: Scraped, developer: string, ready: boolean): ProjectFacts {
 async function run() {
   const target = importTarget()
   const local = target === 'local'
+  // Remote databases only get the saved photos when asked (IMPORT_PHOTOS=yes).
+  const withPhotos = local || process.env.IMPORT_PHOTOS === 'yes'
   // Some older pages only carry a Russian summary, and the API lists a couple of
   // projects twice (once without an area). Keep one copy of each.
   const byTitle = new Map<string, Scraped>()
@@ -316,10 +326,10 @@ async function run() {
     if (m.filename) media.set(m.filename, m.id)
   }
 
-  /** The saved photos belong to their owners, so they only ever go into the local database. */
+  /** Saved photos, uploaded once and reused (see `withPhotos`). */
   async function projectImages(p: Scraped) {
     const ids: number[] = []
-    if (!local) return ids
+    if (!withPhotos) return ids
     for (const [i, photo] of (await photos(p.id)).entries()) {
       const name = `adre-${p.id}-${photo.file}`
       let id = media.get(name)
@@ -391,8 +401,16 @@ async function run() {
     try {
       const existing = (await payload.find({ collection: 'projects', where: { tenant: { equals: t }, slug: { equals: slug } }, limit: 1, depth: 0, draft: true })).docs[0]
       // On a live site a project with this slug may be an editor's; never overwrite it.
+      // The one exception: with IMPORT_PHOTOS=yes, a project still on the placeholder
+      // cover gets its photos, and nothing else changes.
       if (existing && !local) {
-        tally.skipped++
+        const images = withPhotos && existing.cover === placeholder ? await projectImages(p) : []
+        if (!images.length) {
+          tally.skipped++
+          continue
+        }
+        await payload.update({ collection: 'projects', id: existing.id, context: ctx, data: { cover: images[0], gallery: images.slice(1) } })
+        tally.updated++
         continue
       }
       const developer = developerName(p) ?? 'Developer to be confirmed'

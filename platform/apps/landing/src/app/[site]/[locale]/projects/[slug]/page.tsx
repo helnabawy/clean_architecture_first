@@ -17,7 +17,7 @@ import { picture, projectView } from '@/components/view'
 import { planShorthand, quarter, rel, size, whatsappHref } from '@/lib/format'
 import { t } from '@/lib/i18n'
 import { breadcrumbs, faqSchema, metadata as buildMetadata, projectSchema } from '@/lib/seo'
-import { getAltTitles, getProject, getProjects, getSite } from '@/lib/site'
+import { getProject, getProjects, getSite } from '@/lib/site'
 import type { Area, Developer, Locale, Media } from '@/lib/types'
 
 type Params = Promise<{ site: string; locale: Locale; slug: string }>
@@ -39,11 +39,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const d = t(locale)
   const area = rel<Area>(p.area)
   const developer = rel<Developer>(p.developer)
-  const [alt, siblings] = await Promise.all([
-    getAltTitles(site, [p.id]),
-    area ? getProjects(site, { and: [{ area: { equals: area.id } }, { id: { not_equals: p.id } }] }, 4) : Promise.resolve([]),
-  ])
-  const view = projectView(p, site, { altTitle: alt.get(p.id) })
+  const siblings = area ? await getProjects(site, { and: [{ area: { equals: area.id } }, { id: { not_equals: p.id } }] }, 4) : []
+  const view = projectView(p, site)
   const wa = whatsappHref(site.brand?.whatsapp, `${d.whatsapp}: ${p.title}`)
   const brochure = rel<Media>(p.brochure)
 
@@ -94,11 +91,6 @@ export default async function ProjectPage({ params }: { params: Params }) {
               <h1 id="project-title" className="feature__name display">
                 {p.title}
               </h1>
-              {view.alt && (
-                <p className="feature__alt" lang={locale === 'en' ? 'ar' : 'en'}>
-                  {view.alt}
-                </p>
-              )}
               <p className="feature__meta">{[view.island, view.developer].filter(Boolean).join(' · ')}</p>
               <p className="feature__summary">{p.summary}</p>
               <Entry facts={view.entry} />

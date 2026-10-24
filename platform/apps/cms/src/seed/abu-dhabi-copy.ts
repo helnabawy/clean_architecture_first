@@ -123,12 +123,12 @@ export function description(f: ProjectFacts): string[] {
   }
 
   const money: string[] = []
-  if (f.price) money.push(`Prices start from ${aed(f.price)}`)
+  if (f.price) money.push(`Prices start from ${aed(f.price)}.`)
   const plan = planText(f.plan)
-  if (plan) money.push(`${money.length ? 'the' : 'The'} payment plan is ${plan}`)
-  if (f.ready) money.push(`${money.length ? 'the' : 'The'} homes are ready to move into`)
-  else if (f.handover) money.push(`${money.length ? 'handover' : 'Handover'} is scheduled for ${f.handover}`)
-  if (money.length) out.push(`${money.join(', ')}.`)
+  if (plan) money.push(`The payment plan is ${plan}.`)
+  if (f.ready) money.push('The homes are ready to move into.')
+  else if (f.handover) money.push(`Handover is scheduled for ${f.handover}.`)
+  if (money.length) out.push(money.join(' '))
 
   const amenities = f.amenities.map((a) => AMENITY[a]).filter(Boolean)
   if (amenities.length) out.push(`Residents have ${list(amenities)}.`)

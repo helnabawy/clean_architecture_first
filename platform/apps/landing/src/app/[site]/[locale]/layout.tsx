@@ -41,7 +41,7 @@ export default async function SiteLayout({ children, params }: { children: React
             key={scheme}
             name="theme-color"
             media={`(prefers-color-scheme: ${scheme})`}
-            content={site.theme.schemes[scheme].semantic.bg.hex}
+            content={site.theme.schemes[scheme].semantic.surface.hex}
             data-scheme={scheme}
           />
         ))}

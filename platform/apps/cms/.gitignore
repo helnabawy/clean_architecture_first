@@ -51,3 +51,5 @@ node_modules/
 
 # Scraped project photos for the local abu-dhabi.realestate import (hundreds of MB)
 /src/seed/data/abu-dhabi-realestate-images/
+# Text scraped from abu-dhabi.realestate for the local import; not ours to redistribute
+/src/seed/data/abu-dhabi-realestate.json

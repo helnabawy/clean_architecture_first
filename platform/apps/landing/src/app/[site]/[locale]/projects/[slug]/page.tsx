@@ -221,7 +221,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
               <Entry facts={more} />
               {p.permitNumber && (
                 <dl className="sheet__permit">
-                  <dt className="label">{d.permit}</dt>
+                  <dt className="label">{d.projectNo}</dt>
                   <dd dir="ltr">{p.permitNumber}</dd>
                 </dl>
               )}

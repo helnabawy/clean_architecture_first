@@ -6,7 +6,7 @@ import {
   authenticated,
   canAdminTenant,
   canEditContent,
-  canManageHiring,
+  canManagePostsAndHiring,
   hiddenUnlessIn,
   isService,
   isSuperAdmin,
@@ -352,8 +352,8 @@ export const Applications: CollectionConfig = {
   access: {
     create: authenticated,
     // CVs are personal data: hiring managers and editors only. Agents never read them.
-    read: canManageHiring,
-    update: canManageHiring,
+    read: canManagePostsAndHiring,
+    update: canManagePostsAndHiring,
     delete: canAdminTenant,
   },
   upload: {

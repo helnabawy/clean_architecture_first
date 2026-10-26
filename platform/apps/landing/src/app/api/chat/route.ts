@@ -5,7 +5,8 @@ import { NextResponse, type NextRequest } from 'next/server'
 
 import { CMS_URL, findOne } from '@/lib/cms'
 import { siteDigest } from '@/lib/digest'
-import { getSite, resolveTenant, type Site } from '@/lib/site'
+import { findMatchingProjects, projectSearchReply } from '@/lib/project-search'
+import { getProjects, getSite, resolveTenant, type Site } from '@/lib/site'
 import { isLocale, type Locale, type Project } from '@/lib/types'
 
 /** What the CMS stores for a chat; the landing app only needs these fields. */
@@ -51,6 +52,18 @@ async function cms<T>(method: 'GET' | 'POST' | 'PATCH', path: string, body?: unk
 }
 
 const tenantOf = (chat: Chat) => (typeof chat.tenant === 'object' ? chat.tenant.id : chat.tenant)
+
+async function projectSearchFallback(site: Site, message: string) {
+  try {
+    const projects = findMatchingProjects(message, await getProjects(site, {}, 1000))
+    return projectSearchReply(site, projects, site.locale)
+  } catch (err) {
+    console.error('chat project fallback failed', err)
+    return site.locale === 'ar'
+      ? 'المساعد والبحث عن المشاريع غير متاحين حالياً. يرجى المحاولة مرة أخرى لاحقاً أو التواصل معنا عبر واتساب.'
+      : 'The assistant and project search. Please try again later or contact us on WhatsApp.'
+  }
+}
 
 /** The fixed part of the prompt; the digest and tenant rules follow it. */
 function systemPrompt(site: Site, digest: string) {
@@ -160,33 +173,40 @@ export async function POST(req: NextRequest) {
   let current: Chat
   try {
     current = await ensureChat()
-  } catch {
-    return NextResponse.json({ error: 'cms' }, { status: 502 })
+  } catch (err) {
+    console.error('chat initialization failed', err)
+    const fallback = await projectSearchFallback(site, message)
+    return new Response(fallback, {
+      headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
+    })
   }
   const history = current.messages ?? []
   if (history.length >= MAX_TURNS) return NextResponse.json({ error: 'limit' }, { status: 429 })
 
-  const system = systemPrompt(site, await siteDigest(site))
   const asked = new Date().toISOString()
-  const client = new Anthropic()
-  const stream = client.beta.messages.stream({
-    model: MODEL,
-    max_tokens: 4000,
-    output_config: { effort: 'low' },
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
-    system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
-    messages: [
-      ...history.map((m) => ({ role: m.role, content: m.content })),
-      { role: 'user' as const, content: message },
-    ],
-  })
 
   const encoder = new TextEncoder()
+  let cancelled = false
+  let abortStream: (() => void) | undefined
   const out = new ReadableStream<Uint8Array>({
     async start(controller) {
       let reply = ''
       try {
+        const system = systemPrompt(site, await siteDigest(site))
+        const client = new Anthropic()
+        const stream = client.beta.messages.stream({
+          model: MODEL,
+          max_tokens: 4000,
+          output_config: { effort: 'low' },
+          betas: ['server-side-fallback-2026-07-01'],
+          fallbacks: 'default',
+          system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
+          messages: [
+            ...history.map((m) => ({ role: m.role, content: m.content })),
+            { role: 'user' as const, content: message },
+          ],
+        })
+        abortStream = () => stream.abort()
         for await (const event of stream) {
           if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
             reply += event.delta.text
@@ -201,8 +221,11 @@ export async function POST(req: NextRequest) {
         }
       } catch (err) {
         console.error('chat stream failed', err)
-        controller.error(err)
-        return
+        if (cancelled) return
+        const fallback = await projectSearchFallback(site, message)
+        const addition = `${reply ? '\n\n' : ''}${fallback}`
+        reply += addition
+        controller.enqueue(encoder.encode(addition))
       }
       // The transcript is kept even if saving fails after the visitor already has the reply.
       await cms('PATCH', `chats/${current.id}`, {
@@ -212,10 +235,11 @@ export async function POST(req: NextRequest) {
           { role: 'assistant', content: reply, at: new Date().toISOString() },
         ],
       }).catch((err) => console.error('chat save failed', err))
-      controller.close()
+      if (!cancelled) controller.close()
     },
     cancel() {
-      stream.abort()
+      cancelled = true
+      abortStream?.()
     },
   })
 

@@ -47,6 +47,18 @@ function save(token: string | null, turns: Turn[]) {
   } catch {}
 }
 
+function messageContent(content: string) {
+  return content.split(/(https?:\/\/[^\s]+)/g).map((part, index) =>
+    /^https?:\/\//.test(part) ? (
+      <a key={index} href={part} target="_blank" rel="noopener noreferrer">
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  )
+}
+
 /**
  * The optional AI chat: a floating launcher that opens a small panel. Replies
  * stream from /api/chat; "Request a call back" files a lead with consent.
@@ -193,7 +205,7 @@ export function ChatWidget({
             {greeting && <p className="chat__msg chat__msg--assistant">{greeting}</p>}
             {turns.map((m, i) => (
               <p key={i} className={`chat__msg chat__msg--${m.role}`}>
-                {m.content || <span className="chat__thinking">{labels.thinking}</span>}
+                {m.content ? messageContent(m.content) : <span className="chat__thinking">{labels.thinking}</span>}
               </p>
             ))}
             {view === 'lead' && (

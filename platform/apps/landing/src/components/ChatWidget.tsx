@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
 import { ChatIcon, PhoneIcon, WhatsAppIcon } from './icons'
 
@@ -48,15 +48,25 @@ function save(token: string | null, turns: Turn[]) {
 }
 
 function messageContent(content: string) {
-  return content.split(/(https?:\/\/[^\s]+)/g).map((part, index) =>
-    /^https?:\/\//.test(part) ? (
-      <a key={index} href={part} target="_blank" rel="noopener noreferrer">
-        {part}
-      </a>
-    ) : (
-      part
-    ),
-  )
+  const linkPattern = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s]+)/g
+  const parts: ReactNode[] = []
+  let cursor = 0
+  let match: RegExpExecArray | null
+
+  while ((match = linkPattern.exec(content)) !== null) {
+    if (match.index > cursor) parts.push(content.slice(cursor, match.index))
+    const href = match[2] ?? match[3]
+    const label = match[1] ?? href
+    parts.push(
+      <a key={match.index} className="chat__link" href={href} target="_blank" rel="noopener noreferrer">
+        {label}
+      </a>,
+    )
+    cursor = linkPattern.lastIndex
+  }
+
+  if (cursor < content.length) parts.push(content.slice(cursor))
+  return parts
 }
 
 /**

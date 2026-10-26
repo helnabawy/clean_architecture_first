@@ -3488,6 +3488,18 @@ html:has(.lightbox[open]) {
   background: var(--brand-400);
   color: var(--neutral-950);
 }
+.chat__link {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.chat__link:hover {
+  color: #1d4ed8;
+}
+.chat__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
 .chat__thinking {
   color: var(--color-fg-muted);
 }

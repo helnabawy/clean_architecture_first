@@ -139,6 +139,6 @@ export function projectSearchReply(site: Site, projects: Project[], locale: Loca
       ? `${intro}\nلم أجد مشاريع مطابقة. جرّب اسم المشروع أو المنطقة أو المطوّر.`
       : `${intro}\nI couldn’t find a match. Try a project name, area, or developer.`
   }
-  const results = projects.map((project) => `- ${project.title}: ${url(site, `/projects/${project.slug}`)}`)
+  const results = projects.map((project) => `- [${project.title}](${url(site, `/projects/${project.slug}`)})`)
   return `${intro}\n${results.join('\n')}`
 }

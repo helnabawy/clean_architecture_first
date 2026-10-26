@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { findMatchingProjects } from './project-search'
+import { findMatchingProjects, projectSearchReply } from './project-search'
+import type { Site } from './site'
 import type { Project } from './types'
 
 const project = (title: string, area: string, slug: string): Project =>
@@ -47,5 +48,12 @@ describe('project search fallback', () => {
       project('Palm Residences', 'Dubai', 'palm-residences'),
     ]
     expect(findMatchingProjects('anything in jubil', matches).map((item) => item.slug)).toEqual(['jubail-bay'])
+  })
+
+  it('formats project results as links using the project name as the label', () => {
+    const site = { locale: 'en', origin: 'https://lamaison-re.com' } as Site
+    const reply = projectSearchReply(site, [project('Jubail Bay', 'Jubail', 'jubail-bay')], 'en')
+    expect(reply).toContain('[Jubail Bay](https://lamaison-re.com/projects/jubail-bay)')
+    expect(reply).not.toContain('Jubail Bay: https://')
   })
 })

@@ -13,10 +13,10 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { canAssignTenantRoles, canEditContent, hiddenFromMarketing, isService, isSuperAdmin, TENANT_ROLES } from './access/roles'
-import { Agents, Areas, Developers, Listings, Pages, Posts } from './collections/catalog'
+import { Agents, Areas, Developers, Jobs, Listings, Pages, Posts } from './collections/catalog'
 import { Media, Tenants, Users } from './collections/core'
 import { Projects } from './collections/Projects'
-import { Categories, Chats, Comments, Leads, Testimonials } from './collections/support'
+import { Applications, Categories, Chats, Comments, Leads, Testimonials } from './collections/support'
 import { Brand, Navigation, Themes } from './collections/tenant-globals'
 import { appEnv, assertSafeDatabase, isLocalDatabase } from './lib/env'
 import { pathFor } from './lib/paths'
@@ -27,7 +27,7 @@ const dirname = path.dirname(filename)
 
 assertSafeDatabase()
 
-const SEO_COLLECTIONS = ['pages', 'projects', 'areas', 'developers', 'listings', 'posts', 'agents'] as const
+const SEO_COLLECTIONS = ['pages', 'projects', 'areas', 'developers', 'listings', 'posts', 'agents', 'jobs'] as const
 
 export default buildConfig({
   admin: {
@@ -64,6 +64,8 @@ export default buildConfig({
     Testimonials,
     Leads,
     Chats,
+    Jobs,
+    Applications,
     Media,
     Brand,
     Themes,
@@ -98,7 +100,10 @@ export default buildConfig({
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
       token: process.env.BLOB_READ_WRITE_TOKEN,
-      collections: { media: true },
+      // CVs share the store but are read back through Payload's access control, never a public URL.
+      // Vercel Blob has no private mode yet, so a random suffix keeps the stored file names unguessable.
+      collections: { media: true, applications: true },
+      addRandomSuffix: true,
       alwaysInsertFields: true,
       // Vercel caps function request bodies at 4.5 MB; the admin uploads straight to Blob instead.
       clientUploads: true,
@@ -109,7 +114,7 @@ export default buildConfig({
       generateURL: (docs) => docs.reduce((url, doc) => `${url}/${doc.slug}`, ''),
     }),
     redirectsPlugin({
-      collections: ['pages', 'projects', 'areas', 'developers', 'listings', 'posts'],
+      collections: ['pages', 'projects', 'areas', 'developers', 'listings', 'posts', 'jobs'],
       overrides: { admin: { group: 'SEO', hidden: hiddenFromMarketing }, access: { read: () => true, create: canEditContent, update: canEditContent, delete: canEditContent } },
     }),
     seoPlugin({
@@ -152,6 +157,8 @@ export default buildConfig({
         testimonials: {},
         leads: {},
         chats: {},
+        jobs: {},
+        applications: {},
         media: {},
         redirects: {},
         brand: { isGlobal: true },

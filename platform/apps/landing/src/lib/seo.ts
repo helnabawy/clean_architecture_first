@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { mediaURL } from './cms'
 import { bedrooms, rel } from './format'
 import type { Site } from './site'
-import type { Area, Developer, Media, Post, Project } from './types'
+import type { Area, Developer, Job, Media, Post, Project } from './types'
 
 /** Public URL of a path in a locale (English unprefixed, Arabic under /ar). */
 export function url(site: Site, path: string, locale = site.locale) {
@@ -176,5 +176,27 @@ export function faqSchema(faqs: { question: string; answer: string }[] | null | 
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  }
+}
+
+const EMPLOYMENT: Record<string, string> = { 'full-time': 'FULL_TIME', 'part-time': 'PART_TIME', contract: 'CONTRACTOR' }
+
+/** A role as a JobPosting, so it can appear in job search. The employer is the agency's own entity. */
+export function jobSchema(site: Site, j: Job) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: j.title,
+    description: j.summary || j.title,
+    url: url(site, `/careers/${j.slug}`),
+    datePosted: j.publishedAt ?? j.createdAt,
+    employmentType: EMPLOYMENT[j.employment] ?? 'FULL_TIME',
+    directApply: true,
+    hiringOrganization: { '@id': `${site.origin}/#organization` },
+    ...(j.workplace === 'remote' ? { jobLocationType: 'TELECOMMUTE' } : {}),
+    jobLocation: (j.locations ?? []).map((l) => ({
+      '@type': 'Place',
+      address: { '@type': 'PostalAddress', addressLocality: l, addressCountry: 'AE' },
+    })),
   }
 }

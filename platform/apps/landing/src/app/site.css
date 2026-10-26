@@ -643,6 +643,12 @@ optgroup {
     );
 }
 
+/* No photograph (a page that has none yet): the display line is the hero, so it keeps no empty floor. */
+.hero:not(:has(.hero__photo)) {
+  min-height: 0;
+  padding-block: clamp(64px, 12vh, 128px) clamp(48px, 8vh, 88px);
+}
+
 .hero__title {
   max-width: 24ch;
   margin-inline: auto;
@@ -3257,6 +3263,27 @@ html:has(.lightbox[open]) {
   font-variant-numeric: tabular-nums lining-nums;
   letter-spacing: 0.02em;
 }
+/* Team portraits: name and role sit on the photo, over a dark scrim so they read on any image. */
+.team__photo {
+  aspect-ratio: 4 / 5;
+  background: var(--color-sunken);
+}
+.team__photo img {
+  display: block;
+  object-position: center top;
+}
+.team__id {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 4px;
+  padding: 72px 20px 18px;
+  color: #fff;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.84) 0%, rgb(0 0 0 / 0.6) 45%, rgb(0 0 0 / 0) 100%);
+}
+.team__id .card__meta {
+  color: rgb(255 255 255 / 0.86);
+}
 /* A listing's agent: photo beside name, role and direct lines. */
 .agent {
   display: flex;
@@ -3290,7 +3317,7 @@ html:has(.lightbox[open]) {
 }
 .footer__grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr));
+  grid-template-columns: minmax(0, 5fr) repeat(var(--footer-cols, 3), minmax(0, 2fr));
   gap: 40px clamp(24px, 4vw, 64px);
 }
 .footer__mark {
@@ -4263,4 +4290,521 @@ html:has(.popup[open]) {
   content: '';
   position: absolute;
   inset: 0;
+}
+
+
+/* ── Careers ─────────────────────────────────────────────── */
+
+/* Reasons to join: a ruled register, title against text, so it reads as argument rather than a wall of tiles. */
+.reasons {
+  display: grid;
+  border-block-start: 1px solid var(--color-fg);
+}
+.reasons li {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 8px clamp(20px, 4vw, 64px);
+  padding-block: clamp(20px, 3vh, 30px);
+  border-block-end: 1px solid var(--color-border);
+}
+.reasons__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.reasons__text {
+  max-width: 62ch;
+  color: var(--color-fg-muted);
+  text-wrap: pretty;
+}
+
+/* Values: the words themselves are the display; a gold hairline opens each. */
+.values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: clamp(24px, 3vw, 40px) clamp(20px, 2.4vw, 36px);
+}
+.values li {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding-block-start: 18px;
+  border-block-start: 2px solid var(--brand-400);
+}
+.values__word {
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  color: var(--brand-500);
+  font-weight: 400;
+}
+.values__text {
+  font-size: 0.9375rem;
+  color: var(--color-fg-muted);
+  text-wrap: pretty;
+}
+
+/* Voices of the team: set as pull quotes, each opened by a gold hairline. */
+.voices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(28px, 3vw, 44px);
+}
+.voices li {
+  display: grid;
+  align-content: space-between;
+  gap: 22px;
+  padding-block-start: 22px;
+  border-block-start: 1px solid var(--brand-300);
+}
+.voices__quote {
+  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+  font-weight: 300;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.voices__who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+}
+.voices__who figcaption {
+  display: grid;
+  gap: 2px;
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
+}
+.voices__who strong {
+  font-size: 0.9375rem;
+  color: var(--color-fg);
+}
+.voices__photo {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+}
+
+/* Vacancies: pill filters over the catalogue's ruled register. */
+.vacancies {
+  display: grid;
+  gap: 20px;
+}
+.vacancies__filters {
+  display: grid;
+  gap: 14px;
+}
+.vacancies__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.vacancies__group > .label {
+  min-width: 84px;
+}
+.vacancies__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pill {
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.pill:hover {
+  border-color: var(--brand-400);
+  background: var(--brand-100);
+}
+.pill[aria-pressed='true'] {
+  border-color: var(--brand-400);
+  background: var(--brand-400);
+  font-weight: 600;
+}
+.pill:focus-visible {
+  outline: 2px solid var(--brand-600);
+  outline-offset: 2px;
+}
+.vacancies__count {
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.roles {
+  display: grid;
+  border-block-start: 1px solid var(--color-fg);
+}
+.roles li {
+  border-block-end: 1px solid var(--color-border);
+}
+.roles li > a {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr) 28px;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 36px);
+  padding-block: 22px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.roles li > a:hover {
+  background: var(--color-surface);
+}
+.roles__title {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.roles__name {
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+}
+.roles__summary {
+  max-width: 52ch;
+  font-size: 0.9375rem;
+  color: var(--color-fg-muted);
+}
+.roles__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  font-size: 0.9375rem;
+}
+.roles__facts dd {
+  font-weight: 600;
+}
+.roles li > a:hover .arrow {
+  transform: translateX(6px);
+}
+:dir(rtl) .roles li > a:hover .arrow {
+  transform: translateX(-6px);
+}
+.vacancies__empty,
+.vacancies__none {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding-block: clamp(28px, 5vh, 48px);
+  text-align: center;
+}
+.vacancies__none .display {
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+}
+.vacancies__none p:not(.display) {
+  max-width: 52ch;
+  color: var(--color-fg-muted);
+}
+
+/* Hiring process: a rule with a gold node per step; the order is the information. */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(var(--steps, 5), minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 36px);
+}
+.steps li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding-block-start: 34px;
+  border-block-start: 1px solid var(--brand-300);
+}
+.steps__no {
+  position: absolute;
+  inset-block-start: -19px;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-400);
+  color: var(--neutral-950);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.steps__title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.steps__text {
+  font-size: 0.9375rem;
+  color: var(--color-fg-muted);
+  text-wrap: pretty;
+}
+
+/* Application: the form on a white sheet, a photograph beside it when the editor adds one. */
+.apply {
+  display: grid;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+  max-width: 760px;
+  margin-inline: auto;
+}
+.apply--photo {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  max-width: none;
+}
+.apply__plate {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-sunken);
+  position: sticky;
+  top: 104px;
+}
+.apply__plate img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.apply__form {
+  padding: clamp(22px, 3vw, 40px);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--neutral-950) 5%, transparent),
+    0 6px 18px color-mix(in oklab, var(--neutral-950) 6%, transparent);
+}
+.form--apply .field-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.field__label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.form--apply .field > select {
+  appearance: none;
+  padding-inline-end: 44px;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--color-fg-muted) 50%) calc(100% - 22px) 50% / 6px 6px no-repeat,
+    linear-gradient(135deg, var(--color-fg-muted) 50%, transparent 50%) calc(100% - 16px) 50% / 6px 6px no-repeat,
+    var(--color-surface);
+}
+:dir(rtl) .form--apply .field > select {
+  background-position:
+    22px 50%,
+    16px 50%,
+    0 0;
+}
+
+/* CV drop zone: the whole row is the control; the native input stays focusable underneath. */
+.drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  padding: 14px 16px;
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.drop:hover,
+.drop[data-over] {
+  border-color: var(--brand-600);
+  background: var(--brand-100);
+}
+.drop[data-filled] {
+  border-style: solid;
+  border-color: var(--brand-300);
+}
+.drop[data-invalid] {
+  border-color: var(--color-danger);
+}
+.drop:has(.drop__input:focus-visible) {
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand-400) 35%, transparent);
+}
+.drop__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+.drop__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.drop__name {
+  overflow-wrap: anywhere;
+}
+.drop__go {
+  flex: none;
+  pointer-events: none;
+}
+.drop__remove {
+  justify-self: start;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.drop__remove:hover {
+  color: var(--color-mark-ink);
+}
+
+/* A role's own page: facts and the apply button on the sheet beside its description. */
+.job {
+  display: grid;
+  gap: clamp(28px, 5vh, 48px);
+}
+.job__head {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.job__head .section__title,
+.job__head .section__intro {
+  text-align: start;
+  max-width: 60ch;
+}
+.job__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-fg-muted);
+  text-decoration: none;
+}
+.job__back:hover {
+  color: var(--color-mark-ink);
+}
+.job__back .arrow {
+  scale: -1 1;
+  width: 18px;
+  height: 18px;
+}
+:dir(rtl) .job__back .arrow {
+  scale: 1 1;
+}
+.job__sub {
+  margin-block-end: 14px;
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.job__facts {
+  display: grid;
+  gap: 12px;
+}
+.job__facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--color-border);
+}
+.job__facts dd {
+  font-weight: 600;
+  text-align: end;
+}
+
+@media (max-width: 1100px) {
+  .roles li > a {
+    grid-template-columns: minmax(0, 1fr) 24px;
+  }
+  .roles__facts {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .roles li > a > .arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+@media (max-width: 960px) {
+  .apply--photo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .apply__plate {
+    position: static;
+  }
+  .apply__plate img {
+    aspect-ratio: 16 / 10;
+  }
+  /* The rule turns vertical and the nodes sit on it. */
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .steps li {
+    padding-block-start: 0;
+    padding-inline-start: 56px;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--brand-300);
+    margin-inline-start: 19px;
+    min-height: 38px;
+  }
+  .steps__no {
+    inset-block-start: 0;
+    inset-inline-start: -19px;
+  }
+  .reasons li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .roles__facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .form--apply .field-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vacancies__group > .label {
+    min-width: 100%;
+  }
+  .pill {
+    min-height: 44px;
+  }
+  .drop {
+    flex-wrap: wrap;
+  }
+  .drop__go {
+    width: 100%;
+  }
+}
+:lang(ar) .values__word,
+:lang(ar) .roles__name {
+  line-height: 1.4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .drop,
+  .roles li > a {
+    transition-duration: 0.01ms;
+  }
 }

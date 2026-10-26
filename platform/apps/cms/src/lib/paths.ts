@@ -14,6 +14,7 @@ const ROUTES: Record<string, (doc: Doc) => string> = {
   listings: (d) => `/action/${d.action === 'rent' ? 'rent' : 'buy'}/${d.slug}`,
   posts: (d) => `/blog/${d.slug}`,
   agents: (d) => `/team/${d.slug}`,
+  jobs: (d) => `/careers/${d.slug}`,
 }
 
 export const PREVIEWABLE = Object.keys(ROUTES)

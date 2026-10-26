@@ -6,6 +6,7 @@ export type {
   Category,
   Comment,
   Developer,
+  Job,
   Listing,
   Media,
   Navigation,

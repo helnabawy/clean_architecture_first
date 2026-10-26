@@ -334,7 +334,7 @@ export const Team = block({
   fields: [
     variant([{ label: 'Portrait grid', value: 'grid' }, { label: 'Compact list', value: 'list' }]),
     ...sectionHeading,
-    { name: 'agents', type: 'relationship', relationTo: 'agents', hasMany: true },
+    { name: 'agents', type: 'relationship', relationTo: 'agents', hasMany: true, admin: { description: 'Leave empty to show every published team member, in display order.' } },
   ],
 })
 
@@ -344,6 +344,97 @@ export const ContactDetails = block({
   fields: [
     variant([{ label: 'With map', value: 'map' }, { label: 'Cards', value: 'cards' }]),
     ...sectionHeading,
+  ],
+})
+
+export const Features = block({
+  slug: 'features',
+  interfaceName: 'FeaturesBlock',
+  labels: { singular: 'Reasons list', plural: 'Reasons lists' },
+  fields: [
+    variant([
+      { label: 'Ruled list: title beside text', value: 'list' },
+      { label: 'Values: large words in a row', value: 'values' },
+    ]),
+    ...sectionHeading,
+    {
+      name: 'items',
+      type: 'array',
+      labels: { singular: 'Reason', plural: 'Reasons' },
+      fields: [
+        { name: 'title', type: 'text', required: true, localized: true },
+        { name: 'text', type: 'textarea', localized: true },
+      ],
+    },
+  ],
+})
+
+export const Quotes = block({
+  slug: 'quotes',
+  interfaceName: 'QuotesBlock',
+  labels: { singular: 'Team quotes', plural: 'Team quotes' },
+  fields: [
+    ...sectionHeading,
+    {
+      name: 'items',
+      type: 'array',
+      admin: { description: 'Real quotes from your own people, with their permission. The section hides while this is empty.' },
+      fields: [
+        { name: 'quote', type: 'textarea', required: true, localized: true },
+        {
+          type: 'row',
+          fields: [
+            { name: 'name', type: 'text', required: true },
+            { name: 'role', type: 'text', localized: true },
+          ],
+        },
+        { name: 'photo', type: 'upload', relationTo: 'media' },
+      ],
+    },
+  ],
+})
+
+export const Vacancies = block({
+  slug: 'vacancies',
+  interfaceName: 'VacanciesBlock',
+  fields: [
+    ...sectionHeading,
+    {
+      name: 'emptyText',
+      type: 'text',
+      localized: true,
+      admin: { description: 'Shown when no role is open. Leave empty for the default wording.' },
+    },
+  ],
+})
+
+export const Process = block({
+  slug: 'process',
+  interfaceName: 'ProcessBlock',
+  labels: { singular: 'Hiring process', plural: 'Hiring process' },
+  fields: [
+    ...sectionHeading,
+    {
+      name: 'steps',
+      type: 'array',
+      labels: { singular: 'Step', plural: 'Steps' },
+      fields: [
+        { name: 'title', type: 'text', required: true, localized: true },
+        { name: 'text', type: 'textarea', localized: true },
+      ],
+    },
+  ],
+})
+
+export const Application = block({
+  slug: 'application',
+  interfaceName: 'ApplicationBlock',
+  labels: { singular: 'CV application form', plural: 'CV application forms' },
+  fields: [
+    ...sectionHeading,
+    { name: 'portrait', type: 'upload', relationTo: 'media', admin: { description: 'Photograph beside the form (optional)' } },
+    { name: 'submitLabel', type: 'text', localized: true },
+    { name: 'successMessage', type: 'text', localized: true },
   ],
 })
 
@@ -364,4 +455,9 @@ export const PAGE_BLOCKS: Block[] = [
   Gallery,
   Team,
   ContactDetails,
+  Features,
+  Quotes,
+  Vacancies,
+  Process,
+  Application,
 ]

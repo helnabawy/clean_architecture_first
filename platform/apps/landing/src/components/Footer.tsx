@@ -30,6 +30,15 @@ export async function Footer({ site }: { site: Site }) {
   const legal = (site.navigation?.legal ?? [])
     .map((l) => ({ label: l.link?.label, href: hrefFor(l.link, site.locale) }))
     .filter((l): l is { label: string; href: string } => Boolean(l.label && l.href))
+  const columns = (site.navigation?.footerColumns ?? [])
+    .map((c) => ({
+      id: c.id,
+      heading: c.heading,
+      links: (c.links ?? [])
+        .map((l) => ({ label: l.link?.label, href: hrefFor(l.link, site.locale, b?.whatsapp) }))
+        .filter((l): l is { label: string; href: string } => Boolean(l.label && l.href)),
+    }))
+    .filter((c) => c.links.length > 0)
   const socials = (b?.socials ?? []).filter((s) => !HIDDEN_SOCIALS.has(s.platform))
   const wa = whatsappHref(b?.whatsapp, d.whatsapp)
   const chat = site.navigation?.aiChat
@@ -45,7 +54,7 @@ export async function Footer({ site }: { site: Site }) {
     <>
       <footer className="footer">
         <div className="wrap">
-          <div className="footer__grid">
+          <div className="footer__grid" style={{ '--footer-cols': (b?.address ? 1 : 0) + 1 + (projects.length ? 1 : 0) + columns.length } as React.CSSProperties}>
             <div>
               <p className="footer__mark">
                 <BrandLogo site={site} size={{ width: 160, height: 40 }} />
@@ -108,6 +117,18 @@ export async function Footer({ site }: { site: Site }) {
                 </ul>
               </div>
             )}
+            {columns.map((c) => (
+              <div key={c.id ?? c.heading}>
+                {c.heading && <h2>{c.heading}</h2>}
+                <ul>
+                  {c.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href}>{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
           <div className="footer__base">
             <span>

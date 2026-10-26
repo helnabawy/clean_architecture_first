@@ -79,6 +79,8 @@ export interface Config {
     testimonials: Testimonial;
     leads: Lead;
     chats: Chat;
+    jobs: Job;
+    applications: Application;
     media: Media;
     brand: Brand;
     themes: Theme;
@@ -110,6 +112,8 @@ export interface Config {
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
     chats: ChatsSelect<false> | ChatsSelect<true>;
+    jobs: JobsSelect<false> | JobsSelect<true>;
+    applications: ApplicationsSelect<false> | ApplicationsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     brand: BrandSelect<false> | BrandSelect<true>;
     themes: ThemesSelect<false> | ThemesSelect<true>;
@@ -197,6 +201,11 @@ export interface Page {
         | GalleryBlock
         | TeamBlock
         | ContactDetailsBlock
+        | FeaturesBlock
+        | QuotesBlock
+        | VacanciesBlock
+        | ProcessBlock
+        | ApplicationBlock
       )[]
     | null;
   meta?: {
@@ -794,6 +803,8 @@ export interface Post {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Published members appear on the Our team page.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "agents".
  */
@@ -807,7 +818,14 @@ export interface Agent {
   generateSlug?: boolean | null;
   slug: string;
   jobTitle?: string | null;
-  photo?: (number | null) | Media;
+  /**
+   * Lower shows first on the team page
+   */
+  order?: number | null;
+  /**
+   * Shown whole on the team card, so crop it the way you want it to appear. A portrait with a transparent background and an arch behind it works well.
+   */
+  photo: number | Media;
   bio?: string | null;
   languages?:
     | (
@@ -1322,6 +1340,9 @@ export interface TeamBlock {
   variant: 'grid' | 'list';
   heading?: string | null;
   intro?: string | null;
+  /**
+   * Leave empty to show every published team member, in display order.
+   */
   agents?: (number | Agent)[] | null;
   /**
    * Hide this section without deleting it
@@ -1349,6 +1370,121 @@ export interface ContactDetailsBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'contactDetails';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeaturesBlock".
+ */
+export interface FeaturesBlock {
+  /**
+   * Layout of this section
+   */
+  variant: 'list' | 'values';
+  heading?: string | null;
+  intro?: string | null;
+  items?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Hide this section without deleting it
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'features';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "QuotesBlock".
+ */
+export interface QuotesBlock {
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Real quotes from your own people, with their permission. The section hides while this is empty.
+   */
+  items?:
+    | {
+        quote: string;
+        name: string;
+        role?: string | null;
+        photo?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Hide this section without deleting it
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'quotes';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VacanciesBlock".
+ */
+export interface VacanciesBlock {
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Shown when no role is open. Leave empty for the default wording.
+   */
+  emptyText?: string | null;
+  /**
+   * Hide this section without deleting it
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'vacancies';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProcessBlock".
+ */
+export interface ProcessBlock {
+  heading?: string | null;
+  intro?: string | null;
+  steps?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Hide this section without deleting it
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'process';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ApplicationBlock".
+ */
+export interface ApplicationBlock {
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Photograph beside the form (optional)
+   */
+  portrait?: (number | null) | Media;
+  submitLabel?: string | null;
+  successMessage?: string | null;
+  /**
+   * Hide this section without deleting it
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'application';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1578,6 +1714,113 @@ export interface Chat {
   };
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Roles shown on the Careers page. Applications arrive under Applications.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobs".
+ */
+export interface Job {
+  id: number;
+  tenant?: (number | null) | Tenant;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  /**
+   * The team or function, e.g. Sales, Marketing. Becomes a filter on the page.
+   */
+  team?: string | null;
+  /**
+   * e.g. Minimum 1 year
+   */
+  experience?: string | null;
+  locations: ('Abu Dhabi' | 'Dubai' | 'Sharjah' | 'Ajman' | 'Ras Al Khaimah' | 'Fujairah' | 'Umm Al Quwain')[];
+  workplace: 'onsite' | 'hybrid' | 'remote';
+  employment: 'full-time' | 'part-time' | 'contract';
+  /**
+   * One or two sentences shown in the vacancy list and search results.
+   */
+  summary?: string | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Untick when the role is filled. It leaves the list and its page stops resolving.
+   */
+  open?: boolean | null;
+  publishedAt?: string | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * CVs sent from the Careers page. Visible to editors and admins only.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "applications".
+ */
+export interface Application {
+  id: number;
+  tenant?: (number | null) | Tenant;
+  name: string;
+  email: string;
+  phone: string;
+  /**
+   * Empty for a general application
+   */
+  job?: (number | null) | Job;
+  linkedin?: string | null;
+  status?: ('new' | 'reviewing' | 'interview' | 'offer' | 'hired' | 'rejected') | null;
+  message?: string | null;
+  /**
+   * Captured automatically
+   */
+  context?: {
+    pageUrl?: string | null;
+    locale?: string | null;
+  };
+  /**
+   * Applicant agreed to the privacy policy (PDPL)
+   */
+  consent: boolean;
+  notes?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1933,6 +2176,10 @@ export interface Redirect {
       | ({
           relationTo: 'posts';
           value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'jobs';
+          value: number | Job;
         } | null);
     url?: string | null;
   };
@@ -2104,6 +2351,14 @@ export interface PayloadLockedDocument {
         value: number | Chat;
       } | null)
     | ({
+        relationTo: 'jobs';
+        value: number | Job;
+      } | null)
+    | ({
+        relationTo: 'applications';
+        value: number | Application;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -2202,6 +2457,11 @@ export interface PagesSelect<T extends boolean = true> {
         gallery?: T | GalleryBlockSelect<T>;
         team?: T | TeamBlockSelect<T>;
         contactDetails?: T | ContactDetailsBlockSelect<T>;
+        features?: T | FeaturesBlockSelect<T>;
+        quotes?: T | QuotesBlockSelect<T>;
+        vacancies?: T | VacanciesBlockSelect<T>;
+        process?: T | ProcessBlockSelect<T>;
+        application?: T | ApplicationBlockSelect<T>;
       };
   meta?:
     | T
@@ -2532,6 +2792,89 @@ export interface ContactDetailsBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeaturesBlock_select".
+ */
+export interface FeaturesBlockSelect<T extends boolean = true> {
+  variant?: T;
+  heading?: T;
+  intro?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "QuotesBlock_select".
+ */
+export interface QuotesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  items?:
+    | T
+    | {
+        quote?: T;
+        name?: T;
+        role?: T;
+        photo?: T;
+        id?: T;
+      };
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VacanciesBlock_select".
+ */
+export interface VacanciesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  emptyText?: T;
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProcessBlock_select".
+ */
+export interface ProcessBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  steps?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ApplicationBlock_select".
+ */
+export interface ApplicationBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  portrait?: T;
+  submitLabel?: T;
+  successMessage?: T;
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects_select".
  */
 export interface ProjectsSelect<T extends boolean = true> {
@@ -2856,6 +3199,7 @@ export interface AgentsSelect<T extends boolean = true> {
   generateSlug?: T;
   slug?: T;
   jobTitle?: T;
+  order?: T;
   photo?: T;
   bio?: T;
   languages?: T;
@@ -2951,6 +3295,70 @@ export interface ChatsSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobs_select".
+ */
+export interface JobsSelect<T extends boolean = true> {
+  tenant?: T;
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  team?: T;
+  experience?: T;
+  locations?: T;
+  workplace?: T;
+  employment?: T;
+  summary?: T;
+  description?: T;
+  open?: T;
+  publishedAt?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "applications_select".
+ */
+export interface ApplicationsSelect<T extends boolean = true> {
+  tenant?: T;
+  name?: T;
+  email?: T;
+  phone?: T;
+  job?: T;
+  linkedin?: T;
+  status?: T;
+  message?: T;
+  context?:
+    | T
+    | {
+        pageUrl?: T;
+        locale?: T;
+      };
+  consent?: T;
+  notes?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3401,6 +3809,10 @@ export interface TaskSchedulePublish {
       | ({
           relationTo: 'agents';
           value: number | Agent;
+        } | null)
+      | ({
+          relationTo: 'jobs';
+          value: number | Job;
         } | null);
     global?: string | null;
     user?: {

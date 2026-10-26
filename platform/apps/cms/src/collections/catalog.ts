@@ -265,11 +265,20 @@ export const Agents = contentCollection({
   useAsTitle: 'name',
   group: 'People',
   labels: { singular: 'Agent', plural: 'Team' },
+  admin: { defaultColumns: ['name', 'jobTitle', 'order', '_status'], description: 'Published members appear on the Our team page.' },
+  defaultSort: 'order',
   fields: [
     { name: 'name', type: 'text', required: true, localized: true },
     tenantSlug('name'),
     { name: 'jobTitle', type: 'text', localized: true },
-    { name: 'photo', type: 'upload', relationTo: 'media' },
+    { name: 'order', type: 'number', label: 'Display order', admin: { position: 'sidebar', description: 'Lower shows first on the team page' } },
+    {
+      name: 'photo',
+      type: 'upload',
+      relationTo: 'media',
+      required: true,
+      admin: { description: 'Shown whole on the team card, so crop it the way you want it to appear. A portrait with a transparent background and an arch behind it works well.' },
+    },
     { name: 'bio', type: 'textarea', localized: true },
     {
       name: 'languages',
@@ -287,5 +296,70 @@ export const Agents = contentCollection({
       ],
     },
     sameAs,
+  ],
+})
+
+const EMIRATES = ['Abu Dhabi', 'Dubai', 'Sharjah', 'Ajman', 'Ras Al Khaimah', 'Fujairah', 'Umm Al Quwain']
+
+/**
+ * Open roles on the Careers page. An editor publishes a role and flips `open`
+ * off when it is filled, so the page and the role's own URL stay in step.
+ */
+export const Jobs = contentCollection({
+  slug: 'jobs',
+  labels: { singular: 'Job', plural: 'Jobs' },
+  group: 'People',
+  admin: {
+    description: 'Roles shown on the Careers page. Applications arrive under Applications.',
+    defaultColumns: ['title', 'team', 'open', '_status'],
+    hidden: hiddenFromMarketing,
+  },
+  fields: [
+    { name: 'title', type: 'text', required: true, localized: true },
+    tenantSlug(),
+    {
+      type: 'row',
+      fields: [
+        { name: 'team', type: 'text', localized: true, admin: { description: 'The team or function, e.g. Sales, Marketing. Becomes a filter on the page.' } },
+        { name: 'experience', type: 'text', localized: true, admin: { description: 'e.g. Minimum 1 year' } },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'locations', type: 'select', hasMany: true, options: EMIRATES, defaultValue: ['Abu Dhabi'], required: true },
+        {
+          name: 'workplace',
+          type: 'select',
+          defaultValue: 'onsite',
+          required: true,
+          options: [
+            { label: 'Onsite', value: 'onsite' },
+            { label: 'Hybrid', value: 'hybrid' },
+            { label: 'Remote', value: 'remote' },
+          ],
+        },
+        {
+          name: 'employment',
+          type: 'select',
+          defaultValue: 'full-time',
+          required: true,
+          options: [
+            { label: 'Full-time', value: 'full-time' },
+            { label: 'Part-time', value: 'part-time' },
+            { label: 'Contract', value: 'contract' },
+          ],
+        },
+      ],
+    },
+    { name: 'summary', type: 'textarea', localized: true, maxLength: 320, admin: { description: 'One or two sentences shown in the vacancy list and search results.' } },
+    { name: 'description', type: 'richText', localized: true },
+    {
+      name: 'open',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: { position: 'sidebar', description: 'Untick when the role is filled. It leaves the list and its page stops resolving.' },
+    },
+    { name: 'publishedAt', type: 'date', admin: { position: 'sidebar' } },
   ],
 })

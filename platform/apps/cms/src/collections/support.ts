@@ -1,3 +1,4 @@
+import path from 'path'
 import type { Access, CollectionConfig, Where } from 'payload'
 
 import {
@@ -327,6 +328,88 @@ export const Comments: CollectionConfig = {
       admin: { position: 'sidebar', description: 'Marks a reply written by the agency.' },
     },
     { name: 'locale', type: 'text', admin: { position: 'sidebar', readOnly: true } },
+  ],
+  timestamps: true,
+}
+
+/** CVs are personal data: only people who manage the tenant read them. Agents never do. */
+const managersOnly: Access = ({ req }): boolean | Where => {
+  const user = req.user as User | null
+  if (!user) return false
+  if (isSuperAdmin(user)) return true
+  const managed = tenantsWithRole(user, ['tenant-admin', 'editor'])
+  return managed.length ? { tenant: { in: managed } } : false
+}
+
+/**
+ * Job applications. Like leads they are written by the landing app's server
+ * route with its API key, never by browsers. The CV is this collection's own
+ * upload, kept out of the public Media library and behind `managersOnly`.
+ */
+export const Applications: CollectionConfig = {
+  slug: 'applications',
+  labels: { singular: 'Application', plural: 'Applications' },
+  admin: {
+    group: 'People',
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'job', 'status', 'createdAt'],
+    listSearchableFields: ['name', 'email', 'phone'],
+    description: 'CVs sent from the Careers page. Visible to editors and admins only.',
+    hidden: hiddenFromMarketing,
+  },
+  access: {
+    create: authenticated,
+    read: managersOnly,
+    update: managersOnly,
+    delete: canAdminTenant,
+  },
+  upload: {
+    staticDir: path.resolve(process.cwd(), 'private', 'applications'),
+    mimeTypes: [
+      'application/pdf',
+      'application/msword',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    ],
+  },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        { name: 'name', type: 'text', required: true },
+        { name: 'email', type: 'email', required: true },
+        { name: 'phone', type: 'text', required: true },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'job', type: 'relationship', relationTo: 'jobs', admin: { description: 'Empty for a general application' } },
+        { name: 'linkedin', type: 'text', label: 'LinkedIn or portfolio' },
+        {
+          name: 'status',
+          type: 'select',
+          defaultValue: 'new',
+          options: ['new', 'reviewing', 'interview', 'offer', 'hired', 'rejected'],
+        },
+      ],
+    },
+    { name: 'message', type: 'textarea' },
+    {
+      name: 'context',
+      type: 'group',
+      admin: { description: 'Captured automatically' },
+      fields: [
+        { name: 'pageUrl', type: 'text', admin: { readOnly: true } },
+        { name: 'locale', type: 'text', admin: { readOnly: true } },
+      ],
+    },
+    {
+      name: 'consent',
+      type: 'checkbox',
+      required: true,
+      admin: { readOnly: true, description: 'Applicant agreed to the privacy policy (PDPL)' },
+    },
+    { name: 'notes', type: 'textarea' },
   ],
   timestamps: true,
 }

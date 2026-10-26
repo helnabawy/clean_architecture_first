@@ -9,7 +9,7 @@ import { notFound } from 'next/navigation'
 import { compileTheme, type CompiledTheme, type ThemeTokens } from '@platform/theme'
 
 import { find, findOne, findPage, tags } from './cms'
-import type { Area, Brand, Comment, Developer, Listing, Locale, Navigation, Post, Project, Tenant, Testimonial, Theme } from './types'
+import type { Agent, Area, Brand, Comment, Developer, Job, Listing, Locale, Navigation, Post, Project, Tenant, Testimonial, Theme } from './types'
 
 export type Site = {
   tenant: Tenant
@@ -203,6 +203,15 @@ export async function getDevelopers(site: Site) {
   )
 }
 
+/** Published team members in the order editors set, then A–Z. */
+export async function getAgents(site: Site) {
+  return find<Agent>(
+    'agents',
+    { where: { tenant: { equals: site.tenant.id } }, depth: 1, sort: ['order', 'name'], limit: 100 },
+    listOpts(site, 'agents'),
+  )
+}
+
 /** Developers on the index, a page at a time. */
 export const DEVELOPERS_PER_PAGE = 12
 /** Four rows of three on the projects index. */
@@ -255,3 +264,21 @@ export async function getComments(site: Site, postId: number) {
 }
 
 export const pageOpts = listOpts
+
+/** Roles an editor has published and not yet marked filled. */
+export async function getJobs(site: Site) {
+  return find<Job>(
+    'jobs',
+    { where: { and: [{ tenant: { equals: site.tenant.id } }, { open: { equals: true } }] }, depth: 0, limit: 100, sort: '-updatedAt' },
+    listOpts(site, 'jobs'),
+  )
+}
+
+export async function getJob(site: Site, slug: string) {
+  const job = await findOne<Job>(
+    'jobs',
+    { where: { and: [{ tenant: { equals: site.tenant.id } }, { slug: { equals: slug } }] }, depth: 0 },
+    { ...listOpts(site, 'jobs'), tags: [tags.doc(site.tenant.id, 'jobs', slug), ...listOpts(site, 'jobs').tags] },
+  )
+  return job?.open === false ? null : job
+}

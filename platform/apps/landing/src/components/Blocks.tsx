@@ -1,14 +1,15 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { getAltAreaNames, getAreas, getProjects, getTestimonials, type Site } from '@/lib/site'
+import { getAgents, getAltAreaNames, getAreas, getJobs, getProjects, getTestimonials, type Site } from '@/lib/site'
 import { t } from '@/lib/i18n'
-import { rel } from '@/lib/format'
+import { rel, whatsappHref } from '@/lib/format'
 import { mediaURL } from '@/lib/cms'
 import { embedURL } from '@/lib/embed'
 import { getGoogleReviews, writeReviewURL } from '@/lib/google-reviews'
 import type { Agent, Area, Developer, Media, Page, Project } from '@/lib/types'
 import { Advisor } from './Advisor'
+import { ApplicationForm } from './ApplicationForm'
 import { Cards } from './Cards'
 import { Catalogue } from './Catalogue'
 import { Consultation } from './Consultation'
@@ -21,7 +22,8 @@ import { Reviews, fromGoogle, fromTestimonial } from './Reviews'
 import { RichText } from './RichText'
 import { Slideshow } from './Slideshow'
 import { TwoTone, plain } from './TwoTone'
-import { hrefFor, localePath } from './links'
+import { VacancyList } from './VacancyList'
+import { hrefFor, localePath, privacyHref } from './links'
 import { picture, projectView } from './view'
 
 type Block = NonNullable<Page['layout']>[number]
@@ -529,27 +531,78 @@ function GalleryBlock({ block, index }: { block: Of<'gallery'>; index: number })
   )
 }
 
-function TeamBlock({ block, index }: { block: Of<'team'>; index: number }) {
-  const agents = (block.agents ?? []).map((a) => rel<Agent>(a)).filter((a): a is Agent => Boolean(a))
+async function TeamBlock({ block, site, index }: { block: Of<'team'>; site: Site; index: number }) {
+  const d = t(site.locale)
+  const picked = (block.agents ?? []).map((a) => rel<Agent>(a)).filter((a): a is Agent => Boolean(a))
+  /* No one picked: show every published member, so a new hire appears without editing the page. */
+  const agents = picked.length ? picked : await getAgents(site)
   if (!agents.length) return null
+  const compact = block.variant === 'list'
+
   return (
     <section className="section" aria-labelledby={`team-${index}`}>
       <div className="wrap">
         <SectionHead id={`team-${index}`} heading={block.heading} intro={block.intro} />
-        <ul className="cards">
+        <ul className={compact ? 'team team--list' : 'cards'}>
           {agents.map((a) => {
-            const photo = picture(a.photo, 'card')
+            const photo = picture(a.photo, compact ? 'thumb' : 'card')
+            const wa = whatsappHref(a.whatsapp, d.whatsapp)
+            const contacts = (
+              <>
+                {wa && (
+                  <a className="btn btn--line btn--small" href={wa} target="_blank" rel="noopener">
+                    {d.whatsappShort}
+                  </a>
+                )}
+                {a.phone && (
+                  <a className="btn btn--line btn--small" href={`tel:${a.phone.replace(/\s/g, '')}`}>
+                    <span dir="ltr">{a.phone}</span>
+                  </a>
+                )}
+                {a.email && (
+                  <a className="btn btn--line btn--small" href={`mailto:${a.email}`}>
+                    {d.footer.email}
+                  </a>
+                )}
+              </>
+            )
+            const languages = a.languages?.length ? a.languages.join(' · ') : null
+            if (compact) {
+              return (
+                <li key={a.id} className="agent">
+                  {photo && <Image src={photo.src} alt={photo.alt || a.name} width={photo.width} height={photo.height} sizes="96px" />}
+                  <div>
+                    <p className="agent__name">{a.name}</p>
+                    {a.jobTitle && <p className="agent__role">{a.jobTitle}</p>}
+                    {languages && <p className="agent__role">{languages}</p>}
+                    <div className="row">{contacts}</div>
+                  </div>
+                </li>
+              )
+            }
+            const hasContacts = Boolean(wa || a.phone || a.email)
+            const identity = (
+              <>
+                <h3 className="card__name">{a.name}</h3>
+                {a.jobTitle && <p className="card__meta">{a.jobTitle}</p>}
+              </>
+            )
             return (
               <li key={a.id} className="card">
                 {photo && (
-                  <figure className="card__figure">
+                  <figure className="card__figure team__photo">
                     <Image src={photo.src} alt={photo.alt || a.name} width={photo.width} height={photo.height} sizes="(max-width: 760px) 100vw, 25vw" />
+                    {/* The name sits on the portrait; the scrim keeps it readable over any photo. */}
+                    <figcaption className="team__id">{identity}</figcaption>
                   </figure>
                 )}
-                <div className="card__body">
-                  <h3 className="card__name">{a.name}</h3>
-                  {a.jobTitle && <p className="card__meta">{a.jobTitle}</p>}
-                </div>
+                {(!photo || languages || hasContacts) && (
+                  <div className="card__body">
+                    {!photo && identity}
+                    {languages && <p className="card__meta">{languages}</p>}
+                    {hasContacts && <div className="row">{contacts}</div>}
+                  </div>
+                )}
               </li>
             )
           })}
@@ -679,6 +732,188 @@ async function LeadFormBlock({ block, site, index }: { block: Of<'leadForm'>; si
   )
 }
 
+function FeaturesBlock({ block, index }: { block: Of<'features'>; index: number }) {
+  const items = block.items ?? []
+  if (!items.length) return null
+  const id = `features-${index}`
+  const values = block.variant === 'values'
+
+  return (
+    <section className={values ? 'section section--stone' : 'section'} aria-labelledby={block.heading ? id : undefined}>
+      <div className="wrap">
+        <SectionHead id={id} heading={block.heading} intro={block.intro} />
+        {values ? (
+          <ul className="values">
+            {items.map((it) => (
+              <li key={it.id ?? it.title}>
+                <span className="values__word display">{it.title}</span>
+                {it.text && <span className="values__text">{it.text}</span>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <ul className="reasons">
+            {items.map((it) => (
+              <li key={it.id ?? it.title}>
+                <h3 className="reasons__title">{it.title}</h3>
+                {it.text && <p className="reasons__text">{it.text}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  )
+}
+
+function QuotesBlock({ block, index }: { block: Of<'quotes'>; index: number }) {
+  const items = block.items ?? []
+  if (!items.length) return null
+  const id = `quotes-${index}`
+
+  return (
+    <section className="section" aria-labelledby={block.heading ? id : undefined}>
+      <div className="wrap">
+        <SectionHead id={id} heading={block.heading} intro={block.intro} />
+        <ul className="voices">
+          {items.map((q) => {
+            const photo = picture(q.photo, 'thumb')
+            return (
+              <li key={q.id ?? q.name}>
+                <blockquote className="voices__quote">{q.quote}</blockquote>
+                <figure className="voices__who">
+                  {photo ? (
+                    <Image src={photo.src} width={48} height={48} alt="" className="voices__photo" />
+                  ) : (
+                    <span className="reviews__initial" aria-hidden="true">
+                      {q.name.trim().charAt(0).toUpperCase()}
+                    </span>
+                  )}
+                  <figcaption>
+                    <strong>{q.name}</strong>
+                    {q.role && <span>{q.role}</span>}
+                  </figcaption>
+                </figure>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+async function VacanciesBlock({ block, site, index }: { block: Of<'vacancies'>; site: Site; index: number }) {
+  const d = t(site.locale)
+  const c = d.careers
+  const jobs = await getJobs(site)
+  const id = `vacancies-${index}`
+  const items = jobs.map((j) => ({
+    slug: j.slug ?? '',
+    title: j.title,
+    href: localePath(`/careers/${j.slug}`, site.locale),
+    team: j.team ?? null,
+    summary: j.summary ?? null,
+    experience: j.experience ?? null,
+    employment: c.employments[j.employment] ?? j.employment,
+    workplace: { key: j.workplace, label: c.workplaces[j.workplace] ?? j.workplace },
+    locations: (j.locations ?? []).map((l) => ({ key: l, label: c.emirates[l] ?? l })),
+  }))
+
+  return (
+    <section id="vacancies" className="section section--stone" aria-labelledby={block.heading ? id : undefined}>
+      <div className="wrap">
+        <SectionHead id={id} heading={block.heading} intro={block.intro} />
+        {items.length > 0 ? (
+          <VacancyList
+            items={items}
+            labels={{
+              filters: c.filters,
+              all: c.all,
+              team: c.team,
+              location: c.location,
+              workplace: c.workplace,
+              experience: c.experience,
+              employment: c.employment,
+              count: c.count,
+              clear: c.clear,
+              noMatch: c.noMatch,
+            }}
+          />
+        ) : (
+          <div className="vacancies__none">
+            <p className="display">{block.emptyText || c.noneOpen}</p>
+            <p>{c.noneOpenBody}</p>
+            <a className="btn btn--action" href="#apply">
+              {c.sendCv}
+            </a>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+function ProcessBlock({ block, index }: { block: Of<'process'>; index: number }) {
+  const steps = block.steps ?? []
+  if (!steps.length) return null
+  const id = `process-${index}`
+
+  return (
+    <section className="section" aria-labelledby={block.heading ? id : undefined}>
+      <div className="wrap">
+        <SectionHead id={id} heading={block.heading} intro={block.intro} />
+        <ol className="steps" style={{ '--steps': steps.length } as React.CSSProperties}>
+          {steps.map((s, i) => (
+            <li key={s.id ?? s.title}>
+              <span className="steps__no" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3 className="steps__title">{s.title}</h3>
+              {s.text && <p className="steps__text">{s.text}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+async function ApplicationBlock({ block, site, index }: { block: Of<'application'>; site: Site; index: number }) {
+  const d = t(site.locale)
+  const c = d.careers
+  const jobs = await getJobs(site)
+  const id = `apply-${index}`
+  const photo = picture(block.portrait, 'card')
+  const name = site.brand?.siteName ?? site.tenant.name
+
+  return (
+    <section id="apply" className="section section--stone" aria-labelledby={block.heading ? id : undefined}>
+      <div className="wrap">
+        <SectionHead id={id} heading={block.heading} intro={block.intro} />
+        <div className={photo ? 'apply apply--photo' : 'apply'}>
+          {photo && (
+            <figure className="apply__plate">
+              <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} sizes="(max-width: 960px) 100vw, 40vw" />
+            </figure>
+          )}
+          <div className="apply__form">
+            <ApplicationForm
+              locale={site.locale}
+              jobs={jobs.map((j) => ({ slug: j.slug ?? '', title: j.title }))}
+              labels={{ ...c.form, consent: c.form.consent(name) }}
+              privacyHref={privacyHref(site)}
+              privacyLabel={d.form.privacy}
+              successMessage={block.successMessage}
+              submitLabel={block.submitLabel}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export async function Blocks({ blocks, site }: { blocks: Page['layout']; site: Site }) {
   const visible = (blocks ?? []).filter((b) => !b.hidden)
   return (
@@ -712,11 +947,21 @@ export async function Blocks({ blocks, site }: { blocks: Page['layout']; site: S
           case 'gallery':
             return <GalleryBlock key={i} block={block} index={i} />
           case 'team':
-            return <TeamBlock key={i} block={block} index={i} />
+            return <TeamBlock key={i} block={block} site={site} index={i} />
           case 'contactDetails':
             return <ContactDetailsBlock key={i} block={block} site={site} index={i} />
           case 'leadForm':
             return <LeadFormBlock key={i} block={block} site={site} index={i} />
+          case 'features':
+            return <FeaturesBlock key={i} block={block} index={i} />
+          case 'quotes':
+            return <QuotesBlock key={i} block={block} index={i} />
+          case 'vacancies':
+            return <VacanciesBlock key={i} block={block} site={site} index={i} />
+          case 'process':
+            return <ProcessBlock key={i} block={block} index={i} />
+          case 'application':
+            return <ApplicationBlock key={i} block={block} site={site} index={i} />
           default:
             return null
         }

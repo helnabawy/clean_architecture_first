@@ -13,6 +13,7 @@ import { PRESETS } from '@platform/theme'
 import config from '@payload-config'
 import { toFields } from '@/collections/tenant-globals'
 import { isLocalDatabase } from '@/lib/env'
+import { seedCareers } from './careers'
 import { AREAS, DEVELOPERS, GOOGLE_RATING, POST_CATEGORIES, POSTS, PROJECTS, TESTIMONIALS } from './lamaison'
 
 const PASSWORD = process.env.SEED_PASSWORD ?? 'change-me-locally'
@@ -302,6 +303,7 @@ async function seed() {
         // UAE PDPL requires a published privacy policy; the page below ships as a
         // marked placeholder so the link is never dead while legal text is drafted.
         legal: [{ link: { label: 'Privacy policy', type: 'custom', url: '/privacy' } }],
+        footerColumns: [{ heading: 'Company', links: [{ link: { label: 'Our team', type: 'custom', url: '/our-team' } }] }],
         // Privacy policy and terms are added by the agency once its legal text exists.
       },
     })
@@ -319,6 +321,8 @@ async function seed() {
     'About us': 'من نحن',
     'WhatsApp an advisor': 'تواصل مع مستشار عبر واتساب',
     'Privacy policy': 'سياسة الخصوصية',
+    Company: 'الشركة',
+    'Our team': 'فريقنا',
   }
   for (const nav of (await payload.find({ collection: 'navigation', depth: 0, limit: 10, where: { tenant: { in: [lamaison.id, demo.id] } } })).docs) {
     await payload.update({
@@ -335,6 +339,11 @@ async function seed() {
         })),
         headerCta: { ...nav.headerCta, link: { ...nav.headerCta?.link, label: AR_NAV[nav.headerCta?.link?.label ?? ''] } },
         legal: nav.legal?.map((l) => ({ ...l, link: { ...l.link, label: AR_NAV[l.link?.label ?? ''] ?? l.link?.label } })),
+        footerColumns: nav.footerColumns?.map((c) => ({
+          ...c,
+          heading: AR_NAV[c.heading ?? ''] ?? c.heading,
+          links: c.links?.map((l) => ({ ...l, link: { ...l.link, label: AR_NAV[l.link?.label ?? ''] ?? l.link?.label } })),
+        })),
       },
     })
   }
@@ -1007,6 +1016,41 @@ async function seed() {
       },
     },
   })
+  // The team page lists every published member of the Team collection; the people themselves are added in the CMS.
+  const teamPage = await payload.create({
+    collection: 'pages',
+    context: ctx,
+    locale: 'en',
+    data: {
+      tenant: t,
+      _status: 'published',
+      title: 'Our team',
+      slug: 'our-team',
+      meta: { title: 'Our team', description: 'Meet the advisors at La Maison Real Estate, an Abu Dhabi brokerage.' },
+      layout: [
+        {
+          blockType: 'team',
+          variant: 'grid',
+          intro: 'The advisors who will guide you through buying, renting or investing in Abu Dhabi.',
+        },
+      ],
+    },
+  })
+  await payload.update({
+    collection: 'pages',
+    id: teamPage.id,
+    locale: 'ar',
+    context: ctx,
+    data: {
+      _status: 'published',
+      title: 'فريقنا',
+      meta: { title: 'فريقنا', description: 'تعرف على مستشاري لا ميزون العقارية في أبوظبي.' },
+      layout: teamPage.layout?.map((b) => ({
+        ...b,
+        intro: 'المستشارون الذين سيرافقونك في الشراء أو الإيجار أو الاستثمار في أبوظبي.',
+      })),
+    },
+  })
   const categories: Record<string, number> = {}
   for (const c of POST_CATEGORIES) {
     const doc = await payload.create({ collection: 'categories', locale: 'en', data: { tenant: t, title: c.title.en, slug: c.slug } })
@@ -1031,6 +1075,8 @@ async function seed() {
       },
     })
   }
+
+  await seedCareers(payload, lamaison.id)
 
   // Demo tenant gets one page so isolation can be tested.
   await payload.create({

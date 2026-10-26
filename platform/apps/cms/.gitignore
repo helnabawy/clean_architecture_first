@@ -53,3 +53,6 @@ node_modules/
 /src/seed/data/abu-dhabi-realestate-images/
 # Text scraped from abu-dhabi.realestate for the local import; not ours to redistribute
 /src/seed/data/abu-dhabi-realestate.json
+
+# Uploaded CVs (private applications collection, local storage)
+/private/

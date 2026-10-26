@@ -8,7 +8,10 @@ const tenantId = (doc: { tenant?: unknown }) =>
 async function send(tags: string[], req: { payload: { logger: { warn: (m: string) => void } } }) {
   const url = process.env.LANDING_URL
   const secret = process.env.REVALIDATE_SECRET
-  if (!url || !secret) return
+  if (!url || !secret) {
+    req.payload.logger.warn(`Revalidation skipped for ${tags.join(', ')}: ${!url ? 'LANDING_URL' : 'REVALIDATE_SECRET'} is not configured`)
+    return
+  }
   try {
     const res = await fetch(`${url}/api/revalidate`, {
       method: 'POST',

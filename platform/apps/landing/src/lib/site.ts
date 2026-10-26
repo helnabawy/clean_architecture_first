@@ -52,7 +52,12 @@ export const getSite = cache(async (siteParam: string, locale: Locale): Promise<
   if (!tenant) notFound()
   const { isEnabled: draft } = await draftMode()
   const t = tenant.id
-  const opts = (collection: string) => ({ locale, draft, tags: [tags.collection(t, collection), tags.tenant(t)] })
+  const opts = (collection: string) => ({
+    locale,
+    draft,
+    tags: [tags.collection(t, collection), tags.tenant(t)],
+    revalidate: 60,
+  })
   const where = { tenant: { equals: t } }
 
   const [brand, navigation, theme] = await Promise.all([

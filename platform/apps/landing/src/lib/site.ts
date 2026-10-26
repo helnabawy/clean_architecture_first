@@ -47,6 +47,17 @@ function tokensFrom(theme: Theme | null): Partial<ThemeTokens> | null {
   }
 }
 
+function publicOrigin(siteParam: string, tenant: Tenant) {
+  const domains = tenant.domains?.map(({ domain }) => domain) ?? []
+  const domain = siteParam.startsWith('id-')
+    ? domains.find((candidate) => candidate !== 'localhost' && !candidate.endsWith('.localhost')) ??
+      domains[0] ??
+      'localhost'
+    : siteParam
+
+  return domain === 'localhost' || domain.endsWith('.localhost') ? `http://${domain}:3001` : `https://${domain}`
+}
+
 export const getSite = cache(async (siteParam: string, locale: Locale): Promise<Site> => {
   const tenant = await resolveTenant(siteParam)
   if (!tenant) notFound()
@@ -66,9 +77,7 @@ export const getSite = cache(async (siteParam: string, locale: Locale): Promise<
     findOne<Theme>('themes', { where, depth: 0 }, opts('themes')),
   ])
 
-  const domain = tenant.domains?.[0]?.domain ?? 'localhost'
-  const origin =
-    domain === 'localhost' || domain.endsWith('.localhost') ? `http://${domain}:3001` : `https://${domain}`
+  const origin = publicOrigin(siteParam, tenant)
 
   return { tenant, locale, draft, brand, navigation, theme: compileTheme(tokensFrom(theme)), origin }
 })

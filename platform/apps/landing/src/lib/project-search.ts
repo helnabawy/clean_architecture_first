@@ -133,7 +133,7 @@ export function projectSearchReply(site: Site, projects: Project[], locale: Loca
   const intro =
     locale === 'ar'
       ? 'مساعد الذكاء الاصطناعي غير متاح حالياً، لكنني بحثت في المشاريع المنشورة:'
-      : 'I will searched the published projects:'
+      : 'I searched the published projects:'
   if (!projects.length) {
     return locale === 'ar'
       ? `${intro}\nلم أجد مشاريع مطابقة. جرّب اسم المشروع أو المنطقة أو المطوّر.`

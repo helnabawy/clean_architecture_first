@@ -1,7 +1,7 @@
 import { APIError, type CollectionConfig, type Field } from 'payload'
 import { compileTheme, FONT_PAIRINGS, PRESETS, type ThemeTokens } from '@platform/theme'
 
-import { anyone, canAdminTenant, hiddenFromMarketing } from '@/access/roles'
+import { anyone, canAdminTenant, hiddenUnlessIn } from '@/access/roles'
 import { facts, geo, link, sameAs } from '@/fields'
 import { revalidateAfterChange } from '@/hooks/revalidate'
 import { PREVIEW_BREAKPOINTS, previewURL } from '../content'
@@ -17,7 +17,7 @@ function tenantGlobal(config: CollectionConfig): CollectionConfig {
     versions: { drafts: { autosave: { interval: 400 } }, maxPerDoc: 30 },
     admin: {
       group: 'Site identity',
-      hidden: hiddenFromMarketing,
+      hidden: hiddenUnlessIn(config.slug),
       livePreview: {
         url: ({ data, locale }) => previewURL('pages', { ...data, slug: 'home' }, locale.code),
         breakpoints: PREVIEW_BREAKPOINTS,

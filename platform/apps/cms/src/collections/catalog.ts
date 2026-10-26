@@ -1,4 +1,4 @@
-import { canEditContent, canEditListings, hiddenFromMarketing, publishedOrSignedIn } from '@/access/roles'
+import { canEditContent, canEditListings, canManageHiring, hiddenUnlessIn, publishedOrSignedIn } from '@/access/roles'
 import { facts, faqs, geo, paint, sameAs, tenantSlug } from '@/fields'
 import { PAGE_BLOCKS } from '@/blocks'
 import { contentCollection } from './content'
@@ -8,7 +8,7 @@ export const Pages = contentCollection({
   labels: { singular: 'Page', plural: 'Pages' },
   admin: {
     description: 'Home, About, Contact, Privacy and any other page, assembled from sections.',
-    hidden: hiddenFromMarketing,
+    hidden: hiddenUnlessIn('pages'),
   },
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },
@@ -32,6 +32,7 @@ export const Areas = contentCollection({
   slug: 'areas',
   useAsTitle: 'name',
   labels: { singular: 'Area', plural: 'Areas' },
+  admin: { hidden: hiddenUnlessIn('areas') },
   fields: [
     { name: 'name', type: 'text', required: true, localized: true },
     tenantSlug('name'),
@@ -65,7 +66,7 @@ export const Developers = contentCollection({
   labels: { singular: 'Developer', plural: 'Developers' },
   admin: {
     defaultColumns: ['name', 'headquarters', 'partner', '_status'],
-    hidden: hiddenFromMarketing,
+    hidden: hiddenUnlessIn('developers'),
     description: 'Each published developer gets a page at /developers/<slug> and a card on /developers.',
   },
   defaultSort: 'name',
@@ -151,7 +152,7 @@ export const Developers = contentCollection({
 export const Listings = contentCollection({
   slug: 'listings',
   labels: { singular: 'Listing', plural: 'Listings (buy & rent)' },
-  admin: { defaultColumns: ['title', 'action', 'price', 'availability', '_status'] },
+  admin: { defaultColumns: ['title', 'action', 'price', 'availability', '_status'], hidden: hiddenUnlessIn('listings') },
   // Marketing may manage listings in their tenant, including permanently deleting them.
   access: { read: publishedOrSignedIn, create: canEditListings, update: canEditListings, delete: canEditListings },
   fields: [
@@ -206,7 +207,7 @@ export const Listings = contentCollection({
 export const Posts = contentCollection({
   slug: 'posts',
   labels: { singular: 'Post', plural: 'Blog posts' },
-  admin: { defaultColumns: ['title', 'publishedAt', '_status'], hidden: hiddenFromMarketing },
+  admin: { defaultColumns: ['title', 'publishedAt', '_status'], hidden: hiddenUnlessIn('posts') },
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },
     tenantSlug(),
@@ -265,7 +266,7 @@ export const Agents = contentCollection({
   useAsTitle: 'name',
   group: 'People',
   labels: { singular: 'Agent', plural: 'Team' },
-  admin: { defaultColumns: ['name', 'jobTitle', 'order', '_status'], description: 'Published members appear on the Our team page.' },
+  admin: { defaultColumns: ['name', 'jobTitle', 'order', '_status'], description: 'Published members appear on the Our team page.', hidden: hiddenUnlessIn('agents') },
   defaultSort: 'order',
   fields: [
     { name: 'name', type: 'text', required: true, localized: true },
@@ -312,8 +313,10 @@ export const Jobs = contentCollection({
   admin: {
     description: 'Roles shown on the Careers page. Applications arrive under Applications.',
     defaultColumns: ['title', 'team', 'open', '_status'],
-    hidden: hiddenFromMarketing,
+    hidden: hiddenUnlessIn('jobs'),
   },
+  // Hiring roles open and edit roles; removing one stays with editors and admins.
+  access: { read: publishedOrSignedIn, create: canManageHiring, update: canManageHiring, delete: canEditContent },
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },
     tenantSlug(),

@@ -5,7 +5,7 @@ import {
   authenticated,
   canEditContent,
   canEditListings,
-  hiddenFromMarketing,
+  hiddenUnlessIn,
   isSuperAdmin,
   PLATFORM_ROLES,
   superAdminOnly,
@@ -18,7 +18,7 @@ export const AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBo
 
 export const Tenants: CollectionConfig = {
   slug: 'tenants',
-  admin: { group: 'Platform', useAsTitle: 'name', defaultColumns: ['name', 'slug', 'status'], hidden: hiddenFromMarketing },
+  admin: { group: 'Platform', useAsTitle: 'name', defaultColumns: ['name', 'slug', 'status'], hidden: hiddenUnlessIn('tenants') },
   access: {
     // Landing resolves Host → tenant without credentials.
     read: anyone,
@@ -75,7 +75,7 @@ export const Tenants: CollectionConfig = {
 export const Users: CollectionConfig = {
   slug: 'users',
   auth: { useAPIKey: true },
-  admin: { group: 'Platform', useAsTitle: 'email', defaultColumns: ['name', 'email', 'roles'], hidden: hiddenFromMarketing },
+  admin: { group: 'Platform', useAsTitle: 'email', defaultColumns: ['name', 'email', 'roles'], hidden: hiddenUnlessIn('users') },
   access: {
     read: authenticated,
     create: ({ req }) => isSuperAdmin(req.user as User) || tenantsWithRole(req.user as User, ['tenant-admin']).length > 0,
@@ -100,7 +100,7 @@ export const Users: CollectionConfig = {
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  admin: { group: 'Content' },
+  admin: { group: 'Content', hidden: hiddenUnlessIn('media') },
   // Marketing uploads listing images; changing or removing existing media stays with editors.
   access: { read: anyone, create: canEditListings, update: canEditContent, delete: canEditContent },
   // Alt text, captions and replaced files show on whatever pages use the image.

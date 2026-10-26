@@ -12,7 +12,7 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
-import { canAssignTenantRoles, canEditContent, hiddenFromMarketing, isService, isSuperAdmin, TENANT_ROLES } from './access/roles'
+import { canAssignTenantRoles, canEditContent, hiddenUnlessIn, isService, isSuperAdmin, TENANT_ROLES } from './access/roles'
 import { Agents, Areas, Developers, Jobs, Listings, Pages, Posts } from './collections/catalog'
 import { Media, Tenants, Users } from './collections/core'
 import { Projects } from './collections/Projects'
@@ -115,7 +115,7 @@ export default buildConfig({
     }),
     redirectsPlugin({
       collections: ['pages', 'projects', 'areas', 'developers', 'listings', 'posts', 'jobs'],
-      overrides: { admin: { group: 'SEO', hidden: hiddenFromMarketing }, access: { read: () => true, create: canEditContent, update: canEditContent, delete: canEditContent } },
+      overrides: { admin: { group: 'SEO', hidden: hiddenUnlessIn('redirects') }, access: { read: () => true, create: canEditContent, update: canEditContent, delete: canEditContent } },
     }),
     seoPlugin({
       collections: [...SEO_COLLECTIONS],
@@ -138,7 +138,17 @@ export default buildConfig({
             hasMany: true,
             required: true,
             defaultValue: ['editor'],
-            options: [...TENANT_ROLES],
+            options: [
+              { label: 'Tenant admin', value: 'tenant-admin' },
+              { label: 'Editor', value: 'editor' },
+              { label: 'Agent', value: 'agent' },
+              { label: 'Marketing', value: 'marketing' },
+              { label: 'HR', value: 'hr' },
+            ] satisfies { label: string; value: (typeof TENANT_ROLES)[number] }[],
+            admin: {
+              description:
+                'Tenant admin: everything for the agency. Editor: pages, projects and content. Agent: the leads assigned to them. Marketing: buy and rent listings and their images. HR: job openings and CV applications.',
+            },
             // Only admins hand out roles, so a marketing user or editor cannot promote themselves.
             access: { create: canAssignTenantRoles, update: canAssignTenantRoles },
           },

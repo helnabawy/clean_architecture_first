@@ -1658,7 +1658,10 @@ export interface User {
   tenants?:
     | {
         tenant: number | Tenant;
-        roles: ('tenant-admin' | 'editor' | 'agent' | 'marketing')[];
+        /**
+         * Tenant admin: everything for the agency. Editor: pages, projects and content. Agent: the leads assigned to them. Marketing: buy and rent listings and their images. HR: job openings and CV applications.
+         */
+        roles: ('tenant-admin' | 'editor' | 'agent' | 'marketing' | 'hr')[];
         id?: string | null;
       }[]
     | null;

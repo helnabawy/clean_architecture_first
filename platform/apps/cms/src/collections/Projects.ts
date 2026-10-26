@@ -1,5 +1,6 @@
 import type { Validate } from 'payload'
 
+import { hiddenUnlessIn } from '@/access/roles'
 import { facts, faqs, geo, tenantSlug } from '@/fields'
 import { contentCollection } from './content'
 
@@ -34,6 +35,7 @@ export const Projects = contentCollection({
   admin: {
     defaultColumns: ['title', 'area', 'developer', 'status', '_status'],
     listSearchableFields: ['title', 'permitNumber'],
+    hidden: hiddenUnlessIn('projects'),
   },
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },

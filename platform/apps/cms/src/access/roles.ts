@@ -7,8 +7,11 @@ import type { User } from '@/payload-types'
  * across tenants, create leads and keep AI chat transcripts, nothing else.
  */
 export const PLATFORM_ROLES = ['super-admin', 'service', 'user'] as const
-/** `marketing` edits buy/rent listings (and uploads their images) and nothing else. */
-export const TENANT_ROLES = ['tenant-admin', 'editor', 'agent', 'marketing'] as const
+/**
+ * `marketing` edits buy/rent listings (and uploads their images) and nothing else.
+ * `hr` runs hiring: it creates and edits job openings and works the CV applications, and nothing else.
+ */
+export const TENANT_ROLES = ['tenant-admin', 'editor', 'agent', 'marketing', 'hr'] as const
 export type TenantRole = (typeof TENANT_ROLES)[number]
 
 export const isSuperAdmin = (user: Partial<User> | null | undefined): boolean =>
@@ -47,15 +50,39 @@ export const canEditListings: Access = ({ req }) => {
   return ids.length ? tenantWhere(ids) : false
 }
 
-/** Signed in with no tenant role but `marketing`: the admin shows them listings and what listings link to. */
-export const isMarketingOnly = (user: Partial<User> | null | undefined): boolean => {
-  if (!user || isSuperAdmin(user) || isService(user)) return false
-  const roles = (user.tenants ?? []).flatMap((row) => row.roles ?? [])
-  return roles.includes('marketing') && roles.every((r) => r === 'marketing')
+/**
+ * Narrow roles work in a few collections only. The admin hides everything else from a user who holds
+ * nothing but narrow roles; a user with several narrow roles sees the union of their collections.
+ */
+const NARROW: Partial<Record<TenantRole, readonly string[]>> = {
+  // Listings and what they link to (their images, the project, area and agent a listing names).
+  marketing: ['listings', 'media', 'projects', 'areas', 'agents'],
+  hr: ['jobs', 'applications'],
 }
 
-/** `admin.hidden` for collections a marketing user has no business in. */
-export const hiddenFromMarketing = ({ user }: { user: unknown }): boolean => isMarketingOnly(user as User)
+/** The collections a user may see in the admin, or null when they hold a role that is not narrow. */
+function narrowScope(user: Partial<User> | null | undefined): Set<string> | null {
+  if (!user || isSuperAdmin(user) || isService(user)) return null
+  const roles = (user.tenants ?? []).flatMap((row) => row.roles ?? [])
+  if (!roles.length || !roles.every((r) => r in NARROW)) return null
+  return new Set(roles.flatMap((r) => NARROW[r as TenantRole] ?? []))
+}
+
+/** `admin.hidden` for a collection: hidden from users whose roles are all narrow and do not include it. */
+export const hiddenUnlessIn =
+  (slug: string) =>
+  ({ user }: { user: unknown }): boolean => {
+    const scope = narrowScope(user as User)
+    return scope !== null && !scope.has(slug)
+  }
+
+/** Job openings and the applications that answer them: editors and tenant admins, and the hr role. */
+export const canManageHiring: Access = ({ req }) => {
+  const user = req.user as User | null
+  if (isSuperAdmin(user)) return true
+  const ids = tenantsWithRole(user, ['tenant-admin', 'editor', 'hr'])
+  return ids.length ? tenantWhere(ids) : false
+}
 
 /** Brand, theme, navigation, users: tenant admins only. */
 export const canAdminTenant: Access = ({ req }) => {

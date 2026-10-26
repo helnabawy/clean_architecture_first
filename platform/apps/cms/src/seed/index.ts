@@ -265,6 +265,16 @@ async function seed() {
       tenants: [{ tenant: lamaison.id, roles: ['marketing'] }],
     },
   })
+  await payload.create({
+    collection: 'users',
+    data: {
+      name: 'La Maison HR',
+      email: 'hr@platform.local',
+      password: PASSWORD,
+      roles: ['user'],
+      tenants: [{ tenant: lamaison.id, roles: ['hr'] }],
+    },
+  })
 
   // ── Site identity ───────────────────────────────────────────────────────
   for (const [tenant, name, tokens] of [
@@ -1085,7 +1095,7 @@ async function seed() {
     data: { tenant: demo.id, _status: 'published', title: 'Home', slug: 'home', layout: [{ blockType: 'hero', variant: 'image', heading: 'Demo agency' }] },
   })
 
-  payload.logger.info(`Seeded tenants lamaison (#${lamaison.id}) and demo-agency (#${demo.id}). Users: admin@, editor@, demo@, marketing@platform.local`)
+  payload.logger.info(`Seeded tenants lamaison (#${lamaison.id}) and demo-agency (#${demo.id}). Users: admin@, editor@, demo@, marketing@, hr@platform.local`)
 }
 
 await seed()

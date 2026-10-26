@@ -11,6 +11,7 @@ import * as migration_20261017_144558_blob_prefix from './20261017_144558_blob_p
 import * as migration_20261019_080814_marketing_role from './20261019_080814_marketing_role';
 import * as migration_20261026_072734_careers from './20261026_072734_careers';
 import * as migration_20261026_073042_our_team from './20261026_073042_our_team';
+import * as migration_20261026_111937_hr_role from './20261026_111937_hr_role';
 
 export const migrations = [
   {
@@ -76,6 +77,11 @@ export const migrations = [
   {
     up: migration_20261026_073042_our_team.up,
     down: migration_20261026_073042_our_team.down,
-    name: '20261026_073042_our_team'
+    name: '20261026_073042_our_team',
+  },
+  {
+    up: migration_20261026_111937_hr_role.up,
+    down: migration_20261026_111937_hr_role.down,
+    name: '20261026_111937_hr_role'
   },
 ];

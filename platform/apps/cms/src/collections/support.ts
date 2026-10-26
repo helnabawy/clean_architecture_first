@@ -6,7 +6,8 @@ import {
   authenticated,
   canAdminTenant,
   canEditContent,
-  hiddenFromMarketing,
+  canManageHiring,
+  hiddenUnlessIn,
   isService,
   isSuperAdmin,
   tenantsWithRole,
@@ -18,14 +19,14 @@ import type { User } from '@/payload-types'
 export const Categories: CollectionConfig = {
   slug: 'categories',
   indexes: slugIndex,
-  admin: { group: 'Content', useAsTitle: 'title', hidden: hiddenFromMarketing },
+  admin: { group: 'Content', useAsTitle: 'title', hidden: hiddenUnlessIn('categories') },
   access: { read: anyone, create: canEditContent, update: canEditContent, delete: canEditContent },
   fields: [{ name: 'title', type: 'text', required: true, localized: true }, tenantSlug()],
 }
 
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
-  admin: { group: 'People', useAsTitle: 'author', defaultColumns: ['author', 'rating', 'source', 'approved'], hidden: hiddenFromMarketing },
+  admin: { group: 'People', useAsTitle: 'author', defaultColumns: ['author', 'rating', 'source', 'approved'], hidden: hiddenUnlessIn('testimonials') },
   access: {
     read: ({ req }) => (req.user ? true : { approved: { equals: true } }),
     create: canEditContent,
@@ -80,7 +81,7 @@ export const Leads: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'intent', 'project', 'status', 'assignee', 'createdAt'],
     listSearchableFields: ['name', 'email', 'phone'],
-    hidden: hiddenFromMarketing,
+    hidden: hiddenUnlessIn('leads'),
   },
   access: {
     create: authenticated,
@@ -183,7 +184,7 @@ export const Chats: CollectionConfig = {
   admin: {
     group: 'Sales',
     defaultColumns: ['status', 'lead', 'createdAt', 'updatedAt'],
-    hidden: hiddenFromMarketing,
+    hidden: hiddenUnlessIn('chats'),
   },
   access: {
     create: authenticated,
@@ -251,7 +252,7 @@ export const Comments: CollectionConfig = {
     defaultColumns: ['authorName', 'post', 'status', 'createdAt'],
     listSearchableFields: ['authorName', 'email', 'body'],
     description: 'Comments left on blog posts. Approve one to publish it under its post.',
-    hidden: hiddenFromMarketing,
+    hidden: hiddenUnlessIn('comments'),
   },
   access: {
     read: ({ req }) => (req.user ? true : { status: { equals: 'approved' } }),
@@ -332,15 +333,6 @@ export const Comments: CollectionConfig = {
   timestamps: true,
 }
 
-/** CVs are personal data: only people who manage the tenant read them. Agents never do. */
-const managersOnly: Access = ({ req }): boolean | Where => {
-  const user = req.user as User | null
-  if (!user) return false
-  if (isSuperAdmin(user)) return true
-  const managed = tenantsWithRole(user, ['tenant-admin', 'editor'])
-  return managed.length ? { tenant: { in: managed } } : false
-}
-
 /**
  * Job applications. Like leads they are written by the landing app's server
  * route with its API key, never by browsers. The CV is this collection's own
@@ -355,12 +347,13 @@ export const Applications: CollectionConfig = {
     defaultColumns: ['name', 'job', 'status', 'createdAt'],
     listSearchableFields: ['name', 'email', 'phone'],
     description: 'CVs sent from the Careers page. Visible to editors and admins only.',
-    hidden: hiddenFromMarketing,
+    hidden: hiddenUnlessIn('applications'),
   },
   access: {
     create: authenticated,
-    read: managersOnly,
-    update: managersOnly,
+    // CVs are personal data: hiring managers and editors only. Agents never read them.
+    read: canManageHiring,
+    update: canManageHiring,
     delete: canAdminTenant,
   },
   upload: {

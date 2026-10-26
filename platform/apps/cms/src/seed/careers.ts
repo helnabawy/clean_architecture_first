@@ -247,45 +247,93 @@ export async function seedCareers(payload: Payload, tenant: number) {
     await payload.update({ collection: 'jobs', id: doc.id, locale: 'ar', context: ctx, data: { _status: 'published', ...job.ar } })
   }
 
-  // The footer link: a "Company" column an admin can rename, extend or remove.
+  await companyFooter(payload, tenant)
+}
+
+/** The team page lists every published member of the Team collection; the people themselves are added in the CMS. */
+export async function seedTeamPage(payload: Payload, tenant: number) {
+  const found = await payload.find({ collection: 'pages', where: { and: [{ tenant: { equals: tenant } }, { slug: { equals: 'our-team' } }] }, limit: 1, depth: 0 })
+  if (found.docs.length) return
+  const page = await payload.create({
+    collection: 'pages',
+    context: ctx,
+    locale: 'en',
+    data: {
+      tenant,
+      _status: 'published',
+      title: 'Our team',
+      slug: 'our-team',
+      meta: { title: 'Our team', description: 'Meet the advisors at La Maison Real Estate, an Abu Dhabi brokerage.' },
+      layout: [{ blockType: 'team', variant: 'grid', intro: 'The advisors who will guide you through buying, renting or investing in Abu Dhabi.' }],
+    },
+  })
+  await payload.update({
+    collection: 'pages',
+    id: page.id,
+    locale: 'ar',
+    context: ctx,
+    data: {
+      _status: 'published',
+      title: 'فريقنا',
+      meta: { title: 'فريقنا', description: 'تعرف على مستشاري لا ميزون العقارية في أبوظبي.' },
+      layout: page.layout?.map((b) => ({ ...b, intro: 'المستشارون الذين سيرافقونك في الشراء أو الإيجار أو الاستثمار في أبوظبي.' })) as never,
+    },
+  })
+  payload.logger.info('Seeded the Our team page')
+}
+
+const COMPANY_LINKS = [
+  { url: '/our-team', slug: 'our-team', en: 'Our team', ar: 'فريقنا' },
+  { url: '/careers', slug: 'careers', en: EN.footer.link, ar: AR.footer.link },
+]
+
+/**
+ * One "Company" footer column holding Our team and Careers, for the pages that
+ * exist. An existing column is extended, never duplicated; other columns and
+ * their Arabic labels are left as they are.
+ */
+async function companyFooter(payload: Payload, tenant: number) {
   const nav = (await payload.find({ collection: 'navigation', where: { tenant: { equals: tenant } }, limit: 1, depth: 0, locale: 'en' })).docs[0]
-  if (nav && !(nav.footerColumns ?? []).some((c) => (c.links ?? []).some((l) => l.link?.url === '/careers'))) {
-    const columns = nav.footerColumns ?? []
-    const careersLink = { link: { type: 'custom', url: '/careers', label: EN.footer.link } }
-    // Join an existing column of the same name (the team page lives under "Company" too) rather than repeat its heading.
-    const footerColumns = columns.some((c) => c.heading === EN.footer.heading)
-      ? columns.map((c) => (c.heading === EN.footer.heading ? { ...c, links: [...(c.links ?? []), careersLink] } : c))
-      : [...columns, { heading: EN.footer.heading, links: [careersLink] }]
-    await payload.update({
-      collection: 'navigation',
-      id: nav.id,
-      locale: 'en',
-      context: ctx,
-      data: { _status: 'published', footerColumns: footerColumns as never },
-    })
-    const fresh = (await payload.findByID({ collection: 'navigation', id: nav.id, depth: 0, locale: 'en' })).footerColumns ?? []
-    const target = fresh.find((c) => c.heading === EN.footer.heading)
-    const added = target?.links?.at(-1)
-    // The array is shared across locales, so send every column or the others are dropped.
-    const arColumns = (await payload.findByID({ collection: 'navigation', id: nav.id, depth: 0, locale: 'ar' })).footerColumns ?? []
-    await payload.update({
-      collection: 'navigation',
-      id: nav.id,
-      locale: 'ar',
-      context: ctx,
-      data: {
-        _status: 'published',
-        footerColumns: arColumns.map((c) =>
-          c.id === target?.id
-            ? {
-                ...c,
-                heading: AR.footer.heading,
-                links: c.links?.map((l) => (l.id === added?.id ? { ...l, link: { ...l.link, label: AR.footer.link } } : l)),
-              }
-            : c,
-        ) as never,
-      },
-    })
-    payload.logger.info('Added the Careers link to the footer')
-  }
+  if (!nav) return
+  const pages = await payload.find({ collection: 'pages', where: { and: [{ tenant: { equals: tenant } }, { slug: { in: COMPANY_LINKS.map((l) => l.slug) } }] }, limit: 10, depth: 0 })
+  const wanted = COMPANY_LINKS.filter((l) => pages.docs.some((p) => p.slug === l.slug))
+
+  const columns = nav.footerColumns ?? []
+  const hasUrl = (c: (typeof columns)[number], url: string) => (c.links ?? []).some((l) => l.link?.url === url)
+  let company = columns.find((c) => c.heading === EN.footer.heading || COMPANY_LINKS.some((l) => hasUrl(c, l.url)))
+  const missing = wanted.filter((l) => !columns.some((c) => hasUrl(c, l.url)))
+  if (!missing.length) return
+
+  const added = missing.map((l) => ({ link: { type: 'custom' as const, url: l.url, label: l.en } }))
+  const next = company
+    ? columns.map((c) => (c === company ? { ...c, links: [...(c.links ?? []), ...added] } : c))
+    : [...columns, { heading: EN.footer.heading, links: added }]
+  await payload.update({ collection: 'navigation', id: nav.id, locale: 'en', context: ctx, data: { _status: 'published', footerColumns: next as never } })
+
+  // Arabic: the same rows by id, with the new links and heading translated and everything else kept.
+  const en = (await payload.findByID({ collection: 'navigation', id: nav.id, depth: 0, locale: 'en' })).footerColumns ?? []
+  const ar = (await payload.findByID({ collection: 'navigation', id: nav.id, depth: 0, locale: 'ar', fallbackLocale: false })).footerColumns ?? []
+  company = en.find((c) => c.heading === EN.footer.heading || COMPANY_LINKS.some((l) => hasUrl(c, l.url)))
+  await payload.update({
+    collection: 'navigation',
+    id: nav.id,
+    locale: 'ar',
+    context: ctx,
+    data: {
+      _status: 'published',
+      footerColumns: en.map((c) => {
+        const arCol = ar.find((x) => x.id === c.id)
+        return {
+          id: c.id,
+          heading: c === company ? AR.footer.heading : (arCol?.heading ?? c.heading),
+          links: (c.links ?? []).map((l) => {
+            const known = COMPANY_LINKS.find((k) => k.url === l.link?.url)
+            const arLink = arCol?.links?.find((x) => x.id === l.id)
+            return { id: l.id, link: { ...l.link, label: known?.ar ?? arLink?.link?.label ?? l.link?.label } }
+          }),
+        }
+      }) as never,
+    },
+  })
+  payload.logger.info(`Added ${missing.map((l) => l.en).join(' and ')} to the footer`)
 }

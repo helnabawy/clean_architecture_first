@@ -13,7 +13,7 @@ import { FindOrCreate, type CreateAction, type Searchable } from './FindOrCreate
 import { Greeting } from './Greeting'
 import { GROUP_OF, selectedTenant, STAGE_STATUS, type Hue, type LeadStage } from './studio'
 
-const SEARCHABLE: CollectionSlug[] = ['projects', 'leads', 'pages', 'posts', 'listings', 'areas', 'developers']
+const SEARCHABLE: CollectionSlug[] = ['projects', 'leads', 'pages', 'posts', 'listings', 'areas', 'developers', 'jobs', 'applications']
 const DRAFTABLE: CollectionSlug[] = ['projects', 'pages', 'posts', 'listings', 'areas', 'developers']
 const WEEK = 7 * 24 * 60 * 60 * 1000
 
@@ -290,6 +290,7 @@ export async function Dashboard(props: DashboardViewServerProps) {
     { slug: 'pages', label: copy.actions.page, keywords: ['page', 'صفحة'] },
     { slug: 'posts', label: copy.actions.post, keywords: ['post', 'blog', 'article', 'مقال'] },
     { slug: 'listings', label: copy.actions.listing, keywords: ['listing', 'rent', 'buy', 'عقار'] },
+    { slug: 'jobs', label: copy.actions.job, keywords: ['job', 'role', 'vacancy', 'career', 'وظيفة'] },
     { slug: 'users', label: copy.actions.user, keywords: ['user', 'invite', 'team', 'مستخدم'] },
   ]
   const actions: CreateAction[] = actionDefs

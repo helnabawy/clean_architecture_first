@@ -43,10 +43,8 @@ export async function Footer({ site }: { site: Site }) {
   const wa = whatsappHref(b?.whatsapp, d.whatsapp)
   const chat = site.navigation?.aiChat
   const year = new Date().getFullYear()
-  /* The reference's "Latest Listing" column: the most recently updated projects. */
-  const recent = await getProjects(site, {}, 60)
-  const projects = recent.slice(0, 4)
-  const picker = recent
+  /* The callback form's project picker. */
+  const picker = (await getProjects(site, {}, 60))
     .map((p) => ({ slug: p.slug, title: p.title }))
     .sort((a, b) => a.title.localeCompare(b.title, site.locale))
 
@@ -54,7 +52,7 @@ export async function Footer({ site }: { site: Site }) {
     <>
       <footer className="footer">
         <div className="wrap">
-          <div className="footer__grid" style={{ '--footer-cols': (b?.address ? 1 : 0) + 1 + (projects.length ? 1 : 0) + columns.length } as React.CSSProperties}>
+          <div className="footer__grid" style={{ '--footer-cols': (b?.address ? 1 : 0) + 1 + columns.length } as React.CSSProperties}>
             <div>
               <p className="footer__mark">
                 <BrandLogo site={site} size={{ width: 160, height: 40 }} />
@@ -105,18 +103,6 @@ export async function Footer({ site }: { site: Site }) {
                 )}
               </ul>
             </div>
-            {projects.length > 0 && (
-              <div>
-                <h2>{d.projects}</h2>
-                <ul>
-                  {projects.map((p) => (
-                    <li key={p.id}>
-                      <Link href={localePath(`/projects/${p.slug}`, site.locale)}>{p.title}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
             {columns.map((c) => (
               <div key={c.id ?? c.heading}>
                 {c.heading && <h2>{c.heading}</h2>}

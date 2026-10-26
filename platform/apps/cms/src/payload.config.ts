@@ -147,7 +147,7 @@ export default buildConfig({
             ] satisfies { label: string; value: (typeof TENANT_ROLES)[number] }[],
             admin: {
               description:
-                'Tenant admin: everything for the agency. Editor: pages, projects and content. Agent: the leads assigned to them. Marketing: buy and rent listings and their images. HR: job openings and CV applications.',
+                'Tenant admin: everything for the agency. Editor: pages, projects and content. Agent: the leads assigned to them. Marketing: buy and rent listings and their images. HR: blog posts, job openings and CV applications.',
             },
             // Only admins hand out roles, so a marketing user or editor cannot promote themselves.
             access: { create: canAssignTenantRoles, update: canAssignTenantRoles },

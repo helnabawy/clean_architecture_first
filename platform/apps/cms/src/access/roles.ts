@@ -9,7 +9,7 @@ import type { User } from '@/payload-types'
 export const PLATFORM_ROLES = ['super-admin', 'service', 'user'] as const
 /**
  * `marketing` edits buy/rent listings (and uploads their images) and nothing else.
- * `hr` runs hiring: it creates and edits job openings and works the CV applications, and nothing else.
+ * `hr` runs hiring and edits blog posts alongside job openings and CV applications.
  */
 export const TENANT_ROLES = ['tenant-admin', 'editor', 'agent', 'marketing', 'hr'] as const
 export type TenantRole = (typeof TENANT_ROLES)[number]
@@ -57,7 +57,7 @@ export const canEditListings: Access = ({ req }) => {
 const NARROW: Partial<Record<TenantRole, readonly string[]>> = {
   // Listings and what they link to (their images, the project, area and agent a listing names).
   marketing: ['listings', 'media', 'projects', 'areas', 'agents'],
-  hr: ['jobs', 'applications'],
+  hr: ['jobs', 'applications', 'posts'],
 }
 
 /** The collections a user may see in the admin, or null when they hold a role that is not narrow. */
@@ -76,8 +76,8 @@ export const hiddenUnlessIn =
     return scope !== null && !scope.has(slug)
   }
 
-/** Job openings and the applications that answer them: editors and tenant admins, and the hr role. */
-export const canManageHiring: Access = ({ req }) => {
+/** Blog posts, job openings and applications: editors and tenant admins, plus HR in their own tenant. */
+export const canManagePostsAndHiring: Access = ({ req }) => {
   const user = req.user as User | null
   if (isSuperAdmin(user)) return true
   const ids = tenantsWithRole(user, ['tenant-admin', 'editor', 'hr'])
@@ -108,4 +108,3 @@ export const publishedOrSignedIn: Access = ({ req }) => {
 }
 
 export const anyone: Access = () => true
-

@@ -1,4 +1,4 @@
-import { canEditContent, canEditListings, canManageHiring, hiddenUnlessIn, publishedOrSignedIn } from '@/access/roles'
+import { canEditContent, canEditListings, canManagePostsAndHiring, hiddenUnlessIn, publishedOrSignedIn } from '@/access/roles'
 import { facts, faqs, geo, paint, sameAs, tenantSlug } from '@/fields'
 import { PAGE_BLOCKS } from '@/blocks'
 import { contentCollection } from './content'
@@ -208,6 +208,7 @@ export const Posts = contentCollection({
   slug: 'posts',
   labels: { singular: 'Post', plural: 'Blog posts' },
   admin: { defaultColumns: ['title', 'publishedAt', '_status'], hidden: hiddenUnlessIn('posts') },
+  access: { read: publishedOrSignedIn, create: canManagePostsAndHiring, update: canManagePostsAndHiring, delete: canEditContent },
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },
     tenantSlug(),
@@ -316,7 +317,7 @@ export const Jobs = contentCollection({
     hidden: hiddenUnlessIn('jobs'),
   },
   // Hiring roles open and edit roles; removing one stays with editors and admins.
-  access: { read: publishedOrSignedIn, create: canManageHiring, update: canManageHiring, delete: canEditContent },
+  access: { read: publishedOrSignedIn, create: canManagePostsAndHiring, update: canManagePostsAndHiring, delete: canEditContent },
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },
     tenantSlug(),

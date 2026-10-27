@@ -278,10 +278,11 @@ function LogosBlock({ block, site, index }: { block: Of<'logos'>; site: Site; in
   const id = `developers-${index}`
   const items = devs.map((dev) => {
     const logo = picture(dev.logo, 'thumb')
-    const inner = logo ? (
-      <Image src={logo.src} width={logo.width} height={logo.height} alt={dev.name} sizes="160px" />
-    ) : (
-      dev.name
+    const inner = (
+      <span className="logos__item">
+        {logo && <Image src={logo.src} width={logo.width} height={logo.height} alt="" sizes="160px" />}
+        <span className="logos__name">{dev.name}</span>
+      </span>
     )
     return {
       key: dev.id,

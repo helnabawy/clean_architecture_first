@@ -2099,10 +2099,21 @@ optgroup {
   place-items: center;
   width: 100%;
 }
+.logos__item {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.logos__name {
+  font-size: 0.875rem;
+  text-align: center;
+  line-height: 1.25;
+}
 .logos img {
   width: auto;
   max-width: 100%;
-  max-height: 44px;
+  max-height: 64px;
   object-fit: contain;
   opacity: 0.85;
   transition: opacity 0.25s ease;
@@ -4113,8 +4124,8 @@ html:has(.popup[open]) {
 .logorail__track li {
   display: grid;
   place-items: center;
-  height: 96px;
-  padding-inline: clamp(12px, 2vw, 28px);
+  min-height: 120px;
+  padding: 12px clamp(12px, 2vw, 28px);
   scroll-snap-align: start;
   font-weight: 600;
   color: var(--color-fg-muted);
@@ -4123,7 +4134,14 @@ html:has(.popup[open]) {
   display: grid;
   place-items: center;
   width: 100%;
-  height: 100%;
+}
+.logorail__track .logos__item {
+  gap: 8px;
+}
+.logorail__track .logos__name {
+  font-size: 0.875rem;
+  text-align: center;
+  line-height: 1.25;
 }
 /* Marks are drawn for white paper, so each sits on its own white tile in either theme. */
 .logorail__track li {

@@ -41,6 +41,9 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const developer = rel<Developer>(p.developer)
   const siblings = area ? await getProjects(site, { and: [{ area: { equals: area.id } }, { id: { not_equals: p.id } }] }, 4) : []
   const view = projectView(p, site)
+  const entry = view.entry.map((fact) =>
+    fact.label === d.price ? { ...fact, value: d.onRequest } : fact,
+  )
   const wa = whatsappHref(site.brand?.whatsapp, `${d.whatsapp}: ${p.title}`)
   const brochure = rel<Media>(p.brochure)
 
@@ -93,7 +96,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
               </h1>
               <p className="feature__meta">{[view.island, view.developer].filter(Boolean).join(' · ')}</p>
               <p className="feature__summary">{p.summary}</p>
-              <Entry facts={view.entry} />
+              <Entry facts={entry} />
             </div>
             <div className="feature__foot">
               <div className="feature__actions">

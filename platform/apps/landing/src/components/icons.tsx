@@ -29,6 +29,15 @@ export function ChatIcon() {
   )
 }
 
+export function SparklesIcon() {
+  return (
+    <svg {...base}>
+      <path d="M12 3.5l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z" />
+      <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8zM5 3l.7 2.3L8 6l-2.3.7L5 9l-.7-2.3L2 6l2.3-.7z" />
+    </svg>
+  )
+}
+
 export function PhoneIcon() {
   return (
     <svg {...base}>

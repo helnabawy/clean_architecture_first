@@ -36,6 +36,11 @@ describe('project search fallback', () => {
     expect(findMatchingProjects('دبي', [project('Palm Residences', 'دُبَيّ', 'palm-residences')])).toHaveLength(1)
   })
 
+  it('matches project names regardless of accents and punctuation', () => {
+    const projectWithAccents = project("Étoile d'Or Residences", 'Saadiyat', 'etoile-dor')
+    expect(findMatchingProjects("Etoile d'Or", [projectWithAccents]).map((item) => item.slug)).toEqual(['etoile-dor'])
+  })
+
   it('matches transliteration variants like saadiyat and saadiat', () => {
     const saadiyat = project('Saadiyat', 'Abu Dhabi', 'saadiyat')
     expect(findMatchingProjects('saadiat', [saadiyat]).map((item) => item.slug)).toEqual(['saadiyat'])

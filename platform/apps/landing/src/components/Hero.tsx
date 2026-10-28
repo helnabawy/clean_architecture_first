@@ -75,12 +75,18 @@ export function SearchBar({
   types = [],
   exclusive = false,
   view,
+  query = '',
+  selectedType = '',
+  selectedStatus = '',
 }: {
   site: Site
   types?: string[]
   exclusive?: boolean
   /** Carried through the search so the results keep the chosen layout */
   view?: string
+  query?: string
+  selectedType?: string
+  selectedStatus?: string
 }) {
   const d = t(site.locale)
   const statuses = ['off-plan', 'under-construction', 'ready'] as const
@@ -97,14 +103,14 @@ export function SearchBar({
         <label className="visually-hidden" htmlFor="q">
           {d.search.where}
         </label>
-        <input id="q" name="q" type="search" placeholder={d.search.wherePlaceholder} autoComplete="off" />
+        <input id="q" name="q" type="search" placeholder={d.search.wherePlaceholder} autoComplete="off" defaultValue={query} />
       </div>
 
       <div className="searchbar__field">
         <label className="visually-hidden" htmlFor="type">
           {d.search.type}
         </label>
-        <select id="type" name="type" defaultValue="">
+        <select id="type" name="type" defaultValue={selectedType}>
           <option value="">{d.search.anyType}</option>
           {types.map((v) => (
             <option key={v} value={v}>
@@ -118,7 +124,7 @@ export function SearchBar({
         <label className="visually-hidden" htmlFor="status">
           {d.search.status}
         </label>
-        <select id="status" name="status" defaultValue="">
+        <select id="status" name="status" defaultValue={selectedStatus}>
           <option value="">{d.search.anyStatus}</option>
           {statuses.map((v) => (
             <option key={v} value={v}>

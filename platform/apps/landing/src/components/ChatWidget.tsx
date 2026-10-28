@@ -1,13 +1,20 @@
 'use client'
 
+import Image from 'next/image'
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
-import { ChatIcon, PhoneIcon, WhatsAppIcon } from './icons'
+import { ArrowIcon, BuildingIcon, GridIcon, KeyIcon, PinIcon, PhoneIcon, SparklesIcon, WhatsAppIcon } from './icons'
 
 type Labels = {
   open: string
   close: string
+  minimize: string
+  restart: string
   title: string
+  intro: string
+  welcome: string
+  topicsIntro: string
+  topics: string[]
   placeholder: string
   send: string
   thinking: string
@@ -32,6 +39,7 @@ type Turn = { role: 'user' | 'assistant'; content: string }
 
 const PHONE = /^\+?[\d\s()-]{7,20}$/
 const STORE = 'ai-chat'
+const TOPIC_ICONS = [BuildingIcon, PinIcon, KeyIcon, GridIcon, PhoneIcon]
 
 /** Read and write the visitor's chat in this tab, so it survives page changes. */
 function load(): { token: string | null; turns: Turn[] } {
@@ -100,6 +108,17 @@ export function ChatWidget({
   const [leadError, setLeadError] = useState('')
   const log = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLTextAreaElement>(null)
+  const configuredLauncherLabel = launcherLabel?.trim()
+  const buttonLabel =
+    configuredLauncherLabel && configuredLauncherLabel.toLowerCase() !== 'chat' ? configuredLauncherLabel : labels.open
+  const buttonLabelLines =
+    buttonLabel.toLowerCase() === 'ask our ai agent'
+      ? ['Ask our', 'AI Agent']
+      : (() => {
+          const words = buttonLabel.split(/\s+/)
+          const breakAt = Math.ceil(words.length / 2)
+          return [words.slice(0, breakAt).join(' '), words.slice(breakAt).join(' ')]
+        })()
 
   useEffect(() => {
     const saved = load()
@@ -121,11 +140,11 @@ export function ChatWidget({
 
   const project = () => window.location.pathname.match(/\/projects\/([^/]+)/)?.[1]
 
-  async function send(e?: FormEvent) {
+  async function send(e?: FormEvent, prompt?: string) {
     e?.preventDefault()
-    const text = input.current?.value.trim() ?? ''
+    const text = prompt ?? input.current?.value.trim() ?? ''
     if (!text || busy) return
-    input.current!.value = ''
+    if (input.current) input.current.value = ''
     setError('')
     setBusy(true)
     const asked: Turn[] = [...turns, { role: 'user', content: text }]
@@ -188,6 +207,18 @@ export function ChatWidget({
     }
   }
 
+  function restartChat() {
+    setToken(null)
+    setTurns([])
+    setError('')
+    setLeadError('')
+    setView('chat')
+    if (input.current) input.current.value = ''
+    try {
+      sessionStorage.removeItem(STORE)
+    } catch {}
+  }
+
   return (
     <>
       <button
@@ -195,24 +226,77 @@ export function ChatWidget({
         className="btn btn--action float-wa chat-launcher"
         aria-expanded={open}
         aria-controls={`${id}-panel`}
-        aria-label={open ? labels.close : launcherLabel || labels.open}
+        aria-label={open ? labels.close : buttonLabel}
         onClick={() => setOpen((o) => !o)}
       >
-        <ChatIcon />
-        <span className="float-wa__text">{launcherLabel || labels.open}</span>
+        <span className="chat-launcher__label">
+          <SparklesIcon />
+          <span className="chat-launcher__label-lines">
+            <span>{buttonLabelLines[0]}</span>
+            {buttonLabelLines[1] && <span>{buttonLabelLines[1]}</span>}
+          </span>
+        </span>
+        <span className="chat-launcher__portrait">
+          <Image className="chat-launcher__avatar" src="/ai-agent.avif" width={64} height={64} alt="" />
+          <span className="chat-launcher__online" aria-hidden="true" />
+        </span>
       </button>
 
       {open && (
         <section className="chat" id={`${id}-panel`} role="dialog" aria-label={labels.title}>
-          <header className="chat__head">
-            <p className="chat__title">{labels.title}</p>
-            <button type="button" className="chat__close" onClick={() => setOpen(false)} aria-label={labels.close}>
-              ×
-            </button>
+          <header className="chat__hero">
+            <div className="chat__hero-copy">
+              <h2 className="chat__title">{labels.title}</h2>
+              <p>{labels.intro}</p>
+            </div>
+            <Image className="chat__hero-image" src="/ai-agent.avif" width={180} height={140} alt="" />
+            <div className="chat__window-actions">
+              {(turns.length > 0 || view !== 'chat') && (
+                <button type="button" className="chat__restart" onClick={restartChat} disabled={busy}>
+                  {labels.restart}
+                </button>
+              )}
+              <button type="button" className="chat__window-action" onClick={() => setOpen(false)} aria-label={labels.minimize}>
+                <span aria-hidden>−</span>
+              </button>
+              <button type="button" className="chat__window-action" onClick={() => setOpen(false)} aria-label={labels.close}>
+                <span aria-hidden>×</span>
+              </button>
+            </div>
           </header>
 
           <div className="chat__log" ref={log} aria-live="polite">
-            {greeting && <p className="chat__msg chat__msg--assistant">{greeting}</p>}
+            {view === 'chat' && (
+              <>
+                <p className="chat__welcome">{greeting || labels.welcome}</p>
+                {turns.length === 0 && (
+                  <>
+                    <p className="chat__topics-intro">{labels.topicsIntro}</p>
+                    <div className="chat__topics">
+                      {labels.topics.map((topic, index) => {
+                        const Icon = TOPIC_ICONS[index] ?? BuildingIcon
+                        return (
+                          <button
+                            key={topic}
+                            type="button"
+                            className="chat__topic"
+                            disabled={busy}
+                            onClick={() => {
+                              if (index === labels.topics.length - 1 && captureLead) setView('lead')
+                              else void send(undefined, topic)
+                            }}
+                          >
+                            <Icon />
+                            <span>{topic}</span>
+                            <ArrowIcon />
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </>
+                )}
+              </>
+            )}
             {turns.map((m, i) => (
               <p key={i} className={`chat__msg chat__msg--${m.role}`}>
                 {m.content ? messageContent(m.content) : <span className="chat__thinking">{labels.thinking}</span>}

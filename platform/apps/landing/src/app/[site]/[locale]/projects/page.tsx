@@ -14,9 +14,10 @@ import { localePath } from '@/components/links'
 import { Pager } from '@/components/Pager'
 import { projectView } from '@/components/view'
 import { t } from '@/lib/i18n'
+import { findMatchingProjects } from '@/lib/project-search'
 import { breadcrumbs, metadata as buildMetadata } from '@/lib/seo'
 import { getProjects, getSite, PROJECTS_PER_PAGE } from '@/lib/site'
-import type { Area, Locale, Project } from '@/lib/types'
+import type { Locale } from '@/lib/types'
 
 type Params = Promise<{ site: string; locale: Locale }>
 type Query = Promise<{ q?: string; type?: string; status?: string; exclusive?: string; view?: string; page?: string }>
@@ -32,23 +33,9 @@ const pageOf = (raw?: string) => (raw && /^[1-9]\d*$/.test(raw) ? Number(raw) : 
 /**
  * The hero's search runs against this page as a plain GET, so a result is a
  * shareable URL and the control works before any JavaScript loads. Matching
- * happens here rather than in the query because the text field spans a
- * project's title, its area and its developer.
+ * happens here rather than in the query because matching spans a project's
+ * title, its area, developer and other searchable details.
  */
-function matches(p: Project, { q, type, status }: { q?: string; type?: string; status?: string }) {
-  if (status && p.status !== status) return false
-  if (type && !((p.propertyTypes ?? []) as string[]).includes(type)) return false
-  if (!q) return true
-  const area = typeof p.area === 'object' ? (p.area as Area | null)?.name : null
-  const developer = typeof p.developer === 'object' ? (p.developer as { name?: string } | null)?.name : null
-  const haystack = [p.title, p.summary, area, developer].filter(Boolean).join(' ').toLowerCase()
-  return q
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((term) => haystack.includes(term))
-}
-
 /** `?exclusive=1` narrows the index to the agency's exclusive mandates — the exclusives grid's "All exclusives" lands here. */
 function heading(site: Awaited<ReturnType<typeof getSite>>, exclusive: boolean) {
   const d = t(site.locale)
@@ -73,7 +60,15 @@ export default async function Projects({ params, searchParams }: { params: Param
   const exclusive = Boolean(query.exclusive)
   const all = await getProjects(site, exclusive ? { exclusive: { equals: true } } : {}, ALL)
   const searched = Boolean(query.q || query.type || query.status)
-  const projects = searched ? all.filter((p) => matches(p, query)) : all
+  const matchedIds = query.q ? new Set(findMatchingProjects(query.q, all).map((project) => project.id)) : null
+  const projects = searched
+    ? all.filter(
+        (project) =>
+          (!matchedIds || matchedIds.has(project.id)) &&
+          (!query.type || (project.propertyTypes ?? []).some((propertyType) => propertyType === query.type)) &&
+          (!query.status || project.status === query.status),
+      )
+    : all
   const types = [...new Set(all.flatMap((p) => p.propertyTypes ?? []))].sort()
   const { title, intro } = heading(site, exclusive)
   const view = VIEWS.find((v) => v === query.view) ?? 'grid'
@@ -108,7 +103,15 @@ export default async function Projects({ params, searchParams }: { params: Param
               <p className="section__intro">{intro}</p>
             </div>
 
-            <SearchBar site={site} types={types} exclusive={exclusive} view={view === 'grid' ? undefined : view} />
+            <SearchBar
+              site={site}
+              types={types}
+              exclusive={exclusive}
+              view={view === 'grid' ? undefined : view}
+              query={query.q}
+              selectedType={query.type}
+              selectedStatus={query.status}
+            />
 
             {(searched || projects.length > 0) && (
               <div className="results-bar">

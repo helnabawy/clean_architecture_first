@@ -462,7 +462,7 @@ export interface Project {
   paymentPlan?:
     | {
         label: string;
-        percent: number;
+        percent?: number | null;
         id?: string | null;
       }[]
     | null;

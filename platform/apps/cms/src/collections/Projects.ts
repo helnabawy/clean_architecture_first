@@ -151,7 +151,7 @@ export const Projects = contentCollection({
                   type: 'row',
                   fields: [
                     { name: 'label', type: 'text', required: true, localized: true },
-                    { name: 'percent', type: 'number', required: true, min: 0, max: 100 },
+                    { name: 'percent', type: 'number', required: false, min: 0, max: 100 },
                   ],
                 },
               ],

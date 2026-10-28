@@ -101,6 +101,17 @@ describe('tenant isolation', () => {
 })
 
 describe('content rules', () => {
+  it('allows a project payment plan to be cleared', async () => {
+    const mayan = (await payload.find({ collection: 'projects', where: { slug: { equals: 'mayan' } }, depth: 0 })).docs[0]!
+    const updated = await payload.update({
+      collection: 'projects',
+      id: mayan.id,
+      data: { paymentPlan: [] },
+      context: { disableRevalidate: true },
+    })
+    expect(updated.paymentPlan ?? []).toEqual([])
+  })
+
   it('rejects a payment plan that does not total 100%', async () => {
     const mayan = (await payload.find({ collection: 'projects', where: { slug: { equals: 'mayan' } }, depth: 0 })).docs[0]!
     await expect(

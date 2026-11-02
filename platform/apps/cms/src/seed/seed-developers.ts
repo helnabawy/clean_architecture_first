@@ -6,7 +6,8 @@
  * import matches them ("Modon" is "Modon Properties"), so one the import already
  * created keeps its slug and URL. Missing developers are created and published.
  * Existing ones only get the fields that are still empty: whatever an editor has
- * written in the admin stays. Logos are left alone.
+ * written in the admin stays. A developer without a logo gets the one in
+ * DEVELOPER_LOGOS, uploaded to this database's media (the Blob store remotely).
  *
  * A remote database must be named on purpose: SEED_TARGET=staging, or
  * SEED_TARGET=production with SEED_CONFIRM_PRODUCTION=yes. SEED_DRY_RUN=yes
@@ -14,11 +15,17 @@
  *
  * Run with `pnpm seed:developers`.
  */
+import { readFile } from 'fs/promises'
+import path from 'path'
+import { fileURLToPath } from 'url'
 import { getPayload } from 'payload'
 
 import config from '@payload-config'
 import { isLocalDatabase } from '@/lib/env'
-import { DEVELOPERS, type DeveloperSeed } from './lamaison'
+import { DEVELOPER_LOGOS, DEVELOPERS, type DeveloperSeed } from './lamaison'
+
+const ASSETS = path.join(path.dirname(fileURLToPath(import.meta.url)), 'assets')
+const MIME: Record<string, string> = { '.png': 'image/png', '.webp': 'image/webp' }
 
 function assertTarget() {
   if (isLocalDatabase()) return 'local'
@@ -82,6 +89,20 @@ const existing = (await payload.find({ collection: 'developers', where: { tenant
 const bySlug = new Map(existing.map((d) => [d.slug!, d]))
 const byKey = new Map(existing.map((d) => [devKey(d.name), d]))
 
+/** Uploads the developer's seed logo, if it has one. */
+async function uploadLogo(d: DeveloperSeed) {
+  const file = DEVELOPER_LOGOS[d.slug]
+  if (!file) return undefined
+  const data = await readFile(path.join(ASSETS, file))
+  const doc = await payload.create({
+    collection: 'media',
+    context,
+    data: { alt: `${d.name} logo`, tenant: t },
+    file: { data, mimetype: MIME[path.extname(file)] ?? 'application/octet-stream', name: path.basename(file), size: data.length },
+  })
+  return doc.id
+}
+
 payload.logger.info(`Developers → ${target}${dryRun ? ' (dry run)' : ''}: ${DEVELOPERS.length} in the seed, ${existing.length} in the database`)
 const tally = { created: 0, filled: 0, unchanged: 0 }
 
@@ -90,28 +111,31 @@ for (const d of DEVELOPERS) {
   const hit = bySlug.get(d.slug) ?? byKey.get(key) ?? (DEV_ALIASES[key] ? bySlug.get(DEV_ALIASES[key]!) : undefined)
 
   if (!hit) {
-    console.log(`create  ${d.slug}`)
+    console.log(`create  ${d.slug}${DEVELOPER_LOGOS[d.slug] ? ' (with logo)' : ''}`)
     tally.created++
     if (!dryRun)
       await payload.create({
         collection: 'developers',
         locale: 'en',
         context,
-        data: { tenant: t, _status: 'published', name: d.name, slug: d.slug, partner: d.partner, ...fields(d) },
+        data: { tenant: t, _status: 'published', name: d.name, slug: d.slug, partner: d.partner, logo: await uploadLogo(d), ...fields(d) },
       })
     continue
   }
 
   const current = hit as unknown as Record<string, unknown>
-  const patch = Object.fromEntries(Object.entries(fields(d)).filter(([k, v]) => v !== undefined && empty(current[k])))
-  if (!Object.keys(patch).length) {
+  const patch: Record<string, unknown> = Object.fromEntries(Object.entries(fields(d)).filter(([k, v]) => v !== undefined && empty(current[k])))
+  const needsLogo = empty(current.logo) && Boolean(DEVELOPER_LOGOS[d.slug])
+  if (!Object.keys(patch).length && !needsLogo) {
     tally.unchanged++
     continue
   }
-  console.log(`fill    ${hit.slug}${hit.slug !== d.slug ? ` (seed: ${d.slug})` : ''}: ${Object.keys(patch).join(', ')}`)
+  console.log(`fill    ${hit.slug}${hit.slug !== d.slug ? ` (seed: ${d.slug})` : ''}: ${[...Object.keys(patch), ...(needsLogo ? ['logo'] : [])].join(', ')}`)
   tally.filled++
+  if (dryRun) continue
+  if (needsLogo) patch.logo = await uploadLogo(d)
   // A draft-only developer stays a draft; editing it must not publish it.
-  if (!dryRun) await payload.update({ collection: 'developers', id: hit.id, locale: 'en', context, data: { ...patch, _status: hit._status ?? 'published' } })
+  await payload.update({ collection: 'developers', id: hit.id, locale: 'en', context, data: { ...patch, _status: hit._status ?? 'published' } })
 }
 
 payload.logger.info(`Done: ${tally.created} created, ${tally.filled} filled in, ${tally.unchanged} already complete`)

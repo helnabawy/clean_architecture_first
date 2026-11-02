@@ -14,7 +14,7 @@ import config from '@payload-config'
 import { toFields } from '@/collections/tenant-globals'
 import { isLocalDatabase } from '@/lib/env'
 import { seedCareers } from './careers'
-import { AREAS, DEVELOPERS, GOOGLE_RATING, POST_CATEGORIES, POSTS, PROJECTS, TESTIMONIALS } from './lamaison'
+import { AREAS, DEVELOPER_LOGOS, DEVELOPERS, GOOGLE_RATING, POST_CATEGORIES, POSTS, PROJECTS, TESTIMONIALS } from './lamaison'
 
 const PASSWORD = process.env.SEED_PASSWORD ?? 'change-me-locally'
 const ctx = { disableRevalidate: true }
@@ -44,23 +44,6 @@ const LM = {
     'saadiyat-island': 'lamaison/area-saadiyat-island.jpg',
     'zayed-city': 'lamaison/area-zayed-city.jpg',
     'yas-island': 'lamaison/area-yas-island.webp',
-  } as Record<string, string>,
-  developers: {
-    'nord-development': 'lamaison/developer-nord.png',
-    'q-properties': 'lamaison/developer-q-properties.webp',
-    binghatti: 'lamaison/developer-binghatti.webp',
-    bloom: 'lamaison/developer-bloom.webp',
-    damac: 'lamaison/developer-damac.webp',
-    'dar-global': 'lamaison/developer-dar-global.webp',
-    'eagle-hills': 'lamaison/developer-eagle-hills.webp',
-    reportage: 'lamaison/developer-reportage.webp',
-    tilal: 'lamaison/developer-tilal.webp',
-    'nine-yards': 'lamaison/developer-9-yards.webp',
-    aldar: 'lamaison/developer-aldar.png',
-    emaar: 'lamaison/developer-emaar.webp',
-    imkan: 'lamaison/developer-imkan.webp',
-    mag: 'lamaison/developer-mag.webp',
-    nakheel: 'lamaison/developer-nakheel.webp',
   } as Record<string, string>,
 } as const
 
@@ -424,7 +407,7 @@ async function seed() {
 
   const developers: Record<string, number> = {}
   for (const d of DEVELOPERS) {
-    const mark = LM.developers[d.slug]
+    const mark = DEVELOPER_LOGOS[d.slug]
     const logo = mark ? await lmAsset(mark, `${d.name} logo`) : undefined
     const doc = await payload.create({
       collection: 'developers',

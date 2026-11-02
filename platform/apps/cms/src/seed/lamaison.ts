@@ -424,6 +424,52 @@ export const DEVELOPERS: DeveloperSeed[] = [
   },
 ]
 
+/**
+ * Developer logos under seed/assets, by developer slug. Each file has a sidecar
+ * naming the page it came from; see assets/lamaison/manifest.json.
+ */
+export const DEVELOPER_LOGOS: Record<string, string> = {
+  'nord-development': 'lamaison/developer-nord.png',
+  'q-properties': 'lamaison/developer-q-properties.webp',
+  binghatti: 'lamaison/developer-binghatti.webp',
+  bloom: 'lamaison/developer-bloom.webp',
+  damac: 'lamaison/developer-damac.webp',
+  'dar-global': 'lamaison/developer-dar-global.webp',
+  'eagle-hills': 'lamaison/developer-eagle-hills.webp',
+  reportage: 'lamaison/developer-reportage.webp',
+  tilal: 'lamaison/developer-tilal.webp',
+  'nine-yards': 'lamaison/developer-9-yards.webp',
+  aldar: 'lamaison/developer-aldar.png',
+  emaar: 'lamaison/developer-emaar.webp',
+  imkan: 'lamaison/developer-imkan.webp',
+  mag: 'lamaison/developer-mag.webp',
+  nakheel: 'lamaison/developer-nakheel.webp',
+  // From the abu-dhabi.realestate developers index. Gefinor's there is a project
+  // logo and Dhabi Contracting's is white on transparent, so both are left out.
+  mubadala: 'lamaison/developer-mubadala.webp',
+  'modon-properties': 'lamaison/developer-modon-properties.webp',
+  'radiant-real-estate': 'lamaison/developer-radiant-real-estate.webp',
+  'ohana-development': 'lamaison/developer-ohana-development.webp',
+  'al-ain-properties': 'lamaison/developer-al-ain-properties.webp',
+  tamouh: 'lamaison/developer-tamouh.webp',
+  taraf: 'lamaison/developer-taraf.webp',
+  'maam-group': 'lamaison/developer-maam-group.webp',
+  'al-masaood-developments': 'lamaison/developer-al-masaood-developments.webp',
+  'reem-investments': 'lamaison/developer-reem-investments.webp',
+  'rak-properties': 'lamaison/developer-rak-properties.webp',
+  'national-investment-corporation': 'lamaison/developer-national-investment-corporation.webp',
+  'profile-group-properties': 'lamaison/developer-profile-group-properties.webp',
+  sdic: 'lamaison/developer-sdic.webp',
+  'esk-investments': 'lamaison/developer-esk-investments.webp',
+  'tiger-group': 'lamaison/developer-tiger-group.webp',
+  'ams-real-estate-management': 'lamaison/developer-ams-real-estate-management.webp',
+  'diamond-developers': 'lamaison/developer-diamond-developers.webp',
+  baraka: 'lamaison/developer-baraka.webp',
+  'mesab-limited': 'lamaison/developer-mesab-limited.webp',
+  siadah: 'lamaison/developer-siadah.webp',
+  miral: 'lamaison/developer-miral.webp',
+}
+
 type Milestone = { label: { en: string; ar: string }; percent: number }
 const m = (en: string, ar: string, percent: number): Milestone => ({ label: { en, ar }, percent })
 

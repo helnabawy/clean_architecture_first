@@ -57,26 +57,69 @@ function save(token: string | null, turns: Turn[]) {
   } catch {}
 }
 
-function messageContent(content: string) {
-  const linkPattern = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s]+)/g
+/* A line that is only a link, optionally bulleted and followed by a short note:
+   "- [Mamsha Gardens](https://…): Saadiyat, handover 2027". */
+const LINK_LINE = /^\s*(?:[-*•]|\d+[.)])?\s*\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)\s*(?:[:–—-]\s*(.+))?$/
+const INLINE_LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s)]+)/g
+
+function inlineLinks(text: string) {
   const parts: ReactNode[] = []
   let cursor = 0
-  let match: RegExpExecArray | null
-
-  while ((match = linkPattern.exec(content)) !== null) {
-    if (match.index > cursor) parts.push(content.slice(cursor, match.index))
-    const href = match[2] ?? match[3]
-    const label = match[1] ?? href
+  for (const match of text.matchAll(INLINE_LINK)) {
+    if (match.index > cursor) parts.push(text.slice(cursor, match.index))
+    const href = match[2] ?? match[3]!
     parts.push(
       <a key={match.index} className="chat__link" href={href} target="_blank" rel="noopener noreferrer">
-        {label}
+        {match[1] ?? href}
       </a>,
     )
-    cursor = linkPattern.lastIndex
+    cursor = match.index + match[0].length
   }
-
-  if (cursor < content.length) parts.push(content.slice(cursor))
+  if (cursor < text.length) parts.push(text.slice(cursor))
   return parts
+}
+
+/** Prose keeps inline links; runs of link-only lines become a list of project rows. */
+function messageContent(content: string) {
+  const blocks: ReactNode[] = []
+  let prose: string[] = []
+  let links: { label: string; href: string; note?: string }[] = []
+  const flush = () => {
+    const text = prose.join('\n').trim()
+    if (text) blocks.push(<span key={blocks.length} className="chat__prose">{inlineLinks(text)}</span>)
+    prose = []
+    if (links.length)
+      blocks.push(
+        <ul key={blocks.length} className="chat__results">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a className="chat__result" href={l.href} target="_blank" rel="noopener noreferrer">
+                <BuildingIcon />
+                <span className="chat__result-text">
+                  <span className="chat__result-name">{l.label}</span>
+                  {l.note && <span className="chat__result-note">{l.note}</span>}
+                </span>
+                <ArrowIcon />
+              </a>
+            </li>
+          ))}
+        </ul>,
+      )
+    links = []
+  }
+  for (const line of content.split('\n')) {
+    const match = line.match(LINK_LINE)
+    if (match) {
+      if (prose.join('').trim()) flush()
+      prose = []
+      links.push({ label: match[1]!, href: match[2]!, note: match[3]?.trim() })
+    } else {
+      if (links.length && line.trim()) flush()
+      prose.push(line)
+    }
+  }
+  flush()
+  return blocks
 }
 
 /**
@@ -330,9 +373,9 @@ export function ChatWidget({
               </>
             )}
             {turns.map((m, i) => (
-              <p key={i} className={`chat__msg chat__msg--${m.role}`}>
+              <div key={i} className={`chat__msg chat__msg--${m.role}`}>
                 {m.content ? messageContent(m.content) : <span className="chat__thinking">{labels.thinking}</span>}
-              </p>
+              </div>
             ))}
             {view === 'lead' && (
               <form className="form chat__lead" onSubmit={fileLead} noValidate>

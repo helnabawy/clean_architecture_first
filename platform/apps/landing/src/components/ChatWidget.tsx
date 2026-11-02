@@ -16,7 +16,6 @@ type Labels = {
   topicsIntro: string
   topics: string[]
   topicReplies: string[]
-  topicExamples: string[][]
   placeholder: string
   send: string
   thinking: string
@@ -335,15 +334,6 @@ export function ChatWidget({
                 {m.content ? messageContent(m.content) : <span className="chat__thinking">{labels.thinking}</span>}
               </p>
             ))}
-            {view === 'chat' && topic !== null && !busy && turns.at(-1)?.role === 'assistant' && (
-              <div className="chat__examples">
-                {(labels.topicExamples[topic] ?? []).map((example) => (
-                  <button key={example} type="button" className="chat__example" onClick={() => void send(undefined, example)}>
-                    {example}
-                  </button>
-                ))}
-              </div>
-            )}
             {view === 'lead' && (
               <form className="form chat__lead" onSubmit={fileLead} noValidate>
                 <p>{labels.callbackIntro}</p>

@@ -15,6 +15,8 @@ type Labels = {
   welcome: string
   topicsIntro: string
   topics: string[]
+  topicReplies: string[]
+  topicExamples: string[][]
   placeholder: string
   send: string
   thinking: string
@@ -40,6 +42,7 @@ type Turn = { role: 'user' | 'assistant'; content: string }
 const PHONE = /^\+?[\d\s()-]{7,20}$/
 const STORE = 'ai-chat'
 const TOPIC_ICONS = [BuildingIcon, PinIcon, KeyIcon, GridIcon, PhoneIcon]
+const TOPIC_TYPING_MS = 700
 
 /** Read and write the visitor's chat in this tab, so it survives page changes. */
 function load(): { token: string | null; turns: Turn[] } {
@@ -106,6 +109,9 @@ export function ChatWidget({
   const [error, setError] = useState('')
   const [view, setView] = useState<'chat' | 'lead' | 'done'>('chat')
   const [leadError, setLeadError] = useState('')
+  /* The topic the visitor picked, carried into their next message as context. */
+  const [topic, setTopic] = useState<number | null>(null)
+  const typing = useRef<ReturnType<typeof setTimeout> | null>(null)
   const log = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLTextAreaElement>(null)
   const configuredLauncherLabel = launcherLabel?.trim()
@@ -138,6 +144,8 @@ export function ChatWidget({
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  useEffect(() => () => clearTimeout(typing.current ?? undefined), [])
+
   const project = () => window.location.pathname.match(/\/projects\/([^/]+)/)?.[1]
 
   async function send(e?: FormEvent, prompt?: string) {
@@ -149,11 +157,14 @@ export function ChatWidget({
     setBusy(true)
     const asked: Turn[] = [...turns, { role: 'user', content: text }]
     setTurns([...asked, { role: 'assistant', content: '' }])
+    /* The topic prompt is answered in the browser, so the server has no record of
+       it; prefix the topic so the assistant knows what the reply refers to. */
+    const message = topic !== null ? `${labels.topics[topic]}: ${text}` : text
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ token, message: text, locale, pageUrl: window.location.href, project: project() }),
+        body: JSON.stringify({ token, message, locale, pageUrl: window.location.href, project: project() }),
       })
       if (!res.ok || !res.body) throw new Error(String(res.status))
       const next = res.headers.get('x-chat-token') ?? token
@@ -170,6 +181,7 @@ export function ChatWidget({
       const final: Turn[] = [...asked, { role: 'assistant', content: reply }]
       setTurns(final)
       save(next, final)
+      setTopic(null)
     } catch (err) {
       setTurns(turns)
       if (input.current) input.current.value = text
@@ -177,6 +189,24 @@ export function ChatWidget({
     } finally {
       setBusy(false)
     }
+  }
+
+  /** Answer a topic button with a short invitation instead of a search, then hand the visitor the input. */
+  function pickTopic(index: number, label: string) {
+    const reply = labels.topicReplies[index]
+    if (!reply) return void send(undefined, label)
+    setError('')
+    setBusy(true)
+    setTopic(index)
+    const asked: Turn[] = [...turns, { role: 'user', content: label }]
+    setTurns([...asked, { role: 'assistant', content: '' }])
+    typing.current = setTimeout(() => {
+      const final: Turn[] = [...asked, { role: 'assistant', content: reply }]
+      setTurns(final)
+      save(token, final)
+      setBusy(false)
+      input.current?.focus()
+    }, TOPIC_TYPING_MS)
   }
 
   async function fileLead(e: FormEvent<HTMLFormElement>) {
@@ -208,6 +238,9 @@ export function ChatWidget({
   }
 
   function restartChat() {
+    clearTimeout(typing.current ?? undefined)
+    setBusy(false)
+    setTopic(null)
     setToken(null)
     setTurns([])
     setError('')
@@ -283,7 +316,7 @@ export function ChatWidget({
                             disabled={busy}
                             onClick={() => {
                               if (index === labels.topics.length - 1 && captureLead) setView('lead')
-                              else void send(undefined, topic)
+                              else pickTopic(index, topic)
                             }}
                           >
                             <Icon />
@@ -302,6 +335,15 @@ export function ChatWidget({
                 {m.content ? messageContent(m.content) : <span className="chat__thinking">{labels.thinking}</span>}
               </p>
             ))}
+            {view === 'chat' && topic !== null && !busy && turns.at(-1)?.role === 'assistant' && (
+              <div className="chat__examples">
+                {(labels.topicExamples[topic] ?? []).map((example) => (
+                  <button key={example} type="button" className="chat__example" onClick={() => void send(undefined, example)}>
+                    {example}
+                  </button>
+                ))}
+              </div>
+            )}
             {view === 'lead' && (
               <form className="form chat__lead" onSubmit={fileLead} noValidate>
                 <p>{labels.callbackIntro}</p>

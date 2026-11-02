@@ -17,6 +17,7 @@
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "typecheck": "tsc --noEmit",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts",
+    "seed:developers": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/seed-developers.ts",
     "seed:careers": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/add-careers.ts",
     "import:abu-dhabi": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/import-abu-dhabi-realestate.ts",
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",

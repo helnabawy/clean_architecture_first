@@ -322,5 +322,221 @@
     "kind": "about",
     "label": "About us slideshow, slide 3",
     "origin": "https://lamaison-re.com/wp-content/uploads/2025/03/1720002700021.jpeg"
+  },
+  {
+    "file": "developer-al-ain-properties.webp",
+    "kind": "developer",
+    "label": "Al Ain Properties",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2024/05/alain-holding-logo.svg"
+  },
+  {
+    "file": "developer-al-masaood-developments.webp",
+    "kind": "developer",
+    "label": "Al Masaood Developments",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2025/05/Al_Masaood_Logo1.png"
+  },
+  {
+    "file": "developer-ams-real-estate-management.webp",
+    "kind": "developer",
+    "label": "AMS Real Estate Management",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2023/07/AMS-Real-Estate-Management-logo-2-1.png"
+  },
+  {
+    "file": "developer-baraka.webp",
+    "kind": "developer",
+    "label": "Baraka Real Estate Development",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2022/02/baraka-logo.png"
+  },
+  {
+    "file": "developer-diamond-developers.webp",
+    "kind": "developer",
+    "label": "Diamond Developers",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2023/01/Diamond-Developers.png"
+  },
+  {
+    "file": "developer-esk-investments.webp",
+    "kind": "developer",
+    "label": "ESK Investments",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2024/01/ESK-logo.png"
+  },
+  {
+    "file": "developer-maam-group.webp",
+    "kind": "developer",
+    "label": "MAAM Group",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2025/05/Maam-Group-Logo_Small.png"
+  },
+  {
+    "file": "developer-mesab-limited.webp",
+    "kind": "developer",
+    "label": "Mesab Limited",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2025/05/mesab-limited-logo.jpg"
+  },
+  {
+    "file": "developer-miral.webp",
+    "kind": "developer",
+    "label": "Miral",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2022/03/Miral.png"
+  },
+  {
+    "file": "developer-modon-properties.webp",
+    "kind": "developer",
+    "label": "Modon Properties",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2024/03/modon-logo-black.png"
+  },
+  {
+    "file": "developer-mubadala.webp",
+    "kind": "developer",
+    "label": "Mubadala",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2022/03/Mubadala-Development.svg"
+  },
+  {
+    "file": "developer-national-investment-corporation.webp",
+    "kind": "developer",
+    "label": "National Investment Corporation",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2021/11/nic-logo.png"
+  },
+  {
+    "file": "developer-ohana-development.webp",
+    "kind": "developer",
+    "label": "Ohana Development",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2024/05/Ohana-logo-black.png"
+  },
+  {
+    "file": "developer-profile-group-properties.webp",
+    "kind": "developer",
+    "label": "Profile Group Properties",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2025/05/profilegroup_logo.jpg"
+  },
+  {
+    "file": "developer-radiant-real-estate.webp",
+    "kind": "developer",
+    "label": "Radiant Real Estate",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2023/06/radiant-real-estate-logo-2.png"
+  },
+  {
+    "file": "developer-rak-properties.webp",
+    "kind": "developer",
+    "label": "RAK Properties",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2022/03/RAK-Properties.svg"
+  },
+  {
+    "file": "developer-reem-investments.webp",
+    "kind": "developer",
+    "label": "Reem Investments",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2021/07/reem-logo.png"
+  },
+  {
+    "file": "developer-sdic.webp",
+    "kind": "developer",
+    "label": "SDIC",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2025/05/SDIC-saadiyat-development-and-investment-company.jpg"
+  },
+  {
+    "file": "developer-siadah.webp",
+    "kind": "developer",
+    "label": "Siadah Development",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2022/03/Siadah.svg"
+  },
+  {
+    "file": "developer-tamouh.webp",
+    "kind": "developer",
+    "label": "Tamouh",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2021/07/tamouh-logo.png"
+  },
+  {
+    "file": "developer-taraf.webp",
+    "kind": "developer",
+    "label": "Taraf",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2026/06/taraf.png"
+  },
+  {
+    "file": "developer-tiger-group.webp",
+    "kind": "developer",
+    "label": "Tiger Group",
+    "origin": "https://abu-dhabi.realestate/wp-content/uploads/2023/10/tiger-group-logo.png"
+  },
+  {
+    "file": "developer-burtville-developments.webp",
+    "kind": "developer",
+    "label": "Burtville Developments",
+    "origin": "https://burtville.com/ (header logo)"
+  },
+  {
+    "file": "developer-cosmo-developments.webp",
+    "kind": "developer",
+    "label": "Cosmo Developments",
+    "origin": "https://cosmodevelopments.com/wp-content/uploads/2025/04/Cosmo_Logo111.png"
+  },
+  {
+    "file": "developer-cosmo-flag-development.webp",
+    "kind": "developer",
+    "label": "Cosmo Flag Development",
+    "origin": "https://cosmodevelopments.com/wp-content/uploads/2025/04/Cosmo_Logo111.png"
+  },
+  {
+    "file": "developer-deyaar-development.webp",
+    "kind": "developer",
+    "label": "Deyaar Development",
+    "origin": "https://www.deyaar.ae/wp-content/uploads/2023/07/Logo_black.svg"
+  },
+  {
+    "file": "developer-dhabi-contracting.webp",
+    "kind": "developer",
+    "label": "Dhabi Contracting",
+    "origin": "https://dhabicontracting.com/wp-content/uploads/2022/03/logo.png"
+  },
+  {
+    "file": "developer-dhb-holding.webp",
+    "kind": "developer",
+    "label": "DHB Holding",
+    "origin": "https://dhbholding.com/wp-content/uploads/2023/03/DHB-White-logo.svg"
+  },
+  {
+    "file": "developer-emirates-development.webp",
+    "kind": "developer",
+    "label": "Emirates Developments",
+    "origin": "https://emiratesdevelopments.com/wp-content/uploads/2025/10/Emirates-Developments-Branding-Logo-Focused-Developments-Original.svg"
+  },
+  {
+    "file": "developer-ict.webp",
+    "kind": "developer",
+    "label": "ICT Real Estate Development",
+    "origin": "https://metropolitan.realestate/wp-content/uploads/2026/06/ICTRed_Logo-bl.png"
+  },
+  {
+    "file": "developer-mered.webp",
+    "kind": "developer",
+    "label": "MERED",
+    "origin": "https://metropolitan.realestate/wp-content/uploads/2023/11/mered-logo.png"
+  },
+  {
+    "file": "developer-object-1.webp",
+    "kind": "developer",
+    "label": "Object 1",
+    "origin": "https://metropolitan.realestate/wp-content/uploads/2024/09/object-1-logo-black.png"
+  },
+  {
+    "file": "developer-ora-developers.webp",
+    "kind": "developer",
+    "label": "ORA Developers",
+    "origin": "https://oradevelopers.com/_nuxt/img/ora-logo-greyer.52c8cfb.png"
+  },
+  {
+    "file": "developer-royal-development-holding.webp",
+    "kind": "developer",
+    "label": "Royal Development Holding",
+    "origin": "https://rdhuae.com/wp-content/themes/rdh-theme/assets/imgs/rdh-logo-white.webp"
+  },
+  {
+    "file": "developer-saas-properties.webp",
+    "kind": "developer",
+    "label": "SAAS Properties",
+    "origin": "https://www.saasproperties.com/en/ (inline header SVG)"
+  },
+  {
+    "file": "developer-sobha-realty.webp",
+    "kind": "developer",
+    "label": "Sobha Realty",
+    "origin": "https://metropolitan.realestate/wp-content/uploads/2021/11/sobha-realty-logo.png"
   }
 ]

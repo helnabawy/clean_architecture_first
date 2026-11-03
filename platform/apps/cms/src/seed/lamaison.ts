@@ -105,9 +105,42 @@ export const DEVELOPERS: DeveloperSeed[] = [
       { question: 'Does Aldar offer payment plans?', answer: 'Most off-plan releases do, usually with a deposit at booking and the balance in instalments through construction and handover. An advisor can share the plan for a specific release.' },
     ],
   },
-  { slug: 'la-maison-engineering', name: 'La Maison Engineering', summary: 'The group’s own villa developer, building La Maison’s exclusive villa collections.', partner: false },
-  { slug: 'nord-development', name: 'Nord Development', partner: true },
-  { slug: 'emaar', name: 'Emaar', partner: true },
+  {
+    slug: 'la-maison-engineering',
+    name: 'La Maison Engineering',
+    summary: 'The group’s own villa developer, building La Maison’s exclusive villa collections.',
+    partner: false,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'La Maison Engineering is the development arm of the La Maison group. It builds small collections of villas that La Maison sells as exclusive mandates, so buyers deal with the people who design, build and sell the homes.',
+      'Its releases so far are Yas Lea Villas, corner and single-row villas on Yas Island, and Jubail Villas on Jubail Island.',
+    ],
+  },
+  {
+    slug: 'nord-development',
+    name: 'Nord Development',
+    summary: 'Boutique Abu Dhabi developer and subsidiary of Goldfield Holding, behind NOVAYAS, a low-density residential project on Yas Island.',
+    partner: true,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Nord, also known as Nord Lifestyle Development, is an Abu Dhabi developer owned by Goldfield Holding. It works on a small scale, with design-led residential buildings rather than large master plans.',
+      'Its first release, NOVAYAS on Yas Island, is a mixed-use building of 96 homes, valued at around AED 300 million and launched in early 2026.',
+    ],
+    facts: [{ label: 'Parent company', value: 'Goldfield Holding' }],
+  },
+  {
+    slug: 'emaar',
+    name: 'Emaar',
+    summary: 'Dubai’s best-known master developer, founded in 1997 and behind Downtown Dubai, Burj Khalifa and The Dubai Mall.',
+    partner: true,
+    founded: 1997,
+    headquarters: 'Dubai',
+    about: [
+      'Emaar Properties was founded in Dubai in 1997 and grew into one of the largest developers in the region. It built Downtown Dubai around Burj Khalifa, the world’s tallest building, which opened in 2010, along with The Dubai Mall and the Dubai Fountain.',
+      'Its business spans master-planned communities, shopping malls, hotels and leisure, and it has developed projects in several countries beyond the UAE.',
+    ],
+    facts: [{ label: 'Landmarks', value: 'Burj Khalifa, The Dubai Mall, Downtown Dubai' }],
+  },
   {
     slug: 'damac',
     name: 'DAMAC',
@@ -115,7 +148,14 @@ export const DEVELOPERS: DeveloperSeed[] = [
     partner: true,
     founded: 2002,
     headquarters: 'Dubai',
-    facts: [{ label: 'Abu Dhabi projects', value: 'C3 Marina Bay 2, Oceanscape (Al Reem Island)' }],
+    about: [
+      'DAMAC Properties was founded in 2002 by Hussain Sajwani and has become one of the Gulf’s largest private developers, with more than 48,000 homes delivered across the region and further afield. It is known for luxury towers and branded residences, and it also runs hotels under its own and partner brands.',
+      'In Abu Dhabi its work is concentrated on Al Reem Island, where it has delivered towers such as C3 Marina Bay 2 alongside the Oceanscape apartments and townhouses.',
+    ],
+    facts: [
+      { label: 'Founder', value: 'Hussain Sajwani' },
+      { label: 'Abu Dhabi projects', value: 'C3 Marina Bay 2, Oceanscape (Al Reem Island)' },
+    ],
   },
   {
     slug: 'eagle-hills',
@@ -151,7 +191,15 @@ export const DEVELOPERS: DeveloperSeed[] = [
     summary: 'Developer founded in 2014 with mid-market apartments and townhouses across Abu Dhabi: Perla I and II on Yas Island, Vista 3 on Al Reem and Plaza in Masdar City.',
     partner: true,
     founded: 2014,
-    facts: [{ label: 'Abu Dhabi communities', value: 'Yas Island, Al Reem Island, Masdar City' }],
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Reportage Properties was set up in Abu Dhabi in 2014 by founders with decades of construction experience. Its first launch, Leonardo Residence in Masdar City, was completed in 2018, and it has since grown into an international group with projects in Egypt, Saudi Arabia, Türkiye, Morocco and other markets.',
+      'In Abu Dhabi it focuses on attainable apartments and townhouses with long payment plans: Perla I and II on Yas Island, Vista 3 on Al Reem Island and Plaza in Masdar City.',
+    ],
+    facts: [
+      { label: 'First project', value: 'Leonardo Residence, Masdar City (2018)' },
+      { label: 'Abu Dhabi communities', value: 'Yas Island, Al Reem Island, Masdar City' },
+    ],
   },
   {
     slug: 'imkan',
@@ -170,22 +218,92 @@ export const DEVELOPERS: DeveloperSeed[] = [
       { label: 'Parent company', value: 'Abu Dhabi Capital Group' },
     ],
   },
-  { slug: 'nakheel', name: 'Nakheel', partner: true },
+  {
+    slug: 'nakheel',
+    name: 'Nakheel',
+    summary: 'Dubai master developer behind Palm Jumeirah and much of the city’s man-made waterfront, now part of Dubai Holding.',
+    partner: true,
+    headquarters: 'Dubai',
+    about: [
+      'Nakheel is the government-backed developer behind Dubai’s island projects, starting with Palm Jumeirah, whose construction began in 2001. Its waterfront schemes have added more than 300 kilometres to the city’s original 70-kilometre coastline.',
+      'Besides its islands it builds residential communities, retail and hotels across Dubai. In 2024 it became part of Dubai Holding.',
+    ],
+    facts: [
+      { label: 'Parent company', value: 'Dubai Holding' },
+      { label: 'Flagship', value: 'Palm Jumeirah' },
+    ],
+  },
   {
     slug: 'q-properties',
     name: 'Q Properties',
     summary: 'Abu Dhabi developer behind Sunset Valley, a villa and townhouse community on Al Reem Island.',
     partner: true,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Q Properties is the real estate development arm of Q Holding, which is listed on the Abu Dhabi Securities Exchange. It develops residential, commercial and retail property, mainly in the capital.',
+      'Its best-known release is Sunset Valley in Reem Hills, a gated community of four-bedroom twin villas and three-bedroom townhouses.',
+    ],
+    facts: [{ label: 'Parent company', value: 'Q Holding (ADX-listed)' }],
   },
-  { slug: 'binghatti', name: 'Binghatti', partner: true },
-  { slug: 'dar-global', name: 'Dar Global', partner: true },
-  { slug: 'tilal', name: 'Tilal', partner: true },
+  {
+    slug: 'binghatti',
+    name: 'Binghatti',
+    summary: 'Family-owned Dubai developer founded in 2008, known for its distinctive towers and hypercar-branded residences with Bugatti and Mercedes-Benz.',
+    partner: true,
+    founded: 2008,
+    headquarters: 'Dubai',
+    about: [
+      'Binghatti was founded in 2008 by Hussain Binghatti and his sons and remains owned by the family. It began in construction before turning to development, and runs its own design studio, set up in 2013 under architect Muhammad Binghatti.',
+      'Its towers are recognisable for their sculpted façades, and it has partnered with automotive brands on branded residences, including Bugatti Residences and Mercedes-Benz Places in Dubai.',
+    ],
+    facts: [{ label: 'Branded partners', value: 'Bugatti, Mercedes-Benz' }],
+  },
+  {
+    slug: 'dar-global',
+    name: 'Dar Global',
+    summary: 'International arm of Saudi Arabia’s Dar Al Arkan, listed in London, developing branded residences with partners such as Trump, Aston Martin and Elie Saab.',
+    partner: true,
+    founded: 2017,
+    headquarters: 'Dubai',
+    about: [
+      'Dar Global was set up in 2017 as the international development arm of Dar Al Arkan, one of Saudi Arabia’s largest developers. In 2023 it listed on the London Stock Exchange, the first homegrown Saudi brand to do so.',
+      'It specialises in luxury and branded residences, working with names such as Trump, Pagani, Aston Martin, Automobili Lamborghini and Elie Saab on projects in the Gulf and Europe.',
+    ],
+    facts: [
+      { label: 'Parent company', value: 'Dar Al Arkan' },
+      { label: 'Listing', value: 'London Stock Exchange (2023)' },
+    ],
+  },
+  {
+    slug: 'tilal',
+    name: 'Tilal',
+    summary: 'Sharjah developer founded in 2014 as a joint venture of Sharjah Asset Management and Eskan, behind the master-planned Tilal City.',
+    partner: true,
+    founded: 2014,
+    headquarters: 'Sharjah',
+    about: [
+      'Tilal Properties is a joint venture between Sharjah Asset Management, the emirate’s investment arm, and Eskan Real Estate Development. It was among the first developers to offer freehold and free-lease ownership in Sharjah.',
+      'Its flagship is Tilal City, a master-planned community of some 25 million square feet along Emirates Road, with villas, apartments and a large retail centre.',
+    ],
+    facts: [
+      { label: 'Owners', value: 'Sharjah Asset Management, Eskan Real Estate Development' },
+      { label: 'Flagship', value: 'Tilal City' },
+    ],
+  },
   {
     slug: 'nine-yards',
     name: '9Yards',
     summary: 'Abu Dhabi developer of waterfront homes: Sea La Vie on Yas Bay and Lamar Residences on Al Raha Beach, each mixing apartments, duplexes, penthouses and townhouses.',
     partner: true,
-    facts: [{ label: 'Abu Dhabi projects', value: 'Sea La Vie (Yas Bay), Lamar Residences (Al Raha Beach)' }],
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Nine Yards Real Estate Development is an Abu Dhabi joint venture between Ethmar International Holding and Al Nahda International Holding.',
+      'Its first project, Sea La Vie on Yas Bay, is a AED 2 billion waterfront development of 668 homes, from apartments and lofts to townhouses and penthouses. It followed with Lamar Residences on Al Raha Beach.',
+    ],
+    facts: [
+      { label: 'Owners', value: 'Ethmar International Holding, Al Nahda International Holding' },
+      { label: 'Abu Dhabi projects', value: 'Sea La Vie (Yas Bay), Lamar Residences (Al Raha Beach)' },
+    ],
   },
   {
     slug: 'mag',
@@ -193,6 +311,11 @@ export const DEVELOPERS: DeveloperSeed[] = [
     summary: 'Group founded in 1978 whose Abu Dhabi residential project is MAG 5 Residences, apartments and penthouses on Al Reem Island.',
     partner: true,
     founded: 1978,
+    about: [
+      'MAG Group was founded in 1978 by Moafaq Al Gaddah, starting from a small trading business in Abu Dhabi, and has grown into a diversified group. Its real estate arm, MAG Lifestyle Development, has been led by Talal Moafaq Al Gaddah since 2014.',
+      'Its projects range from mid-market apartments to luxury villas in Dubai. In Abu Dhabi it built MAG 5 Residences, apartments and penthouses on Al Reem Island.',
+    ],
+    facts: [{ label: 'Real estate arm', value: 'MAG Lifestyle Development' }],
   },
 
   // From the developers index on abu-dhabi.realestate (scraped 2026-11-02). Only
@@ -238,6 +361,11 @@ export const DEVELOPERS: DeveloperSeed[] = [
     name: 'Radiant Real Estate',
     summary: 'Al Reem Island specialist behind a run of Radiant-branded towers: Radiant Square, Radiant Garden, Radiant Height, Radiant Elite Tower and Radiant Atrium.',
     partner: false,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Radiant Real Estate is a privately owned Abu Dhabi developer founded by the brothers Ahmed and Naser Amer Omar. It is based at Radiant Square on Al Reem Island, where all of its projects stand.',
+      'Its towers mix apartments, duplexes and offices: Radiant Square, Radiant Garden, Radiant Height, Radiant Elite Tower and Radiant Atrium, whose two linked towers hold residences and offices.',
+    ],
     facts: [{ label: 'Community', value: 'Al Reem Island' }],
   },
   {
@@ -245,6 +373,11 @@ export const DEVELOPERS: DeveloperSeed[] = [
     name: 'Ohana Development',
     summary: 'Developer of branded residences in Abu Dhabi: Manchester City Yas Residences on Yas Island, Elie Saab Waterfront on Al Reem and Jacob & Co. Beachfront Living at AlJurf.',
     partner: false,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Ohana Development is a privately held developer based at Landmark Tower in Abu Dhabi, led by CEO Husein Salem, with offices in the UAE and Lebanon. It has built its name on branded residences, pairing each project with a fashion, jewellery or sports brand.',
+      'Its Abu Dhabi projects include Elie Saab Waterfront on Al Reem Island, Jacob & Co. Beachfront Living at AlJurf, and Manchester City Yas Residences on Yas Canal, the first homes to carry the football club’s name.',
+    ],
     facts: [
       { label: 'Communities', value: 'Yas Island, Al Reem Island, AlJurf' },
       { label: 'Brand partners', value: 'Manchester City, Elie Saab, Jacob & Co.' },
@@ -257,6 +390,10 @@ export const DEVELOPERS: DeveloperSeed[] = [
     partner: false,
     founded: 2005,
     headquarters: 'Abu Dhabi',
+    about: [
+      'Al Ain Properties is the real estate subsidiary of Al Ain Holding, a diversified Abu Dhabi investment group established in 1996 with interests in property, hospitality, education and capital.',
+      'Its residential work ranges from Mangrove Village in Abu Dhabi Gate City to high-end homes on Saadiyat Island, including the Four Seasons Private Residences and Vida Residences.',
+    ],
     facts: [
       { label: 'Parent company', value: 'Al Ain Holding' },
       { label: 'Communities', value: 'Saadiyat Island, Abu Dhabi Gate City' },
@@ -267,6 +404,11 @@ export const DEVELOPERS: DeveloperSeed[] = [
     name: 'Tamouh',
     summary: 'One of the early developers of Al Reem Island, behind the Horizon Towers apartments and the Tamouh Tower offices.',
     partner: false,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Tamouh Investments is one of the three master developers that opened up Al Reem Island in the mid-2000s, and holds the largest share of the island. With the other master developers it set up Bunya, the authority that ran the island’s planning and services.',
+      'Its flagship is Marina Square, a district of residential towers, offices, a mall and a hotel around a marina. Its portfolio also includes City of Lights, Horizon Towers, Marina Blue, Ocean Terrace and the Tamouh Tower offices.',
+    ],
     facts: [{ label: 'Community', value: 'Al Reem Island' }],
   },
   {
@@ -274,6 +416,11 @@ export const DEVELOPERS: DeveloperSeed[] = [
     name: 'Taraf',
     summary: 'Abu Dhabi developer behind JW Marriott Residences Yas Bay and Fay Valley, a villa and townhouse community in Masdar City.',
     partner: false,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Taraf is the real estate division of Yas Holding, an Abu Dhabi investment group, and began launching projects in 2023. It focuses on hotel-branded homes developed with Marriott International.',
+      'JW Marriott Residences Yas Bay is a single beachfront building of 199 residences, from one-bedroom apartments to duplexes and penthouses. In Masdar City it is building Fay Valley, a community of villas and townhouses.',
+    ],
     facts: [{ label: 'Communities', value: 'Yas Bay, Masdar City' }],
   },
   {
@@ -283,6 +430,10 @@ export const DEVELOPERS: DeveloperSeed[] = [
     partner: false,
     founded: 2005,
     headquarters: 'Abu Dhabi',
+    about: [
+      'MAAM Group was founded in Abu Dhabi in 2005 and covers property development, property management and facilities management, following a building from planning through to running it. It is chaired by Adel Al Hosani.',
+      'Its residential towers stand along the Corniche and on Al Reem Island: Al Jowhara Tower, a 33-storey building of studios and apartments, plus Zakher MAAM, Pearl MAAM and Meera MAAM Residences. Its newest is Leaf Tower, a 56-storey residential tower on Al Reem Island.',
+    ],
     facts: [{ label: 'Community', value: 'Corniche' }],
   },
   {
@@ -291,6 +442,11 @@ export const DEVELOPERS: DeveloperSeed[] = [
     summary: 'Property arm of the Al Masaood group, behind Azure Al Reem apartments and penthouses and the Al Masaood Tower offices on Hamdan Street.',
     partner: false,
     headquarters: 'Abu Dhabi',
+    about: [
+      'Masaood Developments is the property development company of the Al Masaood Group, one of Abu Dhabi’s oldest family-owned businesses, which also manages the group’s wider real estate holdings.',
+      'Its best-known residential project is Azure Al Reem, a 29-storey waterfront tower in the Shams community of Al Reem Island, completed in 2019. In the city centre it owns the Al Masaood Tower offices on Hamdan Street.',
+    ],
+    facts: [{ label: 'Parent company', value: 'Al Masaood Group' }],
   },
   {
     slug: 'reem-investments',
@@ -298,6 +454,11 @@ export const DEVELOPERS: DeveloperSeed[] = [
     summary: 'Abu Dhabi developer and investor, with the Rawdhat residential buildings among its projects.',
     partner: false,
     headquarters: 'Abu Dhabi',
+    about: [
+      'Reem Investments is one of the three original master developers of Al Reem Island, responsible for about a fifth of the island. Its development arm, Reem Developers, master-planned Najmat Abu Dhabi on the island, building the infrastructure and selling plots to other developers.',
+      'On the mainland it planned Rawdhat along Airport Road, where its own residential buildings stand.',
+    ],
+    facts: [{ label: 'Master plans', value: 'Najmat Abu Dhabi (Al Reem Island), Rawdhat' }],
   },
   {
     slug: 'rak-properties',
@@ -322,6 +483,11 @@ export const DEVELOPERS: DeveloperSeed[] = [
     partner: false,
     founded: 1999,
     headquarters: 'Abu Dhabi',
+    about: [
+      'National Investment Corporation (NIC) was established in 1999 to develop the Breakwater area of Abu Dhabi, now known as Marina Island. Based at Marina Mall, it owns and runs much of the district, including the mall, Marina Office Park and the Marina villas.',
+      'Its residential flagship is Fairmont Marina Residences, a 39-storey tower of serviced apartments beside Marina Mall, part of a mixed-use development with the Fairmont Marina Abu Dhabi resort.',
+    ],
+    facts: [{ label: 'Holdings', value: 'Marina Mall, Marina Office Park, Fairmont Marina Abu Dhabi' }],
   },
   {
     slug: 'profile-group-properties',
@@ -329,6 +495,11 @@ export const DEVELOPERS: DeveloperSeed[] = [
     summary: 'Developer founded in 2005, behind Marina Heights, an apartment and penthouse tower on Al Reem Island.',
     partner: false,
     founded: 2005,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Profile Group Properties was established in Abu Dhabi in 2005. With the launch of Marina Heights in 2006, it was among the first developers to offer homes on Al Reem Island to buyers of every nationality.',
+      'Marina Heights is a pair of residential towers in Tamouh’s Marina Square, with more than 700 apartments and a handful of penthouses between them.',
+    ],
   },
   {
     slug: 'sdic',
@@ -336,12 +507,23 @@ export const DEVELOPERS: DeveloperSeed[] = [
     summary: 'Saadiyat Development and Investment Company, developer of Hidd Al Saadiyat, a villa community on Saadiyat Island.',
     partner: false,
     headquarters: 'Abu Dhabi',
+    about: [
+      'Saadiyat Development and Investment Company (SDIC) is the developer of Hidd Al Saadiyat, a beachfront residential community covering around 1.5 million square metres, with some seven kilometres of beach on Saadiyat Island.',
+      'It has since added Qaryat Al Hidd, a 160,000-square-metre extension of the community. Buyers can finance through home-loan agreements SDIC has signed with local banks.',
+    ],
+    facts: [{ label: 'Community', value: 'Hidd Al Saadiyat, Saadiyat Island' }],
   },
   {
     slug: 'esk-investments',
     name: 'ESK Investments',
     summary: 'Developer of Ajwan Towers, an apartment development on Saadiyat Island.',
     partner: false,
+    founded: 2009,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'ESK Investments is a privately held Abu Dhabi developer, established in 2009, that keeps a low profile and concentrates on a small number of projects.',
+      'Its flagship is Ajwan Towers in the Saadiyat Cultural District, three mid-rise apartment buildings, completed in 2024, near the island’s museums and beaches.',
+    ],
   },
   {
     slug: 'tiger-group',
@@ -349,6 +531,10 @@ export const DEVELOPERS: DeveloperSeed[] = [
     summary: 'UAE developer and contractor founded in 1976, whose Abu Dhabi project is Renad Tower, an apartment building on Al Reem Island.',
     partner: false,
     founded: 1976,
+    about: [
+      'Tiger Group was founded in 1976 as a construction company and moved into real estate development in 1996. It has since built tens of thousands of apartments across the UAE, mainly in Sharjah and Dubai, and is one of the region’s largest family-owned developers.',
+      'Its towers are mostly mid-market apartment buildings. In Abu Dhabi it built Renad Tower on Al Reem Island, and in Dubai it is behind the planned Tiger Sky Tower.',
+    ],
   },
   {
     slug: 'dhabi-contracting',
@@ -357,6 +543,10 @@ export const DEVELOPERS: DeveloperSeed[] = [
     partner: false,
     founded: 1983,
     headquarters: 'Abu Dhabi',
+    about: [
+      'Dhabi Contracting was founded in Abu Dhabi in 1983 and is one of the emirate’s established general contractors, delivering turnkey buildings with in-house civil, mechanical and electrical teams.',
+      'It also develops its own projects. Jamam Residence is a 10-storey building of apartments and duplexes on Al Raha Beach, completed in 2018.',
+    ],
   },
   {
     slug: 'ams-real-estate-management',
@@ -365,6 +555,10 @@ export const DEVELOPERS: DeveloperSeed[] = [
     partner: false,
     founded: 1999,
     headquarters: 'Abu Dhabi',
+    about: [
+      'AMS Real Estate Management is an Abu Dhabi property company, established in 1999, that manages real estate and develops its own residential projects.',
+      'Its development arm launched Murjan Al Saadiyat, a gated community of around 60 villas and townhouses in a beachfront part of Saadiyat Island.',
+    ],
   },
   {
     slug: 'diamond-developers',
@@ -372,13 +566,27 @@ export const DEVELOPERS: DeveloperSeed[] = [
     summary: 'Developer founded in 2003 and known for sustainable communities; with Aldar it is building The Sustainable City on Yas Island.',
     partner: false,
     founded: 2003,
-    facts: [{ label: 'Abu Dhabi project', value: 'The Sustainable City, Yas Island (with Aldar)' }],
+    about: [
+      'Diamond Developers was co-founded in 2003 by Faris Saeed and architect Wassim Aldouni, and now sits within SEE Holding. It is best known for The Sustainable City in Dubai, a net-zero-energy community planned around solar power, shared green space and car-free streets.',
+      'It has repeated the model in Sharjah with Shurooq and on Yas Island in Abu Dhabi, where The Sustainable City adds apartments and townhouses built to the same standards.',
+    ],
+    facts: [
+      { label: 'Parent company', value: 'SEE Holding' },
+      { label: 'Abu Dhabi project', value: 'The Sustainable City, Yas Island (with Aldar)' },
+    ],
   },
   {
     slug: 'baraka',
     name: 'Baraka Real Estate Development',
     summary: 'Developer of The Bay Residence 2 on Yas Island, with apartments, penthouses and townhouses.',
     partner: false,
+    founded: 2021,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Baraka Real Estate Development is an Abu Dhabi company set up in 2021 as a joint venture between Bin Ham Properties and Caphy Properties, with a focus on Yas Island’s freehold market.',
+      'Its project is The Bay Residence on Yas Bay, a waterfront development of apartments, penthouses and townhouses released in phases, with a second phase under way since 2024.',
+    ],
+    facts: [{ label: 'Owners', value: 'Bin Ham Properties, Caphy Properties' }],
   },
   {
     slug: 'mesab-limited',
@@ -386,6 +594,10 @@ export const DEVELOPERS: DeveloperSeed[] = [
     summary: 'Developer founded in 2015, behind Park View at Al Reem, an apartment building on Al Reem Island.',
     partner: false,
     founded: 2015,
+    about: [
+      'Mesab Limited is a licensed sub-developer in Abu Dhabi, building single projects within the island master plans.',
+      'Its project, Park View at Al Reem, is a 35-storey tower in the Shams community of Al Reem Island with around 230 two- and three-bedroom apartments.',
+    ],
   },
   {
     slug: 'siadah',
@@ -403,8 +615,12 @@ export const DEVELOPERS: DeveloperSeed[] = [
   {
     slug: 'gefinor-properties',
     name: 'Gefinor Properties',
-    summary: 'Developer with residential projects in Abu Dhabi.',
+    summary: 'Long-established Lebanese-founded group whose Abu Dhabi release is Canal by M on Al Reem Island, developed with By M Holding.',
     partner: false,
+    about: [
+      'Gefinor traces its roots to Beirut in 1961 and has worked on real estate in Lebanon and the UAE, often together with By M Holding.',
+      'In Abu Dhabi its flagship is Canal by M, a residential project on Al Reem Island with two- to four-bedroom homes.',
+    ],
   },
   {
     slug: 'miral',
@@ -421,6 +637,174 @@ export const DEVELOPERS: DeveloperSeed[] = [
       { label: 'Communities', value: 'Yas Island, Yas Bay' },
       { label: 'Destinations', value: 'Ferrari World, Warner Bros. World, Yas Waterworld, SeaWorld Abu Dhabi' },
     ],
+  },
+
+  // Developers of projects brought in by `pnpm import:abu-dhabi`, which creates
+  // them under these slugs. Researched separately, written fresh from the facts.
+  {
+    slug: 'burtville-developments',
+    name: 'Burtville Developments',
+    summary: 'Abu Dhabi developer of mid-rise residential projects in Masdar City, Yas Bay, Al Raha Beach and Al Reem Island, including Bab Al Qasr Garden Residence 65.',
+    partner: false,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Burtville Developments is an Abu Dhabi developer, led by CEO Islam Suleiman, with a portfolio of residential projects across Masdar City, Yas Bay, Al Raha Beach and Al Reem Island. It has made a point of keeping construction ahead of schedule, and has already handed over completed buildings.',
+      'In Masdar City it is building Bab Al Qasr Garden Residence 65, three buildings with around 400 homes opposite Masdar City Central Park, alongside Bab Al Qasr Resort Residence.',
+    ],
+    facts: [{ label: 'Communities', value: 'Masdar City, Yas Bay, Al Raha Beach, Al Reem Island' }],
+  },
+  {
+    slug: 'cosmo-developments',
+    name: 'Cosmo Developments',
+    summary: 'Abu Dhabi developer behind Brabus Island on Al Raha Beach, a waterfront community of villas, townhouses and apartments branded by the German car tuner Brabus.',
+    partner: false,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Cosmo Developments is an Abu Dhabi developer associated with the Reportage group and Flag Holding. Its first project carries the name of Brabus, the German luxury car tuner.',
+      'Brabus Island sits in the Al Seef district of Al Raha Beach, and is being built in chapters: apartments and penthouses first, then a collection of villas and townhouses along the water.',
+    ],
+  },
+  {
+    slug: 'cosmo-flag-development',
+    name: 'Cosmo Flag Development',
+    summary: 'Development vehicle of Cosmo and Flag Holding, set up to build the Brabus Island apartments on Al Raha Beach.',
+    partner: false,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Cosmo Flag Development is the partnership between the Cosmo brand and Flag Holding, an Abu Dhabi investment house, formed for the Brabus Island project.',
+      'Through it the partners are building the apartment and penthouse buildings of Brabus Island in the Al Seef district of Al Raha Beach, while the villas are released by Cosmo Developments.',
+    ],
+    facts: [{ label: 'Partners', value: 'Cosmo, Flag Holding' }],
+  },
+  {
+    slug: 'deyaar-development',
+    name: 'Deyaar Development',
+    summary: 'Dubai-listed developer founded in 2002 and majority-owned by Dubai Islamic Bank, with Rivage on Al Reem Island as its Abu Dhabi release.',
+    partner: false,
+    founded: 2002,
+    headquarters: 'Dubai',
+    about: [
+      'Deyaar Development was founded in 2002 and is listed on the Dubai Financial Market. Majority-owned by Dubai Islamic Bank, it develops, sells and manages residential and commercial property, with buildings in Business Bay, Dubai Marina, Al Barsha, Jumeirah Lake Towers and Dubai Silicon Oasis.',
+      'In Abu Dhabi it has released Rivage on Al Reem Island, with apartments, duplexes and penthouses.',
+    ],
+    facts: [
+      { label: 'Listing', value: 'Dubai Financial Market' },
+      { label: 'Majority owner', value: 'Dubai Islamic Bank' },
+    ],
+  },
+  {
+    slug: 'dhb-holding',
+    name: 'DHB Holding',
+    summary: 'UAE developer with homes in Saudi Arabia and villas on Palm Jumeirah, whose first Abu Dhabi project is Opula Residences on Yas Bay.',
+    partner: false,
+    about: [
+      'DHB Holding is a UAE real estate group whose earlier work includes housing in Saudi Arabia and beachfront villas on Palm Jumeirah in Dubai.',
+      'Its first Abu Dhabi project is Opula Residences on Yas Bay, around 190 homes from studios to penthouses and townhouses, sold through Betterhomes.',
+    ],
+  },
+  {
+    slug: 'emirates-development',
+    name: 'Emirates Developments',
+    summary: 'UAE developer of branded homes, behind Hilton Residences on the Al Raha Beach waterfront.',
+    partner: false,
+    about: [
+      'Emirates Developments is a UAE developer that concentrates on premium branded residences.',
+      'Its Abu Dhabi project is Hilton Residences on the Al Raha Beach waterfront, facing Yas Island, with apartments, townhouses and penthouses.',
+    ],
+  },
+  {
+    slug: 'esnad-management',
+    name: 'Esnad Management',
+    summary: 'Abu Dhabi developer of Vista Del Mar, a boutique residential building of about 90 homes on Yas Island.',
+    partner: false,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Esnad Management is the Abu Dhabi developer of Vista Del Mar on Yas Island.',
+      'Vista Del Mar is a building of around 90 homes from one-bedroom apartments upwards, sold off-plan with a 40/60 payment plan.',
+    ],
+  },
+  {
+    slug: 'ict',
+    name: 'ICT Real Estate Development',
+    summary: 'Development arm of International Capital Trading, behind Nation Towers and the St. Regis Abu Dhabi, and now Luluat Marina on Al Raha Beach.',
+    partner: false,
+    founded: 2007,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'ICT Real Estate Development (ICTReD) is the development arm of International Capital Trading, a private Abu Dhabi company founded in 2007. Its portfolio includes Nation Towers and the St. Regis Abu Dhabi on the Corniche, Al Bateen Gardens and Marasy.',
+      'On Luluat Al Raha Island, off Al Raha Beach, it is building Luluat Marina, apartments and duplexes in the island’s Marina District.',
+    ],
+    facts: [{ label: 'Parent company', value: 'International Capital Trading' }],
+  },
+  {
+    slug: 'mered',
+    name: 'MERED',
+    summary: 'International developer behind Riviera Residences, designed by Herzog & de Meuron, on the Al Reem Island waterfront.',
+    partner: false,
+    about: [
+      'MERED is an international real estate developer, based in the UAE and led by CEO Michael Belton.',
+      'In Abu Dhabi it is building Riviera Residences on the Al Reem Island waterfront, designed by Herzog & de Meuron, with more than 400 apartments and about a dozen bay villas. Buyers visit a floating sales gallery, the first in the capital.',
+    ],
+    facts: [{ label: 'Architect', value: 'Herzog & de Meuron (Riviera Residences)' }],
+  },
+  {
+    slug: 'object-1',
+    name: 'Object 1',
+    summary: 'Dubai developer of design-led residential buildings, whose first Abu Dhabi project is A1LA Residence on Al Reem Island.',
+    partner: false,
+    headquarters: 'Dubai',
+    about: [
+      'Object 1 is a Dubai developer known for contemporary, design-led apartment buildings. It entered Abu Dhabi by buying four waterfront plots on Al Reem Island, totalling more than two million square feet.',
+      'Its first building there is A1LA Residence, a 17-storey tower of 171 apartments and duplexes with canal and sea views.',
+    ],
+  },
+  {
+    slug: 'ora-developers',
+    name: 'ORA Developers',
+    summary: 'Naguib Sawiris’s developer of large master-planned communities, whose first UAE project is Bayn, a waterfront community in Ghantoot.',
+    partner: false,
+    about: [
+      'ORA Developers is chaired by Egyptian businessman Naguib Sawiris and builds large master-planned communities, with projects in Egypt, Cyprus, Greece, Grenada, Pakistan and Iraq.',
+      'Bayn in Ghantoot, between Abu Dhabi and Dubai, is its first project in the UAE: a beachfront masterplan of villas and homes in an investment zone open to all nationalities. In 2026 ORA doubled its land there to 9.6 million square metres.',
+    ],
+    facts: [{ label: 'Chairman', value: 'Naguib Sawiris' }],
+  },
+  {
+    slug: 'royal-development-holding',
+    name: 'Royal Development Holding',
+    summary: 'Abu Dhabi developer within Emirates Stallions Group, behind Radisson Residences and Seamont Autograph Collection on Al Reem Island and STELLAR by ELIE SAAB on Yas Bay.',
+    partner: false,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'Royal Development Holding is the real estate arm of Emirates Stallions Group, which is listed on the Abu Dhabi Securities Exchange and part of International Holding Company. It concentrates on branded residences in the capital.',
+      'On Al Reem Island it launched Radisson Residences, the first standalone homes under the Radisson name, and with SAAS Properties it is building Seamont Autograph Collection Residences. On Yas Bay it is behind STELLAR by ELIE SAAB.',
+    ],
+    facts: [{ label: 'Parent company', value: 'Emirates Stallions Group (IHC)' }],
+  },
+  {
+    slug: 'saas-properties',
+    name: 'SAAS Properties',
+    summary: 'Family-run Abu Dhabi luxury developer founded in 2019, behind SAAS Heights and hotel-branded towers on Al Reem and Al Maryah Islands.',
+    partner: false,
+    founded: 2019,
+    headquarters: 'Abu Dhabi',
+    about: [
+      'SAAS Properties is a family-run luxury developer established in 2019 and based on Al Reem Island, with completed buildings in Abu Dhabi and Dubai, among them One Reem, Reem Five and SAAS Hills.',
+      'Its current releases pair high-end towers with hotel brands: SAAS Heights and The Ritz-Carlton Residences on Al Reem Island, St. Regis The Residences on Al Maryah Island, and Seamont Autograph Collection Residences with Royal Development Holding.',
+    ],
+  },
+  {
+    slug: 'sobha-realty',
+    name: 'Sobha Realty',
+    summary: 'International developer founded by PNC Menon, known for building everything in-house, whose Abu Dhabi community is Sobha City in Al Bahyah.',
+    partner: false,
+    founded: 1976,
+    headquarters: 'Dubai',
+    about: [
+      'Sobha Realty grew out of the business PNC Menon founded in Oman in 1976, and entered Dubai in 2003. It is known for designing and building its projects itself, from structure to interiors, and is behind Sobha Hartland and other communities in Dubai.',
+      'In Abu Dhabi it is building Sobha City in Al Bahyah, with villas and apartments.',
+    ],
+    facts: [{ label: 'Founder', value: 'PNC Menon' }],
   },
 ]
 
@@ -444,8 +828,8 @@ export const DEVELOPER_LOGOS: Record<string, string> = {
   imkan: 'lamaison/developer-imkan.webp',
   mag: 'lamaison/developer-mag.webp',
   nakheel: 'lamaison/developer-nakheel.webp',
-  // From the abu-dhabi.realestate developers index. Gefinor's there is a project
-  // logo and Dhabi Contracting's is white on transparent, so both are left out.
+  // From the abu-dhabi.realestate developers index. Gefinor's there is the logo
+  // of its Canal by M project rather than of the company, so it is left out.
   mubadala: 'lamaison/developer-mubadala.webp',
   'modon-properties': 'lamaison/developer-modon-properties.webp',
   'radiant-real-estate': 'lamaison/developer-radiant-real-estate.webp',
@@ -468,6 +852,22 @@ export const DEVELOPER_LOGOS: Record<string, string> = {
   'mesab-limited': 'lamaison/developer-mesab-limited.webp',
   siadah: 'lamaison/developer-siadah.webp',
   miral: 'lamaison/developer-miral.webp',
+  // From each developer's own website, or metropolitan.realestate where it has one.
+  // White logos are darkened so they read on the white card (see each sidecar).
+  'dhabi-contracting': 'lamaison/developer-dhabi-contracting.webp',
+  'burtville-developments': 'lamaison/developer-burtville-developments.webp',
+  'cosmo-developments': 'lamaison/developer-cosmo-developments.webp',
+  'cosmo-flag-development': 'lamaison/developer-cosmo-flag-development.webp',
+  'deyaar-development': 'lamaison/developer-deyaar-development.webp',
+  'dhb-holding': 'lamaison/developer-dhb-holding.webp',
+  'emirates-development': 'lamaison/developer-emirates-development.webp',
+  ict: 'lamaison/developer-ict.webp',
+  mered: 'lamaison/developer-mered.webp',
+  'object-1': 'lamaison/developer-object-1.webp',
+  'ora-developers': 'lamaison/developer-ora-developers.webp',
+  'royal-development-holding': 'lamaison/developer-royal-development-holding.webp',
+  'saas-properties': 'lamaison/developer-saas-properties.webp',
+  'sobha-realty': 'lamaison/developer-sobha-realty.webp',
 }
 
 type Milestone = { label: { en: string; ar: string }; percent: number }

@@ -76,10 +76,12 @@ const ownLeads: Access = ({ req }): boolean | Where => {
  */
 export const Leads: CollectionConfig = {
   slug: 'leads',
+  labels: { singular: 'Contact request', plural: 'Contact requests' },
   admin: {
     group: 'Sales',
     useAsTitle: 'name',
-    defaultColumns: ['name', 'intent', 'project', 'status', 'assignee', 'createdAt'],
+    defaultColumns: ['name', 'phone', 'email', 'message', 'status', 'assignee', 'createdAt'],
+    description: 'Requests from the site’s contact forms, call-back popup and AI chat. Agents see only the ones assigned to them.',
     listSearchableFields: ['name', 'email', 'phone'],
     hidden: hiddenUnlessIn('leads'),
   },

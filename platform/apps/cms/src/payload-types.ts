@@ -1604,6 +1604,8 @@ export interface Testimonial {
   createdAt: string;
 }
 /**
+ * Requests from the site’s contact forms, call-back popup and AI chat. Agents see only the ones assigned to them.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leads".
  */

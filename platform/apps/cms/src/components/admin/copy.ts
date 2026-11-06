@@ -26,12 +26,12 @@ const en = {
     preview: 'Preview site',
   },
   leads: {
-    title: 'Leads',
+    title: 'Contact requests',
     window: 'Last 7 days',
     summary: (n: number, u: number) =>
-      n === 0 ? 'No new leads' : `${n} new${u ? ` · ${u} unassigned` : ''}`,
-    empty: 'No leads yet. They arrive here from the site’s forms, brochure downloads and WhatsApp.',
-    all: 'All leads',
+      n === 0 ? 'No new requests' : `${n} new${u ? ` · ${u} unassigned` : ''}`,
+    empty: 'No contact requests yet. They arrive here from the site’s forms, brochure downloads and WhatsApp.',
+    all: 'All contact requests',
     unassigned: 'Unassigned',
   },
   content: {
@@ -102,11 +102,11 @@ const ar: Copy = {
     preview: 'معاينة الموقع',
   },
   leads: {
-    title: 'العملاء المحتملون',
+    title: 'طلبات التواصل',
     window: 'آخر 7 أيام',
-    summary: (n, u) => (n === 0 ? 'لا عملاء جدد' : `${n} جديد${u ? ` · ${u} بلا مستشار` : ''}`),
-    empty: 'لا عملاء بعد. يصلون إلى هنا من نماذج الموقع وتنزيل الكتيبات وواتساب.',
-    all: 'كل العملاء',
+    summary: (n, u) => (n === 0 ? 'لا طلبات جديدة' : `${n} جديد${u ? ` · ${u} بلا مستشار` : ''}`),
+    empty: 'لا طلبات تواصل بعد. تصل إلى هنا من نماذج الموقع وتنزيل الكتيبات وواتساب.',
+    all: 'كل طلبات التواصل',
     unassigned: 'بلا مستشار',
   },
   content: {

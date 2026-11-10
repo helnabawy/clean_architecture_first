@@ -12,7 +12,8 @@
  *
  * A remote database (IMPORT_TARGET=staging, or IMPORT_TARGET=production with
  * IMPORT_CONFIRM_PRODUCTION=yes) only gets the publishable projects, and only
- * new ones: an existing slug there is left alone. Add IMPORT_PHOTOS=yes to upload
+ * new ones: an existing slug there is left alone. Slugs listed in
+ * data/abu-dhabi-realestate-extra.json are allowed through as well. Add IMPORT_PHOTOS=yes to upload
  * the saved photos as well; projects still on the placeholder cover then get them.
  *
  * Run with `pnpm import:abu-dhabi`.
@@ -30,6 +31,8 @@ import { DEVELOPERS, PROJECTS } from './lamaison'
 
 const ctx = { disableRevalidate: true }
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data', 'abu-dhabi-realestate.json')
+/** Hand-picked slugs that may go to a remote site even though `publishable` would skip them (completed buildings). */
+const EXTRA = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data', 'abu-dhabi-realestate-extra.json')
 const TODAY = new Date('2026-10-24')
 const PLACEHOLDER = 'project-placeholder.png'
 /** Photos saved from each project page, resized to 1600px WebP; not committed (see .gitignore). */
@@ -304,10 +307,12 @@ async function run() {
   // The file is newest first and the site lists projects by last update, so write
   // oldest first: the source's most recent projects end up at the top here too.
   // A remote site only gets the publishable ones.
-  const scraped = [...byTitle.values()].reverse().filter((p) => local || publishable(p, developerName(p)))
+  const extra = new Set<string>(await readFile(EXTRA, 'utf8').then((s) => JSON.parse(s) as string[], () => []))
+  const remoteOk = (p: Scraped) => publishable(p, developerName(p)) || (extra.has(slugify(p.t)) && developerName(p) !== null)
+  const scraped = [...byTitle.values()].reverse().filter((p) => local || remoteOk(p))
   // IMPORT_DRY_RUN=yes lists what a remote import would publish, without connecting.
   if (process.env.IMPORT_DRY_RUN === 'yes') {
-    const rows = [...byTitle.values()].filter((p) => publishable(p, developerName(p)))
+    const rows = [...byTitle.values()].filter(remoteOk)
     for (const p of rows) console.log(`${slugify(p.t).padEnd(48)} ${developerName(p)} · ${p.area[0]} · ${p.hand ?? 'TBA'}`)
     console.log(`${rows.length} publishable of ${byTitle.size}`)
     process.exit(0)

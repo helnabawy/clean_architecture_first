@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { InstantSearchForm } from '@/components/InstantSearchForm'
 import { t } from '@/lib/i18n'
 import type { Site } from '@/lib/site'
 import { localePath } from './links'
@@ -78,6 +79,7 @@ export function SearchBar({
   query = '',
   selectedType = '',
   selectedStatus = '',
+  instant = false,
 }: {
   site: Site
   types?: string[]
@@ -87,12 +89,16 @@ export function SearchBar({
   query?: string
   selectedType?: string
   selectedStatus?: string
+  /** Re-run the search as the visitor types (debounced) — for the projects index itself, where results sit under the box */
+  instant?: boolean
 }) {
   const d = t(site.locale)
   const statuses = ['off-plan', 'under-construction', 'ready'] as const
+  const Form = instant ? InstantSearchForm : 'form'
+  const formProps = instant ? { query } : {}
 
   return (
-    <form className="searchbar" action={localePath('/projects', site.locale)} method="get" role="search">
+    <Form className="searchbar" action={localePath('/projects', site.locale)} method="get" role="search" {...formProps}>
       {exclusive && <input type="hidden" name="exclusive" value="1" />}
       {view && <input type="hidden" name="view" value={view} />}
       <span className="visually-hidden" id="search-legend">
@@ -138,6 +144,6 @@ export function SearchBar({
         <SearchIcon />
         {d.search.submit}
       </button>
-    </form>
+    </Form>
   )
 }

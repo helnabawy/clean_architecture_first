@@ -111,6 +111,7 @@ export default async function Projects({ params, searchParams }: { params: Param
               query={query.q}
               selectedType={query.type}
               selectedStatus={query.status}
+              instant
             />
 
             {(searched || projects.length > 0) && (

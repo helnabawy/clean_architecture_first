@@ -55,6 +55,25 @@ describe('project search fallback', () => {
     expect(findMatchingProjects('anything in jubil', matches).map((item) => item.slug)).toEqual(['jubail-bay'])
   })
 
+  it('tolerates doubled, missing, swapped and extra letters', () => {
+    const matches = [
+      project('Riviera Residences II', 'Al Reem', 'riviera-residences-ii'),
+      project('Saadiyat Lagoons', 'Saadiyat', 'saadiyat-lagoons'),
+      project('Palm Residences', 'Dubai', 'palm-residences'),
+    ]
+    const slugs = (query: string) => findMatchingProjects(query, matches).map((item) => item.slug)
+    expect(slugs('riverr')).toEqual(['riviera-residences-ii'])
+    expect(slugs('rivierra')).toEqual(['riviera-residences-ii'])
+    expect(slugs('lagoosn')).toEqual(['saadiyat-lagoons'])
+    expect(slugs('residnces palm')).toEqual(['palm-residences'])
+  })
+
+  it('matches a half-typed word with a typo while searching as you type', () => {
+    const matches = [project('Riviera Residences II', 'Al Reem', 'riviera-residences-ii'), project('Palm Residences', 'Dubai', 'palm-residences')]
+    expect(findMatchingProjects('rivei', matches).map((item) => item.slug)).toEqual(['riviera-residences-ii'])
+    expect(findMatchingProjects('lagoon', matches)).toEqual([])
+  })
+
   it('formats project results as links using the project name as the label', () => {
     const site = { locale: 'en', origin: 'https://lamaison-re.com' } as Site
     const reply = projectSearchReply(site, [project('Jubail Bay', 'Jubail', 'jubail-bay')], 'en')

@@ -65,6 +65,58 @@ function cosineSimilarity(left: string, right: string) {
   return dotProduct / Math.sqrt(leftMagnitude * rightMagnitude)
 }
 
+/** Collapses doubled letters, so "riverr", "saadiyat" and "jumeirrah" compare on their shape, not their stutter. */
+const squeeze = (value: string) => value.replace(/(\p{L})\1+/gu, '$1')
+
+/** Optimal-string-alignment distance: insertions, deletions, substitutions and adjacent swaps each cost one. */
+function editDistance(left: string, right: string) {
+  const width = right.length + 1
+  // One flat row-major table; typed arrays read 0 rather than undefined, which keeps the indexing honest.
+  const table = new Uint16Array((left.length + 1) * width)
+  const at = (row: number, column: number) => table[row * width + column] ?? 0
+  for (let row = 0; row <= left.length; row += 1) table[row * width] = row
+  for (let column = 0; column <= right.length; column += 1) table[column] = column
+  for (let row = 1; row <= left.length; row += 1) {
+    for (let column = 1; column <= right.length; column += 1) {
+      const cost = left[row - 1] === right[column - 1] ? 0 : 1
+      let distance = Math.min(at(row - 1, column) + 1, at(row, column - 1) + 1, at(row - 1, column - 1) + cost)
+      if (row > 1 && column > 1 && left[row - 1] === right[column - 2] && left[row - 2] === right[column - 1]) {
+        distance = Math.min(distance, at(row - 2, column - 2) + 1)
+      }
+      table[row * width + column] = distance
+    }
+  }
+  return at(left.length, right.length)
+}
+
+/** Typos a term of this length may carry and still count, the usual search-engine allowance. */
+const allowedTypos = (length: number) => (length < 4 ? 0 : length < 7 ? 1 : 2)
+
+/**
+ * How closely a typed word resembles a word in the text, from 0 to 1. Takes the
+ * best of character-bigram cosine (good at reordered and transliterated
+ * spellings) and edit distance (good at a slipped, missing or extra key), both
+ * on the squeezed forms. Edit distance also runs against the word's prefix, so a
+ * half-typed, mistyped word ("rivei") still finds "riviera" while typing.
+ */
+function wordSimilarity(term: string, word: string) {
+  const left = squeeze(term)
+  const right = squeeze(word)
+  if (left === right) return 1
+  let best = cosineSimilarity(left, right)
+  const typos = allowedTypos(left.length)
+  if (typos > 0) {
+    const whole = editDistance(left, right)
+    if (whole <= typos) best = Math.max(best, 1 - whole / Math.max(left.length, right.length))
+    if (left.length >= 5 && right.length > left.length) {
+      const prefix = editDistance(left, right.slice(0, left.length))
+      // A prefix hit is a weaker signal than a whole-word hit, so it ranks below one.
+      if (prefix <= typos) best = Math.max(best, 0.9 * (1 - prefix / left.length))
+    }
+  }
+  return best
+}
+
 function matchingSimilarity(searchable: string, term: string) {
   const termForms = variantForms(term)
   if (termForms.some((form) => searchable.includes(form))) return 1
@@ -73,7 +125,7 @@ function matchingSimilarity(searchable: string, term: string) {
   const words = searchable.split(/[\s-]+/)
   return words.reduce((best, word) => {
     if (word.length < 4) return best
-    return Math.max(best, cosineSimilarity(term, word))
+    return Math.max(best, wordSimilarity(term, word))
   }, 0)
 }
 

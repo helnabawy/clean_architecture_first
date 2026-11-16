@@ -33,7 +33,8 @@ const ctx = { disableRevalidate: true }
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data', 'abu-dhabi-realestate.json')
 /** Hand-picked slugs that may go to a remote site even though `publishable` would skip them (completed buildings). */
 const EXTRA = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data', 'abu-dhabi-realestate-extra.json')
-const TODAY = new Date('2026-10-24')
+/** Publishing and ready/off-plan status are judged against the day the import runs. */
+const TODAY = new Date()
 const PLACEHOLDER = 'project-placeholder.png'
 /** Photos saved from each project page, resized to 1600px WebP; not committed (see .gitignore). */
 const IMAGES = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data', 'abu-dhabi-realestate-images')

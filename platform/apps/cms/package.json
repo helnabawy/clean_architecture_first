@@ -20,6 +20,7 @@
     "seed:developers": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/seed-developers.ts",
     "seed:careers": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/add-careers.ts",
     "import:abu-dhabi": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/import-abu-dhabi-realestate.ts",
+    "sync:abu-dhabi": "tsx src/seed/sync-abu-dhabi-realestate.ts",
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "migrate:clear-dev-push": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/clear-dev-push.ts",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",

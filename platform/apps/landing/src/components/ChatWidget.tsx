@@ -312,7 +312,7 @@ export function ChatWidget({
           </span>
         </span>
         <span className="chat-launcher__portrait">
-          <Image className="chat-launcher__avatar" src="/ai-agent.avif" width={64} height={64} alt="" />
+          <Image className="chat-launcher__avatar" src="/nore.avif" width={64} height={64} alt="" />
           <span className="chat-launcher__online" aria-hidden="true" />
         </span>
       </button>
@@ -325,7 +325,7 @@ export function ChatWidget({
               <h2 className="chat__title">{buttonLabel}</h2>
               <p>{labels.intro}</p>
             </div>
-            <Image className="chat__hero-image" src="/ai-agent.avif" width={180} height={140} alt="" />
+            <Image className="chat__hero-image" src="/nore.avif" width={180} height={140} alt="" />
             <div className="chat__window-actions">
               {(turns.length > 0 || view !== 'chat') && (
                 <button type="button" className="chat__restart" onClick={restartChat} disabled={busy}>

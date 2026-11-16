@@ -318,10 +318,11 @@ export function ChatWidget({
       </button>
 
       {open && (
-        <section className="chat" id={`${id}-panel`} role="dialog" aria-label={labels.title}>
+        <section className="chat" id={`${id}-panel`} role="dialog" aria-label={buttonLabel}>
           <header className="chat__hero">
             <div className="chat__hero-copy">
-              <h2 className="chat__title">{labels.title}</h2>
+              {/* The configured name (e.g. "Ask Nore") heads the panel as well as the button. */}
+              <h2 className="chat__title">{buttonLabel}</h2>
               <p>{labels.intro}</p>
             </div>
             <Image className="chat__hero-image" src="/ai-agent.avif" width={180} height={140} alt="" />

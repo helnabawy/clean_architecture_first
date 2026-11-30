@@ -1,6 +1,7 @@
 import type { Block } from 'payload'
 
 import { facts, faqs, link, sectionHeading, variant } from '@/fields'
+import { CAMPAIGN_BLOCKS } from './campaign'
 
 const visibility = {
   name: 'hidden',
@@ -460,4 +461,5 @@ export const PAGE_BLOCKS: Block[] = [
   Vacancies,
   Process,
   Application,
+  ...CAMPAIGN_BLOCKS,
 ]

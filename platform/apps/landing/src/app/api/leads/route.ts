@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
-import { CMS_URL, findOne } from '@/lib/cms'
+import { CMS_URL, findOne, mediaURL } from '@/lib/cms'
 import { resolveTenant } from '@/lib/site'
-import type { Project } from '@/lib/types'
+import type { Media, Project } from '@/lib/types'
 
 const INTENTS = new Set(['consultation', 'callback', 'viewing', 'brochure', 'listing-enquiry'])
 
@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
   const project = projectSlug
     ? await findOne<Project>(
         'projects',
-        { where: { and: [{ tenant: { equals: tenant.id } }, { slug: { equals: projectSlug } }] }, depth: 0 },
+        { where: { and: [{ tenant: { equals: tenant.id } }, { slug: { equals: projectSlug } }] }, depth: 1 },
         { locale: 'en', tags: [] },
       )
     : null
@@ -73,9 +73,12 @@ export async function POST(req: NextRequest) {
         pageUrl: clean(body.pageUrl, 500),
         locale: clean(body.locale, 5),
         utm: typeof body.utm === 'object' && body.utm ? body.utm : undefined,
+        reason: body.reason === 'invest' || body.reason === 'live' ? body.reason : undefined,
       },
     }),
   })
   if (!res.ok) return NextResponse.json({ error: 'cms' }, { status: 502 })
-  return NextResponse.json({ ok: true })
+  // The brochure is the reward for a brochure request, so it is only handed out once the lead is stored.
+  const brochure = intent === 'brochure' && project?.brochure && typeof project.brochure === 'object' ? (project.brochure as Media).url : null
+  return NextResponse.json({ ok: true, ...(brochure ? { brochure: mediaURL(brochure) } : {}) })
 }

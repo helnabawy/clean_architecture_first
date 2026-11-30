@@ -12,6 +12,8 @@ import * as migration_20261019_080814_marketing_role from './20261019_080814_mar
 import * as migration_20261026_072734_careers from './20261026_072734_careers';
 import * as migration_20261026_073042_our_team from './20261026_073042_our_team';
 import * as migration_20261026_111937_hr_role from './20261026_111937_hr_role';
+import * as migration_20261130_090521_campaign_pages from './20261130_090521_campaign_pages';
+import * as migration_20261130_092640_campaign_slider from './20261130_092640_campaign_slider';
 
 export const migrations = [
   {
@@ -82,6 +84,16 @@ export const migrations = [
   {
     up: migration_20261026_111937_hr_role.up,
     down: migration_20261026_111937_hr_role.down,
-    name: '20261026_111937_hr_role'
+    name: '20261026_111937_hr_role',
+  },
+  {
+    up: migration_20261130_090521_campaign_pages.up,
+    down: migration_20261130_090521_campaign_pages.down,
+    name: '20261130_090521_campaign_pages',
+  },
+  {
+    up: migration_20261130_092640_campaign_slider.up,
+    down: migration_20261130_092640_campaign_slider.down,
+    name: '20261130_092640_campaign_slider'
   },
 ];

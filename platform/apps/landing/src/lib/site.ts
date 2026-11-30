@@ -9,7 +9,7 @@ import { notFound } from 'next/navigation'
 import { compileTheme, type CompiledTheme, type ThemeTokens } from '@platform/theme'
 
 import { find, findOne, findPage, tags } from './cms'
-import type { Agent, Area, Brand, Comment, Developer, Job, Listing, Locale, Navigation, Post, Project, Tenant, Testimonial, Theme } from './types'
+import type { Agent, Area, Brand, Comment, Developer, Job, Listing, Locale, Navigation, Page, Post, Project, Tenant, Testimonial, Theme } from './types'
 
 export type Site = {
   tenant: Tenant
@@ -278,6 +278,21 @@ export async function getComments(site: Site, postId: number) {
 }
 
 export const pageOpts = listOpts
+
+/** The campaign page selling a project, if an editor has built one. */
+export async function getCampaignFor(site: Site, projectId: number) {
+  const [page] = await find<Pick<Page, 'slug' | 'title'>>(
+    'pages',
+    {
+      where: { and: [{ tenant: { equals: site.tenant.id } }, { template: { equals: 'campaign' } }, { project: { equals: projectId } }] },
+      depth: 0,
+      limit: 1,
+      select: { slug: true, title: true },
+    },
+    listOpts(site, 'pages'),
+  )
+  return page ?? null
+}
 
 /** Roles an editor has published and not yet marked filled. */
 export async function getJobs(site: Site) {

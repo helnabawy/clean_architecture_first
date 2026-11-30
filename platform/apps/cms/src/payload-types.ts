@@ -182,7 +182,11 @@ export interface Page {
    */
   generateSlug?: boolean | null;
   slug: string;
-  template?: ('standard' | 'legal' | 'contact') | null;
+  template?: ('standard' | 'legal' | 'contact' | 'campaign') | null;
+  /**
+   * The project this campaign sells. Its prices, units, plan and images fill the campaign sections.
+   */
+  project?: (number | null) | Project;
   layout?:
     | (
         | HeroBlock
@@ -206,6 +210,13 @@ export interface Page {
         | VacanciesBlock
         | ProcessBlock
         | ApplicationBlock
+        | ProjectHeroBlock
+        | IncentivesBlock
+        | UnitScheduleBlock
+        | ProjectSliderBlock
+        | PaymentPlanBlock
+        | AmenityGroupsBlock
+        | ProjectLocationBlock
       )[]
     | null;
   meta?: {
@@ -265,126 +276,6 @@ export interface Tenant {
   };
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeroBlock".
- */
-export interface HeroBlock {
-  /**
-   * Layout of this section
-   */
-  variant: 'exclusives' | 'image' | 'video' | 'split' | 'search';
-  heading: string;
-  subheading?: string | null;
-  /**
-   * Loads first, so keep it under ~250 KB
-   */
-  media?: (number | null) | Media;
-  video?: (number | null) | Media;
-  actions?:
-    | {
-        link?: {
-          label?: string | null;
-          type?: ('internal' | 'custom' | 'whatsapp' | 'phone') | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: number | Page;
-              } | null)
-            | ({
-                relationTo: 'projects';
-                value: number | Project;
-              } | null)
-            | ({
-                relationTo: 'areas';
-                value: number | Area;
-              } | null)
-            | ({
-                relationTo: 'developers';
-                value: number | Developer;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: number | Post;
-              } | null);
-          url?: string | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  showSearch?: boolean | null;
-  /**
-   * Leave empty to show every project marked Exclusive
-   */
-  exclusives?: (number | Project)[] | null;
-  /**
-   * Hide this section without deleting it
-   */
-  hidden?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'hero';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  tenant?: (number | null) | Tenant;
-  /**
-   * Describe what is in the image. Read by screen readers, search engines and AI.
-   */
-  alt: string;
-  caption?: string | null;
-  prefix?: string | null;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-  sizes?: {
-    thumb?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    card?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    wide?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    og?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -455,6 +346,22 @@ export interface Project {
         sizeFrom?: number | null;
         sizeTo?: number | null;
         priceFrom?: number | null;
+        /**
+         * Groups unit types in the schedule, e.g. Inland, Waterfront
+         */
+        category?: string | null;
+        /**
+         * Plot area, sq ft (villas and townhouses)
+         */
+        plotSize?: number | null;
+        /**
+         * Units of this type in the release
+         */
+        totalUnits?: number | null;
+        /**
+         * Render of this unit type
+         */
+        image?: (number | null) | Media;
         floorPlan?: (number | null) | Media;
         id?: string | null;
       }[]
@@ -463,10 +370,32 @@ export interface Project {
     | {
         label: string;
         percent?: number | null;
+        /**
+         * How it is paid, e.g. "5% every 5 months for 25 months"
+         */
+        when?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The developer’s stated offer for this release, e.g. "5 years" + "service-charge waiver".
+   */
+  incentives?:
+    | {
+        figure: string;
+        label: string;
         id?: string | null;
       }[]
     | null;
   cover: number | Media;
+  /**
+   * The project’s own wordmark, light on transparent. Shown on its campaign page.
+   */
+  logo?: (number | null) | Media;
+  /**
+   * The project’s brand colour, e.g. #0a193d. Grounds its campaign page. Must carry white text.
+   */
+  paint?: string | null;
   gallery?: (number | Media)[] | null;
   videoUrl?: string | null;
   /**
@@ -505,6 +434,20 @@ export interface Project {
         | 'mosque-nearby'
         | 'jogging-track'
       )[]
+    | null;
+  /**
+   * The developer’s amenity list as it is grouped in the brochure, each with one render.
+   */
+  amenityGroups?:
+    | {
+        title: string;
+        /**
+         * One amenity per line
+         */
+        items?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
     | null;
   keyFacts?:
     | {
@@ -640,6 +583,66 @@ export interface Developer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  tenant?: (number | null) | Tenant;
+  /**
+   * Describe what is in the image. Read by screen readers, search engines and AI.
+   */
+  alt: string;
+  caption?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumb?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    wide?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    og?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "areas".
  */
 export interface Area {
@@ -720,6 +723,66 @@ export interface Area {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock".
+ */
+export interface HeroBlock {
+  /**
+   * Layout of this section
+   */
+  variant: 'exclusives' | 'image' | 'video' | 'split' | 'search';
+  heading: string;
+  subheading?: string | null;
+  /**
+   * Loads first, so keep it under ~250 KB
+   */
+  media?: (number | null) | Media;
+  video?: (number | null) | Media;
+  actions?:
+    | {
+        link?: {
+          label?: string | null;
+          type?: ('internal' | 'custom' | 'whatsapp' | 'phone') | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: number | Project;
+              } | null)
+            | ({
+                relationTo: 'areas';
+                value: number | Area;
+              } | null)
+            | ({
+                relationTo: 'developers';
+                value: number | Developer;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  showSearch?: boolean | null;
+  /**
+   * Leave empty to show every project marked Exclusive
+   */
+  exclusives?: (number | Project)[] | null;
+  /**
+   * Hide this section without deleting it
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'hero';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1488,6 +1551,141 @@ export interface ApplicationBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProjectHeroBlock".
+ */
+export interface ProjectHeroBlock {
+  /**
+   * Layout of this section
+   */
+  variant: 'split' | 'full';
+  /**
+   * The page’s h1. Leave empty to use the project title. Filled from the campaign’s project. Only shows on a Campaign page.
+   */
+  heading?: string | null;
+  /**
+   * Leave empty to use the project summary.
+   */
+  subheading?: string | null;
+  /**
+   * Leave empty to use the project cover.
+   */
+  media?: (number | null) | Media;
+  /**
+   * Hide this section without deleting it
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'projectHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "IncentivesBlock".
+ */
+export interface IncentivesBlock {
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Hide this section without deleting it
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'incentives';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UnitScheduleBlock".
+ */
+export interface UnitScheduleBlock {
+  /**
+   * Layout of this section
+   */
+  variant: 'register' | 'cards';
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Hide this section without deleting it
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'unitSchedule';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProjectSliderBlock".
+ */
+export interface ProjectSliderBlock {
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Full-width slides. Upload the largest render you have (at least 3,000px wide); the image caption, or its description, shows under each slide. Leave empty to use the project gallery.
+   */
+  images?: (number | Media)[] | null;
+  /**
+   * Hide this section without deleting it
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'projectSlider';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PaymentPlanBlock".
+ */
+export interface PaymentPlanBlock {
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Small print under the plan
+   */
+  note?: string | null;
+  /**
+   * Hide this section without deleting it
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'paymentPlan';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AmenityGroupsBlock".
+ */
+export interface AmenityGroupsBlock {
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Hide this section without deleting it
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'amenityGroups';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProjectLocationBlock".
+ */
+export interface ProjectLocationBlock {
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Masterplan or aerial view
+   */
+  media?: (number | null) | Media;
+  /**
+   * Hide this section without deleting it
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'projectLocation';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "listings".
  */
 export interface Listing {
@@ -1640,6 +1838,10 @@ export interface Lead {
       | number
       | boolean
       | null;
+    /**
+     * Why the visitor is buying, when the form asked
+     */
+    reason?: ('invest' | 'live') | null;
   };
   /**
    * Visitor agreed to be contacted (PDPL)
@@ -2443,6 +2645,7 @@ export interface PagesSelect<T extends boolean = true> {
   generateSlug?: T;
   slug?: T;
   template?: T;
+  project?: T;
   layout?:
     | T
     | {
@@ -2467,6 +2670,13 @@ export interface PagesSelect<T extends boolean = true> {
         vacancies?: T | VacanciesBlockSelect<T>;
         process?: T | ProcessBlockSelect<T>;
         application?: T | ApplicationBlockSelect<T>;
+        projectHero?: T | ProjectHeroBlockSelect<T>;
+        incentives?: T | IncentivesBlockSelect<T>;
+        unitSchedule?: T | UnitScheduleBlockSelect<T>;
+        projectSlider?: T | ProjectSliderBlockSelect<T>;
+        paymentPlan?: T | PaymentPlanBlockSelect<T>;
+        amenityGroups?: T | AmenityGroupsBlockSelect<T>;
+        projectLocation?: T | ProjectLocationBlockSelect<T>;
       };
   meta?:
     | T
@@ -2880,6 +3090,89 @@ export interface ApplicationBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProjectHeroBlock_select".
+ */
+export interface ProjectHeroBlockSelect<T extends boolean = true> {
+  variant?: T;
+  heading?: T;
+  subheading?: T;
+  media?: T;
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "IncentivesBlock_select".
+ */
+export interface IncentivesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UnitScheduleBlock_select".
+ */
+export interface UnitScheduleBlockSelect<T extends boolean = true> {
+  variant?: T;
+  heading?: T;
+  intro?: T;
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProjectSliderBlock_select".
+ */
+export interface ProjectSliderBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  images?: T;
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PaymentPlanBlock_select".
+ */
+export interface PaymentPlanBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  note?: T;
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AmenityGroupsBlock_select".
+ */
+export interface AmenityGroupsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProjectLocationBlock_select".
+ */
+export interface ProjectLocationBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  media?: T;
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects_select".
  */
 export interface ProjectsSelect<T extends boolean = true> {
@@ -2911,6 +3204,10 @@ export interface ProjectsSelect<T extends boolean = true> {
         sizeFrom?: T;
         sizeTo?: T;
         priceFrom?: T;
+        category?: T;
+        plotSize?: T;
+        totalUnits?: T;
+        image?: T;
         floorPlan?: T;
         id?: T;
       };
@@ -2919,9 +3216,19 @@ export interface ProjectsSelect<T extends boolean = true> {
     | {
         label?: T;
         percent?: T;
+        when?: T;
+        id?: T;
+      };
+  incentives?:
+    | T
+    | {
+        figure?: T;
+        label?: T;
         id?: T;
       };
   cover?: T;
+  logo?: T;
+  paint?: T;
   gallery?: T;
   videoUrl?: T;
   brochure?: T;
@@ -2941,6 +3248,14 @@ export interface ProjectsSelect<T extends boolean = true> {
         id?: T;
       };
   amenities?: T;
+  amenityGroups?:
+    | T
+    | {
+        title?: T;
+        items?: T;
+        image?: T;
+        id?: T;
+      };
   keyFacts?:
     | T
     | {
@@ -3268,6 +3583,7 @@ export interface LeadsSelect<T extends boolean = true> {
         pageUrl?: T;
         locale?: T;
         utm?: T;
+        reason?: T;
       };
   consent?: T;
   notes?: T;

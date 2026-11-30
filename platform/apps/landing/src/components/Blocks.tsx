@@ -25,6 +25,7 @@ import { TwoTone, plain } from './TwoTone'
 import { VacancyList } from './VacancyList'
 import { hrefFor, localePath, privacyHref } from './links'
 import { picture, projectView } from './view'
+import { CampaignSection, isCampaignBlock } from './campaign/CampaignSections'
 
 type Block = NonNullable<Page['layout']>[number]
 type Of<T extends Block['blockType']> = Extract<Block, { blockType: T }>
@@ -693,7 +694,7 @@ function ContactDetailsBlock({ block, site, index }: { block: Of<'contactDetails
   )
 }
 
-async function LeadFormBlock({ block, site, index }: { block: Of<'leadForm'>; site: Site; index: number }) {
+async function LeadFormBlock({ block, site, index, project }: { block: Of<'leadForm'>; site: Site; index: number; project?: Project | null }) {
   const d = t(site.locale)
   const agent = rel<Agent>(block.agent)
   const id = `lead-${index}`
@@ -709,7 +710,9 @@ async function LeadFormBlock({ block, site, index }: { block: Of<'leadForm'>; si
         intent={block.intent ?? 'consultation'}
         submitLabel={block.submitLabel}
         successMessage={block.successMessage}
-        facts={site.brand?.facts}
+        facts={project ? null : site.brand?.facts}
+        project={project?.slug ? { slug: project.slug, name: project.title } : undefined}
+        askReason={Boolean(project)}
       />
     )
   }
@@ -915,11 +918,13 @@ async function ApplicationBlock({ block, site, index }: { block: Of<'application
   )
 }
 
-export async function Blocks({ blocks, site }: { blocks: Page['layout']; site: Site }) {
+/** `project` is set on a campaign page: its sections read their facts from it. */
+export async function Blocks({ blocks, site, project = null }: { blocks: Page['layout']; site: Site; project?: Project | null }) {
   const visible = (blocks ?? []).filter((b) => !b.hidden)
   return (
     <>
       {visible.map((block, i) => {
+        if (isCampaignBlock(block)) return <CampaignSection key={i} block={block} project={project} site={site} index={i} />
         switch (block.blockType) {
           case 'hero':
             return <HeroBlock key={i} block={block} site={site} index={i} />
@@ -952,7 +957,7 @@ export async function Blocks({ blocks, site }: { blocks: Page['layout']; site: S
           case 'contactDetails':
             return <ContactDetailsBlock key={i} block={block} site={site} index={i} />
           case 'leadForm':
-            return <LeadFormBlock key={i} block={block} site={site} index={i} />
+            return <LeadFormBlock key={i} block={block} site={site} index={i} project={project} />
           case 'features':
             return <FeaturesBlock key={i} block={block} index={i} />
           case 'quotes':

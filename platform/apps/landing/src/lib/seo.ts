@@ -126,7 +126,7 @@ export function projectSchema(site: Site, p: Project) {
     containedInPlace: area ? { '@type': 'Place', name: area.name } : undefined,
     ...(p.priceFrom && !p.priceOnRequest
       ? {
-          offers: {
+          offers: unitOffers(site, p) ?? {
             '@type': 'Offer',
             priceCurrency: p.currency ?? 'AED',
             price: p.priceFrom,
@@ -137,6 +137,22 @@ export function projectSchema(site: Site, p: Project) {
       : {}),
     brand: dev ? { '@type': 'Organization', name: dev.name, url: dev.website ?? undefined } : undefined,
     identifier: p.permitNumber ? { '@type': 'PropertyValue', name: 'Permit number', value: p.permitNumber } : undefined,
+  }
+}
+
+/** A release with priced unit types reads as one offer per range, from the cheapest type to the dearest. */
+function unitOffers(site: Site, p: Project) {
+  const prices = (p.unitTypes ?? []).map((u) => u.priceFrom).filter((n): n is number => Boolean(n))
+  if (prices.length < 2) return null
+  const count = (p.unitTypes ?? []).reduce((acc, u) => acc + (u.totalUnits ?? 0), 0)
+  return {
+    '@type': 'AggregateOffer',
+    priceCurrency: p.currency ?? 'AED',
+    lowPrice: Math.min(...prices),
+    highPrice: Math.max(...prices),
+    ...(count ? { offerCount: count } : {}),
+    availability: 'https://schema.org/PreOrder',
+    seller: { '@id': `${site.origin}/#organization` },
   }
 }
 

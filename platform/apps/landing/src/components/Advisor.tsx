@@ -16,6 +16,7 @@ export function Advisor({
   successMessage,
   project,
   facts,
+  askReason = false,
 }: {
   site: Site
   heading: string
@@ -25,6 +26,8 @@ export function Advisor({
   successMessage?: string | null
   project?: { slug: string; name: string }
   facts?: { id?: string | null; label: string; value: string }[] | null
+  /** Ask whether the visitor is buying to invest or to live (campaign pages). */
+  askReason?: boolean
 }) {
   const d = t(site.locale)
   const agency = site.brand?.siteName ?? site.tenant.name
@@ -79,6 +82,8 @@ export function Advisor({
           project={project?.slug}
           privacyHref={privacyHref(site)}
           privacyLabel={d.form.privacy}
+          reason={askReason ? { label: d.campaign.reason, invest: d.campaign.reasonInvest, live: d.campaign.reasonLive } : undefined}
+          brochureLabels={{ ready: d.campaign.brochureReady, download: d.campaign.download }}
           labels={{
             ...d.form,
             consent: d.form.consent(agency),

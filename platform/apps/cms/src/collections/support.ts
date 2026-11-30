@@ -150,6 +150,15 @@ export const Leads: CollectionConfig = {
         { name: 'pageUrl', type: 'text', admin: { readOnly: true } },
         { name: 'locale', type: 'text', admin: { readOnly: true } },
         { name: 'utm', type: 'json', admin: { readOnly: true } },
+        {
+          name: 'reason',
+          type: 'select',
+          options: [
+            { label: 'To invest', value: 'invest' },
+            { label: 'To live in', value: 'live' },
+          ],
+          admin: { readOnly: true, description: 'Why the visitor is buying, when the form asked' },
+        },
       ],
     },
     {

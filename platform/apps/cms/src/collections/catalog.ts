@@ -22,7 +22,20 @@ export const Pages = contentCollection({
         { label: 'Standard', value: 'standard' },
         { label: 'Legal / long text', value: 'legal' },
         { label: 'Contact', value: 'contact' },
+        { label: 'Campaign (one project launch)', value: 'campaign' },
       ],
+    },
+    {
+      name: 'project',
+      type: 'relationship',
+      relationTo: 'projects',
+      admin: {
+        position: 'sidebar',
+        condition: (d) => d?.template === 'campaign',
+        description: 'The project this campaign sells. Its prices, units, plan and images fill the campaign sections.',
+      },
+      validate: (v: unknown, { data }: { data?: { template?: string } }) =>
+        data?.template !== 'campaign' || Boolean(v) || 'Choose the project this campaign is for',
     },
     { name: 'layout', type: 'blocks', blocks: PAGE_BLOCKS, admin: { initCollapsed: true } },
   ],

@@ -17,7 +17,7 @@ import { picture, projectView } from '@/components/view'
 import { planShorthand, quarter, rel, size, whatsappHref } from '@/lib/format'
 import { t } from '@/lib/i18n'
 import { breadcrumbs, faqSchema, metadata as buildMetadata, projectSchema } from '@/lib/seo'
-import { getProject, getProjects, getSite } from '@/lib/site'
+import { getCampaignFor, getProject, getProjects, getSite } from '@/lib/site'
 import type { Area, Developer, Locale, Media } from '@/lib/types'
 
 type Params = Promise<{ site: string; locale: Locale; slug: string }>
@@ -39,6 +39,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const d = t(locale)
   const area = rel<Area>(p.area)
   const developer = rel<Developer>(p.developer)
+  const campaign = await getCampaignFor(site, p.id)
   const siblings = area ? await getProjects(site, { and: [{ area: { equals: area.id } }, { id: { not_equals: p.id } }] }, 4) : []
   const view = projectView(p, site)
   const entry = view.entry.map((fact) =>
@@ -222,6 +223,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
             <aside className="sheet" aria-label={p.title}>
               <p className="sheet__title display">{p.title}</p>
               <Entry facts={more} />
+              {campaign?.slug && (
+                <Link className="sheet__campaign" href={localePath(`/${campaign.slug}`, locale)}>
+                  {d.campaign.campaignLink}
+                </Link>
+              )}
               {p.permitNumber && (
                 <dl className="sheet__permit">
                   <dt className="label">{d.projectNo}</dt>

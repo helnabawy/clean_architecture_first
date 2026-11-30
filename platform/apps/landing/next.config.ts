@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: cms.protocol.replace(':', '') as 'http' | 'https', hostname: cms.hostname, port: cms.port, pathname: '/api/media/file/**' }],
     formats: ['image/avif', 'image/webp'],
+    // 75 is the default; 90 is for full-bleed renders such as a campaign's image slider.
+    qualities: [75, 90],
     // A local CMS resolves to a private IP; allow that only when the CMS really is local.
     dangerouslyAllowLocalIP: ['localhost', '127.0.0.1'].includes(cms.hostname),
   },

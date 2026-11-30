@@ -5123,3 +5123,922 @@ html:has(.popup[open]) {
     transition-duration: 0.01ms;
   }
 }
+
+/* ── Campaign page (one project launch) ──────────────────── */
+
+/*
+ * The launch page reads as the developer's price list: the facts sit in the
+ * first viewport and the unit register is the centrepiece. The project's own
+ * colour arrives as --color-deep on .campaign, so every deep band (the hero
+ * entry, the ruler's first share, the closing form) wears it.
+ */
+.masthead--campaign .masthead__row {
+  justify-content: space-between;
+}
+.masthead__tools {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 18px);
+}
+.deep .gold {
+  color: var(--color-mark);
+}
+
+.cp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(12px, 1.4vw, 18px);
+  max-width: 1440px;
+  min-height: clamp(560px, calc(100svh - 84px - 32px), 860px);
+  margin-inline: auto;
+  padding: clamp(12px, 1.4vw, 18px) clamp(20px, 4vw, 48px) 0;
+}
+.cp-hero__plate {
+  margin: 0;
+  min-height: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-sunken);
+}
+.cp-hero__plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cp-hero__entry {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(28px, 6vh, 72px);
+  padding: clamp(28px, 3.4vw, 52px);
+  border-radius: var(--radius-md);
+}
+/* Project wordmark and developer mark, ruled apart by a hairline. */
+.cp-hero__brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+}
+.cp-hero__logo {
+  width: auto;
+  max-width: min(240px, 52vw);
+  height: auto;
+  max-height: 76px;
+  object-fit: contain;
+}
+.cp-hero__dev {
+  width: auto;
+  height: clamp(56px, 6vw, 76px);
+  padding-inline-start: clamp(16px, 2vw, 28px);
+  border-inline-start: 1px solid color-mix(in oklab, var(--color-on-deep) 40%, transparent);
+  /* Developer marks arrive in their print colour; on the deep ground they read in white. */
+  filter: brightness(0) invert(1);
+  object-fit: contain;
+}
+.cp-hero__body {
+  display: grid;
+  gap: 14px;
+}
+.cp-hero__lead {
+  display: grid;
+  gap: 12px;
+}
+.cp-hero__title {
+  font-size: clamp(2rem, 3.6vw, 3.125rem);
+  text-wrap: balance;
+}
+.cp-hero__meta {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-mark);
+}
+.cp-hero__summary {
+  max-width: 46ch;
+  color: var(--color-on-deep-muted);
+}
+.cp-hero__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 10px 6px;
+  border-block-start: 1px solid color-mix(in oklab, var(--color-on-deep) 26%, transparent);
+}
+.cp-hero__facts > div {
+  display: grid;
+  gap: 4px;
+  padding-block: 14px;
+  padding-inline-end: 14px;
+  border-block-end: 1px solid color-mix(in oklab, var(--color-on-deep) 26%, transparent);
+}
+.cp-hero__facts > div:nth-child(even) {
+  padding-inline: 14px 0;
+  border-inline-start: 1px solid color-mix(in oklab, var(--color-on-deep) 26%, transparent);
+}
+.cp-hero__facts dt {
+  font-size: 0.8125rem;
+  color: var(--color-on-deep-muted);
+}
+.cp-hero__facts dd {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--color-mark);
+}
+.cp-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/*
+ * Full screen: the render fills the viewport under the masthead and the entry
+ * is set on it, over a scrim in the project's own colour that deepens toward
+ * the reading start and the floor so every line keeps its contrast.
+ */
+.cp-hero--full {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: none;
+  min-height: calc(100svh - 84px);
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cp-hero--full .cp-hero__plate {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: 0;
+}
+.cp-hero--full::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, color-mix(in oklab, var(--color-deep) 94%, transparent) 0%, color-mix(in oklab, var(--color-deep) 70%, transparent) 38%, transparent 72%),
+    linear-gradient(to right, color-mix(in oklab, var(--color-deep) 55%, transparent) 0%, transparent 60%),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-deep) 45%, transparent) 0%, transparent 22%);
+}
+:dir(rtl) .cp-hero--full::before {
+  background:
+    linear-gradient(to top, color-mix(in oklab, var(--color-deep) 94%, transparent) 0%, color-mix(in oklab, var(--color-deep) 70%, transparent) 38%, transparent 72%),
+    linear-gradient(to left, color-mix(in oklab, var(--color-deep) 55%, transparent) 0%, transparent 60%),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-deep) 45%, transparent) 0%, transparent 22%);
+}
+.cp-hero--full .cp-hero__entry {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: clamp(24px, 4vh, 44px) clamp(20px, 4vw, 48px) clamp(28px, 5vh, 56px);
+  border-radius: 0;
+  background: none;
+}
+.cp-hero--full .cp-hero__body {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  grid-template-areas:
+    'lead facts'
+    'summary facts'
+    'actions facts';
+  align-items: end;
+  column-gap: clamp(32px, 5vw, 88px);
+}
+.cp-hero--full .cp-hero__lead {
+  grid-area: lead;
+}
+.cp-hero--full .cp-hero__facts {
+  grid-area: facts;
+  align-self: end;
+  margin: 0;
+}
+.cp-hero--full .cp-hero__summary {
+  grid-area: summary;
+}
+.cp-hero--full .cp-hero__actions {
+  grid-area: actions;
+  margin-block-start: 10px;
+}
+.cp-hero--full .cp-hero__title {
+  font-size: clamp(2.25rem, 4.6vw, 4rem);
+  max-width: 18ch;
+}
+.cp-hero--full .cp-hero__summary {
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  color: var(--color-on-deep);
+}
+
+/* The page has one action, the brochure, and it is gold wherever it appears, deep grounds included. */
+.campaign .deep .btn--action {
+  background: var(--brand-400);
+  color: var(--neutral-950);
+}
+.campaign .deep .btn--action:hover {
+  background: var(--brand-300);
+}
+/* The closing band's direct WhatsApp line steps back to an outline beside the form's gold submit. */
+.campaign .advisor__direct .btn--action {
+  background: transparent;
+  color: var(--color-on-deep);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-on-deep) 45%, transparent);
+}
+.campaign .advisor__direct .btn--action:hover {
+  background: color-mix(in oklab, var(--color-on-deep) 10%, transparent);
+}
+
+/* The developer's offer, as a ruled line under the hero. */
+.cp-hero--full + .cp-offer {
+  margin-block-start: 0;
+  border-block-start: 0;
+}
+.cp-offer {
+  margin-block-start: clamp(12px, 1.4vw, 18px);
+  padding-block: clamp(20px, 3vh, 32px);
+  background: var(--color-bg);
+  border-block: 1px solid var(--color-primary-line);
+}
+.cp-offer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px clamp(24px, 4vw, 56px);
+}
+.cp-offer__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-mark-ink);
+}
+.cp-offer__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(24px, 4vw, 56px);
+}
+.cp-offer__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.cp-offer__list strong {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--color-mark-ink);
+}
+.cp-offer__note {
+  margin-block-start: 8px;
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
+}
+
+/* The unit register: a real table beside the one villa it is showing. */
+.units {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.units__table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.units__table thead th {
+  padding-block: 0 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-fg-muted);
+  text-align: start;
+  border-block-end: 1px solid var(--color-border-strong);
+}
+.units__table td,
+.units__table tbody th {
+  padding: 0 12px 0 0;
+  text-align: start;
+  border-block-end: 1px solid var(--color-border);
+}
+:dir(rtl) .units__table td,
+:dir(rtl) .units__table tbody th {
+  padding: 0 0 0 12px;
+}
+.units__table td {
+  font-size: 1rem;
+}
+.units__group th {
+  padding-block: 28px 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-mark-ink);
+}
+.units__table tbody tr:first-child.units__group th {
+  padding-block-start: 16px;
+}
+.units__table tbody th button {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-fg);
+  text-align: start;
+  cursor: pointer;
+}
+.units__table tbody tr:not(.units__group) {
+  transition: background-color 0.22s ease-out;
+}
+.units__table tbody tr:not(.units__group):hover {
+  background: var(--color-sunken);
+}
+.units__table tbody tr.is-active {
+  background: var(--color-primary-soft);
+}
+.units__table tbody tr.is-active th button {
+  color: var(--color-mark-ink);
+}
+.units__table tbody tr > :first-child {
+  padding-inline-start: 14px;
+}
+.units__price {
+  font-weight: 700;
+  color: var(--color-mark-ink);
+  white-space: nowrap;
+}
+.units__plate {
+  position: sticky;
+  top: 104px;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+.units__frame {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-sunken);
+}
+.units__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: cp-reveal 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.units__frame--plan {
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+.units__frame--plan img {
+  object-fit: contain;
+  padding: 12px;
+}
+@keyframes cp-reveal {
+  from {
+    opacity: 0.2;
+    filter: blur(6px);
+  }
+}
+.units__empty {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: var(--color-fg-muted);
+}
+.units__plate figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.units__name {
+  font-weight: 600;
+}
+.units__toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+.units__toggle button {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-fg-muted);
+  cursor: pointer;
+}
+.units__toggle button[aria-pressed='true'] {
+  background: var(--brand-400);
+  color: var(--neutral-950);
+}
+
+.cp-unitcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: clamp(20px, 2.4vw, 30px);
+}
+.cp-unitcards li {
+  display: grid;
+  gap: 12px;
+}
+.cp-unitcards img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+.cp-unitcards h3 {
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+}
+.cp-unitcards dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 8px;
+  border-block-end: 1px solid var(--color-border);
+}
+.cp-unitcards dd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--color-mark-ink);
+}
+
+.cp-small {
+  margin-block-start: 18px;
+  font-size: 0.8125rem;
+  color: var(--color-fg-muted);
+}
+
+/* The plan as steps under the ruler: share, name, and how it is paid. */
+.cp-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 18px clamp(20px, 3vw, 40px);
+  margin-block-start: 24px;
+}
+.cp-steps li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--color-border-strong);
+}
+.cp-steps__pct {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 300;
+  line-height: 1.12;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--color-mark-ink);
+}
+.cp-steps__label {
+  font-weight: 600;
+}
+.cp-steps__when {
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
+}
+
+/* Amenity chapters: render and list, alternating sides. */
+.cp-chapters {
+  display: grid;
+  gap: clamp(32px, 6vh, 72px);
+}
+.cp-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+.cp-chapter:nth-child(even) .cp-chapter__plate {
+  order: 2;
+}
+.cp-chapter--text {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cp-chapter__plate {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-sunken);
+}
+.cp-chapter__plate img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.cp-chapter__body {
+  display: grid;
+  gap: 16px;
+}
+.cp-chapter__title {
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.cp-chapter__list {
+  columns: 2 180px;
+  column-gap: 28px;
+}
+.cp-chapter__list li {
+  break-inside: avoid;
+  padding-block: 9px;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.cp-location {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.cp-location--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cp-location__plate {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.cp-location__plate img {
+  width: 100%;
+  height: auto;
+}
+
+.cp-legal {
+  display: grid;
+  gap: 6px;
+  padding-block: 28px;
+  font-size: 0.8125rem;
+  color: var(--color-fg-muted);
+}
+.cp-legal a {
+  color: var(--color-mark-ink);
+  font-weight: 600;
+}
+
+/* On a project page, the way to its launch campaign. */
+.sheet__campaign {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-mark-ink);
+  text-underline-offset: 4px;
+}
+
+/* The campaign masthead has no drawer, so the language switch stays out at every width. */
+@media (max-width: 960px) {
+  .masthead--campaign .masthead__lang {
+    display: inline;
+  }
+}
+
+/* Buying to invest or to live: two pills, neither required. */
+.choice {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.choice legend {
+  margin-block-end: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.choice__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.choice__row label {
+  position: relative;
+  display: inline-flex;
+}
+.choice__row input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choice__row span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.deep .choice__row span {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-on-deep) 45%, transparent);
+}
+.choice__row input:checked + span {
+  background: var(--brand-400);
+  color: var(--neutral-950);
+  box-shadow: none;
+}
+.choice__row input:focus-visible + span {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 3px;
+}
+.deep .choice__row input:focus-visible + span {
+  outline-color: var(--color-mark);
+}
+
+.cp-bar {
+  display: none;
+}
+
+:lang(ar) .cp-offer__title,
+:lang(ar) .units__group th {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 960px) {
+  .cp-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .cp-hero:not(.cp-hero--full) .cp-hero__plate img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .cp-hero--full .cp-hero__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'lead' 'facts' 'actions' 'summary';
+  }
+  /* On a phone the render keeps its own window above the text, and the deep ground carries on below it. */
+  .cp-hero--full {
+    background: var(--color-deep);
+  }
+  .cp-hero--full .cp-hero__plate {
+    inset: 0 0 auto;
+    height: clamp(220px, 34svh, 340px);
+  }
+  .cp-hero--full .cp-hero__body {
+    padding-block-start: clamp(70px, 14svh, 150px);
+  }
+  .cp-hero--full .cp-hero__title {
+    font-size: clamp(1.875rem, 8vw, 2.25rem);
+  }
+  .cp-hero--full::before,
+  :dir(rtl) .cp-hero--full::before {
+    background:
+      linear-gradient(to top, var(--color-deep) 0%, var(--color-deep) calc(100% - clamp(220px, 34svh, 340px)), color-mix(in oklab, var(--color-deep) 60%, transparent) calc(100% - clamp(220px, 34svh, 340px) + 90px), transparent calc(100% - clamp(220px, 34svh, 340px) + 200px)),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-deep) 55%, transparent) 0%, transparent 18%);
+  }
+  .units {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The plate leads and stays in view while the rows below it change it. */
+  .units__plate {
+    order: -1;
+    top: 84px;
+    z-index: 2;
+    padding-block-end: 10px;
+    background: var(--color-surface);
+  }
+  .units__frame {
+    aspect-ratio: 16 / 9;
+  }
+  .cp-chapter,
+  .cp-location {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cp-chapter:nth-child(even) .cp-chapter__plate {
+    order: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .masthead__call {
+    display: none;
+  }
+  .units__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .units__table tbody tr:not(.units__group) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 4px 14px 12px;
+    border-block-end: 1px solid var(--color-border);
+  }
+  .units__table tbody tr:not(.units__group) > * {
+    padding: 0;
+    border: 0;
+  }
+  .units__table tbody tr:not(.units__group) > th {
+    grid-column: 1 / -1;
+  }
+  .units__table tbody th button {
+    min-height: 48px;
+  }
+  .units__table td {
+    display: grid;
+    padding-block: 4px;
+  }
+  .units__table td::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--color-fg-muted);
+  }
+  .cp-hero__actions .btn {
+    flex: 1 1 auto;
+  }
+  /* The floating chat and WhatsApp buttons sit above the campaign's action bar, and the chat folds to its portrait so it covers no figures. */
+  .campaign .float-wa {
+    bottom: calc(86px + env(safe-area-inset-bottom));
+  }
+  .campaign .chat-launcher__label {
+    display: none;
+  }
+  .campaign .chat-launcher {
+    scale: 0.6;
+    transform-origin: bottom right;
+  }
+  /* The bar carries the brochure and WhatsApp on phones, so the hero does not repeat them. */
+  .cp-hero--full .cp-hero__actions {
+    display: none;
+  }
+  .campaign {
+    padding-block-end: calc(76px + env(safe-area-inset-bottom));
+  }
+  .cp-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 45;
+    display: flex;
+    gap: 10px;
+    padding: 10px clamp(20px, 4vw, 48px) calc(10px + env(safe-area-inset-bottom));
+    background: var(--color-surface);
+    box-shadow: 0 -8px 24px color-mix(in oklab, var(--neutral-950) 10%, transparent);
+  }
+  .cp-bar .btn--action {
+    flex: 1;
+  }
+  .cp-bar .btn--wa {
+    flex: none;
+    width: 54px;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .units__frame img {
+    animation: none;
+  }
+  .units__table tbody tr:not(.units__group) {
+    transition: none;
+  }
+}
+
+/*
+ * Campaign image slider: full-bleed renders across the whole width, one per
+ * view, snapping as it scrolls. The incoming render brightens as it lands.
+ */
+.cp-slider {
+  /* Edge to edge: each slide is the full width, as tall as 16:9 allows while the caption and controls still fit one viewport. */
+  --slide: 100%;
+  overflow: hidden;
+}
+.slider__track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.slider__track::-webkit-scrollbar {
+  display: none;
+}
+.slider__track:focus-visible {
+  outline-offset: -3px;
+}
+.slider__slide {
+  flex: 0 0 var(--slide);
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  scroll-snap-align: center;
+}
+.slider__frame {
+  block-size: min(56.25vw, calc(100svh - 84px - 110px));
+  overflow: hidden;
+  background: var(--color-sunken);
+}
+.slider__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.slider__slide.is-current .slider__frame img {
+  opacity: 1;
+}
+.slider__slide figcaption {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+  inline-size: 100%;
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+.slider__slide.is-current figcaption {
+  opacity: 1;
+}
+.slider__bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 32px);
+  margin-block-start: 20px;
+}
+.slider__count {
+  flex: none;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--color-fg-muted);
+}
+.slider__count span {
+  font-weight: 700;
+  color: var(--color-mark-ink);
+}
+.slider__progress {
+  flex: 1;
+  block-size: 1px;
+  background: var(--color-border-strong);
+}
+.slider__progress span {
+  display: block;
+  block-size: 2px;
+  margin-block-start: -0.5px;
+  background: var(--brand-400);
+  transition: inline-size 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* The arrows lead the bar: the reading-end corner belongs to the site's floating chat. */
+.slider__arrows {
+  order: -1;
+  display: flex;
+  gap: 10px;
+}
+.slider__arrow {
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  color: var(--color-fg);
+  cursor: pointer;
+  transition: background-color 0.22s ease-out, box-shadow 0.22s ease-out;
+}
+.slider__arrow:hover {
+  background: var(--color-primary-soft);
+  box-shadow: inset 0 0 0 1px var(--brand-400);
+}
+.slider__arrow--prev svg,
+:dir(rtl) .slider__arrow:not(.slider__arrow--prev) svg {
+  rotate: 180deg;
+}
+:dir(rtl) .slider__arrow--prev svg {
+  rotate: none;
+}
+
+@media (max-width: 760px) {
+  .slider__frame {
+    block-size: 75vw;
+  }
+  .slider__arrows {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider__frame img,
+  .slider__slide figcaption,
+  .slider__progress span {
+    transition: none;
+  }
+}

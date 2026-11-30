@@ -1,7 +1,7 @@
 import type { Validate } from 'payload'
 
 import { hiddenUnlessIn } from '@/access/roles'
-import { facts, faqs, geo, tenantSlug } from '@/fields'
+import { facts, faqs, geo, paint, tenantSlug } from '@/fields'
 import { contentCollection } from './content'
 
 export const AMENITIES = [
@@ -138,7 +138,26 @@ export const Projects = contentCollection({
                     { name: 'priceFrom', type: 'number' },
                   ],
                 },
-                { name: 'floorPlan', type: 'upload', relationTo: 'media' },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'category',
+                      type: 'text',
+                      localized: true,
+                      admin: { description: 'Groups unit types in the schedule, e.g. Inland, Waterfront' },
+                    },
+                    { name: 'plotSize', type: 'number', admin: { description: 'Plot area, sq ft (villas and townhouses)' } },
+                    { name: 'totalUnits', type: 'number', min: 0, admin: { description: 'Units of this type in the release' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'image', type: 'upload', relationTo: 'media', admin: { description: 'Render of this unit type' } },
+                    { name: 'floorPlan', type: 'upload', relationTo: 'media' },
+                  ],
+                },
               ],
             },
             {
@@ -152,6 +171,27 @@ export const Projects = contentCollection({
                   fields: [
                     { name: 'label', type: 'text', required: true, localized: true },
                     { name: 'percent', type: 'number', required: false, min: 0, max: 100 },
+                    {
+                      name: 'when',
+                      type: 'text',
+                      localized: true,
+                      admin: { description: 'How it is paid, e.g. "5% every 5 months for 25 months"' },
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'incentives',
+              type: 'array',
+              labels: { singular: 'Incentive', plural: 'Launch incentives' },
+              admin: { description: 'The developer’s stated offer for this release, e.g. "5 years" + "service-charge waiver".' },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'figure', type: 'text', required: true, localized: true },
+                    { name: 'label', type: 'text', required: true, localized: true },
                   ],
                 },
               ],
@@ -162,6 +202,22 @@ export const Projects = contentCollection({
           label: 'Media',
           fields: [
             { name: 'cover', type: 'upload', relationTo: 'media', required: true },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'logo',
+                  type: 'upload',
+                  relationTo: 'media',
+                  localized: true,
+                  admin: { description: 'The project’s own wordmark, light on transparent. Shown on its campaign page.' },
+                },
+                {
+                  ...paint,
+                  admin: { description: 'The project’s brand colour, e.g. #0a193d. Grounds its campaign page. Must carry white text.' },
+                },
+              ],
+            },
             { name: 'gallery', type: 'upload', relationTo: 'media', hasMany: true },
             { name: 'videoUrl', type: 'text' },
             {
@@ -193,6 +249,17 @@ export const Projects = contentCollection({
               ],
             },
             { name: 'amenities', type: 'select', hasMany: true, options: AMENITIES },
+            {
+              name: 'amenityGroups',
+              type: 'array',
+              labels: { singular: 'Amenity group', plural: 'Amenity groups' },
+              admin: { description: 'The developer’s amenity list as it is grouped in the brochure, each with one render.' },
+              fields: [
+                { name: 'title', type: 'text', required: true, localized: true },
+                { name: 'items', type: 'textarea', localized: true, admin: { description: 'One amenity per line' } },
+                { name: 'image', type: 'upload', relationTo: 'media' },
+              ],
+            },
           ],
         },
         {

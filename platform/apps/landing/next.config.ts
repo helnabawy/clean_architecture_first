@@ -8,6 +8,8 @@ const cms = new URL(process.env.CMS_URL ?? 'http://localhost:3000')
 const nextConfig: NextConfig = {
   // pnpm hoists `next` to the workspace root.
   turbopack: { root: path.resolve(dirname, '../..') },
+  // The Docker image (Dockerfile) builds a self-contained server; tracing starts at the monorepo root so workspace packages are included.
+  ...(process.env.NEXT_OUTPUT === 'standalone' ? { output: 'standalone' as const, outputFileTracingRoot: path.resolve(dirname, '../..') } : {}),
   transpilePackages: ['@platform/theme'],
   images: {
     remotePatterns: [{ protocol: cms.protocol.replace(':', '') as 'http' | 'https', hostname: cms.hostname, port: cms.port, pathname: '/api/media/file/**' }],
@@ -17,7 +19,7 @@ const nextConfig: NextConfig = {
     // A local CMS resolves to a private IP; allow that only when the CMS really is local.
     dangerouslyAllowLocalIP: ['localhost', '127.0.0.1'].includes(cms.hostname),
   },
-  // Only production (Vercel production, or APP_ENV=production when self-hosted) is indexable.
+  // Only production (APP_ENV=production, or Vercel production) is indexable.
   async headers() {
     if ((process.env.APP_ENV ?? process.env.VERCEL_ENV) === 'production') return []
     return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]

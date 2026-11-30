@@ -1,6 +1,6 @@
 export type AppEnv = 'local' | 'staging' | 'production'
 
-/** Which deployment this is. Vercel production is `main`; every preview (incl. `develop`) is staging. */
+/** Which deployment this is: set by `APP_ENV` on each server (falls back to `VERCEL_ENV` for legacy Vercel deployments). */
 export const appEnv: AppEnv = (() => {
   const explicit = process.env.APP_ENV
   if (explicit === 'local' || explicit === 'staging' || explicit === 'production') return explicit
@@ -18,7 +18,7 @@ export function isLocalDatabase(url = process.env.DATABASE_URL ?? '') {
 }
 
 /**
- * Stops a laptop from silently running against Neon (staging or production).
+ * Stops a laptop from silently running against a deployed database (staging or production).
  * Seeding or migrating a remote branch on purpose needs `ALLOW_REMOTE_DB=true`.
  */
 export function assertSafeDatabase() {

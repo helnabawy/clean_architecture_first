@@ -18,9 +18,6 @@
     "typescript": "5.9.3"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["sharp", "esbuild", "unrs-resolver"],
-    "patchedDependencies": {
-      "@payloadcms/storage-vercel-blob@3.90.2": "patches/@payloadcms__storage-vercel-blob@3.90.2.patch"
-    }
+    "onlyBuiltDependencies": ["sharp", "esbuild", "unrs-resolver"]
   }
 }

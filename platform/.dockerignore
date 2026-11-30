@@ -1,0 +1,12 @@
+**/node_modules
+**/.next
+**/.turbo
+**/*.tsbuildinfo
+**/.env
+**/.env.*
+!**/.env.example
+apps/cms/media
+apps/cms/private
+**/test-results
+**/playwright-report
+.git

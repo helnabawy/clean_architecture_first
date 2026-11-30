@@ -5399,6 +5399,9 @@ html:has(.popup[open]) {
   gap: clamp(24px, 4vw, 56px);
   align-items: start;
 }
+.units--table {
+  grid-template-columns: minmax(0, 1fr);
+}
 .units__table table {
   width: 100%;
   border-collapse: collapse;

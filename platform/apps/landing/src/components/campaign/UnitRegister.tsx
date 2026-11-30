@@ -45,6 +45,8 @@ export function UnitRegister({ rows, labels, caption }: { rows: UnitRow[]; label
   const showsPlan = shown === row.plan && Boolean(row.plan)
   const hasPlot = rows.some((r) => r.plot)
   const hasUnits = rows.some((r) => r.units)
+  /* With no render or plan for any type there is nothing to preview: the table takes the full width. */
+  const hasPlate = rows.some((r) => r.image || r.plan)
 
   function choose(i: number, focus = false) {
     setActive(i)
@@ -61,7 +63,7 @@ export function UnitRegister({ rows, labels, caption }: { rows: UnitRow[]; label
   let lastCategory: string | null = null
 
   return (
-    <div className="units">
+    <div className={`units${hasPlate ? '' : ' units--table'}`}>
       <div className="units__table">
         <table>
           <caption className="visually-hidden">{caption}</caption>
@@ -94,7 +96,7 @@ export function UnitRegister({ rows, labels, caption }: { rows: UnitRow[]; label
                         buttons.current[i] = el
                       }}
                       aria-pressed={i === active}
-                      aria-controls={`${id}-plate`}
+                      aria-controls={hasPlate ? `${id}-plate` : undefined}
                       aria-label={r.showLabel}
                       tabIndex={i === active ? 0 : -1}
                       onClick={() => choose(i)}
@@ -116,6 +118,7 @@ export function UnitRegister({ rows, labels, caption }: { rows: UnitRow[]; label
         </table>
       </div>
 
+      {hasPlate && (
       <figure id={`${id}-plate`} className="units__plate" aria-live="polite">
         <div className={`units__frame${showsPlan ? ' units__frame--plan' : ''}`}>
           {shown ? (
@@ -145,6 +148,7 @@ export function UnitRegister({ rows, labels, caption }: { rows: UnitRow[]; label
           )}
         </figcaption>
       </figure>
+      )}
     </div>
   )
 }

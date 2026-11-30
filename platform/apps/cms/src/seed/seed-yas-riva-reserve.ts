@@ -15,7 +15,8 @@
  * Re-runnable: the project and page are matched by slug and updated, and
  * uploads named yrr-* are reused. Locally both are published; against any other
  * database (which also needs ALLOW_REMOTE_DB=true) they stay drafts for an
- * editor to check and publish, unless YRR_PUBLISH=yes.
+ * editor to check and publish, unless YRR_PUBLISH=yes. YRR_TEXT_ONLY=yes skips
+ * every upload and keeps the images the project already has.
  *
  * Run with `pnpm seed:yas-riva-reserve`.
  */
@@ -198,11 +199,24 @@ async function run() {
   const area = await one('areas', 'yas-island')
   const developer = await one('developers', 'aldar')
 
-  const media: Record<string, number> = {}
-  for (const [k, img] of Object.entries(IMAGES)) media[k] = await upload(payload, t, img)
-  const brochure = await upload(payload, t, BROCHURE, true)
+  // YRR_TEXT_ONLY=yes writes the facts and copy only: nothing is uploaded, and the
+  // project keeps whatever cover, gallery and brochure it already has.
+  const textOnly = process.env.YRR_TEXT_ONLY === 'yes'
+  const media: Record<string, number | undefined> = {}
+  let brochure: number | undefined
   const slides: number[] = []
-  for (const img of SLIDES) slides.push(await upload(payload, t, img))
+  if (!textOnly) {
+    for (const [k, img] of Object.entries(IMAGES)) media[k] = await upload(payload, t, img)
+    brochure = await upload(payload, t, BROCHURE, true)
+    for (const img of SLIDES) slides.push(await upload(payload, t, img))
+  }
+  const existing = (await payload.find({ collection: 'projects', where: { and: [{ tenant: { equals: t } }, { slug: { equals: SLUG } }] }, limit: 1, depth: 0, draft: true })).docs[0]
+  /* A text-only run needs a cover only when it creates the project; the shared placeholder the import made will do. */
+  const placeholder = textOnly && !existing
+    ? (await payload.find({ collection: 'media', where: { and: [{ tenant: { equals: t } }, { filename: { like: 'project-placeholder' } }] }, sort: 'id', limit: 1, depth: 0 })).docs[0]?.id
+    : undefined
+  if (textOnly && !existing && !placeholder) throw new Error('Text-only run needs an existing project or the project-placeholder image; run once with images.')
+  payload.logger.info(`  ${textOnly ? 'text only: no uploads' : 'with images'}${existing ? `, updating project #${existing.id}` : ', creating the project'}`)
 
   /* Project: English first, then the Arabic values on the same array rows. */
   const project = (locale: 'en' | 'ar', rows?: { units: string[]; plan: string[]; incentives: string[]; groups: string[]; faqs: string[] }) => ({
@@ -233,7 +247,7 @@ async function run() {
       image: media[g.image],
     })),
     faqs: FAQS.map((f, i) => ({ ...(rows ? { id: rows.faqs[i] } : {}), question: pick(f.q, locale), answer: pick(f.a, locale) })),
-    logo: media[locale === 'en' ? 'logoEn' : 'logoAr'],
+    ...(textOnly ? {} : { logo: media[locale === 'en' ? 'logoEn' : 'logoAr'] }),
   })
 
   const shared = {
@@ -253,14 +267,19 @@ async function run() {
     bedroomsTo: 6,
     propertyTypes: ['villa' as const],
     amenities: ['pool', 'gym', 'parks', 'kids-play', 'retail', 'clubhouse', 'jogging-track', 'mosque-nearby'] as const,
-    cover: media.hero,
-    gallery: [media.courtyard, media.gym, media.kidsPool, media.library, media.aerial, media.canal],
-    brochure,
+    ...(textOnly
+      ? existing
+        ? {}
+        : { cover: placeholder }
+      : {
+          cover: media.hero,
+          gallery: [media.courtyard, media.gym, media.kidsPool, media.library, media.aerial, media.canal],
+          brochure,
+        }),
     paint: '#0a193d',
     _status: status,
   }
 
-  const existing = (await payload.find({ collection: 'projects', where: { and: [{ tenant: { equals: t } }, { slug: { equals: SLUG } }] }, limit: 1, depth: 0, draft: true })).docs[0]
   const en = existing
     ? await payload.update({ collection: 'projects', id: existing.id, locale: 'en', data: { ...shared, ...project('en') } as never, context: ctx, draft: !publish })
     : await payload.create({ collection: 'projects', locale: 'en', data: { ...shared, ...project('en') } as never, context: ctx, draft: !publish })
@@ -338,7 +357,7 @@ async function run() {
       { blockType: 'projectHero', variant: 'full', heading: c.hero, subheading: c.heroSub },
       { blockType: 'incentives', heading: c.offer },
       { blockType: 'unitSchedule', variant: 'register', heading: c.units, intro: c.unitsIntro },
-      { blockType: 'projectSlider', heading: c.slider, intro: c.sliderIntro, images: slides },
+      { blockType: 'projectSlider', heading: c.slider, intro: c.sliderIntro, ...(slides.length ? { images: slides } : {}) },
       { blockType: 'paymentPlan', heading: c.plan, intro: c.planIntro, note: c.planNote },
       { blockType: 'amenityGroups', heading: c.amenities },
       { blockType: 'gallery', variant: 'slideshow', heading: c.gallery, images: gallery },
@@ -346,12 +365,14 @@ async function run() {
       { blockType: 'faq', variant: 'accordion', heading: c.faq, items: FAQS.map((f) => ({ question: f.q[locale], answer: f.a[locale] })) },
       { blockType: 'leadForm', variant: 'band', heading: c.form, intro: c.formIntro, intent: 'brochure', submitLabel: c.submit, successMessage: c.success, showWhatsApp: true },
     ]
-    return ids ? blocks.map((b, i) => ({ ...b, id: ids[i] })) : blocks
+    // Without uploads the gallery has nothing to show and the location only had the masterplan; the slider falls back to the project's own gallery.
+    const kept = textOnly ? blocks.filter((b) => b.blockType !== 'gallery' && b.blockType !== 'projectLocation') : blocks
+    return ids ? kept.map((b, i) => ({ ...b, id: ids[i] })) : kept
   }
 
   const pageData = (locale: 'en' | 'ar', ids?: string[]) => ({
     title: copy[locale].title,
-    meta: { ...copy[locale].meta, image: media.hero },
+    meta: { ...copy[locale].meta, ...(media.hero ? { image: media.hero } : {}) },
     layout: layout(locale, ids),
   })
 
@@ -370,7 +391,7 @@ async function run() {
     collection: 'pages',
     id: pageEn.id,
     locale: 'ar',
-    data: { _status: status, title: copy.ar.title, meta: { ...copy.ar.meta, image: media.hero }, layout: arLayout } as never,
+    data: { _status: status, title: copy.ar.title, meta: { ...copy.ar.meta, ...(media.hero ? { image: media.hero } : {}) }, layout: arLayout } as never,
     context: ctx,
     draft: !publish,
   })

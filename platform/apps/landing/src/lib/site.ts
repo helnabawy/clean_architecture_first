@@ -279,7 +279,10 @@ export async function getComments(site: Site, postId: number) {
 
 export const pageOpts = listOpts
 
-/** The campaign page selling a project, if an editor has built one. */
+/**
+ * The campaign page selling a project, if an editor has built one. A CMS that
+ * predates campaign pages rejects the query; the project page then simply has no link.
+ */
 export async function getCampaignFor(site: Site, projectId: number) {
   const [page] = await find<Pick<Page, 'slug' | 'title'>>(
     'pages',
@@ -290,7 +293,7 @@ export async function getCampaignFor(site: Site, projectId: number) {
       select: { slug: true, title: true },
     },
     listOpts(site, 'pages'),
-  )
+  ).catch(() => [])
   return page ?? null
 }
 

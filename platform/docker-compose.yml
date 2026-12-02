@@ -25,6 +25,46 @@ services:
     image: axllent/mailpit:v1.27
     ports: ["8025:8025", "1025:1025"]
 
+  # --- The production images, run on this machine: `pnpm docker:up` (see DEPLOY.md, "Try the images locally"). ---
+  # Started only with the `selfhost` profile, so `pnpm db:up` is unaffected.
+  cms:
+    profiles: [selfhost]
+    build: { context: ., dockerfile: apps/cms/Dockerfile }
+    env_file: apps/cms/.env
+    environment:
+      APP_ENV: staging
+      # A separate database, filled from a copy of the dev data, so the dev database is never migrated.
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/platform_docker
+      S3_BUCKET: cms-local
+      S3_ENDPOINT: http://s3:8333
+      S3_ACCESS_KEY_ID: local
+      S3_SECRET_ACCESS_KEY: local
+      LANDING_URL: http://localhost:3001
+    # 3001 is the landing app, which shares this container's network (below).
+    ports: ["3000:3000", "3001:3001"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      s3: { condition: service_started }
+
+  landing:
+    profiles: [selfhost]
+    build:
+      context: .
+      dockerfile: apps/landing/Dockerfile
+      args:
+        CMS_URL: http://localhost:3000
+        CMS_API_KEY: ${CMS_API_KEY:-}
+        APP_ENV: staging
+    env_file: apps/landing/.env.local
+    environment:
+      APP_ENV: staging
+      CMS_URL: http://localhost:3000
+    # Sharing the CMS container's network makes the CMS reachable at localhost:3000 from here, the
+    # same address the browser uses, so image URLs work on both sides.
+    network_mode: service:cms
+    depends_on:
+      cms: { condition: service_healthy }
+
 volumes:
   pgdata:
   s3data:

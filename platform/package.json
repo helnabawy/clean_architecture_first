@@ -11,6 +11,9 @@
     "test": "turbo run test",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
+    "docker:up": "bash scripts/docker-local.sh up",
+    "docker:down": "bash scripts/docker-local.sh down",
+    "docker:logs": "bash scripts/docker-local.sh logs",
     "seed": "pnpm --filter cms seed"
   },
   "devDependencies": {

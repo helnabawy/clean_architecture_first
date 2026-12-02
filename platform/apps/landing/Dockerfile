@@ -24,4 +24,6 @@ COPY --from=build --chown=node:node /repo/apps/landing/.next/static ./apps/landi
 COPY --from=build --chown=node:node /repo/apps/landing/public ./apps/landing/public
 USER node
 EXPOSE 3001
+# Coolify waits for this before it sends traffic to a new container, so a deploy has no downtime.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 CMD wget -q --spider http://127.0.0.1:3001/api/health || exit 1
 CMD ["node", "apps/landing/server.js"]

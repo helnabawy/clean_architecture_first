@@ -18,7 +18,7 @@ import { Media, Tenants, Users } from './collections/core'
 import { Projects } from './collections/Projects'
 import { Applications, Categories, Chats, Comments, Leads, Testimonials } from './collections/support'
 import { Brand, Navigation, Themes } from './collections/tenant-globals'
-import { appEnv, assertSafeDatabase, isLocalDatabase } from './lib/env'
+import { appEnv, assertDeployEnv, assertSafeDatabase, isLocalDatabase } from './lib/env'
 import { pathFor } from './lib/paths'
 import type { Config } from './payload-types'
 
@@ -26,6 +26,7 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 assertSafeDatabase()
+assertDeployEnv()
 
 const SEO_COLLECTIONS = ['pages', 'projects', 'areas', 'developers', 'listings', 'posts', 'agents', 'jobs'] as const
 

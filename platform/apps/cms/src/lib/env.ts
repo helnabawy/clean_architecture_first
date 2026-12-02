@@ -29,3 +29,27 @@ export function assertSafeDatabase() {
       'Use the Docker database (`pnpm db:up`, see .env.example), or set ALLOW_REMOTE_DB=true if this is intentional.',
   )
 }
+
+const DEPLOY_REQUIRED = [
+  'DATABASE_URL',
+  'PAYLOAD_SECRET',
+  'S3_BUCKET',
+  'S3_ENDPOINT',
+  'S3_ACCESS_KEY_ID',
+  'S3_SECRET_ACCESS_KEY',
+  'LANDING_URL',
+  'PREVIEW_SECRET',
+  'REVALIDATE_SECRET',
+] as const
+
+/**
+ * A deployed CMS with a variable missing half-works: without the bucket, uploads land on the
+ * container's disk and vanish on the next deploy; without the landing vars, publishes never
+ * reach the site. Refuse to start instead, naming what is missing.
+ */
+export function assertDeployEnv() {
+  // The image build only compiles and may see no variables at all.
+  if (appEnv === 'local' || process.env.NEXT_PHASE === 'phase-production-build') return
+  const missing = DEPLOY_REQUIRED.filter((name) => !process.env[name])
+  if (missing.length) throw new Error(`APP_ENV=${appEnv} but these variables are not set: ${missing.join(', ')} (see apps/cms/.env.deploy.example)`)
+}

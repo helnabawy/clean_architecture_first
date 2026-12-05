@@ -2,6 +2,7 @@
 # Runs the two production Docker images on this machine, with the content of the local dev site.
 #
 #   pnpm docker:up      build both images, prepare data, start → http://localhost:3001 and http://localhost:3000/admin
+#   pnpm docker:start   start the images already built, with the data already copied (no rebuild)
 #   pnpm docker:down    stop the two containers (Postgres and S3 keep running for `pnpm dev`)
 #   pnpm docker:logs    follow both containers' logs
 #
@@ -20,13 +21,17 @@ case "${1:-}" in
     compose rm -sf landing cms
     exit 0
     ;;
+  start)
+    compose up -d cms landing
+    exit 0
+    ;;
   logs)
     compose logs -f cms landing
     exit 0
     ;;
   up) ;;
   *)
-    sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'
     exit 2
     ;;
 esac
@@ -34,10 +39,15 @@ esac
 for f in apps/cms/.env apps/landing/.env.local; do
   [ -f "$f" ] || { echo "Missing $f. Run the local setup first (cp apps/cms/.env.example apps/cms/.env, pnpm db:up, pnpm seed)."; exit 1; }
 done
-for port in 3000 3001; do
-  # A previous `docker:up` holding the port is fine (it is replaced below); anything else must stop first.
-  if lsof -iTCP:$port -sTCP:LISTEN -n -P 2>/dev/null | tail -n +2 | grep -qv '^com\.docke'; then
-    echo "Port $port is in use. Stop \`pnpm dev\` first: the containers need ports 3000 and 3001."
+for port in "${CMS_PORT:-3000}" "${LANDING_PORT:-3001}"; do
+  # Our own containers from a previous run are replaced below; anything else must free the port first.
+  other=$(docker ps --format '{{.Names}} {{.Ports}}' | grep -E ":$port->" | grep -vE '^platform-(cms|landing)-' | cut -d' ' -f1 || true)
+  if [ -n "$other" ]; then
+    echo "Port $port is used by the Docker container \"$other\". Stop it first (docker stop $other): the site needs ports 3000 and 3001."
+    exit 1
+  fi
+  if lsof -iTCP:"$port" -sTCP:LISTEN -n -P 2>/dev/null | tail -n +2 | grep -qv '^com\.docke'; then
+    echo "Port $port is in use. Stop \`pnpm dev\` first: the site needs ports 3000 and 3001."
     exit 1
   fi
 done
@@ -55,7 +65,7 @@ psql_dev -q -c "drop database if exists platform_docker with (force)" -c "create
 compose run --rm --no-deps -T cms pnpm migrate
 
 echo "▸ Copying the dev database's rows into it"
-docker compose exec -T postgres sh -c "pg_dump -U postgres --data-only --disable-triggers --exclude-table-data=payload_migrations -Fc platform | pg_restore -U postgres --data-only --disable-triggers --exit-on-error -d platform_docker"
+docker compose exec -T postgres sh -c "pg_dump -U postgres --data-only --disable-triggers --exclude-table-data=payload_migrations -Fc platform 2>/dev/null | pg_restore -U postgres --data-only --disable-triggers --exit-on-error -d platform_docker"
 
 echo "▸ Copying apps/cms/media into the S3 bucket cms-local"
 s3=http://localhost:8333/cms-local
@@ -80,5 +90,6 @@ Running:
   Site    http://localhost:3001      (Arabic: http://localhost:3001/ar)
   Admin   http://localhost:3000/admin   (same login as local dev)
 
-Logs: pnpm docker:logs    Stop: pnpm docker:down
+Logs: pnpm docker:logs    Stop: pnpm docker:down    Start again without rebuilding: pnpm docker:start
+The builds leave several GB of Docker build cache; free it with: docker builder prune
 DONE

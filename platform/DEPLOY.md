@@ -65,9 +65,13 @@ Before touching a server, run the two production images on this machine with the
 pnpm docker:up       # the first run builds both images: allow 15–20 minutes
 ```
 
-Then open the site at <http://localhost:3001> (Arabic at `/ar`) and the admin at <http://localhost:3000/admin>, with the same login as local dev. `pnpm docker:logs` follows the logs; `pnpm docker:down` stops the two containers.
+Then open the site at <http://localhost:3001> (Arabic at `/ar`) and the admin at <http://localhost:3000/admin>, with the same login as local dev. `pnpm docker:logs` follows the logs, `pnpm docker:down` stops the two containers, and `pnpm docker:start` starts them again without rebuilding.
 
-Stop `pnpm dev` first: the containers use ports 3000 and 3001. Local setup must have been done once (`apps/cms/.env`, `pnpm seed`).
+Before you run it:
+
+- Stop `pnpm dev` and any other container on ports 3000 and 3001; the script names what is holding a port. If a port cannot be freed, `CMS_PORT=3210 LANDING_PORT=3211 pnpm docker:up` moves them; the site works, but live preview in the admin expects 3001.
+- Local setup must have been done once (`apps/cms/.env`, `pnpm seed`).
+- Docker needs about 15 GB free. Each build leaves several GB of build cache; when Docker's disk fills up, database writes fail with "No space left on device". Free the cache with `docker builder prune`.
 
 It does what the server will do: it creates an empty database `platform_docker`, builds its schema from the committed migrations, copies the dev database's rows into it, copies `apps/cms/media` into the local S3 bucket, and starts both containers as `APP_ENV=staging`. Your dev database and media folder are only read, so `pnpm dev` works as before afterwards. Each `pnpm docker:up` starts again from a fresh copy.
 

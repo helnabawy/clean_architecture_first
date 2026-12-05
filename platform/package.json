@@ -11,6 +11,10 @@
     "test": "turbo run test",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
+    "docker:up": "bash scripts/docker-local.sh up",
+    "docker:start": "bash scripts/docker-local.sh start",
+    "docker:down": "bash scripts/docker-local.sh down",
+    "docker:logs": "bash scripts/docker-local.sh logs",
     "seed": "pnpm --filter cms seed"
   },
   "devDependencies": {
@@ -18,9 +22,6 @@
     "typescript": "5.9.3"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["sharp", "esbuild", "unrs-resolver"],
-    "patchedDependencies": {
-      "@payloadcms/storage-vercel-blob@3.90.2": "patches/@payloadcms__storage-vercel-blob@3.90.2.patch"
-    }
+    "onlyBuiltDependencies": ["sharp", "esbuild", "unrs-resolver"]
   }
 }

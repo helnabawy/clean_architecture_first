@@ -8,7 +8,7 @@
 # pending migrations and writes sessions, which changes fingerprints. Once the CMS has run,
 # use --counts-only. Bookkeeping tables (payload_*, users_sessions) never fail the check.
 #
-# Uses psql when installed, otherwise the postgres Docker image (PG_VERSION, default 17);
+# Uses psql when installed, otherwise the postgres Docker image (PG_VERSION, default 18);
 # in Docker, localhost in a URL is rewritten to reach this machine (e.g. an SSH tunnel).
 set -euo pipefail
 
@@ -31,7 +31,7 @@ snapshot() {
   else
     local url
     url=$(printf '%s' "$1" | sed -E 's#@(localhost|127\.0\.0\.1)([:/])#@host.docker.internal\2#')
-    docker run --rm -e PGOPTIONS='-c timezone=UTC' "postgres:${PG_VERSION:-17}-alpine" psql "$url" -X -At -F ' ' -v ON_ERROR_STOP=1 -c "$QUERY"
+    docker run --rm -e PGOPTIONS='-c timezone=UTC' "postgres:${PG_VERSION:-18}-alpine" psql "$url" -X -At -F ' ' -v ON_ERROR_STOP=1 -c "$QUERY"
   fi
 }
 

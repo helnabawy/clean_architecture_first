@@ -1,6 +1,6 @@
 # La Maison public site. Build from the platform/ directory:
 #   docker build -f apps/landing/Dockerfile --build-arg CMS_URL=... --build-arg CMS_API_KEY=... -t lamaison-landing .
-# The build prerenders against the CMS, so that CMS must be up and reachable at CMS_URL.
+# The build bakes APP_ENV and the CMS host into the image; the CMS does not have to be running.
 FROM node:22-alpine AS build
 RUN apk add --no-cache libc6-compat && corepack enable
 WORKDIR /repo

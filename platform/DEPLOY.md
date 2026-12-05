@@ -42,7 +42,7 @@ Schema changes:
 3. Merge to `develop`: the staging CMS container runs `payload migrate` on start, before it serves.
 4. Merge to `main`: the production CMS does the same.
 
-The landing build prerenders against its CMS, so deploy the CMS first and let it come up before the landing build starts.
+After a CMS API change, deploy the CMS first: the site reads from it on every uncached request.
 
 ## Local setup
 
@@ -79,14 +79,17 @@ What to check: pages and images load in both languages; you can sign in to the a
 
 ## One-time server setup
 
-1. **Hetzner**: create a CX32 (4 vCPU / 8 GB, Ubuntu 24.04) in Falkenstein, Nuremberg or Helsinki, with your SSH key and the Backups add-on. In Firewall allow 22, 80, 443 only.
-2. **Coolify**: `curl -fsSL https://cdn.coollabs.io/coolify/install.sh | sudo bash`, open `http://<server-ip>:8000`, create the admin account, connect the GitHub repo (GitHub App). Set Server → Concurrent builds to 1.
-3. **Postgres**: Coolify → New resource → PostgreSQL 16. Create the two databases, then turn on scheduled backups (daily) to an S3 destination pointing at the R2 bucket `lamaison-db-backups`.
+1. **Hetzner**: create a shared-vCPU server with 4 vCPU / 8 GB / 80 GB (CX32 or CX33, Ubuntu 24.04) in Falkenstein, Nuremberg or Helsinki, with your SSH key and the Backups add-on. In Firewall allow 22, 80, 443 from anywhere, and 8000 from your own IP until the panel has a domain.
+2. **Coolify**: `curl -fsSL https://cdn.coollabs.io/coolify/install.sh | sudo bash`, open `http://<server-ip>:8000`, create the admin account at once (the first visitor becomes the owner), give the panel a domain (`panel.lamaison-re.com`) and then close port 8000. Connect the GitHub repo (GitHub App). Set Server → Concurrent builds to 1.
+3. **Postgres**: Coolify → New resource → PostgreSQL, image `postgres:18-alpine` (the version the data was created on). Create the two databases, then turn on scheduled backups (daily) to an S3 destination pointing at the R2 bucket `lamaison-db-backups`.
    ```sql
    CREATE DATABASE platform_prod;
    CREATE DATABASE platform_staging;
    ```
-   Apps reach it on the internal Docker network; do not expose 5432 publicly. Use an SSH tunnel to restore or seed from your machine.
+   Apps reach it on the internal Docker network; do not expose 5432 publicly. To reach it from your machine, tunnel to the container's address:
+   ```sh
+   ssh -L 15432:$(ssh root@<server-ip> "docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' <postgres-container>" | cut -d' ' -f1):5432 root@<server-ip>
+   ```
 4. **Cloudflare R2** (a Cloudflare account is enough; the domain does not move): create `lamaison-media`, `lamaison-media-staging`, `lamaison-db-backups`, and an R2 API token (Object Read & Write) scoped to those buckets. Buckets stay private: the CMS serves every file through Payload's access control.
 5. **Apps in Coolify** (CMS and landing per environment): Build Pack = Dockerfile, Base Directory = `/platform`, Dockerfile = `apps/cms/Dockerfile` or `apps/landing/Dockerfile`, port 3000 / 3001, the domain from the table above. Both images carry a health check, so Coolify switches traffic only once the new container answers.
 6. **DNS** (GoDaddy): add A records for the *new* names only (`cms`, and `staging` / `cms-staging` when you set staging up) pointing at the server IP. Leave `@`, `www`, MX and TXT alone until cutover: the MX and SPF records carry the company's Microsoft 365 email.
@@ -121,86 +124,18 @@ Both apps refuse to start in staging or production when a required variable is m
 | `PREVIEW_SECRET`, `REVALIDATE_SECRET` | runtime | same as CMS production | same as CMS staging |
 | `ANTHROPIC_API_KEY`, `CHAT_SECRET`, `GOOGLE_PLACES_API_KEY` | runtime, optional | copy from the Vercel project if set | separate keys advised |
 
-The three build-time variables must be ticked as build variables in Coolify: the build prerenders pages from the CMS and bakes the CMS host into the image allow-list, so changing `CMS_URL` needs a redeploy, not a restart. Other changes apply on the next restart.
+The three build-time variables must be ticked as build variables in Coolify: the build bakes `APP_ENV` (the `noindex` header) and the CMS host (the image allow-list) into the image, so changing either needs a redeploy, not a restart. The CMS does not have to be running during the build. Other changes apply on the next restart.
 
 ## Migrating from Vercel + Neon (one-time)
 
-The old production keeps serving visitors, untouched, until the DNS switch in step 3. Everything before that only *reads* from it.
-
-### Rules until cutover
-
-- Keep the work on `feat/self-host-vps`. Do not merge it into `main` or `develop`: Vercel deploys those, and this branch removes what the Vercel build needs. Point the Coolify apps at this branch for now. (Pushing the branch makes Vercel build a throwaway preview; that does not touch production.)
-- At GoDaddy, do not change `@`, `www`, MX or TXT, and do not move the nameservers.
-- Nothing on the server ever gets the Neon `DATABASE_URL`; Neon is only read with `pg_dump` from your machine. Run no seeds against Neon during the migration.
-- Give the new apps new `PREVIEW_SECRET` / `REVALIDATE_SECRET` values, so the new CMS cannot clear the old site's cache.
-
-### 1. Rehearsal (repeatable, no effect on the live site)
-
-The new production gets its content **by copying the old one**: the database dump carries the tenants, users, seeded data, imported projects and leads exactly as they are today, and the media copy carries the files. **Do not run `pnpm seed` against the new production**: it deletes and recreates the seeded tenants, and the result would no longer match the live site. Each copy step below ends with a check that proves both sides are the same.
-
-The commands use the Postgres tools from Docker, so nothing needs installing. Set `PG` to the Postgres major version Neon shows for the project (Neon console → project settings), and create the Coolify database with that same major version. Open the tunnel to the server's database in another terminal first: `ssh -L 15432:<coolify-postgres-host>:5432 root@<server-ip>`.
-
-1. **Copy the database.** Dump Neon with the **direct** (non-pooled) URL, restore, then compare. The CMS app on the server must be stopped (or not deployed yet) from the restore until the comparison has passed.
-   ```sh
-   export PG=17
-   docker run --rm -v "$PWD:/dump" postgres:$PG-alpine \
-     pg_dump --no-owner --no-acl -Fc '<neon main direct url>' -f /dump/prod.dump
-   docker run --rm -v "$PWD:/dump" postgres:$PG-alpine \
-     pg_restore --no-owner --no-acl --clean --if-exists \
-     -d 'postgres://USER:PASSWORD@host.docker.internal:15432/platform_prod' /dump/prod.dump
-   ```
-   `prod.dump` holds customer leads: keep it out of git (`*.dump` is ignored) and delete it after cutover.
-2. **Check the database is identical.** For every table this compares the row count and a fingerprint of the contents; it only reads.
-   ```sh
-   cd platform/apps/cms
-   PG_VERSION=$PG scripts/compare-db.sh '<neon main direct url>' 'postgres://USER:PASSWORD@localhost:15432/platform_prod'
-   ```
-   It must end with `Every table matches: same rows, same contents.` Any table it prints in capitals (`ROW COUNT DIFFERS`, `CONTENTS DIFFER`, `MISSING ON TARGET`) means the restore is incomplete: restore again. Once the CMS has started on the server it applies pending migrations and writes sessions, so later runs need `--counts-only`.
-3. **Copy the media.** Keys are kept, so restored media rows resolve unchanged. Re-runnable (already-copied files are skipped).
-   ```sh
-   BLOB_READ_WRITE_TOKEN='<prod blob token>' S3_BUCKET=lamaison-media \
-   S3_ENDPOINT='https://<account-id>.r2.cloudflarestorage.com' \
-   S3_ACCESS_KEY_ID='…' S3_SECRET_ACCESS_KEY='…' \
-   pnpm exec tsx scripts/copy-blob-to-s3.ts
-   ```
-4. **Check the media is complete**: run the same command with `--dry-run`. It must end with `Would copy 0 files`, meaning every file in the Blob store is in the bucket at the same size.
-5. **CMS**: deploy it at `https://cms.lamaison-re.com` with `LANDING_URL=https://new.lamaison-re.com`. It applies any pending migrations to the restored copy on start.
-6. **Landing**: add a GoDaddy A record `new` → server IP. The site picks the tenant from the hostname, so in the *new* admin open Tenants → La Maison → Domains and add `new.lamaison-re.com` **after** the existing ones (the first stays the canonical origin). Then deploy the landing app at `https://new.lamaison-re.com`.
-7. **Check the site is the same.** This reads the live sitemap, requests every page (English and Arabic) from both sites and compares status, title and heading, then loads every image the new pages use through the new site, which proves site → CMS → bucket end to end.
-   ```sh
-   node scripts/compare-sites.mjs https://lamaison-re.com https://new.lamaison-re.com
-   ```
-   It must end with `All N pages match, and all N images load.` A `✗` line names the page or image that differs. `--limit 30` runs a quick sample first.
-8. **Check the admin is the same**: in the new admin, sign in with your existing account and compare the totals on the Projects, Listings, Areas, Developers, Pages, Media and Leads lists with the old admin (`lamaison-admin.vercel.app`); open two or three projects, Yas Riva Reserve among them, and confirm fields and images.
-9. Run the remaining checks under Verification on `new.lamaison-re.com`. Test leads and uploads made here live only in the copy and are replaced at cutover.
-
-### 2. Cutover (about 30 minutes, at a quiet hour)
-
-The day before, lower the TTL of the `@` and `www` records at GoDaddy to 600 seconds.
-
-1. **Freeze**: ask editors to stop using the old admin (`lamaison-admin.vercel.app`). Anything saved there after the next step is not carried over.
-2. **Final copy**: stop the CMS app in Coolify, then repeat rehearsal steps 1 to 4: dump, restore, `compare-db.sh` until every table matches, media copy, `--dry-run` showing 0 files. Start the CMS.
-3. **Final site check**: re-add `new.lamaison-re.com` to the tenant's Domains (the restore replaced it) and run `compare-sites.mjs` once more. Do not go on until it reports that all pages match.
-4. **Switch**: in Coolify set the CMS `LANDING_URL=https://lamaison-re.com` and restart it; add `https://lamaison-re.com` and `https://www.lamaison-re.com` to the landing app's domains. At GoDaddy change the `@` A record from `216.198.79.1` (Vercel) to the server IP. Coolify issues the certificate once the record resolves; visitors may see a certificate warning for a minute or two while it does.
-5. **Verify** on the real domain, then send a test email to a company address to confirm mail is unaffected.
-6. **Retire the old path**: in each Vercel project, Settings → Git → Disconnect. Only then merge `feat/self-host-vps` into `main` (and `develop`), and switch the Coolify apps to `main` / `develop`. Remove `new.lamaison-re.com` from the tenant's Domains, Coolify and GoDaddy.
-
-**Rollback**: set the `@` A record back to `216.198.79.1`. Vercel and Neon are left exactly as they were, so the old site resumes within the TTL. Leads submitted to the new server in the meantime stay in its database only; export them from the new admin first. Keep Vercel and Neon for a week before deleting them.
-
-### Verification
-
-- Same state as the old production: `compare-db.sh` reports every table matching, the media `--dry-run` reports 0 files to copy, and `compare-sites.mjs` reports all pages matching and all images loading.
-- Admin login works with an existing account; upload an image over 5 MB; it appears in the R2 bucket and renders on the site.
-- Publish a change: the landing page updates (revalidation reaches `LANDING_URL`).
-- EN and `/ar` pages, `/projects`, a project page, the chat widget and the lead form all work; the test lead appears in the admin.
-- `docker ps` on the server shows both containers `(healthy)`.
+The full step-by-step plan, by phase, with the checks that prove the new server holds the same data, media and pages as the old production, is in [MIGRATION.md](MIGRATION.md).
 
 ## Seeding
 
 Seeding is for staging or a brand-new database. The migrated production is never seeded: its content comes from the copy described above.
 
 ```sh
-ssh -L 15432:<coolify-postgres-host>:5432 root@<server-ip>   # tunnel in another terminal
+# open the tunnel from "One-time server setup" step 3 in another terminal first
 cd platform/apps/cms
 ALLOW_REMOTE_DB=true SEED_TARGET=staging \
 DATABASE_URL='postgres://…@localhost:15432/platform_staging' \

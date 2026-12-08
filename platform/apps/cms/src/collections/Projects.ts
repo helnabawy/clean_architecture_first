@@ -226,6 +226,17 @@ export const Projects = contentCollection({
               relationTo: 'media',
               admin: { description: 'PDF, delivered after the visitor leaves contact details' },
             },
+            {
+              name: 'brochureLink',
+              type: 'text',
+              localized: true,
+              admin: {
+                description:
+                  'Or a link to the brochure hosted elsewhere (e.g. a Google Drive direct-download link), one per language. Used instead of the PDF above when set.',
+              },
+              validate: (v: unknown) =>
+                v == null || v === '' || (typeof v === 'string' && /^https:\/\/\S+$/.test(v)) || 'Must be a full https:// link',
+            },
           ],
         },
         {

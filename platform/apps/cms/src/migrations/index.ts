@@ -14,6 +14,7 @@ import * as migration_20261026_073042_our_team from './20261026_073042_our_team'
 import * as migration_20261026_111937_hr_role from './20261026_111937_hr_role';
 import * as migration_20261130_090521_campaign_pages from './20261130_090521_campaign_pages';
 import * as migration_20261130_092640_campaign_slider from './20261130_092640_campaign_slider';
+import * as migration_20261208_191157_brochure_link from './20261208_191157_brochure_link';
 
 export const migrations = [
   {
@@ -94,6 +95,11 @@ export const migrations = [
   {
     up: migration_20261130_092640_campaign_slider.up,
     down: migration_20261130_092640_campaign_slider.down,
-    name: '20261130_092640_campaign_slider'
+    name: '20261130_092640_campaign_slider',
+  },
+  {
+    up: migration_20261208_191157_brochure_link.up,
+    down: migration_20261208_191157_brochure_link.down,
+    name: '20261208_191157_brochure_link'
   },
 ];

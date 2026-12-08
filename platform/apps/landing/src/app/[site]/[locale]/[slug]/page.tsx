@@ -10,7 +10,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { localePath } from '@/components/links'
 import { Masthead } from '@/components/Masthead'
 import { plain } from '@/components/TwoTone'
-import { findOne, tags } from '@/lib/cms'
+import { brochureHref, findOne, tags } from '@/lib/cms'
 import { rel } from '@/lib/format'
 import { t } from '@/lib/i18n'
 import { breadcrumbs, faqSchema, metadata as buildMetadata, projectSchema } from '@/lib/seo'
@@ -115,7 +115,7 @@ function CampaignPage({ site, page, project, slug }: { site: Site; page: Page; p
         </aside>
       </main>
       <Footer site={site} />
-      <CampaignBar site={site} projectName={project.title} />
+      <CampaignBar site={site} projectName={project.title} hasBrochure={Boolean(brochureHref(project))} />
       <JsonLd
         data={[
           projectSchema(site, project),

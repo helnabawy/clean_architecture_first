@@ -402,6 +402,10 @@ export interface Project {
    * PDF, delivered after the visitor leaves contact details
    */
   brochure?: (number | null) | Media;
+  /**
+   * Or a link to the brochure hosted elsewhere (e.g. a Google Drive direct-download link), one per language. Used instead of the PDF above when set.
+   */
+  brochureLink?: string | null;
   geo?: {
     lat?: number | null;
     lng?: number | null;
@@ -3232,6 +3236,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   gallery?: T;
   videoUrl?: T;
   brochure?: T;
+  brochureLink?: T;
   geo?:
     | T
     | {

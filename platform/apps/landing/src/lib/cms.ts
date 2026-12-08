@@ -73,3 +73,14 @@ export async function findOne<T>(collection: string, params: Query, opts: ReadOp
 export const mediaURL = (path?: string | null) => (path ? (path.startsWith('http') ? path : `${CMS_URL}${path}`) : null)
 
 export { CMS_URL }
+
+/**
+ * Where a project's brochure downloads from: the per-language link when an
+ * editor set one (e.g. a Google Drive direct-download link), else the uploaded PDF.
+ */
+export function brochureHref(p: { brochure?: unknown; brochureLink?: string | null } | null | undefined): string | null {
+  if (!p) return null
+  if (p.brochureLink) return p.brochureLink
+  const file = p.brochure && typeof p.brochure === 'object' ? (p.brochure as { url?: string | null }).url : null
+  return mediaURL(file)
+}

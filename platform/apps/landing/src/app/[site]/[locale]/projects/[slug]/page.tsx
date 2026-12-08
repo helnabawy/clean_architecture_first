@@ -14,6 +14,7 @@ import { localePath } from '@/components/links'
 import { Masthead } from '@/components/Masthead'
 import { RichText } from '@/components/RichText'
 import { picture, projectView } from '@/components/view'
+import { brochureHref } from '@/lib/cms'
 import { planShorthand, quarter, rel, size, whatsappHref } from '@/lib/format'
 import { t } from '@/lib/i18n'
 import { breadcrumbs, faqSchema, metadata as buildMetadata, projectSchema } from '@/lib/seo'
@@ -46,7 +47,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
     fact.label === d.price ? { ...fact, value: d.onRequest } : fact,
   )
   const wa = whatsappHref(site.brand?.whatsapp, `${d.whatsapp}: ${p.title}`)
-  const brochure = rel<Media>(p.brochure)
+  const brochure = brochureHref(p)
 
   // The full entry: everything the hero's four facts leave out.
   const more = [
@@ -102,7 +103,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
             <div className="feature__foot">
               <div className="feature__actions">
                 <a className="btn btn--action" href="#advisor">
-                  {brochure?.url ? (
+                  {brochure ? (
                     <>
                       <DownloadIcon />
                       {locale === 'ar' ? 'احصل على الكتيّب' : 'Get the brochure'}
@@ -269,7 +270,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
           site={site}
           heading={d.advisorAbout(p.title)}
           intro={d.advisorIntro}
-          intent={brochure?.url ? 'brochure' : 'viewing'}
+          intent={brochure ? 'brochure' : 'viewing'}
           project={{ slug: p.slug!, name: p.title }}
         />
       </main>

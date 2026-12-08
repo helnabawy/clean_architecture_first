@@ -59,13 +59,13 @@ export function CampaignMasthead({ site, altPath, projectName }: { site: Site; a
 }
 
 /** On phones the two actions stay in reach at the foot of the screen. */
-export function CampaignBar({ site, projectName }: { site: Site; projectName: string }) {
+export function CampaignBar({ site, projectName, hasBrochure }: { site: Site; projectName: string; hasBrochure: boolean }) {
   const d = t(site.locale)
   const wa = whatsappHref(site.brand?.whatsapp, `${d.whatsapp}: ${projectName}`)
   return (
     <div className="cp-bar" role="region" aria-label={d.campaign.sticky}>
       <a className="btn btn--action" href={`#${REGISTER}`}>
-        {d.campaign.brochure}
+        {hasBrochure ? d.campaign.brochure : d.viewing}
       </a>
       {wa && (
         <a className="btn btn--wa" href={wa} target="_blank" rel="noopener" aria-label={d.whatsapp}>

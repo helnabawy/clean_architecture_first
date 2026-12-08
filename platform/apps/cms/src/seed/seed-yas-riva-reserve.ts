@@ -86,6 +86,11 @@ const SLIDES: Img[] = [
   { key: 'hq-aerial-dusk', file: path.join(CGI, 'Yas Riva Reserve_CGIs', 'ALDAR_BAGWaterfront01_CGI19_01.jpg'), alt: { en: 'Aerial view of Yas Riva Reserve on the Yas Island canal at sunset', ar: 'منظر جوي لياس ريفا رزيرف على قناة جزيرة ياس عند الغروب' }, caption: { en: 'Yas Riva Reserve on the Yas Island canal at sunset', ar: 'ياس ريفا رزيرف على قناة جزيرة ياس عند الغروب' } },
 ].map((s) => ({ ...s, hq: true }))
 
+/* The factsheets as Google Drive direct downloads, one per language, so the brochure works even on a text-only run. */
+const BROCHURE_LINK = {
+  en: 'https://drive.google.com/uc?export=download&id=1lo-FZQ6t_LiAQIrvpqQq4RdtkdwFNqkg',
+  ar: 'https://drive.google.com/uc?export=download&id=1yf437LRX1QdhHFyn1R0XpC2Cm6qnSBFd',
+}
 const BROCHURE = { key: 'factsheet', file: path.join(KIT, 'Yas Riva Reserve_Factsheet', 'Yas Riva Reserve_EN Factsheet.pdf'), alt: { en: 'Yas Riva Reserve factsheet (PDF)', ar: 'نشرة ياس ريفا رزيرف (PDF)' } }
 
 async function upload(payload: Payload, tenant: number, img: Img, pdf = false): Promise<number> {
@@ -220,6 +225,7 @@ async function run() {
 
   /* Project: English first, then the Arabic values on the same array rows. */
   const project = (locale: 'en' | 'ar', rows?: { units: string[]; plan: string[]; incentives: string[]; groups: string[]; faqs: string[] }) => ({
+    brochureLink: BROCHURE_LINK[locale],
     title: locale === 'en' ? 'Yas Riva Reserve' : 'ياس ريفا رزيرف',
     summary:
       locale === 'en'

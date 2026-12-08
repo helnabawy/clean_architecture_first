@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-import { mediaURL } from '@/lib/cms'
+import { brochureHref, mediaURL } from '@/lib/cms'
 import { bedrooms, number, price, priceLabel, quarter, rel, whatsappHref } from '@/lib/format'
 import { t } from '@/lib/i18n'
 import type { Site } from '@/lib/site'
@@ -59,7 +59,7 @@ function ProjectHero({ block, project: p, site, index }: { block: Of<'projectHer
     ...(plan ? [{ label: d.plan, value: plan }] : []),
     ...(handover ? [{ label: d.handover, value: handover }] : []),
   ]
-  const brochure = rel<Media>(p.brochure)
+  const brochure = brochureHref(p)
   const devLogo = rel<Media>(developer?.logo)
   const full = block.variant === 'full'
 
@@ -111,8 +111,8 @@ function ProjectHero({ block, project: p, site, index }: { block: Of<'projectHer
           </dl>
           <div className="cp-hero__actions">
             <a className="btn btn--action" href={`#${REGISTER}`}>
-              {brochure?.url && <DownloadIcon />}
-              {brochure?.url ? c.brochure : d.viewing}
+              {brochure && <DownloadIcon />}
+              {brochure ? c.brochure : d.viewing}
             </a>
             {wa && (
               <a className="btn btn--line" href={wa} target="_blank" rel="noopener">

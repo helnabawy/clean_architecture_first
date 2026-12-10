@@ -16,7 +16,8 @@
  * unless set below, so a value added in the CMS survives a re-run. Locally both
  * are published; against any other database (which also needs
  * ALLOW_REMOTE_DB=true) they stay drafts unless MV_PUBLISH=yes. MV_TEXT_ONLY=yes
- * skips every upload and keeps the images the project already has.
+ * skips every upload and keeps the images the project already has. MV_FRESH_UPLOADS=yes uploads every
+ * image again instead of reusing the mv-* media already there.
  *
  * Run with `pnpm seed:marsa-view`.
  */
@@ -27,6 +28,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 import { getPayload, type Payload } from 'payload'
+import { sql } from '@payloadcms/db-postgres'
 
 import config from '@payload-config'
 import { assertSafeDatabase, isLocalDatabase } from '@/lib/env'
@@ -84,9 +86,13 @@ const BROCHURE_LINK: L = { en: BROCHURE_FILE, ar: BROCHURE_FILE }
 
 async function upload(payload: Payload, tenant: number, img: Img): Promise<number> {
   const name = `mv-${img.key}.${img.logo ? 'png' : 'webp'}`
-  // Media is stored as WebP whatever is uploaded, so that is the name to match. Exact, because mv-living is a prefix of mv-living-sea.
-  const found = await payload.find({ collection: 'media', where: { and: [{ tenant: { equals: tenant } }, { filename: { equals: `mv-${img.key}.webp` } }] }, limit: 1, depth: 0 })
-  if (found.docs[0]) return found.docs[0].id
+  // Media is stored as WebP whatever is uploaded. On Vercel Blob the stored name carries random suffixes
+  // (mv-living-<30 chars>.webp), so match the key exactly: mv-living must not pick up mv-living-sea.
+  const stem = `mv-${img.key}`
+  const ours = (f?: string | null) => Boolean(f) && (f === `${stem}.webp` || new RegExp(`^${stem}(-\\d+)?(-[A-Za-z0-9]{30})+\\.webp$`).test(f!))
+  const found = await payload.find({ collection: 'media', where: { and: [{ tenant: { equals: tenant } }, { filename: { like: stem } }] }, limit: 50, depth: 0 })
+  const reuse = process.env.MV_FRESH_UPLOADS === 'yes' ? undefined : found.docs.find((d) => ours(d.filename))
+  if (reuse) return reuse.id
   if (!existsSync(img.file)) throw new Error(`Missing asset ${img.file}`)
   const source = await readFile(img.file)
   // The wordmark is rose gold in the brochure, on flat teal; over a render it only reads in white, so keep its alpha and whiten it.
@@ -102,7 +108,11 @@ async function upload(payload: Payload, tenant: number, img: Img): Promise<numbe
     file: { data, mimetype: img.logo ? 'image/png' : 'image/webp', name, size: data.length },
     context: ctx,
   })
-  await payload.update({ collection: 'media', id: doc.id, locale: 'ar', data: { alt: img.alt.ar, caption: img.caption?.ar }, context: ctx })
+  // The Arabic alt text goes straight to the table: a Payload update of an upload re-sends the file to
+  // Vercel Blob, and on production that stored the wrong image under every name.
+  await payload.db.drizzle.execute(sql`
+    insert into media_locales (alt, caption, _locale, _parent_id) values (${img.alt.ar}, ${img.caption?.ar ?? null}, 'ar', ${doc.id})
+    on conflict (_locale, _parent_id) do update set alt = excluded.alt, caption = excluded.caption`)
   payload.logger.info(`  uploaded ${name}`)
   return doc.id
 }

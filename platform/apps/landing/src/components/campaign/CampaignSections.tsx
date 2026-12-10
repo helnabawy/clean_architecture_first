@@ -166,7 +166,7 @@ function UnitSchedule({ block, project: p, site, index }: { block: Of<'unitSched
     key: u.id ?? String(i),
     name: u.name,
     category: u.category ?? null,
-    area: sqft(u.sizeFrom, site),
+    area: u.sizeFrom && u.sizeTo && u.sizeTo > u.sizeFrom ? `${number(u.sizeFrom, site.locale)}–${sqft(u.sizeTo, site)}` : sqft(u.sizeFrom, site),
     plot: sqft(u.plotSize, site),
     units: u.totalUnits ? number(u.totalUnits, site.locale) : null,
     price: u.priceFrom ? price(u.priceFrom, p.currency ?? 'AED', site.locale) : null,

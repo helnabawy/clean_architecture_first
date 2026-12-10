@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
-import { brochureHref, CMS_URL, findOne } from '@/lib/cms'
+import { brochureHref, CMS_URL, findOne, tags } from '@/lib/cms'
 import { resolveTenant } from '@/lib/site'
 import type { Project } from '@/lib/types'
 
@@ -54,7 +54,8 @@ export async function POST(req: NextRequest) {
     ? await findOne<Project>(
         'projects',
         { where: { and: [{ tenant: { equals: tenant.id } }, { slug: { equals: projectSlug } }] }, depth: 1 },
-        { locale, tags: [] },
+        // Tagged like the project page: an untagged read is cached for good, and a brochure added later would never be sent.
+        { locale, tags: [tags.doc(tenant.id, 'projects', projectSlug), tags.collection(tenant.id, 'projects'), tags.tenant(tenant.id)] },
       )
     : null
 

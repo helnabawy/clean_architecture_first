@@ -114,7 +114,7 @@ function CampaignPage({ site, page, project, slug }: { site: Site; page: Page; p
           </p>
         </aside>
       </main>
-      <Footer site={site} />
+      <Footer site={site} popup={false} />
       <CampaignBar site={site} projectName={project.title} hasBrochure={Boolean(brochureHref(project))} />
       <JsonLd
         data={[

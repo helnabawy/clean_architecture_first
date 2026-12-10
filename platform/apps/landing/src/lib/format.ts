@@ -15,7 +15,7 @@ const range = (a: string, b: string) => `\u2066${a}–${b}\u2069`
 
 /** AED 15.5M / AED 650K: investors read prices in this shorthand. */
 export function price(n: number, currency: string, locale: Locale) {
-  const compact = nf(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(n)
+  const compact = nf(locale, { notation: 'compact', maximumFractionDigits: 2 }).format(n)
   return locale === 'ar' ? `${compact} ${CURRENCY_AR[currency] ?? currency}` : `${currency} ${compact}`
 }
 

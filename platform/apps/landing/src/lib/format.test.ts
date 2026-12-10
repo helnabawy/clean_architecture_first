@@ -7,6 +7,8 @@ const strip = (s: string | null) => s?.replace(/[⁦⁩]/g, '')
 describe('investor-facing formats', () => {
   it('writes prices in investor shorthand, in both scripts', () => {
     expect(priceLabel({ priceFrom: 15_500_000, priceOnRequest: false, currency: 'AED' }, 'en')).toBe('From AED 15.5M')
+    // A starting price is quoted as published: 1.75M must not round up to 1.8M.
+    expect(priceLabel({ priceFrom: 1_750_000, priceOnRequest: false, currency: 'AED' }, 'en')).toBe('From AED 1.75M')
     // Compact numbers keep a no-break space so "15.5" never wraps away from "مليون".
     expect(priceLabel({ priceFrom: 15_500_000, priceOnRequest: false, currency: 'AED' }, 'ar').replace(/\u00a0/g, ' ')).toBe('يبدأ من 15.5 مليون درهم')
     expect(priceLabel({ priceFrom: null, priceOnRequest: true, currency: 'AED' }, 'en')).toBe('On request')

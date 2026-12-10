@@ -101,6 +101,9 @@ export function LeadForm({
       })
       if (!res.ok) throw new Error(String(res.status))
       const out = (await res.json().catch(() => ({}))) as { brochure?: string }
+      // For Google Tag Manager: one event per stored lead, so ad conversions can be counted per project.
+      const gtm = window as Window & { dataLayer?: Record<string, unknown>[] }
+      ;(gtm.dataLayer ??= []).push({ event: 'lead_submit', lead_intent: intent, lead_project: data.get('project') || project || '', lead_locale: locale })
       setState({ kind: 'done', brochure: out.brochure })
       onDone?.()
     } catch {

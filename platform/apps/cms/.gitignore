@@ -57,3 +57,4 @@ node_modules/
 # Uploaded CVs (private applications collection, local storage)
 /private/
 /src/seed/data/yas-riva-reserve-assets/
+/src/seed/data/marsa-view-assets/

@@ -23,7 +23,11 @@ const SOCIAL_ICONS: Record<string, (() => React.ReactElement) | undefined> = {
   instagram: InstagramIcon,
 }
 
-export async function Footer({ site }: { site: Site }) {
+/**
+ * `popup={false}` drops the auto-opening advisor dialog. Campaign pages do: they carry their own form
+ * and sticky bar, and Google rates ad landing pages down for an interstitial that covers the content.
+ */
+export async function Footer({ site, popup = true }: { site: Site; popup?: boolean }) {
   const d = t(site.locale)
   const b = site.brand
   const name = b?.siteName ?? site.tenant.name
@@ -139,7 +143,7 @@ export async function Footer({ site }: { site: Site }) {
         </div>
       </footer>
       {/* Not over the live preview: editors would dismiss it on every refresh. */}
-      {!site.draft && (
+      {popup && !site.draft && (
         <ContactPopup
           mark={<BrandLogo site={site} size={{ width: 160, height: 40 }} />}
           title={d.popup.title}

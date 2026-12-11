@@ -36,7 +36,7 @@
     "@payloadcms/plugin-redirects": "3.90.2",
     "@payloadcms/plugin-seo": "3.90.2",
     "@payloadcms/richtext-lexical": "3.90.2",
-    "@payloadcms/storage-vercel-blob": "3.90.2",
+    "@payloadcms/storage-s3": "3.90.2",
     "@payloadcms/translations": "3.90.2",
     "@payloadcms/ui": "3.90.2",
     "@platform/theme": "workspace:*",
@@ -50,11 +50,13 @@
     "sharp": "0.35.4"
   },
   "devDependencies": {
+    "@aws-sdk/client-s3": "3.1181.0",
     "@playwright/test": "1.58.2",
     "@testing-library/react": "16.3.0",
     "@types/node": "22.19.9",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
+    "@vercel/blob": "2.3.1",
     "@vitejs/plugin-react": "4.5.2",
     "eslint": "^9.16.0",
     "eslint-config-next": "16.3.3",

@@ -119,7 +119,7 @@ async function ingest(bundlePath: string) {
   if (target !== 'local') {
     const file = option('env-file') ?? (target === 'production' ? '.env.prod-backup.local' : undefined)
     const resolved = file && path.resolve(CMS, file)
-    if (!resolved || !existsSync(resolved)) throw new Error(`--${target} needs --env-file <file> with that database's DATABASE_URL, BLOB_READ_WRITE_TOKEN, LANDING_URL and REVALIDATE_SECRET`)
+    if (!resolved || !existsSync(resolved)) throw new Error(`--${target} needs --env-file <file> with that database's DATABASE_URL, S3_* storage vars, LANDING_URL and REVALIDATE_SECRET`)
     Object.assign(env, await envFile(resolved), {
       APP_ENV: target,
       ALLOW_REMOTE_DB: 'true',

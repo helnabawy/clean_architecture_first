@@ -8,3 +8,4 @@ coverage/
 .env*.local
 apps/cms/media/
 .impeccable
+*.dump

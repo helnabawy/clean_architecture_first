@@ -43,6 +43,7 @@ function block(node: Node, key: number): ReactNode {
     case 'paragraph':
       return node.children?.length ? <p key={key}>{node.children.map(inline)}</p> : null
     case 'heading': {
+      if (!node.children?.length) return null
       const Tag = (node.tag === 'h2' || node.tag === 'h3' || node.tag === 'h4' ? node.tag : 'h3') as 'h2' | 'h3' | 'h4'
       return <Tag key={key}>{node.children?.map(inline)}</Tag>
     }

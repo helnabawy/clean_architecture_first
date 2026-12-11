@@ -4559,6 +4559,34 @@ html:has(.popup[open]) {
   margin-block-start: clamp(28px, 4vh, 48px);
 }
 
+/* ── Editor text ─────────────────────────────────────────── */
+
+/* What editors write in the CMS: paragraphs and lists keep a line apart, and a title
+   stands clear of the text before it, so nobody needs blank lines or dividers. */
+.deck__title + .prose {
+  margin-block-start: 20px;
+}
+.prose > * + * {
+  margin-block-start: 1em;
+}
+.prose :is(h2, h3, h4) {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.prose h2 {
+  font-size: 1.5rem;
+}
+.prose > * + :is(h2, h3, h4) {
+  margin-block-start: 2em;
+}
+.prose > :is(h2, h3, h4) + * {
+  margin-block-start: 0.75em;
+}
+.prose li + li {
+  margin-block-start: 0.35em;
+}
+
 /* ── Contact cards ───────────────────────────────────────── */
 
 .contactcards {

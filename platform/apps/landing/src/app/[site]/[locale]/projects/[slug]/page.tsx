@@ -179,7 +179,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                   </h2>
                   <ul className="amenities">
                     {p.amenities!.map((a) => (
-                      <li key={a}>{a.replace(/-/g, ' ')}</li>
+                      <li key={a}>{d.amenityNames[a]}</li>
                     ))}
                   </ul>
                 </section>

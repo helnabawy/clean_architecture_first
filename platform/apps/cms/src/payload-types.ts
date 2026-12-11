@@ -295,9 +295,13 @@ export interface Project {
   status: 'off-plan' | 'under-construction' | 'ready';
   handover?: string | null;
   /**
-   * Regulator project/permit number
+   * Regulator advertising permit number
    */
   permitNumber?: string | null;
+  /**
+   * Regulator project registration number
+   */
+  projectNumber?: string | null;
   /**
    * Show in the agency’s Exclusives collection
    */
@@ -3189,6 +3193,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   status?: T;
   handover?: T;
   permitNumber?: T;
+  projectNumber?: T;
   exclusive?: T;
   summary?: T;
   description?: T;

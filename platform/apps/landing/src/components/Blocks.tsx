@@ -1,3 +1,4 @@
+import { Fragment, type ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -919,59 +920,70 @@ async function ApplicationBlock({ block, site, index }: { block: Of<'application
 }
 
 /** `project` is set on a campaign page: its sections read their facts from it. */
-export async function Blocks({ blocks, site, project = null }: { blocks: Page['layout']; site: Site; project?: Project | null }) {
+/** `after` slots extra content under the first block of a type, or at the end when the page has none. */
+export async function Blocks({
+  blocks,
+  site,
+  project = null,
+  after,
+}: {
+  blocks: Page['layout']
+  site: Site
+  project?: Project | null
+  after?: { blockType: Block['blockType']; node: ReactNode }
+}) {
   const visible = (blocks ?? []).filter((b) => !b.hidden)
-  return (
-    <>
-      {visible.map((block, i) => {
-        if (isCampaignBlock(block)) return <CampaignSection key={i} block={block} project={project} site={site} index={i} />
-        switch (block.blockType) {
-          case 'hero':
-            return <HeroBlock key={i} block={block} site={site} index={i} />
-          case 'projectGrid':
-            return <ProjectGridBlock key={i} block={block} site={site} index={i} />
-          case 'areaTiles':
-            return <AreaTilesBlock key={i} block={block} site={site} index={i} />
-          case 'stats':
-            return <StatsBlock key={i} block={block} site={site} index={i} />
-          case 'reviews':
-            return <ReviewsBlock key={i} block={block} site={site} index={i} />
-          case 'logos':
-            return <LogosBlock key={i} block={block} site={site} index={i} />
-          case 'richText':
-            return <RichTextBlock key={i} block={block} index={i} />
-          case 'keyFacts':
-            return <KeyFactsBlock key={i} block={block} index={i} />
-          case 'faq':
-            return <FAQBlock key={i} block={block} index={i} />
-          case 'cta':
-            return <CTABlock key={i} block={block} site={site} index={i} />
-          case 'video':
-            return <VideoBlockView key={i} block={block} site={site} index={i} />
-          case 'imageBand':
-            return <ImageBandBlock key={i} block={block} site={site} index={i} />
-          case 'gallery':
-            return <GalleryBlock key={i} block={block} index={i} />
-          case 'team':
-            return <TeamBlock key={i} block={block} site={site} index={i} />
-          case 'contactDetails':
-            return <ContactDetailsBlock key={i} block={block} site={site} index={i} />
-          case 'leadForm':
-            return <LeadFormBlock key={i} block={block} site={site} index={i} project={project} />
-          case 'features':
-            return <FeaturesBlock key={i} block={block} index={i} />
-          case 'quotes':
-            return <QuotesBlock key={i} block={block} index={i} />
-          case 'vacancies':
-            return <VacanciesBlock key={i} block={block} site={site} index={i} />
-          case 'process':
-            return <ProcessBlock key={i} block={block} index={i} />
-          case 'application':
-            return <ApplicationBlock key={i} block={block} site={site} index={i} />
-          default:
-            return null
-        }
-      })}
-    </>
-  )
+  const found = after ? visible.findIndex((b) => b.blockType === after.blockType) : -1
+  const slot = found < 0 ? visible.length - 1 : found
+  const rendered = visible.map((block, i) => {
+    if (isCampaignBlock(block)) return <CampaignSection key={i} block={block} project={project} site={site} index={i} />
+    switch (block.blockType) {
+      case 'hero':
+        return <HeroBlock key={i} block={block} site={site} index={i} />
+      case 'projectGrid':
+        return <ProjectGridBlock key={i} block={block} site={site} index={i} />
+      case 'areaTiles':
+        return <AreaTilesBlock key={i} block={block} site={site} index={i} />
+      case 'stats':
+        return <StatsBlock key={i} block={block} site={site} index={i} />
+      case 'reviews':
+        return <ReviewsBlock key={i} block={block} site={site} index={i} />
+      case 'logos':
+        return <LogosBlock key={i} block={block} site={site} index={i} />
+      case 'richText':
+        return <RichTextBlock key={i} block={block} index={i} />
+      case 'keyFacts':
+        return <KeyFactsBlock key={i} block={block} index={i} />
+      case 'faq':
+        return <FAQBlock key={i} block={block} index={i} />
+      case 'cta':
+        return <CTABlock key={i} block={block} site={site} index={i} />
+      case 'video':
+        return <VideoBlockView key={i} block={block} site={site} index={i} />
+      case 'imageBand':
+        return <ImageBandBlock key={i} block={block} site={site} index={i} />
+      case 'gallery':
+        return <GalleryBlock key={i} block={block} index={i} />
+      case 'team':
+        return <TeamBlock key={i} block={block} site={site} index={i} />
+      case 'contactDetails':
+        return <ContactDetailsBlock key={i} block={block} site={site} index={i} />
+      case 'leadForm':
+        return <LeadFormBlock key={i} block={block} site={site} index={i} project={project} />
+      case 'features':
+        return <FeaturesBlock key={i} block={block} index={i} />
+      case 'quotes':
+        return <QuotesBlock key={i} block={block} index={i} />
+      case 'vacancies':
+        return <VacanciesBlock key={i} block={block} site={site} index={i} />
+      case 'process':
+        return <ProcessBlock key={i} block={block} index={i} />
+      case 'application':
+        return <ApplicationBlock key={i} block={block} site={site} index={i} />
+      default:
+        return null
+    }
+  })
+  if (after) rendered.splice(slot + 1, 0, <Fragment key="after">{after.node}</Fragment>)
+  return <>{rendered}</>
 }

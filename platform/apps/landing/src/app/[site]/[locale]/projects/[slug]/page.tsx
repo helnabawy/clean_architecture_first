@@ -231,8 +231,14 @@ export default async function ProjectPage({ params }: { params: Params }) {
               )}
               {p.permitNumber && (
                 <dl className="sheet__permit">
-                  <dt className="label">{d.projectNo}</dt>
+                  <dt className="label">{p.projectNumber ? d.permit : d.projectNo}</dt>
                   <dd dir="ltr">{p.permitNumber}</dd>
+                </dl>
+              )}
+              {p.projectNumber && (
+                <dl className="sheet__permit">
+                  <dt className="label">{d.projectNo}</dt>
+                  <dd dir="ltr">{p.projectNumber}</dd>
                 </dl>
               )}
               <div className="sheet__actions">

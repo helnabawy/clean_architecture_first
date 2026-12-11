@@ -72,7 +72,8 @@ export const Projects = contentCollection({
                   ],
                 },
                 { name: 'handover', type: 'date', admin: { date: { pickerAppearance: 'monthOnly' } } },
-                { name: 'permitNumber', type: 'text', admin: { description: 'Regulator project/permit number' } },
+                { name: 'permitNumber', type: 'text', admin: { description: 'Regulator advertising permit number' } },
+                { name: 'projectNumber', type: 'text', admin: { description: 'Regulator project registration number' } },
               ],
             },
             {

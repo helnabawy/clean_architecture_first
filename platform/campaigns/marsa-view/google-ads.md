@@ -5,7 +5,7 @@ Landing page: https://lamaison-re.com/marsa-view (Arabic: https://lamaison-re.co
 ## Before you switch the ads on
 
 - [ ] The page is live on lamaison-re.com (it is built, not yet deployed).
-- [ ] The ADREC advertising permit number is entered on the project in the CMS and shows at the foot of the page.
+- [ ] The ADREC permit (202673000299424) and project number (202654000270091) show at the foot of the live page.
 - [ ] IMKAN or the listing source confirms the prices, payment plan and completion date. The prices come from marsaviewreemisland.com, not from IMKAN's brochure.
 - [ ] You have permission from IMKAN to advertise the project under its name and use its renders.
 - [ ] The brochure's Drive link is in the CMS (`brochureLink`).

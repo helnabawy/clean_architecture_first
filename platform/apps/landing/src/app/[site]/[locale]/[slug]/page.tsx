@@ -105,14 +105,24 @@ function CampaignPage({ site, page, project, slug }: { site: Site; page: Page; p
             </div>
           </section>
         )}
-        <Blocks blocks={page.layout} site={site} project={project} />
-        <aside className="cp-legal wrap" aria-label={d.permit}>
-          {project.permitNumber && <p dir="auto">{d.campaign.permitNote(project.permitNumber)}</p>}
-          <p>{d.campaign.disclaimer}</p>
-          <p>
-            <Link href={localePath(`/projects/${project.slug}`, site.locale)}>{d.campaign.projectPage}</Link>
-          </p>
-        </aside>
+        <Blocks
+          blocks={page.layout}
+          site={site}
+          project={project}
+          after={{
+            blockType: 'paymentPlan',
+            node: (
+              <aside className="cp-legal wrap" aria-label={d.permit}>
+                {project.permitNumber && <p dir="auto">{d.campaign.permitNote(project.permitNumber)}</p>}
+                {project.projectNumber && <p dir="auto">{d.campaign.projectNote(project.projectNumber)}</p>}
+                <p>{d.campaign.disclaimer}</p>
+                <p>
+                  <Link href={localePath(`/projects/${project.slug}`, site.locale)}>{d.campaign.projectPage}</Link>
+                </p>
+              </aside>
+            ),
+          }}
+        />
       </main>
       <Footer site={site} popup={false} />
       <CampaignBar site={site} projectName={project.title} hasBrochure={Boolean(brochureHref(project))} />

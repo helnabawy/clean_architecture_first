@@ -5,15 +5,15 @@
  *   MV_ASSETS=<folder of the kit>   default ~/Downloads/Marsa View
  *
  * Sizes, amenities and drive times come from IMKAN's brochure; starting prices
- * and the payment plan from marsaviewreemisland.com. No ADREC advertising permit
- * number is set here: add it in the CMS before any ad points at the page.
+ * and the payment plan from marsaviewreemisland.com. The ADREC permit and
+ * project numbers are the ones La Maison supplied.
  *
  * The floor plans are cut from the brochure into data/marsa-view-assets/
  * (gitignored) before this runs.
  *
  * Re-runnable: the project and page are matched by slug and updated, and uploads
- * named mv-* are reused. The permit number and the brochure link are left alone
- * unless set below, so a value added in the CMS survives a re-run. Locally both
+ * named mv-* are reused. The brochure link is left alone unless set below, so a
+ * value added in the CMS survives a re-run. Locally both
  * are published; against any other database (which also needs
  * ALLOW_REMOTE_DB=true) they stay drafts unless MV_PUBLISH=yes. MV_TEXT_ONLY=yes
  * skips every upload and keeps the images the project already has. MV_FRESH_UPLOADS=yes uploads every
@@ -276,6 +276,8 @@ async function run() {
     area,
     status: 'off-plan' as const,
     handover: '2030-02-01T00:00:00.000Z',
+    permitNumber: '202673000299424',
+    projectNumber: '202654000270091',
     priceFrom: 1_750_000,
     currency: 'AED' as const,
     sizeFrom: 768,

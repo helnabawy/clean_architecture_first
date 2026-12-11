@@ -16,6 +16,7 @@ import * as migration_20261130_090521_campaign_pages from './20261130_090521_cam
 import * as migration_20261130_092640_campaign_slider from './20261130_092640_campaign_slider';
 import * as migration_20261208_191157_brochure_link from './20261208_191157_brochure_link';
 import * as migration_20261211_071904_project_number from './20261211_071904_project_number';
+import * as migration_20261211_153950_lead_campaign from './20261211_153950_lead_campaign';
 
 export const migrations = [
   {
@@ -106,6 +107,11 @@ export const migrations = [
   {
     up: migration_20261211_071904_project_number.up,
     down: migration_20261211_071904_project_number.down,
-    name: '20261211_071904_project_number'
+    name: '20261211_071904_project_number',
+  },
+  {
+    up: migration_20261211_153950_lead_campaign.up,
+    down: migration_20261211_153950_lead_campaign.down,
+    name: '20261211_153950_lead_campaign'
   },
 ];

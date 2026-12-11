@@ -18,6 +18,33 @@ function tooMany(ip: string) {
 
 const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 
+type Campaign = { id: number; leadAssignee?: number | { id: number } | null }
+
+/**
+ * A request sent from a campaign page (/marsa-view, /ar/marsa-view) is tagged with
+ * that campaign, so the team can filter its requests, and handed to the campaign's
+ * agent when the page names one. Read with the service key: the agent is staff-only.
+ */
+async function campaignOf(tenant: number, pageUrl: string): Promise<Campaign | null> {
+  let path: string
+  try {
+    path = new URL(pageUrl).pathname
+  } catch {
+    return null
+  }
+  const parts = path.split('/').filter(Boolean)
+  if (parts[0] === 'ar' || parts[0] === 'en') parts.shift()
+  if (parts.length !== 1 || !/^[a-z0-9-]{1,120}$/.test(parts[0]!)) return null
+  const where = `where[and][0][tenant][equals]=${tenant}&where[and][1][slug][equals]=${parts[0]}&where[and][2][template][equals]=campaign`
+  const res = await fetch(`${CMS_URL}/api/pages?${where}&depth=0&limit=1`, {
+    headers: { Authorization: `users API-Key ${process.env.CMS_API_KEY}` },
+    cache: 'no-store',
+  }).catch(() => null)
+  if (!res?.ok) return null
+  const data = (await res.json().catch(() => null)) as { docs?: Campaign[] } | null
+  return data?.docs?.[0] ?? null
+}
+
 /**
  * Lead capture. Browsers post here; only this server holds the CMS service key,
  * so visitors can never write to the CMS directly.
@@ -59,6 +86,11 @@ export async function POST(req: NextRequest) {
       )
     : null
 
+  const pageUrl = clean(body.pageUrl, 500)
+  // A lookup failure must never lose the lead: it is stored untagged instead.
+  const campaign = await campaignOf(tenant.id, pageUrl)
+  const assignee = typeof campaign?.leadAssignee === 'object' ? campaign.leadAssignee?.id : campaign?.leadAssignee
+
   const intent = clean(body.intent, 40)
   const res = await fetch(`${CMS_URL}/api/leads`, {
     method: 'POST',
@@ -71,9 +103,11 @@ export async function POST(req: NextRequest) {
       message: clean(body.message, 2000) || undefined,
       intent: INTENTS.has(intent) ? intent : 'consultation',
       project: project?.id,
+      campaign: campaign?.id,
+      assignee: assignee || undefined,
       consent: true,
       context: {
-        pageUrl: clean(body.pageUrl, 500),
+        pageUrl,
         locale: clean(body.locale, 5),
         utm: typeof body.utm === 'object' && body.utm ? body.utm : undefined,
         reason: body.reason === 'invest' || body.reason === 'live' ? body.reason : undefined,

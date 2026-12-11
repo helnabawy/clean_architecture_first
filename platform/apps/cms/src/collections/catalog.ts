@@ -37,6 +37,19 @@ export const Pages = contentCollection({
       validate: (v: unknown, { data }: { data?: { template?: string } }) =>
         data?.template !== 'campaign' || Boolean(v) || 'Choose the project this campaign is for',
     },
+    {
+      name: 'leadAssignee',
+      label: 'Assign requests to',
+      type: 'relationship',
+      relationTo: 'users',
+      // Staff only: public page reads must not name the agent.
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: {
+        position: 'sidebar',
+        condition: (d) => d?.template === 'campaign',
+        description: 'Contact requests sent from this campaign go straight to this agent. Leave empty to assign them by hand.',
+      },
+    },
     { name: 'layout', type: 'blocks', blocks: PAGE_BLOCKS, admin: { initCollapsed: true } },
   ],
 })

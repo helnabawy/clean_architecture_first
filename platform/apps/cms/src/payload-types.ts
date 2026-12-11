@@ -187,6 +187,10 @@ export interface Page {
    * The project this campaign sells. Its prices, units, plan and images fill the campaign sections.
    */
   project?: (number | null) | Project;
+  /**
+   * Contact requests sent from this campaign go straight to this agent. Leave empty to assign them by hand.
+   */
+  leadAssignee?: (number | null) | User;
   layout?:
     | (
         | HeroBlock
@@ -731,6 +735,48 @@ export interface Area {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  name?: string | null;
+  roles?: ('super-admin' | 'service' | 'user')[] | null;
+  tenants?:
+    | {
+        tenant: number | Tenant;
+        /**
+         * Tenant admin: everything for the agency. Editor: pages, projects and content. Agent: the leads assigned to them. Marketing: buy and rent listings and their images. HR: blog posts, job openings and CV applications.
+         */
+        roles: ('tenant-admin' | 'editor' | 'agent' | 'marketing' | 'hr')[];
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  enableAPIKey?: boolean | null;
+  apiKey?: string | null;
+  apiKeyIndex?: string | null;
+  hasAPIKey?: boolean | null;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1832,6 +1878,10 @@ export interface Lead {
    */
   chat?: (number | null) | Chat;
   /**
+   * The campaign page the form was sent from, such as Marsa View. Filter by it to see one campaign’s requests.
+   */
+  campaign?: (number | null) | Page;
+  /**
    * Captured automatically
    */
   context?: {
@@ -1858,48 +1908,6 @@ export interface Lead {
   notes?: string | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
- */
-export interface User {
-  id: number;
-  name?: string | null;
-  roles?: ('super-admin' | 'service' | 'user')[] | null;
-  tenants?:
-    | {
-        tenant: number | Tenant;
-        /**
-         * Tenant admin: everything for the agency. Editor: pages, projects and content. Agent: the leads assigned to them. Marketing: buy and rent listings and their images. HR: blog posts, job openings and CV applications.
-         */
-        roles: ('tenant-admin' | 'editor' | 'agent' | 'marketing' | 'hr')[];
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
-  enableAPIKey?: boolean | null;
-  apiKey?: string | null;
-  apiKeyIndex?: string | null;
-  hasAPIKey?: boolean | null;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2654,6 +2662,7 @@ export interface PagesSelect<T extends boolean = true> {
   slug?: T;
   template?: T;
   project?: T;
+  leadAssignee?: T;
   layout?:
     | T
     | {
@@ -3587,6 +3596,7 @@ export interface LeadsSelect<T extends boolean = true> {
   project?: T;
   listing?: T;
   chat?: T;
+  campaign?: T;
   context?:
     | T
     | {

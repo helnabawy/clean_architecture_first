@@ -80,7 +80,7 @@ export const Leads: CollectionConfig = {
   admin: {
     group: 'Sales',
     useAsTitle: 'name',
-    defaultColumns: ['name', 'phone', 'email', 'message', 'status', 'assignee', 'createdAt'],
+    defaultColumns: ['name', 'phone', 'email', 'campaign', 'status', 'assignee', 'createdAt'],
     description: 'Requests from the site’s contact forms, call-back popup and AI chat. Agents see only the ones assigned to them.',
     listSearchableFields: ['name', 'email', 'phone'],
     hidden: hiddenUnlessIn('leads'),
@@ -141,6 +141,14 @@ export const Leads: CollectionConfig = {
           admin: { readOnly: true, description: 'The AI chat this lead came from' },
         },
       ],
+    },
+    {
+      name: 'campaign',
+      type: 'relationship',
+      relationTo: 'pages',
+      index: true,
+      filterOptions: { template: { equals: 'campaign' } },
+      admin: { readOnly: true, description: 'The campaign page the form was sent from, such as Marsa View. Filter by it to see one campaign’s requests.' },
     },
     {
       name: 'context',
